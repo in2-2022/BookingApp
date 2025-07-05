@@ -49,8 +49,10 @@ namespace BookingApp.View
             {
                 if(user.Password == txtPassword.Password)
                 {
-                    CommentsOverview commentsOverview = new CommentsOverview(user);
-                    commentsOverview.Show();
+                   // CommentsOverview commentsOverview = new CommentsOverview(user);
+                   // commentsOverview.Show();
+                   // Close();
+                    ShowOverviewWindow(user);
                     Close();
                 } 
                 else
@@ -63,6 +65,35 @@ namespace BookingApp.View
                 MessageBox.Show("Wrong username!");
             }
             
+        }
+
+        private void ShowOverviewWindow(User user)
+        {
+          /*  if (user.Role == User.UserRole.Owner)
+            {
+                // Show Owner Overview
+                OwnerOverview ownerOverview = new OwnerOverview(user);
+                ownerOverview.Show();
+            }  */
+           if (user.Role == User.UserRole.Guest)
+            {
+                // Show Guest Overview
+                GuestOverview guestOverview = new GuestOverview(user);
+                guestOverview.Show();
+            }
+           /* else if (user.Role == User.UserRole.Guide)
+            {
+                // Show Guide Overview
+                GuideOverview guideOverview = new GuideOverview(user);
+                guideOverview.Show();
+            }
+            else if (user.Role == User.UserRole.Tourist)
+            {
+                // Show Tourist Overview
+                TouristOverview touristOverview = new TouristOverview(user);
+                touristOverview.Show();
+            }    */
+
         }
     }
 }
