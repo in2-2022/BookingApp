@@ -6,7 +6,7 @@ using System.Runtime.Serialization;
 
 using BookingApp.Serializer;
 
-namespace BookingApp.Repository
+namespace BookingApp.Model
 {
     public class Location 
     {

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using BookingApp.Model;
 using BookingApp.Serializer;
 
 namespace BookingApp.Repository
