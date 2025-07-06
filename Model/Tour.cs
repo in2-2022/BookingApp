@@ -2,82 +2,101 @@ using System;
 using System.Collections.Generic;
 using System.Data.Common;
 using System.Linq;
+using System.Runtime.Serialization;
 
-public class Location
+using BookingApp.Serializer;
+
+namespace BookingApp.Repository
 {
-    public string City { get; set; }
-    public string Country { get; set; }
-
-
-    public Location(string city, string country)
+    public class Location 
     {
-        City = city;
-        Country = country;
-    }
 
-    public Location(string location)
-    {
-        City = location.Split(',')[0];
-        Country = location.Split(',')[1];
-    }
-
-    public override string ToString()
-    {
-        return City + "," + Country;
-    }
-}
+        public string City { get; set; }
+        public string Country { get; set; }
 
 
-
-public class Tour
-{
-
-
-    public Tour(string name, Location location, string description, string language, int maxNumberOfTourists, List<string> keyPoints, List<DateTime> startDateTime, double durationInHours, List<string> images)
-    {
-        Name = name;
-        Location = location;
-        Description = description;
-        Language = language;
-        MaxNumberOfTourists = maxNumberOfTourists;
-        KeyPoints = keyPoints;
-        StartDateTime = startDateTime;
-        DurationInHours = durationInHours;
-        Images = images;
-    }
-
-    public int Id { get; set; }
-    public string Name { get; set; }
-    public Location Location { get; set; }
-    public string Description { get; set; }
-    public string Language { get; set; }
-    public int MaxNumberOfTourists { get; set; }
-    public List<string> KeyPoints { get; set; }
-    public List<DateTime> StartDateTime { get; set; }
-    public double DurationInHours { get; set; }
-    public List<string> Images { get; set; }
-
-
-    public string KeyPointsToString => string.Join(",", KeyPoints);
-
-    public string StartDateTimeToString => string.Join(", ", StartDateTime);
-
-    public string ImagesToString => string.Join(", ", Images);
-
-    public List<DateTime> StartDateTimeFromCSV(string csv)
-    {
-        List<DateTime> starts = new List<DateTime>();
-        int numberOfStarts = csv.Split(",").Length;
-
-        for (int i = 0; i < numberOfStarts; i++)
-            starts.Add(Convert.ToDateTime(csv.Split(",")[i]));
-        return starts;    
-    }
-
-    public string[] ToCSV()
-    {
-        string[] csvValues =
+        public Location(string city, string country)
         {
+            City = city;
+            Country = country;
+        }
+
+        public Location(string location)
+        {
+            City = location.Split(',')[0];
+            Country = location.Split(',')[1];
+        }
+
+        public Location()
+        {
+        }
+
+        public override string ToString()
+        {
+            return City + "," + Country;
+        }
+
+        public void GetObjectData(SerializationInfo info, StreamingContext context)
+        {
+            throw new NotImplementedException();
+        }
+    }
+
+
+
+    public class Tour : Serializer.ISerializable
+    {
+
+
+        public Tour(string name, Location location, string description, string language, int maxNumberOfTourists, List<string> keyPoints, List<DateTime> startDateTime, double durationInHours, List<string> images)
+        {
+            Name = name;
+            Location = location;
+            Description = description;
+            Language = language;
+            MaxNumberOfTourists = maxNumberOfTourists;
+            KeyPoints = keyPoints;
+            StartDateTime = startDateTime;
+            DurationInHours = durationInHours;
+            Images = images;
+        }
+
+        public Tour()
+        {
+        }
+
+        public int Id { get; set; }
+        public string Name { get; set; }
+        public Location Location { get; set; }
+        public string Description { get; set; }
+        public string Language { get; set; }
+        public int MaxNumberOfTourists { get; set; }
+        public List<string> KeyPoints { get; set; }
+        public List<DateTime> StartDateTime { get; set; }
+        public double DurationInHours { get; set; }
+        public List<string> Images { get; set; }
+
+
+        public string KeyPointsToString => string.Join(",", KeyPoints);
+
+        public string StartDateTimeToString => string.Join(", ", StartDateTime);
+
+        public string ImagesToString => string.Join(", ", Images);
+
+        public List<DateTime> StartDateTimeFromCSV(string csv)
+        {
+            List<DateTime> starts = new List<DateTime>();
+            int numberOfStarts = csv.Split(",").Length;
+
+            for (int i = 0; i < numberOfStarts; i++)
+                starts.Add(Convert.ToDateTime(csv.Split(",")[i]));
+            return starts;
+        }
+
+        public string[] ToCSV()
+        {
+            string[] csvValues =
+            {
                 Id.ToString() ?? "",
                 Name ?? "",
                 Location.ToString() ?? "",
@@ -90,8 +109,8 @@ public class Tour
                 string.Join(",", Images) ?? ""
             };
 
-        return csvValues;
-    }
+            return csvValues;
+        }
 
         public void FromCSV(string[] values)
         {
@@ -107,5 +126,6 @@ public class Tour
             Images = values[9].Split(",").ToList();
         }
 
-}
+    }
 
+}

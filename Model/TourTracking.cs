@@ -1,55 +1,68 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Serialization;
 using System.Windows;
+using BookingApp.Serializer;
 
-public class KeyPoint
+namespace BookingApp.Model
 {
-    public KeyPoint()
+    public class KeyPoint
     {
-        CheckedVisitorsIds = new List<int>();
-    }
-    public KeyPoint(string keyPointName, List<int> checkedVisitorsIds)
-    {
-        KeyPointName = keyPointName;
-        CheckedVisitorsIds = checkedVisitorsIds;
-    }
-
-    public string KeyPointName { get; set; }
-    public List<int> CheckedVisitorsIds { get; set; }
-
-    }
-
-
-public class TourRealization
-{
-    public TourRealization(int tourId, int maxNumberOfTourists, bool isActive, List<KeyPoint> keyPoints, string currentKeyPointName, DateTime startDateTime, List<int> startVisitorsIds)
-    {
-        TourId = tourId;
-        MaxNumberOfTourists = maxNumberOfTourists;
-        IsActive = isActive;
-        KeyPoints = keyPoints;
-        CurrentKeyPointName = currentKeyPointName;
-        StartDateTime = startDateTime;
-        StartVisitorsIds = startVisitorsIds;
-    }
-
-    public int Id { get; set; }
-    public int TourId { get; set; }
-    public int MaxNumberOfTourists { get; set; }
-    public bool IsActive { get; set; }
-    public List<KeyPoint> KeyPoints { get; set; }
-    public string CurrentKeyPointName { get; set; }
-    public DateTime StartDateTime { get; set; }
-    public List<int> StartVisitorsIds { get; set; }
-    public int AvabileSpots { get; set; }
-
-
-
-    public string[] ToCSV()
-    {
-        string[] csvValues =
+        public KeyPoint()
         {
+            CheckedVisitorsIds = new List<int>();
+        }
+        public KeyPoint(string keyPointName, List<int> checkedVisitorsIds)
+        {
+            KeyPointName = keyPointName;
+            CheckedVisitorsIds = checkedVisitorsIds;
+        }
+
+        public string KeyPointName { get; set; }
+        public List<int> CheckedVisitorsIds { get; set; }
+
+        public void GetObjectData(SerializationInfo info, StreamingContext context)
+        {
+            throw new NotImplementedException();
+        }
+    }
+
+
+    public class TourTracking : Serializer.ISerializable
+    {
+
+        public TourTracking(int tourId, int maxNumberOfTourists, bool isActive, List<KeyPoint> keyPoints, string currentKeyPointName, DateTime startDateTime, List<int> startVisitorsIds)
+        {
+            TourId = tourId;
+            MaxNumberOfTourists = maxNumberOfTourists;
+            IsActive = isActive;
+            KeyPoints = keyPoints;
+            CurrentKeyPointName = currentKeyPointName;
+            StartDateTime = startDateTime;
+            StartVisitorsIds = startVisitorsIds;
+        }
+
+        public TourTracking()
+        {
+        }
+
+        public int Id { get; set; }
+        public int TourId { get; set; }
+        public int MaxNumberOfTourists { get; set; }
+        public bool IsActive { get; set; }
+        public List<KeyPoint> KeyPoints { get; set; }
+        public string CurrentKeyPointName { get; set; }
+        public DateTime StartDateTime { get; set; }
+        public List<int> StartVisitorsIds { get; set; }
+        public int AvabileSpots { get; set; }
+
+
+
+        public string[] ToCSV()
+        {
+            string[] csvValues =
+            {
                 Id.ToString(),
                 TourId.ToString(),
                 MaxNumberOfTourists.ToString(),
@@ -60,86 +73,86 @@ public class TourRealization
                 string.Join(",", StartVisitorsIds)
           };
 
-        return csvValues;
-    }
-    public string KeyPointsToString => string.Join(",", KeyPoints);
+            return csvValues;
+        }
+        public string KeyPointsToString => string.Join(",", KeyPoints);
 
-    public string KeyPointsToCSV()
-    {
-        if (checkKeyPointsVisitors())
-            return string.Join(";", KeyPoints.Select(kp =>
-                    $"{kp.KeyPointName}-{string.Join(",", kp.CheckedVisitorsIds)}"));
-        else
-            return KeyPointsToString;
-    }
-
-    public bool checkKeyPointsVisitors()
-    {
-        foreach (KeyPoint keyPoint in KeyPoints)
-            if (keyPoint.CheckedVisitorsIds.Count > 0)
-                return true;
-        return false;
-    }
-
-    private int ConvertToInt(string stringValue)
-    {
-        return int.TryParse(stringValue, out int result) ? result : -1;
-    }
-
-    private bool ConvertToBool(string stringValue)
-    {
-        return bool.TryParse(stringValue, out bool result) && result;
-    }
-
-    private DateTime ConvertToDateTime(string stringValue)
-    {
-        return DateTime.TryParseExact(stringValue, "yyyy-MM-ddTHH:mm:ss", null, System.Globalization.DateTimeStyles.None, out DateTime result) ? result : DateTime.MinValue;
-    }
-
-
-    private List<int> ConvertToIntList(string stringValue)
-    {
-        return stringValue.Split(',')
-                          .Select(ConvertToInt)
-                          .Where(id => id != -1)
-                          .ToList();
-    }
-
-    private List<KeyPoint> ConvertToKeyPoints(string keyPointsString)
-    {
-        return keyPointsString.Split(';')
-                              .Select(ConvertToKeyPoint)
-                              .ToList();
-    }
-
-    private KeyPoint ConvertToKeyPoint(string keyPointString)
-    {
-        var parts = keyPointString.Split('-');
-        var keypointname = parts[0];
-        var keyPoint = new KeyPoint { KeyPointName = keypointname};
-
-        if (parts.Length > 1)
+        public string KeyPointsToCSV()
         {
-            keyPoint.CheckedVisitorsIds = parts[1].Split(',')
-                                                 .Select(id => ConvertToInt(id))
-                                                 .Where(id => id != -1)
-                                                 .ToList();
+            if (checkKeyPointsVisitors())
+                return string.Join(";", KeyPoints.Select(kp =>
+                        $"{kp.KeyPointName}-{string.Join(",", kp.CheckedVisitorsIds)}"));
+            else
+                return KeyPointsToString;
         }
 
-        return keyPoint;
-    }    
-    public void FromCSV(string[] csvValues)
-    {
-        Id = ConvertToInt(csvValues[0]);
-        TourId = ConvertToInt(csvValues[1]);
-        MaxNumberOfTourists = ConvertToInt(csvValues[2]);
-        IsActive = ConvertToBool(csvValues[3]);
-        KeyPoints = ConvertToKeyPoints(csvValues[4]);
-        CurrentKeyPointName = csvValues[5];
-        StartDateTime = ConvertToDateTime(csvValues[6]);
-        StartVisitorsIds = ConvertToIntList(csvValues[7]);
-    }        
+        public bool checkKeyPointsVisitors()
+        {
+            foreach (KeyPoint keyPoint in KeyPoints)
+                if (keyPoint.CheckedVisitorsIds.Count > 0)
+                    return true;
+            return false;
+        }
 
+        private int ConvertToInt(string stringValue)
+        {
+            return int.TryParse(stringValue, out int result) ? result : -1;
+        }
+
+        private bool ConvertToBool(string stringValue)
+        {
+            return bool.TryParse(stringValue, out bool result) && result;
+        }
+
+        private DateTime ConvertToDateTime(string stringValue)
+        {
+            return DateTime.TryParseExact(stringValue, "yyyy-MM-ddTHH:mm:ss", null, System.Globalization.DateTimeStyles.None, out DateTime result) ? result : DateTime.MinValue;
+        }
+
+
+        private List<int> ConvertToIntList(string stringValue)
+        {
+            return stringValue.Split(',')
+                              .Select(ConvertToInt)
+                              .Where(id => id != -1)
+                              .ToList();
+        }
+
+        private List<KeyPoint> ConvertToKeyPoints(string keyPointsString)
+        {
+            return keyPointsString.Split(';')
+                                  .Select(ConvertToKeyPoint)
+                                  .ToList();
+        }
+
+        private KeyPoint ConvertToKeyPoint(string keyPointString)
+        {
+            var parts = keyPointString.Split('-');
+            var keypointname = parts[0];
+            var keyPoint = new KeyPoint { KeyPointName = keypointname };
+
+            if (parts.Length > 1)
+            {
+                keyPoint.CheckedVisitorsIds = parts[1].Split(',')
+                                                     .Select(id => ConvertToInt(id))
+                                                     .Where(id => id != -1)
+                                                     .ToList();
+            }
+
+            return keyPoint;
+        }
+        public void FromCSV(string[] csvValues)
+        {
+            Id = ConvertToInt(csvValues[0]);
+            TourId = ConvertToInt(csvValues[1]);
+            MaxNumberOfTourists = ConvertToInt(csvValues[2]);
+            IsActive = ConvertToBool(csvValues[3]);
+            KeyPoints = ConvertToKeyPoints(csvValues[4]);
+            CurrentKeyPointName = csvValues[5];
+            StartDateTime = ConvertToDateTime(csvValues[6]);
+            StartVisitorsIds = ConvertToIntList(csvValues[7]);
+        }
+
+    }
 }
-
 
