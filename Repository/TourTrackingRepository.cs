@@ -9,7 +9,7 @@ namespace BookingApp.Repository
 {
     public class TourTrackingRepository
     {
-        private const string FilePath = "tourRealizations.csv";
+        private const string FilePath = "../../../Resources/Data/tour_tracking.csv";
         private readonly Serializer<TourTracking> _serializer;
         private List<TourTracking> _trackings;
         private int _nextId;
