@@ -22,6 +22,7 @@ namespace BookingApp.View
         private void Search_Click(object sender, RoutedEventArgs e)
         {
             // Get input values
+         
             string city = CityInput.Text;
             string country = CountryInput.Text;
             
