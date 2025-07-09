@@ -10,7 +10,7 @@ using BookingApp.Serializer;
 
 namespace BookingApp.Model
 {
-
+    
     public enum Language
     {
         English = 0,
@@ -24,7 +24,7 @@ namespace BookingApp.Model
         Serbian,
         Any
     }
-
+    
     public class Location
     {
         public string City { get; set; }
@@ -40,13 +40,13 @@ namespace BookingApp.Model
             Country = country;
         }
 
-        public Location(string location)
+       /* public Location(string location)
         {
             City = location.Split(',')[0];
             Country = location.Split(',')[1];
-        }
+        }*/
 
-        public override string ToString() => City + "," + Country;
+        //public override string ToString() => City + "," + Country;
 
         public string FullLocation
         {
@@ -143,14 +143,14 @@ namespace BookingApp.Model
         {
             Id = Convert.ToInt32(values[0]);
             Name = values[1];
-            Location = new Location(values[2]);
-            Description = values[3];
-            Language = (Language)Convert.ToInt32(values[4]);
-            MaxNumberOfTourists = Convert.ToInt32(values[5]);
-            KeyPoints = values[6].Split(",").ToList();
-            StartDateTime = StartDateTimeFromCSV(values[7]);
-            DurationInHours = Convert.ToDouble(values[8]);
-            Images = values[9].Split(",").ToList();
+            Location = new Location(values[2], values[3]);
+            Description = values[4];
+            Language = (Language)Convert.ToInt32(values[5]);
+            MaxNumberOfTourists = Convert.ToInt32(values[6]);
+            KeyPoints = values[7].Split(",").ToList();
+            StartDateTime = StartDateTimeFromCSV(values[8]);
+            DurationInHours = Convert.ToDouble(values[9]);
+            Images = values[10].Split(",").ToList();
         }
        
     }

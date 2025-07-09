@@ -5,7 +5,7 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:local="clr-namespace:BookingApp.View"
       mc:Ignorable="d"
-      Title="SearchTourPage" Height="450" Width="800">
+      Title="Search Tours" Height="450" Width="800">
    
       <Grid Margin="10">
         <Grid.RowDefinitions>
@@ -16,18 +16,18 @@
         <StackPanel Orientation="Vertical" Margin="0,0,0,10">
             <WrapPanel Margin="0,0,0,10">
                
-                <Label Content="Country:" Width="70" Margin="10,0,0,0"/>
-                <TextBox x:Name="CountryInput" Width="120"/>
-
-                <Label Content="City:" Width="50" Margin="10,0,0,0"/>
+                <Label Content="City:" Width="70" Margin="10,0,0,0"/>
                 <TextBox x:Name="CityInput" Width="120"/>
+
+                <Label Content="Country:" Width="60" Margin="10,0,0,0"/>
+                <TextBox x:Name="CountryInput" Width="100"/>
                 
-                <Label Content="Duration:" Width="50" Margin="10,0,0,0"/>
-                <TextBox x:Name="DurationInput" Width="120"/>
+                <Label Content="Duration:" Width="70" Margin="10,0,0,0"/>
+                <TextBox x:Name="DurationInput" Width="50"/>
             </WrapPanel>
 
-            <WrapPanel Margin="0,0,0,10">
-                <Label Content="Language:" Width="60"/>
+            <WrapPanel Margin="10,0,0,10">
+                <Label Content="Language:" Width="70"/>
                 <ComboBox x:Name="TypeComboBox" Width="120">
                     <ComboBoxItem>English</ComboBoxItem>
                     <ComboBoxItem>Spanish</ComboBoxItem>
@@ -40,12 +40,12 @@
                     <ComboBoxItem>Serbian</ComboBoxItem>
                 </ComboBox>
 
-                <Label Content="Number of People:" Width="70" Margin="10,0,0,0"/>
+                <Label Content="Number of Tourists:" Width="120" Margin="10,0,0,0"/>
                 <TextBox x:Name="GuestsInput" Width="50"/>
 
 
-                <Button Content="Search" Width="80" Margin="10,0,0,0" Click="Search_Click"/>
-                <Button Content="View All" Width="80" Margin="10,0,0,0" Click="ViewAll_Click"/>
+                <Button Content="Search" Width="80" Margin="150,0,0,0" Click="Search_Click"/>
+                <Button Content="View All" Width="80" Margin="10,0,0,0" Click="ViewAll_Click"/> 
             </WrapPanel>
         </StackPanel>
 
@@ -59,11 +59,11 @@
                             </DataTemplate>
                         </GridViewColumn.CellTemplate>
                     </GridViewColumn>
-                    <GridViewColumn Header="Country" DisplayMemberBinding="{Binding Country}" Width="100"/>
-                    <GridViewColumn Header="City" DisplayMemberBinding="{Binding City}" Width="100"/>
+                    <GridViewColumn Header="City" DisplayMemberBinding="{Binding Location.City}" Width="100"/>
+                    <GridViewColumn Header="Country" DisplayMemberBinding="{Binding Location.Country}" Width="100"/>
                     <GridViewColumn Header="Duration" DisplayMemberBinding="{Binding DurationInHours}" Width="100"/>
-                    <GridViewColumn Header="Language" DisplayMemberBinding="{Binding Language}" Width="80"/>
-                    <GridViewColumn Header="Number of Guests" DisplayMemberBinding="{Binding MaxNumberOfTourists}" Width="90"/>
+                    <GridViewColumn Header="Language" DisplayMemberBinding="{Binding Language}" Width="100"/>
+                    <GridViewColumn Header="Number of Guests" DisplayMemberBinding="{Binding MaxNumberOfTourists}" Width="110"/>
                 </GridView>
             </ListView.View>
         </ListView>
