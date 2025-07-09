@@ -17,7 +17,7 @@
     <option name="firstShow" value="false" />
   </component>
   <component name="Git.Settings">
-    <option name="RECENT_COMMON_BRANCH" value="main" />
+    <option name="RECENT_COMMON_BRANCH" value="tour-search" />
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
     <option name="ROOT_SYNC" value="SYNC" />
   </component>
@@ -112,7 +112,7 @@
       <workItem from="1752064305667" duration="24000" />
       <workItem from="1752064347829" duration="8148000" />
       <workItem from="1752084177909" duration="2081000" />
-      <workItem from="1752086269122" duration="2199000" />
+      <workItem from="1752086269122" duration="2554000" />
     </task>
     <task id="LOCAL-00001" summary="napravljena klasa Tour">
       <option name="closed" value="true" />
@@ -199,5 +199,23 @@
     <MESSAGE value="dodaci za prvi zahtev" />
     <MESSAGE value="dodaci" />
     <option name="LAST_COMMIT_MESSAGE" value="dodaci" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <breakpoint enabled="true" type="DotNet_Exception_Breakpoints">
+          <properties exception="System.OperationCanceledException" breakIfHandledByOtherCode="false" displayValue="System.OperationCanceledException" />
+          <option name="timeStamp" value="1" />
+        </breakpoint>
+        <breakpoint enabled="true" type="DotNet_Exception_Breakpoints">
+          <properties exception="System.Threading.Tasks.TaskCanceledException" breakIfHandledByOtherCode="false" displayValue="System.Threading.Tasks.TaskCanceledException" />
+          <option name="timeStamp" value="2" />
+        </breakpoint>
+        <breakpoint enabled="true" type="DotNet_Exception_Breakpoints">
+          <properties exception="System.Threading.ThreadAbortException" breakIfHandledByOtherCode="false" displayValue="System.Threading.ThreadAbortException" />
+          <option name="timeStamp" value="3" />
+        </breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>
