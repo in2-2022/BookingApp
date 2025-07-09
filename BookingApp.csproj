@@ -45,4 +45,27 @@
     </Content>
   </ItemGroup>
 
+  <ItemGroup>
+    <None Remove="Resources\Images\rome1.jpg" />
+    <Content Include="Resources\Images\rome1.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <None Remove="Resources\Images\tokyo1.jpg" />
+    <Resource Include="Resources\Images\tokyo1.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <None Remove="Resources\Images\prague1.jpeg" />
+    <Resource Include="Resources\Images\prague1.jpeg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <None Remove="Resources\Images\paris1.jpg" />
+    <Resource Include="Resources\Images\paris1.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+    <None Remove="Resources\Images\bergen1.jpeg" />
+    <Resource Include="Resources\Images\bergen1.jpeg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Resource>
+  </ItemGroup>
+
 </Project>

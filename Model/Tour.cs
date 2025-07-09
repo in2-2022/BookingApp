@@ -84,7 +84,8 @@ namespace BookingApp.Model
         public double DurationInHours { get; set; }
 
         public List<string> Images { get; set; }
-
+        
+        
         public Tour()
         {
             KeyPoints = new List<string>();
@@ -107,6 +108,10 @@ namespace BookingApp.Model
         }
         
         public string KeyPointsToString => string.Join(",", KeyPoints);
+        
+        public string FirstImage => System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images/rome1.jpg");
+
+
 
         public string StartDateTimeToString => string.Join(", ", StartDateTime.Select(dt => dt.ToString()));
         

@@ -52,18 +52,14 @@
         <ListView x:Name="ResultsListView" Grid.Row="1">
             <ListView.View>
                 <GridView>
-                    <GridViewColumn Header="Image" Width="100">
-                        <GridViewColumn.CellTemplate>
-                            <DataTemplate>
-                                <Image Source="{Binding Images[0]}" Width="70" Height="50" Stretch="UniformToFill"/>
-                            </DataTemplate>
-                        </GridViewColumn.CellTemplate>
-                    </GridViewColumn>
+                  
+                        
+                
                     <GridViewColumn Header="City" DisplayMemberBinding="{Binding Location.City}" Width="100"/>
                     <GridViewColumn Header="Country" DisplayMemberBinding="{Binding Location.Country}" Width="100"/>
                     <GridViewColumn Header="Duration" DisplayMemberBinding="{Binding DurationInHours}" Width="100"/>
                     <GridViewColumn Header="Language" DisplayMemberBinding="{Binding Language}" Width="100"/>
-                    <GridViewColumn Header="Number of Guests" DisplayMemberBinding="{Binding MaxNumberOfTourists}" Width="110"/>
+                    <GridViewColumn Header="Max Number of Tourists" DisplayMemberBinding="{Binding MaxNumberOfTourists}" Width="160"/>
                 </GridView>
             </ListView.View>
         </ListView>
