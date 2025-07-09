@@ -22,10 +22,6 @@ namespace BookingApp.Model
         public string KeyPointName { get; set; }
         public List<int> CheckedVisitorsIds { get; set; }
 
-        public void GetObjectData(SerializationInfo info, StreamingContext context)
-        {
-            throw new NotImplementedException();
-        }
     }
 
 
@@ -47,6 +43,10 @@ namespace BookingApp.Model
         {
         }
 
+		public int GetStartVisitorCount()
+		{
+			return StartVisitorsIds.Count;
+		}
         public int Id { get; set; }
         public int TourId { get; set; }
         public int MaxNumberOfTourists { get; set; }

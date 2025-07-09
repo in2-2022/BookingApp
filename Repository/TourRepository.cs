@@ -45,13 +45,13 @@ public class TourRepository
         return locations;
     }
     public void AddTour(Tour tour)
-    {
-        tour.Id = 0;
-        if (_tours.Count > 0)
-            tour.Id = _tours.Last().Id + 1;
-        _tours.Add(tour);
-        _serializer.ToCSV(FilePath, _tours);
-    }
+        {
+            tour.Id = 0;
+            if (_tours.Count > 0)
+                tour.Id = _tours.Last().Id + 1;
+            _tours.Add(tour);
+            _serializer.ToCSV(FilePath, _tours);
+        }
 }
 
 }
