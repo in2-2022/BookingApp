@@ -20,5 +20,6 @@ namespace BookingApp.View
         {
             MainContent.Navigate(new GuideHomePage());
         }
+
     }
 }
