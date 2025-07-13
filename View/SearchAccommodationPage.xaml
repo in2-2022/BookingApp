@@ -35,29 +35,51 @@
                 <Label Content="Days:" Width="50" Margin="10,0,0,0"/>
                 <TextBox x:Name="DaysInput" Width="50"/>
 
-                <Button Content="Search" Width="80" Margin="10,0,0,0" Click="Search_Click"/>
-                <Button Content="View All" Width="80" Margin="10,0,0,0" Click="ViewAll_Click"/>
+                <Button Content="Search" Width="80" Margin="10,0,0,0" Click="SearchClick"/>
+                <Button Content="View All" Width="80" Margin="10,0,0,0" Click="ViewAllClick"/>
             </WrapPanel>
         </StackPanel>
 
-        <ListView x:Name="ResultsListView" Grid.Row="1">
-            <ListView.View>
-                <GridView>
-                    <GridViewColumn Header="Image" Width="100">
-                        <GridViewColumn.CellTemplate>
-                            <DataTemplate>
-                                <Image Source="{Binding ImagePaths[0]}" Width="70" Height="50" Stretch="UniformToFill"/>
-                            </DataTemplate>
-                        </GridViewColumn.CellTemplate>
-                    </GridViewColumn>
-                    <GridViewColumn Header="Name" DisplayMemberBinding="{Binding Name}" Width="100"/>
-                    <GridViewColumn Header="City" DisplayMemberBinding="{Binding City}" Width="100"/>
-                    <GridViewColumn Header="Country" DisplayMemberBinding="{Binding Country}" Width="100"/>
-                    <GridViewColumn Header="Type" DisplayMemberBinding="{Binding Type}" Width="80"/>
-                    <GridViewColumn Header="Max Guests" DisplayMemberBinding="{Binding MaxGuestsNumber}" Width="90"/>
-                    <GridViewColumn Header="MinDays" DisplayMemberBinding="{Binding MinReservationDays}" Width="80"/>
-                </GridView>
-            </ListView.View>
+        <ListView x:Name="ResultsListView" Grid.Row="1" Margin="0" HorizontalAlignment="Stretch">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="Gray" BorderThickness="1" Margin="0 5" Padding="5">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Image -->
+                            <Image Source="{Binding ImagePaths[0]}" Width="100" Height="70" Margin="0 0 10 0"/>
+
+                            <!-- Text info -->
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Name}" FontWeight="Bold"/>
+                                <TextBlock Text="{Binding City}" />
+                                <TextBlock Text="{Binding Country}" />
+                                <TextBlock Text="{Binding Type}" />
+                                <TextBlock>
+                                    <Run Text="Guests: "/>
+                                    <Run Text="{Binding MaxGuestsNumber}"/>
+                                </TextBlock>
+
+                                <TextBlock>
+                                    <Run Text="Min Days: "/>
+                                    <Run Text="{Binding MinReservationDays}"/>
+                                </TextBlock>
+
+                            </StackPanel>
+
+                            <!-- Button -->
+                            <Button Grid.Column="2" Content="Book" Padding="5" Margin="10 0"
+                            Click="BookClick" Tag="{Binding}"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
         </ListView>
+
     </Grid>
 </Page>

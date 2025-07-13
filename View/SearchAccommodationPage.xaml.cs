@@ -23,7 +23,7 @@ namespace BookingApp.View
 
 
 
-        private void Search_Click(object sender, RoutedEventArgs e)
+        private void SearchClick(object sender, RoutedEventArgs e)
         {
             // Get input values
             string name = NameInput.Text;
@@ -66,7 +66,7 @@ namespace BookingApp.View
             DaysInput.Clear();
         }
 
-        private void ViewAll_Click(object sender, RoutedEventArgs e)
+        private void ViewAllClick(object sender, RoutedEventArgs e)
         {
             // Clear search inputs
             ClearInputs();
@@ -77,6 +77,26 @@ namespace BookingApp.View
             if (_repo.GetAll().Count == 0)
             {
                 MessageBox.Show("No accommodations available.", "Search Results", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+        }
+
+        public void BookClick(object sender, RoutedEventArgs e)
+        {
+            if (LoggedInUser == null || LoggedInUser.Role != User.UserRole.Guest)
+            {
+                MessageBox.Show("You must be logged in as a guest to book an accommodation.", "Booking Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            var button = sender as Button;
+            var selectedAccommodation = button?.Tag as Accommodation;
+
+            if (selectedAccommodation != null)
+            {
+                NavigationService?.Navigate(new BookingPage(selectedAccommodation, LoggedInUser));
+            }
+            else
+            {
+                MessageBox.Show("Could not determine selected accommodation.", "Booking Error", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
     }

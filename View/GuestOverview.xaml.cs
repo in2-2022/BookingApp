@@ -6,12 +6,12 @@ namespace BookingApp.View
 {
     public partial class GuestOverview : Window
     {
-        private readonly User _user;
+        public User LoggedInUser { get; set; }
 
         public GuestOverview(User user)
         {
             InitializeComponent();
-            _user = user;
+            LoggedInUser = user;
 
             // Load home page by default
             MainContent.Navigate(new GuestHomePage());
@@ -24,7 +24,9 @@ namespace BookingApp.View
 
         private void Search_Click(object sender, RoutedEventArgs e)
         {
-            MainContent.Navigate(new SearchAccommodationPage());
+            var searchPage = new SearchAccommodationPage();
+            searchPage.LoggedInUser = LoggedInUser;
+            MainContent.Navigate(searchPage);
         }
     }
 }
