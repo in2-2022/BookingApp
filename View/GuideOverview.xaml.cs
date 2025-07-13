@@ -20,6 +20,12 @@ namespace BookingApp.View
         {
             MainContent.Navigate(new GuideHomePage());
         }
+        private void AddTour_Click(object sender, RoutedEventArgs e)
+        {
+            var tourAdder = new TourAdder();
+            tourAdder.Show();
+        }
+
 
     }
 }

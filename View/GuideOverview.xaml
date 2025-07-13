@@ -18,6 +18,13 @@
                     Background="#34495E" 
                     BorderBrush="Transparent"/>
             
+            <Button Content="Add Tour" 
+                    Click="AddTour_Click" 
+                    Margin="10" 
+                    Padding="10"
+                    Foreground="White" 
+                    Background="#34495E" 
+                    BorderBrush="Transparent"/>
         </StackPanel>
 
         <!-- Main Content Frame -->
