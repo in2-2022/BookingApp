@@ -41,6 +41,17 @@ namespace BookingApp.Repository
 
             return filteredAccommodation;
         }
+        
+        public int NextId()
+        {
+            return _accommodations.Count == 0 ? 1 : _accommodations[^1].Id + 1;
+        }
+        
+        public void Add(Accommodation accommodation)
+        {
+            _accommodations.Add(accommodation);
+            _serializer.ToCSV(FilePath, _accommodations);
+        }
 
      }    
 
