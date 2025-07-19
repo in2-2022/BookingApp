@@ -69,12 +69,12 @@ namespace BookingApp.View
 
         private void ShowOverviewWindow(User user)
         {
-          /*  if (user.Role == User.UserRole.Owner)
+            if (user.Role == User.UserRole.Owner)
             {
                 // Show Owner Overview
                 OwnerOverview ownerOverview = new OwnerOverview(user);
                 ownerOverview.Show();
-            }  */
+            }  
            if (user.Role == User.UserRole.Guest)
             {
                 // Show Guest Overview
