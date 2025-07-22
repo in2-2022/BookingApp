@@ -1,0 +1,29 @@
+using System;
+using System.Collections.Generic;
+using BookingApp.Domain.RepositoryInterfaces;
+using BookingApp.Repository;
+
+//namespace BookingApp.Injector;
+
+public class Injector
+{
+    private static Dictionary<Type, object> _implementations = new Dictionary<Type, object>
+    {
+        { typeof(IAccommodationRepository), new AccommodationRepository() },
+        { typeof(IReservationRepository), new ReservationRepository() },
+        {typeof(IOwnerRatingRepository), new OwnerRatingRepository() }
+        // Add more implementations here
+    };
+
+    public static T CreateInstance<T>()
+    {
+        Type type = typeof(T);
+
+        if (_implementations.ContainsKey(type))
+        {
+            return (T)_implementations[type];
+        }
+
+        throw new ArgumentException($"No implementation found for type {type}");
+    }
+}

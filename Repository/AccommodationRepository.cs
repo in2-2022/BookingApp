@@ -3,11 +3,12 @@ using BookingApp.Serializer;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using BookingApp.Domain.RepositoryInterfaces;
 using static BookingApp.Model.Accommodation;
 
 namespace BookingApp.Repository
 {
-    public class AccommodationRepository
+    public class AccommodationRepository: IAccommodationRepository
     {
         private const string FilePath = "Resources/Data/accommodation.csv";
         private List<Accommodation> _accommodations;
@@ -23,24 +24,7 @@ namespace BookingApp.Repository
             _serializer = new Serializer<Accommodation>();
             _accommodations = _serializer.FromCSV(FilePath);
         }
-
-
-        public List<Accommodation> SearchAccommodation(string name, string country, string city, AccommodationType? type, int? numberOfGuests, int? numberOfDays)
-        {
-            var filteredAccommodation = _accommodations.FindAll(acc =>
-            {
-                bool nameMatch = string.IsNullOrEmpty(name) || acc.Name.ToLower().Contains(name.ToLower());
-                bool countryMatch = string.IsNullOrEmpty(country) || acc.Country.ToLower().Contains(country.ToLower());
-                bool cityMatch = string.IsNullOrEmpty(city) || acc.City.ToLower().Contains(city.ToLower());
-                bool typeMatch = !type.HasValue || acc.Type == type.Value;
-                bool guestsMatch = !numberOfGuests.HasValue || acc.MaxGuestsNumber >= numberOfGuests;
-                bool daysMatch = !numberOfDays.HasValue || acc.MinReservationDays <= numberOfDays;
-
-                return nameMatch && countryMatch && cityMatch && typeMatch && guestsMatch && daysMatch;
-            }).ToList();
-
-            return filteredAccommodation;
-        }
+        
         
         public int NextId()
         {
@@ -51,6 +35,11 @@ namespace BookingApp.Repository
         {
             _accommodations.Add(accommodation);
             _serializer.ToCSV(FilePath, _accommodations);
+        }
+        
+        public Accommodation GetById(int id)
+        {
+            return _accommodations.FirstOrDefault(a => a.Id == id);
         }
 
      }    

@@ -43,6 +43,14 @@
     <Content Include="Resources\Images\view.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <None Remove="Resources\Images\apartment.jpg" />
+    <Content Include="Resources\Images\apartment.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <None Remove="Resources\Images\cleanHouse.jpeg" />
+    <Content Include="Resources\Images\cleanHouse.jpeg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 
   <ItemGroup>
@@ -66,6 +74,65 @@
     <Resource Include="Resources\Images\bergen1.jpeg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Resource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Presentation\" />
+    <Folder Include="Utils\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Update="Presentation\View\AddAccommodationPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Update="Presentation\View\AllAccommodationsPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Update="Presentation\View\BookingPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Update="Presentation\View\CommentForm.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Update="Presentation\View\CommentsOverview.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Update="Presentation\View\GuestBookingPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Update="Presentation\View\GuestHomePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Update="Presentation\View\GuestOverview.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Update="Presentation\View\GuestRatingWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Update="Presentation\View\MyAccommodationsPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Update="Presentation\View\OwnerHomePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Update="Presentation\View\OwnerOverview.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Update="Presentation\View\SearchAccommodationPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Update="Presentation\View\SearchTourPage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Update="Presentation\View\SignInForm.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Update="Presentation\View\TouristHomePage.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Update="Presentation\View\TouristOverview.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
 
 </Project>
