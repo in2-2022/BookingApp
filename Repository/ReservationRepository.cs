@@ -6,10 +6,11 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using BookingApp.Domain.RepositoryInterfaces;
 
 namespace BookingApp.Repository
 {
-    public class ReservationRepository
+    public class ReservationRepository: IReservationRepository
     {
         //private readonly string FilePath = "Resources/Data/reservations.csv";
         private readonly string FilePath = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\Resources\Data\reservations.csv"));
@@ -47,54 +48,20 @@ namespace BookingApp.Repository
         }
 
         // Vrati listu rezervacija za određeni smeštaj
-        private List<Reservation> GetReservationsForAccommodation(int accommodationId)
+        public List<Reservation> GetReservationsForAccommodation(int accommodationId)
         {
             return _reservations.Where(r => r.AccommodationId == accommodationId).ToList();
         }
-
-        // Proveri da li je zadati opseg slobodan (nema preklapanja sa postojećim rezervacijama)
-        private bool IsDateRangeAvailable(int accommodationId, DateTime startDate, int nights)
+        
+        
+        public List<Reservation> GetByGuestId(int guestId)
         {
-            var endDate = startDate.AddDays(nights);
-
-            var reservations = GetReservationsForAccommodation(accommodationId);
-
-            foreach (var res in reservations)
-            {
-                var resStart = res.CheckInDate;
-                var resEnd = res.CheckOutDate;
-
-                // Provera preklapanja
-                // Ako postoji preklapanje, onda nije slobodno
-                if (startDate < resEnd && endDate > resStart)
-                {
-                    return false;
-                }
-            }
-            return true;
+            return _reservations.Where(r => r.GuestId == guestId).ToList();
         }
 
-        // Pronađi dostupne početne datume unutar opsega (from-to) za zadati broj noći
-        public List<DateTime> FindAvailableStartDates(int accommodationId, DateTime from, DateTime to, int nights)
+        public Reservation GetById(int id)
         {
-            List<DateTime> availableDates = new List<DateTime>();
-
-            // Prolazimo kroz svaki dan od from do (to - nights + 1)
-            DateTime current = from;
-
-            // zadnji dan kada može početi rezervacija je to - nights
-            var lastPossibleStart = to.AddDays(-nights + 1);
-
-            while (current <= lastPossibleStart)
-            {
-                if (IsDateRangeAvailable(accommodationId, current, nights))
-                {
-                    availableDates.Add(current);
-                }
-                current = current.AddDays(1);
-            }
-
-            return availableDates;
+            return _reservations.FirstOrDefault(r => r.Id == id);
         }
     }
 }
