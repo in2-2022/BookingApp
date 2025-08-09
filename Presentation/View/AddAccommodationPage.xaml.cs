@@ -4,12 +4,14 @@ using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
+using BookingApp.Services;
 
 namespace BookingApp.Presentation.View
 {
     public partial class AddAccommodationPage : Page
     {
         private readonly AccommodationRepository _repository;
+        private AccommodationService _accommodationService;
 
         public AddAccommodationPage()
         {
@@ -52,7 +54,7 @@ namespace BookingApp.Presentation.View
             // Kreiranje instance
             var newAccommodation = new Accommodation
             {
-                Id = _repository.NextId(),
+                Id = _accommodationService.NextId(),
                 Name = NameTextBox.Text,
                 OwnerId = 1, // ili pokupi iz logovanog korisnika ako postoji logika
                 Country = "", // ako koristiš city i country odvojeno
@@ -64,7 +66,8 @@ namespace BookingApp.Presentation.View
             };
 
             // Dodaj u repozitorijum
-            _repository.Add(newAccommodation);
+            _accommodationService.AddAccommodation(newAccommodation);
+            
 
             // Očisti forme
             NameTextBox.Clear();

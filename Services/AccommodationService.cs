@@ -41,4 +41,20 @@ public class AccommodationService
     {
         return _accommodationRepo.GetById(id);
     }
+
+    public void AddAccommodation(Accommodation accommodation)
+    {
+        _accommodationRepo.Add(accommodation);
+    }
+
+    public int NextId()
+    {
+        return _accommodationRepo.NextId();
+    }
+
+    public string GetAccommodationNameById(int id)
+    {
+        var ac = _accommodationRepo.GetById(id);
+        return ac != null ? ac.Name : string.Empty;
+    }
 }

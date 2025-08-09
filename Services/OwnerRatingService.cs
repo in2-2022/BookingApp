@@ -5,6 +5,7 @@ using BookingApp.Domain.RepositoryInterfaces;
 using BookingApp.Domain.Model;
 using BookingApp.Model;
 using BookingApp.Services.Dtos;
+
 namespace BookingApp.Services;
 
 public class OwnerRatingService
@@ -12,14 +13,31 @@ public class OwnerRatingService
     private readonly IOwnerRatingRepository _ownerRatingRepo;
     private readonly IReservationRepository _reservationRepo;
     private readonly IAccommodationRepository _accommodationRepo;
+    private readonly IGuestRatingRepository _guestRatingRepo;
 
     public OwnerRatingService()
     {
         _ownerRatingRepo = Injector.CreateInstance<IOwnerRatingRepository>();
         _reservationRepo = Injector.CreateInstance<IReservationRepository>();
         _accommodationRepo = Injector.CreateInstance<IAccommodationRepository>();
+        _guestRatingRepo = Injector.CreateInstance<IGuestRatingRepository>();
     }
     
+    public List<OwnerRating> GetGuestFeedbackForOwner(int ownerId)
+    {
+        var allOwnerRatings = _ownerRatingRepo.GetAllForOwner(ownerId);
+        var filteredRatings = new List<OwnerRating>();
+
+        foreach (var rating in allOwnerRatings)
+        {
+            if (_guestRatingRepo.HasOwnerRatedGuest(ownerId, rating.GuestId))
+            {
+                filteredRatings.Add(rating);
+            }
+        }
+
+        return filteredRatings;
+    }
     
 
     public void SubmitRating(OwnerRating rating)

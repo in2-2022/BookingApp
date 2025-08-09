@@ -11,7 +11,9 @@ public class Injector
     {
         { typeof(IAccommodationRepository), new AccommodationRepository() },
         { typeof(IReservationRepository), new ReservationRepository() },
-        {typeof(IOwnerRatingRepository), new OwnerRatingRepository() }
+        {typeof(IOwnerRatingRepository), new OwnerRatingRepository() },
+        {typeof(IGuestRatingRepository), new GuestRatingRepository() },
+        {typeof(IUserRepository), new UserRepository() },
         // Add more implementations here
     };
 

@@ -42,6 +42,11 @@ public class OwnerRatingRepository: IOwnerRatingRepository
         }
 
     }
+    
+    public List<OwnerRating> GetAllForOwner(int ownerId)
+    {
+        return _ownerRatings.Where(r => r.OwnerId == ownerId).ToList();
+    }
 
     public int GetNextId()
     {

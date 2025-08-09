@@ -2,10 +2,11 @@ using BookingApp.Model;
 using BookingApp.Serializer;
 using System.Collections.Generic;
 using System.Linq;
+using BookingApp.Domain.RepositoryInterfaces;
 
 namespace BookingApp.Repository
 {
-    public class GuestRatingRepository
+    public class GuestRatingRepository : IGuestRatingRepository
     {
 
         private const string FilePath = "../../../Resources/Data/guestRating.csv";
@@ -20,15 +21,35 @@ namespace BookingApp.Repository
             _guestRatings = _serializer.FromCSV(FilePath);
         }
 
+        public bool HasOwnerRatedGuest(int ownerId, int guestId)
+        {
+            return _guestRatings.Any(r => r.OwnerId == ownerId && r.GuestId == guestId);
+        }
+        
         public void Add(GuestRating guestRating)
         {
             _guestRatings.Add(guestRating);
             _serializer.ToCSV(FilePath, _guestRatings);
         }
 
+        void IGuestRatingRepository.Save(GuestRating rating)
+        {
+            throw new System.NotImplementedException();
+        }
+
         public List<GuestRating> GetAll()
         {
             return _serializer.FromCSV(FilePath);
+        }
+
+        public List<GuestRating> GetAllForGuest(int guestId)
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public int GetNextId()
+        {
+            throw new System.NotImplementedException();
         }
 
         public GuestRating Save(GuestRating guestRating)
