@@ -37,6 +37,11 @@ namespace BookingApp.Presentation.View
         {
             MainContent.Navigate(new MyAccommodationsPage(_user));
         }
+
+        private void RatingsFromGuests_Click(object sender, RoutedEventArgs e)
+        {
+            MainContent.Navigate(new GuestFeedbackView(_user));
+        }
         
         /*private void GuestRating_Click(object sender, RoutedEventArgs e)
         {

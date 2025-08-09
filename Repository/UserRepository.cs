@@ -2,10 +2,11 @@
 using BookingApp.Serializer;
 using System.Collections.Generic;
 using System.Linq;
+using BookingApp.Domain.RepositoryInterfaces;
 
 namespace BookingApp.Repository
 {
-    public class UserRepository
+    public class UserRepository: IUserRepository
     {
         private const string FilePath = "../../../Resources/Data/users.csv";
 
@@ -19,10 +20,20 @@ namespace BookingApp.Repository
             _users = _serializer.FromCSV(FilePath);
         }
 
+        public List<User> GetAll()
+        {
+            throw new System.NotImplementedException();
+        }
+
         public User GetByUsername(string username)
         {
             _users = _serializer.FromCSV(FilePath);
             return _users.FirstOrDefault(u => u.Username == username);
+        }
+
+        public User GetById(int guestId)
+        {
+            return _users.FirstOrDefault(u => u.Id == guestId);
         }
     }
 }
