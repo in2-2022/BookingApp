@@ -16,6 +16,7 @@ namespace BookingApp.Repository
 
         private readonly Serializer<Tour> _serializer;
 
+    private readonly TourTrackingRepository _trackingRepository;
 
         private List<Tour> _tours;
 
