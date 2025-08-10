@@ -55,11 +55,11 @@ namespace BookingApp.Model
             return City + "," + Country;
         }
 
+    }
 
 
 
-
-        public class Tour : Serializer.ISerializable
+    public class Tour : Serializer.ISerializable
         {
             public int Id { get; set; }
             public string Name { get; set; }
@@ -150,5 +150,5 @@ namespace BookingApp.Model
             }
 
         }
-    }
+    
 }

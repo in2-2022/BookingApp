@@ -47,54 +47,6 @@ namespace BookingApp.Repository
 
             return locations;
         }
-
-        public List<Language> GetLanguages()
-        {
-            List<Language> languages = new List<Language>();
-
-            List<Tour> allTours = GetAll();
-
-            foreach (Tour tour in allTours)
-            {
-                if (!languages.Contains(tour.Language))
-                {
-                    languages.Add(tour.Language);
-                }
-            }
-
-            return languages;
-        }
-
-        public Tour GetByName(string name)
-        {
-            _tours = _serializer.FromCSV(FilePath);
-            return _tours.FirstOrDefault(u => u.Name == name);
-        }
-
-        public Tour GetById(int id)
-        {
-            _tours = _serializer.FromCSV(FilePath);
-            return _tours.FirstOrDefault(u => u.Id == id);
-        }
-
-        public List<Tour> GetAlternativeTours(Location location, String name)
-        {
-            List<Tour> alternativeTours = new List<Tour>();
-
-            List<Tour> allTours = GetAll();
-
-            foreach (Tour tour in allTours)
-            {
-                if (tour.Location.Country.Equals(location.Country) && tour.Location.City.Equals(location.City) &&
-                    !tour.Name.Equals(name))
-                {
-                    alternativeTours.Add(tour);
-                }
-            }
-
-            return alternativeTours;
-        }
-
         public void AddTour(Tour tour)
         {
             tour.Id = 0;
@@ -103,8 +55,6 @@ namespace BookingApp.Repository
             _tours.Add(tour);
             _serializer.ToCSV(FilePath, _tours);
         }
-
-
         public List<Tour> SearchTours(
             string? city = null,
             string? country = null,
@@ -119,7 +69,9 @@ namespace BookingApp.Repository
                 (!language.HasValue || t.Language == language.Value) &&
                 (!requestedGroupSize.HasValue || requestedGroupSize.Value <= t.MaxNumberOfTourists)
             ).ToList();
+        }        
+        
         }
 
+    
     }
-}

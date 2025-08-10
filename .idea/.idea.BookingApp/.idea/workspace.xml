@@ -7,7 +7,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="64ae32ca-9d77-47df-a991-a05566282fd5" name="Changes" comment="" />
+    <list default="true" id="64ae32ca-9d77-47df-a991-a05566282fd5" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.name" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.name" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Model/Tour.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Model/Tour.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/TourRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/TourRepository.cs" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -24,12 +30,18 @@
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/Model/Accommodation.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Model/Comment.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/Marko/Desktop/Projekat/sims-in-2025-group-1-team-c/Model/Tour.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/Marko/Desktop/Projekat/sims-in-2025-group-1-team-c/Model/Tour.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Model/User.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Repository/AccommodationRepository.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Repository/CommentRepository.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/Marko/Desktop/Projekat/sims-in-2025-group-1-team-c/Repository/TourRepository.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/Marko/Desktop/Projekat/sims-in-2025-group-1-team-c/Repository/TourRepository.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Repository/UserRepository.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Serializer/ISerializable.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Serializer/Serializer.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/Marko/Desktop/Projekat/sims-in-2025-group-1-team-c/View/SignInForm.xaml.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/Marko/Desktop/Projekat/sims-in-2025-group-1-team-c/View/SignInForm.xaml.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="ProblemsViewState">
@@ -49,7 +61,7 @@
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "Test",
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -113,6 +125,8 @@
       <workItem from="1752064347829" duration="8148000" />
       <workItem from="1752084177909" duration="2081000" />
       <workItem from="1752086269122" duration="2554000" />
+      <workItem from="1754811033847" duration="2666000" />
+      <workItem from="1754813760133" duration="200000" />
     </task>
     <task id="LOCAL-00001" summary="napravljena klasa Tour">
       <option name="closed" value="true" />
