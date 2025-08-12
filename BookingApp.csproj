@@ -51,6 +51,10 @@
     <Content Include="Resources\Images\cleanHouse.jpeg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <None Remove="Resources\Images\profileIcon.png" />
+    <Content Include="Resources\Images\profileIcon.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 
   <ItemGroup>

@@ -14,6 +14,7 @@
         <StackPanel Background="#EEE" >
             <TextBlock  Text="Menu" FontWeight="Bold" FontSize="16" Margin="0 0 0 20" />
             <Button Content="Home" Margin="10 10 10 10" Click="HomeClick"  />
+            <Button Content="Profile Page" Margin="10 10 10 10" Click="ProfilePageClick"/>
             <Button Content="Search Accommodation" Margin="10 10 10 10" Click="SearchClick" />
             <Button Content="My Bookings" Margin="10 10 10 10" Click="MyBookingsClick" />
         </StackPanel>

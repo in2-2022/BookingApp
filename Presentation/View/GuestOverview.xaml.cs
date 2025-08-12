@@ -29,6 +29,13 @@ namespace BookingApp.Presentation.View
             MainContent.Navigate(new GuestHomePage());
         }
 
+        private void ProfilePageClick(object sender, RoutedEventArgs e)
+        {
+            var _guestRatingService =  new GuestRatingService();
+            var guestProfilePage = new GuestProfilePage(LoggedInUser, _guestRatingService);
+            MainContent.Navigate(guestProfilePage);
+        }
+
         private void SearchClick(object sender, RoutedEventArgs e)
         {
             var _accommodationService = new AccommodationService();

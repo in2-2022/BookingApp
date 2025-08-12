@@ -44,12 +44,17 @@ namespace BookingApp.Repository
 
         public List<GuestRating> GetAllForGuest(int guestId)
         {
-            throw new System.NotImplementedException();
+            return _guestRatings.Where(r => r.GuestId == guestId).ToList();
         }
 
         public int GetNextId()
         {
-            throw new System.NotImplementedException();
+            _guestRatings = _serializer.FromCSV(FilePath);
+            if (_guestRatings.Count < 1)
+            {
+                return 1;
+            }
+            return _guestRatings.Max(c => c.Id) + 1;
         }
 
         public GuestRating Save(GuestRating guestRating)
