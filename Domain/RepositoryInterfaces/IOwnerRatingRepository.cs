@@ -9,5 +9,6 @@ public interface IOwnerRatingRepository
     void Save(OwnerRating rating);
     List<OwnerRating> GetAll();
     List<OwnerRating> GetAllForOwner(int ownerId);
+    List<OwnerRating> GetAllForGuest(int guestId);
     int GetNextId();
 }
