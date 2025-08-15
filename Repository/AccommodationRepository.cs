@@ -30,6 +30,11 @@ namespace BookingApp.Repository
         {
             return _accommodations.Count == 0 ? 1 : _accommodations[^1].Id + 1;
         }
+
+        public Accommodation GetByOwnerId(int ownerId)
+        {
+            return _accommodations.FirstOrDefault(a => a.OwnerId == ownerId);
+        }
         
         public void Add(Accommodation accommodation)
         {

@@ -1,0 +1,90 @@
+﻿<Page x:Class="BookingApp.Presentation.View.ReschedulingRequestsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:converters="clr-namespace:BookingApp.Presentation.Converters"
+      Title="Rescheduling Requests">
+
+    <Page.Resources>
+        <converters:NullOrEmptyToVisibilityConverter x:Key="NullOrEmptyToVisibilityConverter"/>
+        <converters:StatusToVisibilityConverter x:Key="StatusToVisibilityConverter"/>
+    </Page.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/> <!-- Za naslov -->
+            <RowDefinition Height="*"/>    <!-- Za ListView -->
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Rescheduling Requests"
+                   FontSize="20"
+                   FontWeight="Bold"
+                   Margin="0 0 0 20"
+                   Grid.Row="0"/>
+
+        <ListView ItemsSource="{Binding Requests}" Grid.Row="1">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="Gray"
+                            BorderThickness="1"
+                            Padding="10"
+                            Margin="0 0 0 10">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="300"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Leva strana - informacije -->
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="{Binding GuestName, StringFormat='Name: {0}'}" FontWeight="Bold"/>
+                                <TextBlock Text="{Binding AccommodationName, StringFormat='Accommodation: {0}'}"/>
+                                <TextBlock Text="Reservation Dates:" FontWeight="Bold" Margin="0 5 0 0"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="From: " />
+                                    <TextBlock Text="{Binding OriginalStartDate, StringFormat={}{0:MM/dd/yyyy}}" />
+                                    <TextBlock Text="   To: " Margin="10,0,0,0"/>
+                                    <TextBlock Text="{Binding OriginalEndDate, StringFormat={}{0:MM/dd/yyyy}}" />
+                                </StackPanel>
+
+                                <TextBlock Text="New Dates:" FontWeight="Bold" Margin="0 5 0 0"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="From: " />
+                                    <TextBlock Text="{Binding NewStartDate, StringFormat={}{0:MM/dd/yyyy}}" />
+                                    <TextBlock Text="   To: " Margin="10,0,0,0"/>
+                                    <TextBlock Text="{Binding NewEndDate, StringFormat={}{0:MM/dd/yyyy}}" />
+                                </StackPanel>
+
+                                <TextBlock Text="{Binding Comment, StringFormat=Comment: {0}}"
+                                           Foreground="Gray"
+                                           Margin="0 5 0 0"
+                                           Visibility="{Binding Comment}"/>
+                            </StackPanel>
+
+                            <!-- Desna strana - dugmad/ikone statusa -->
+                            <Grid Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+    
+                                <!-- Dugmad za OnHold -->
+                                <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                            Visibility="{Binding Status, Converter={StaticResource StatusToVisibilityConverter}, ConverterParameter=OnHold}">
+                                    <Button Content="✔" Width="50" Height="50" FontSize="24"
+                                            Tag="{Binding ManageRequestId}" Click="Approve"/>
+                                    <Button Content="🚫" Width="50" Height="50" FontSize="24"
+                                            Tag="{Binding ManageRequestId}" Click="Reject"/>
+                                </StackPanel>
+
+                                <!-- Accepted -->
+                                <TextBlock Text="✔" FontSize="28" Foreground="Green" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                           Visibility="{Binding Status, Converter={StaticResource StatusToVisibilityConverter}, ConverterParameter=Accept}"/>
+
+                                <!-- Denied -->
+                                <TextBlock Text="🚫" FontSize="28" Foreground="Red" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                           Visibility="{Binding Status, Converter={StaticResource StatusToVisibilityConverter}, ConverterParameter=Decline}"/>
+                            </Grid>
+
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</Page>

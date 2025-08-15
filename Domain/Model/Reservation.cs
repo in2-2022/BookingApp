@@ -19,8 +19,10 @@ namespace BookingApp.Model
         public int NumberOfNights { get; set; }
         public DateTime CheckInDate { get; set; }
         public DateTime CheckOutDate => CheckInDate.AddDays(NumberOfNights);   //automatically calculated property
+        public string RejectionReason { get; set; }
+        public bool HasDateChangeRequest { get; set; }
 
-        public Reservation(int id, int accommodationId, int guestId, int numberOfGuests, int numberOfNights, DateTime checkInDate)
+        public Reservation(int id, int accommodationId, int guestId, int numberOfGuests, int numberOfNights, DateTime checkInDate, string rejectionReason, bool hasDateChangeRequest)
         {
             Id = id;
             AccommodationId = accommodationId;
@@ -28,6 +30,8 @@ namespace BookingApp.Model
             NumberOfGuests = numberOfGuests;
             NumberOfNights = numberOfNights;
             CheckInDate = checkInDate;
+            RejectionReason = rejectionReason;
+            HasDateChangeRequest = hasDateChangeRequest;
         }
 
         public Reservation(){}
@@ -42,13 +46,15 @@ namespace BookingApp.Model
                 NumberOfGuests.ToString(),
                 NumberOfNights.ToString(),
                 CheckInDate.ToString("yyyy-MM-dd"),
-                CheckOutDate.ToString("yyyy-MM-dd")
+                CheckOutDate.ToString("yyyy-MM-dd"),
+                RejectionReason,
+                HasDateChangeRequest.ToString()
             };
         }
 
         public void FromCSV(string[] values)
         {
-            if (values.Length != 7)
+            if (values.Length != 9)
             {
                 throw new ArgumentException("Invalid number of values for Reservation.");
             }
@@ -58,6 +64,9 @@ namespace BookingApp.Model
             NumberOfGuests = int.Parse(values[3]);
             NumberOfNights = int.Parse(values[4]);
             CheckInDate = DateTime.Parse(values[5]);
+            //CheckOutDate = DateTime.Parse(values[6]);
+            RejectionReason = values[7];
+            HasDateChangeRequest = bool.Parse(values[8]);
         }
 
     }

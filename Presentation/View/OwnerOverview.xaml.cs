@@ -42,6 +42,11 @@ namespace BookingApp.Presentation.View
         {
             MainContent.Navigate(new GuestFeedbackView(_user));
         }
+
+        private void ReschedulingRequests_Click(object sender, RoutedEventArgs e)
+        {
+            MainContent.Navigate(new ReschedulingRequestsPage(_user));
+        }
         
         /*private void GuestRating_Click(object sender, RoutedEventArgs e)
         {

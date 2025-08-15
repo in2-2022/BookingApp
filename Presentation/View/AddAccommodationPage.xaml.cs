@@ -10,13 +10,12 @@ namespace BookingApp.Presentation.View
 {
     public partial class AddAccommodationPage : Page
     {
-        private readonly AccommodationRepository _repository;
         private AccommodationService _accommodationService;
 
         public AddAccommodationPage()
         {
             InitializeComponent();
-            _repository = new AccommodationRepository();
+            _accommodationService = new AccommodationService();
         }
 
         private void AddAccommodation(object sender, RoutedEventArgs e)
