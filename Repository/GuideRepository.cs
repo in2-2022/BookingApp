@@ -1,12 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using BookingApp.Domain.RepositoryInterfaces;
 using BookingApp.Model;
 using BookingApp.Serializer;
 
 namespace BookingApp.Repository
 {
-    public class GuideRepository 
+    public class GuideRepository : IGuideRepository
     {
         private const string FilePath = "../../../Resources/Data/guides.csv";
 

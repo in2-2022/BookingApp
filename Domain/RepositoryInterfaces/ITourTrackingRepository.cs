@@ -17,7 +17,7 @@ namespace BookingApp.Domain.RepositoryInterfaces
         TourTracking GetById(int id);
         TourTracking GetEndedById(int id);
         List<TourTracking> GetByDate(DateTime date);
-        List<TourTracking> GetAllTrackingsByTourId(int tourId);
+        List<TourTracking> GetAllByTourId(int tourId);
         TourTracking GetByTourIdAndDate(int tourId, DateTime dateTime);
         List<DateTime> GetAvailableDatesForTour(int tourId);
 

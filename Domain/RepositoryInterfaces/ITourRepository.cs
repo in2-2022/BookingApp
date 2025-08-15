@@ -9,7 +9,6 @@ namespace BookingApp.Domain.RepositoryInterfaces
         List<Tour> GetAll();
         Tour GetByName(string name);
         Tour GetById(int id);
-        List<Tour> GetAlternativeTours(Location location, string name);
         List<Location> GetLocations();
         List<Language> GetLanguages();
         void AddTour(Tour tour);

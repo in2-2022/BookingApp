@@ -38,9 +38,9 @@ namespace BookingApp.Services
         {
             return _tourTrackingRepository.GetByDate(date);
         }
-        public List<TourTracking> GetAllTrackingsByTourId(int tourId)
+        public List<TourTracking> GetAllByTourId(int tourId)
         {
-            return _tourTrackingRepository.GetAllTrackingsByTourId(tourId);
+            return _tourTrackingRepository.GetAllByTourId(tourId);
         }
         public TourTracking GetByTourIdAndDate(int tourId, DateTime dateTime)
         {

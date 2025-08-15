@@ -2,12 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using BookingApp.Domain.RepositoryInterfaces;
 using BookingApp.Serializer;
 using BookingApp.Model;
 
 namespace BookingApp.Repository
 {
-    public class TourTrackingRepository
+    public class TourTrackingRepository : ITourTrackingRepository
     {
         private const string FilePath = "../../../Resources/Data/tour_tracking.csv";
 
