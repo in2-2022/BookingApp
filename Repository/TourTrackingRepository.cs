@@ -15,13 +15,12 @@ namespace BookingApp.Repository
 
         private readonly Serializer<TourTracking> _serializer;
         private List<TourTracking> _trackings;
-        private int _nextId;
+
 
         public TourTrackingRepository()
         {
             _serializer = new Serializer<TourTracking>();
             _trackings = _serializer.FromCSV(FilePath);
-            _nextId = _trackings.Any() ? _trackings.Max(r => r.Id) + 1 : 1;
         }
 
         public List<TourTracking> GetAll()
@@ -43,6 +42,7 @@ namespace BookingApp.Repository
                     todayTours.Add(tracking);
             return todayTours;
         }
+        
         public List<DateTime> GetAvailableDatesForTour(int tourId)
         {
             List<DateTime> availableDates = new List<DateTime>();
@@ -56,6 +56,20 @@ namespace BookingApp.Repository
             }
             return availableDates;
         }
+        
+        public List<TourTracking> GetAllByTourId(int tourId)
+        {
+            _trackings = _serializer.FromCSV(FilePath);
+            return _trackings.FindAll(u => u.TourId == tourId);
+        }        
+        
+        public TourTracking GetByTourIdAndDate(int tourId, DateTime dateTime)
+        {
+            _trackings = _serializer.FromCSV(FilePath);
+            return _trackings.FirstOrDefault(r => r.TourId == tourId && r.StartDateTime.Date == dateTime.Date);
+        }        
+        
+        
 
         public List<TourTracking> GetCancellableTours()
         {
@@ -69,6 +83,15 @@ namespace BookingApp.Repository
             _serializer.ToCSV(FilePath, _trackings);
             return tracking;
         }
+        
+        public TourTracking SaveEnded(TourTracking tracking)
+        {
+            _trackings = _serializer.FromCSV(EndedFilePath);
+            tracking.Id = _trackings.Count < 1 ? 1 : _trackings.Max(r => r.Id) + 1;
+            _trackings.Add(tracking);
+            _serializer.ToCSV(EndedFilePath, _trackings);
+            return tracking;
+        }
         public int NextId()
         {
             _trackings = _serializer.FromCSV(FilePath);
@@ -78,16 +101,7 @@ namespace BookingApp.Repository
             }
             return _trackings.Max(r => r.Id) + 1;
         }
-
-        public TourTracking SaveEnded(TourTracking tracking)
-        {
-            _trackings = _serializer.FromCSV(EndedFilePath);
-            tracking.Id = _trackings.Count < 1 ? 1 : _trackings.Max(r => r.Id) + 1;
-            _trackings.Add(tracking);
-            _serializer.ToCSV(EndedFilePath, _trackings);
-            return tracking;
-        }
-
+        
         public List<TourTracking> GetAllEnded()
         {
             var endedTrackings = GetAll();
@@ -96,7 +110,33 @@ namespace BookingApp.Repository
                 .ToList();
             return trackings;
         }
+        
+        public TourTracking GetEndedById(int id)
+        {
+            _trackings = _serializer.FromCSV(EndedFilePath);
+            return _trackings.FirstOrDefault(u => u.Id == id);
+        }   
 
+        public TourTracking GetMostVisitedTour()
+        {
+            _trackings = _serializer.FromCSV(EndedFilePath);
+            var MostVisitedTour = _trackings[0];
+            foreach (var t in _trackings)
+                if (t.StartVisitorsIds.Count > MostVisitedTour.StartVisitorsIds.Count)
+                    MostVisitedTour = t;
+            return MostVisitedTour;
+        }        
+        
+        public TourTracking GetMostVisitedTourByYear(DateTime selectedYear)
+        {
+            _trackings = _serializer.FromCSV(EndedFilePath).FindAll(r => r.StartDateTime.Year == selectedYear.Year);
+            var MostVisitedTour = _trackings[0];
+            foreach (var t in _trackings)
+                if (t.StartVisitorsIds.Count > MostVisitedTour.StartVisitorsIds.Count)
+                    MostVisitedTour = t;
+            return MostVisitedTour;
+        }        
+        
         public List<TourTracking> GetAllActive()
         {
             var activeTrackings = GetAll();
@@ -120,6 +160,7 @@ namespace BookingApp.Repository
             }
             return ids;
         }
+        
         public string GetArrivalKeyPoint(int touristId, TourTracking tracking)
         {
             if (tracking == null || tracking.KeyPoints == null)

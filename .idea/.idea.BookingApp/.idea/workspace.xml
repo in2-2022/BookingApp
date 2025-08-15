@@ -8,11 +8,39 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="64ae32ca-9d77-47df-a991-a05566282fd5" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Converter/BoolToVisibilityConverter.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Domain/Model/Accommodation.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Domain/Model/Comment.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Domain/Model/GuestRating.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Domain/Model/Guide.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Domain/Model/Reservation.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Domain/Model/Tour.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Domain/Model/TourReservation.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Domain/Model/TourTracking.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Domain/Model/User.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Domain/RepositoryInterfaces/IGuideRepository.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Domain/RepositoryInterfaces/ITourRepository.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Domain/RepositoryInterfaces/ITourTrackingRepository.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Domain/RepositoryInterfaces/IUserRepository.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Injector/Injector.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Services/Dtos/KeyPointDTO.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Services/GuideService.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Services/TourService.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Services/TourTrackingService.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Services/UserService.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.name" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.name" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Model/Tour.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Model/Tour.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Model/Accommodation.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Model/Comment.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Model/GuestRating.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Model/Guide.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Model/Reservation.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Model/Tour.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Model/TourReservation.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Model/TourTracking.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Model/User.cs" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/Repository/TourRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/TourRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/TourTrackingRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/TourTrackingRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/UserRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/UserRepository.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -51,6 +79,9 @@
   &quot;associatedIndex&quot;: 2
 }</component>
   <component name="ProjectId" id="2zd57N0w6xcRojmPRrM40jC9LXN" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -72,6 +103,7 @@
   },
   "keyToStringList": {
     "com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File": [
+      "C#",
       "Xaml"
     ]
   }

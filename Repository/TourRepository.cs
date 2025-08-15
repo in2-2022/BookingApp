@@ -47,6 +47,36 @@ namespace BookingApp.Repository
 
             return locations;
         }
+        
+        public List<Language> GetLanguages()
+        {
+            List<Language> languages = new List<Language>();
+
+            List<Tour> allTours = GetAll();
+
+            foreach (Tour tour in allTours)
+            {
+                if (!languages.Contains(tour.Language))
+                {
+                    languages.Add(tour.Language);
+                }
+            }
+
+            return languages;
+        }
+
+        public Tour GetByName(string name)
+        {
+            _tours = _serializer.FromCSV(FilePath);
+            return _tours.FirstOrDefault(u => u.Name == name);
+        }
+
+        public Tour GetById(int id)
+        {
+            _tours = _serializer.FromCSV(FilePath);
+            return _tours.FirstOrDefault(u => u.Id == id);
+        }
+
         public void AddTour(Tour tour)
         {
             tour.Id = 0;
