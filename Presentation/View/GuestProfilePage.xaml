@@ -1,0 +1,91 @@
+<Page x:Class="BookingApp.Presentation.View.GuestProfilePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Guest Profile">
+
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />   <!-- Recenzije -->
+            <ColumnDefinition Width="250"/>  <!-- Profil info -->
+        </Grid.ColumnDefinitions>
+
+        <!-- Recenzije od vlasnika -->
+        <StackPanel Grid.Column="0" Margin="0,0,20,0">
+            <TextBlock Text="Reviews you got from the owners:" 
+                       FontSize="18" 
+                       FontWeight="Bold" 
+                       Margin="0,0,0,10"/>
+            
+            <ListView x:Name="ReviewsListView" HorizontalContentAlignment="Stretch">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderThickness="1" BorderBrush="Gray" Padding="10" Margin="0,0,0,10">
+                            <StackPanel>
+                                <TextBlock Text="{Binding AccommodationName}" FontWeight="Bold" FontSize="14"/>
+                                
+                                <TextBlock>
+                                    <Run Text="Owner's name: "/>
+                                    <Run Text="{Binding OwnerName}"/>
+                                </TextBlock>
+                                
+                                <TextBlock>
+                                    <Run Text="Cleanliness: "/>
+                                    <Run Text="{Binding Cleanliness}"/>
+                                    <Run Text="/5"/>
+                                </TextBlock>
+                                
+                                <TextBlock>
+                                    <Run Text="Adherence to rules: "/>
+                                    <Run Text="{Binding AdherenceToRules}"/>
+                                    <Run Text="/5"/>
+                                </TextBlock>
+                                
+                                <TextBlock TextWrapping="Wrap">
+                                    <Run Text="Owner's comment: " />
+                                    <Run Text="{Binding Comment}"/>
+                                </TextBlock>
+                                
+                                <TextBlock Text="{Binding CreationTime, StringFormat='{}{0:dd.MM.yyyy}'}" 
+                                           Foreground="DarkGray" 
+                                           FontSize="10"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </StackPanel>
+
+        <!-- Profil info i log out-->
+        <Border Grid.Column="1" 
+                BorderBrush="Gray" 
+                BorderThickness="1" 
+                Padding="10"
+                VerticalAlignment="Top" 
+                Height="300" 
+                Width="250">
+            <StackPanel HorizontalAlignment="Center">
+                <Image Source="../../Resources/Images/profileIcon.png" 
+                       Width="100" Height="100" 
+                       Margin="0,0,0,10"/>
+                
+                <TextBlock x:Name="NameText"
+                           FontWeight="Bold" 
+                           FontSize="16" 
+                           HorizontalAlignment="Center"/>
+                
+                <TextBlock Text="Role: Guest" 
+                           Foreground="Gray" 
+                           FontSize="14" 
+                           HorizontalAlignment="Center" 
+                           Margin="0,0,0,10"/>
+                
+                <Button Content="Log out" 
+                        Width="100" 
+                        Click="LogoutClick" 
+                        Background="Gray" 
+                        Foreground="White"/>
+            </StackPanel>
+        </Border>
+
+    </Grid>
+</Page>

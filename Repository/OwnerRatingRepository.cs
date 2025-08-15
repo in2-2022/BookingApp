@@ -36,7 +36,6 @@ public class OwnerRatingRepository: IOwnerRatingRepository
         }
         catch (Exception ex)
         {
-            // Optionally log the error
             Console.WriteLine($"Error reading owner ratings: {ex.Message}");
             return new List<OwnerRating>();
         }
@@ -46,6 +45,11 @@ public class OwnerRatingRepository: IOwnerRatingRepository
     public List<OwnerRating> GetAllForOwner(int ownerId)
     {
         return _ownerRatings.Where(r => r.OwnerId == ownerId).ToList();
+    }
+
+    public List<OwnerRating> GetAllForGuest(int guestId)
+    {
+        return _ownerRatings.Where(r => r.GuestId == guestId).ToList();
     }
 
     public int GetNextId()
