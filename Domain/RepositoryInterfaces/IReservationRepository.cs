@@ -12,4 +12,5 @@ public interface IReservationRepository
     List<Reservation> GetByGuestId(int guestId);
     Reservation GetById(int id);
     List<Reservation> GetReservationsForAccommodation(int  accommodationId);
+    void Update(Reservation reservation);
 }

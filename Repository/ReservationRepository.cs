@@ -63,6 +63,22 @@ namespace BookingApp.Repository
         {
             return _reservations.FirstOrDefault(r => r.Id == id);
         }
+
+        public void Update(Reservation reservation)
+        {
+            var existing = GetById(reservation.Id);
+            if (existing != null)
+            {
+                var index = _reservations.IndexOf(existing);
+                _reservations[index] = reservation;
+                _reservations.RemoveAt(index);
+                _reservations.Insert(index, reservation);
+                _reservations = _serializer.FromCSV(FilePath);
+            }
+        }
+
+        
+        
     }
 }
 

@@ -9,4 +9,5 @@ public interface IAccommodationRepository
     int NextId();
     void Add(Accommodation accommodation);
     Accommodation GetById(int id);
+    Accommodation GetByOwnerId(int ownerId);
 }

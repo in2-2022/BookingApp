@@ -3,23 +3,24 @@ using BookingApp.Repository;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
+using BookingApp.Services;
 
 namespace BookingApp.Presentation.View
 {
     public partial class AllAccommodationsPage : Page
     {
-        private AccommodationRepository _accommodationRepository;
+        private AccommodationService _accommodationService;
 
         public AllAccommodationsPage()
         {
             InitializeComponent();
-            _accommodationRepository = new AccommodationRepository();
+            _accommodationService = new AccommodationService();
             LoadAccommodations();
         }
 
         private void LoadAccommodations()
 {
-    List<Accommodation> accommodations = _accommodationRepository.GetAll();
+    List<Accommodation> accommodations = _accommodationService.GetAll();
 
     foreach (Accommodation acc in accommodations)
     {

@@ -3,12 +3,13 @@ using BookingApp.Repository;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
+using BookingApp.Services;
 
 namespace BookingApp.Presentation.View
 {
     public partial class MyAccommodationsPage : Page
     {
-        private AccommodationRepository _accommodationRepository;
+        private AccommodationService _accommodationService;
 
         public User LoggedInUser { get; set; }
         
@@ -16,13 +17,13 @@ namespace BookingApp.Presentation.View
         {
             InitializeComponent();
             LoggedInUser = user;
-            _accommodationRepository = new AccommodationRepository();
+            _accommodationService = new AccommodationService();
             LoadAccommodations();
         }
 
         private void LoadAccommodations()
         {
-            List<Accommodation> accommodations = _accommodationRepository
+            List<Accommodation> accommodations = _accommodationService
                 .GetAll()
                 .FindAll(a => a.OwnerId == LoggedInUser.Id);
 

@@ -63,6 +63,7 @@ public class ReservationService
         return true;
     }
     
+    
     public List<ReservationDto> GetReservationsForGuest(int guestId)
     {
         var reservations = _reservationRepo.GetByGuestId(guestId);
@@ -110,4 +111,20 @@ public class ReservationService
 
         return availableDates;
     }
+    
+    public bool CanReschedule(int accommodationId, DateTime newStart, int nights)
+    {
+        return IsDateRangeAvailable(accommodationId, newStart, nights);
+    }
+
+    public void UpdateReservedDates(int reservationId, DateTime newStartDate, DateTime newEndDate)
+    {
+        var reservation =  _reservationRepo.GetById(reservationId);
+        if (reservation == null)
+            throw new InvalidOperationException("Reservation not found.");
+        reservation.CheckInDate = newStartDate;
+        _reservationRepo.Update(reservation);
+    }
+    
+    
 }
