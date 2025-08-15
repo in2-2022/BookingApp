@@ -17,10 +17,7 @@ namespace BookingApp.Services
         {
             return _tourTrackingRepository.GetAll();
         }
-        public List<TourTracking> GetAllRealizedTours()
-        {
-            return _tourTrackingRepository.GetAllEnded();
-        }
+
         public TourTracking GetMostVisitedTour()
         {
             return _tourTrackingRepository.GetMostVisitedTour();
@@ -73,18 +70,6 @@ namespace BookingApp.Services
         {
             return _tourTrackingRepository.GetAllActive();
         }
-        public List<TourTracking> GetEndedByTouristId(int touristId)
-        {
-            return _tourTrackingRepository.GetEndedByTouristId(touristId);
-        }
-        public List<TourTracking> GetActiveByTouristId(int touristId)
-        {
-            return _tourTrackingRepository.GetActiveByTouristId(touristId);
-        }
-        public List<TourTracking> GetActiveByStartId(int touristId)
-        {
-            return _tourTrackingRepository.GetActiveByStartId(touristId);
-        }
         public int NextId()
         {
             return _tourTrackingRepository.NextId();
@@ -109,10 +94,7 @@ namespace BookingApp.Services
         {
             return _tourTrackingRepository.GetArrivalKeyPoint(touristId, Tracking );
         }
-        public int GetAvailableSpotsForAlternativeTour(int tourId, DateTime date)
-        {
-            return _tourTrackingRepository.GetAvailableSpotsForAlternativeTour(tourId, date);
-        }
+
         public int GetKeyPointStatus(TourTracking tourTracking, KeyPoint keyPoint)
         {
             List<KeyPoint> keyPoints = tourTracking.KeyPoints;
@@ -137,13 +119,6 @@ namespace BookingApp.Services
             }
             return 0;
         }
-        public List<TourTracking> GetUpcomingByTouristId(int touristId)
-        {
-            var activeTrackings = GetAll();
-            var Trackings = activeTrackings
-                .Where(Tracking => !Tracking.IsActive && Tracking.StartDateTime > DateTime.Now && Tracking.KeyPoints.Any(kp => kp.CheckedVisitorsIds.Contains(touristId)))
-                .ToList();
-            return Trackings;
-        }
+
     }
 }

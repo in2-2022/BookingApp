@@ -27,16 +27,12 @@ namespace BookingApp.Domain.RepositoryInterfaces
         List<TourTracking> GetCancellableTours();
         TourTracking Save(TourTracking tracking);
         TourTracking SaveEnded(TourTracking tracking);
-        List<TourTracking> GetEndedByTouristId(int touristId);
-        List<TourTracking> GetActiveByTouristId(int touristId);
-        List<TourTracking> GetActiveByStartId(int touristId);
         List<int> GetVisitorsIds(int id, string keyPointName);
         int GetAvailableSpots(TourTracking tracking);
         string GetArrivalKeyPoint(int touristId, TourTracking tracking);
         int NextId();
         void Delete(TourTracking tracking);
         TourTracking Update(TourTracking tracking);
-        int GetAvailableSpotsForAlternativeTour(int tourId, DateTime date);
     }
 }
 
