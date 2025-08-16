@@ -65,4 +65,10 @@ public class GuestRatingService
             })
             .ToList();
     }
+    
+    public bool HasOwnerRatedGuest(int ownerId, int guestId)
+    {
+        var allRatings = _guestRatingRepo.GetAll(); // dobija sve ocene
+        return allRatings.Any(r => r.OwnerId == ownerId && r.GuestId == guestId);
+    }
 }

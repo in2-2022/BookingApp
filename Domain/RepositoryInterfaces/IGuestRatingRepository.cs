@@ -11,5 +11,4 @@ public interface IGuestRatingRepository
     List<GuestRating> GetAllForGuest(int guestId);
     int GetNextId();
     
-    bool HasOwnerRatedGuest(int ownerId, int guestId);
 }

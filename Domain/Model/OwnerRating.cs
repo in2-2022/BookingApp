@@ -53,7 +53,7 @@ namespace BookingApp.Domain.Model
 
         public void FromCSV(string[] values)
         {
-            if (values.Length < 8)
+            if (values.Length < 9)
             {
                 throw new ArgumentException("Invalid number of values for OwnerRating.");
             }
@@ -68,7 +68,7 @@ namespace BookingApp.Domain.Model
             RatedAt = DateTime.Parse(values[8]);
             // Extract image paths if they exist
             ImagePaths.Clear();
-            for (int i = 8; i < values.Length; i++)
+            for (int i = 9; i < values.Length; i++)
             {
                 ImagePaths.Add(values[i]);
             }
