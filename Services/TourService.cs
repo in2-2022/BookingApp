@@ -28,13 +28,7 @@ namespace BookingApp.Services
         {
             return _tourRepository.GetById(id);
         }
-
-        public List<Tour> GetAlternativeTours(Location location, string name)
-        {
-            return _tourRepository.GetAlternativeTours(location, name);
-        }
-
-
+        
         public List<Location> GetLocations()
         {
             return _tourRepository.GetLocations();

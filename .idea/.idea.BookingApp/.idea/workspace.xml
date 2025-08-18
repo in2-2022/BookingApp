@@ -7,7 +7,36 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="64ae32ca-9d77-47df-a991-a05566282fd5" name="Changes" comment="" />
+    <list default="true" id="64ae32ca-9d77-47df-a991-a05566282fd5" name="Changes" comment="">
+      <change afterPath="$USER_HOME$/AppData/Local/JetBrains/Rider2025.1/projects/rar$dia16960.4594.4bdc69b0/cache-state.xml" afterDir="false" />
+      <change afterPath="$APPLICATION_CONFIG_DIR$/workspace/31QD8sp5n5B6MjFoD55D8lgIVJY.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Commands/RelayCommand.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Converter/InverseBooleanConverter.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Converter/ObjectToBoolranConverter.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Services/TooltipService.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/View/LiveTour.xaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/View/LiveTour.xaml.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/View/TourCancellationPage.xaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/View/TourCancellationPage.xaml.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/View/ViewModel/GuideOverviewViewModel.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/View/ViewModel/LiveTourViewModel.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/View/ViewModel/TourAdderViewModel.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/View/ViewModel/TourCancellationViewModel.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/View/ViewModel/TourTrackingViewModel.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/View/ViewModel/TourViewModel.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/View/YourToursMenu.xaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/View/YourToursMenu.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BookingApp.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/BookingApp.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Converter/BoolToVisibilityConverter.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Converter/BoolToVisibilityConverter.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Model/Tour.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Model/Tour.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Model/TourTracking.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Model/TourTracking.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Services/TourService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Services/TourService.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/View/GuideOverview.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/View/GuideOverview.xaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/View/GuideOverview.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/View/GuideOverview.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/View/TourAdder.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/View/TourAdder.xaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/View/TourAdder.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/View/TourAdder.xaml.cs" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -22,20 +51,25 @@
     <option name="ROOT_SYNC" value="SYNC" />
   </component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="file://$PROJECT_DIR$/Model/Accommodation.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Model/Comment.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/Marko/Desktop/Projekat/sims-in-2025-group-1-team-c/Model/Tour.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/Marko/Desktop/Projekat/sims-in-2025-group-1-team-c/Model/Tour.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Model/User.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$APPLICATION_CONFIG_DIR$/resharper-host/SourcesCache/d0db11e55b76dc7f234163f6cee32b297b8ddb591fb0b5cbad1b46ed17343e18/Window.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Converter/InverseBooleanConverter.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Converter/ObjectToBoolranConverter.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Domain/Model/Tour.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Domain/Model/TourTracking.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Repository/AccommodationRepository.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Repository/CommentRepository.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/Marko/Desktop/Projekat/sims-in-2025-group-1-team-c/Repository/TourRepository.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/Marko/Desktop/Projekat/sims-in-2025-group-1-team-c/Repository/TourRepository.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Repository/TourRepository.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Repository/UserRepository.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Serializer/ISerializable.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Serializer/Serializer.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/Marko/Desktop/Projekat/sims-in-2025-group-1-team-c/View/SignInForm.xaml.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/Marko/Desktop/Projekat/sims-in-2025-group-1-team-c/View/SignInForm.xaml.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Services/TooltipService.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/View/GuideHomePage.xaml" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/View/GuideHomePage.xaml.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/View/TourAdder.xaml" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/View/TourAdder.xaml.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/View/ViewModel/LiveTourViewModel.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/View/ViewModel/TourAdderViewModel.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/View/ViewModel/TourTrackingViewModel.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="ProblemsViewState">
@@ -52,29 +86,29 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    ".NET Project.BookingApp.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "Test",
-    "kotlin-language-version-configured": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "CodeLensConfigurable",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;.NET Project.BookingApp.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;Test&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;Errors&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   },
-  "keyToStringList": {
-    "com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File": [
-      "C#",
-      "Xaml"
+  &quot;keyToStringList&quot;: {
+    &quot;com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File&quot;: [
+      &quot;C#&quot;,
+      &quot;Xaml&quot;
     ]
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration name="BookingApp" type="DotNetProject" factoryName=".NET Project">
       <option name="EXE_PATH" value="" />
@@ -126,6 +160,10 @@
       <workItem from="1752086269122" duration="2554000" />
       <workItem from="1754811033847" duration="2666000" />
       <workItem from="1754813760133" duration="200000" />
+      <workItem from="1755269592816" duration="782000" />
+      <workItem from="1755270397178" duration="3274000" />
+      <workItem from="1755424882523" duration="19367000" />
+      <workItem from="1755514834509" duration="12104000" />
     </task>
     <task id="LOCAL-00001" summary="napravljena klasa Tour">
       <option name="closed" value="true" />

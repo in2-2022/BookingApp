@@ -49,6 +49,18 @@ namespace BookingApp.Model
         public Location()
         {
         }
+        
+        public string FullLocation
+        {
+            get
+            {
+                if (string.IsNullOrEmpty(Country))
+                    return City;
+                if (string.IsNullOrEmpty(City))
+                    return Country;
+                return City + ", " + Country;
+            }
+        }        
 
         public override string ToString()
         {
@@ -96,15 +108,15 @@ namespace BookingApp.Model
                 Images = images;
             }
 
-            public string KeyPointsToString => string.Join(",", KeyPoints);
+                 public string KeyPointsToString => string.Join(",", KeyPoints);
 
-            public string StartDateTimeToString => string.Join(", ", StartDateTime);
+        public string StartDateTimeToString => string.Join(", ", StartDateTime.Select(dt => dt.ToString()));
 
-            public string FirstImage =>
-                System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images/rome1.jpg");
+        public string ImagesToString => string.Join(", ", Images);
 
+        public string FullKeypoints => string.Join(" - ", KeyPoints);
 
-            public string ImagesToString => string.Join(", ", Images);
+        public string GetInfo => "\n Tour name: " + Name + "\n Location: " + Location + "\n Language: " + Language + "\n Key points: " + FullKeypoints + "\n";
 
             public List<DateTime> StartDateTimeFromCSV(string csv)
             {

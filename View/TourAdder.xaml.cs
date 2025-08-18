@@ -1,148 +1,93 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using BookingApp.Model;
+using BookingApp.Repository;
+using BookingApp.View.GuideView;
+using BookingApp.ViewModels;
+using System;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
-using BookingApp.Model;
-using BookingApp.Repository;
 
-namespace BookingApp.View
+namespace BookingApp.View.GuideView
 {
-    /// <summary>
-    /// Interaction logic for TourAdder2.xaml
-    /// </summary>
-    public partial class TourAdder : Window
+    public partial class TourAdder : Page
     {
-        public User _user { get; set; }
+        private readonly TourAdderViewModel _viewModel;
 
-        private readonly TourRepository _tourRepository;
-
-        private readonly TourTrackingRepository _trackingRepository;
-
-        public TourAdder(User user): this()
+        
+        public TourAdder()
         {
-            _user = user;
-        }
-
-        public TourAdder() {
             InitializeComponent();
+            _viewModel = new TourAdderViewModel();
+            this.DataContext = _viewModel;
         }
-
-        public TourAdder(User user, TourRepository tourRepository, TourTrackingRepository trackingRepository): this()
-        {
-            _user = user;
-            _tourRepository = tourRepository;
-            _trackingRepository = trackingRepository;
-        }
-
+        
         private void AddKeyPoint(object sender, RoutedEventArgs e)
         {
-            if (!string.IsNullOrWhiteSpace(KeyPointTextBox.Text))
+            if (!string.IsNullOrWhiteSpace(keyPointTextBox.Text))
             {
-                KeyPointListBox.Items.Add(KeyPointTextBox.Text);
-                KeyPointTextBox.Clear();
-            }
-            else
-            {
-                MessageBox.Show("Please enter a key point.");
+                _viewModel.AddKeyPoint(keyPointTextBox.Text);
+                keyPointTextBox.Clear();
             }
         }
+
         private void RemoveKeyPoint(object sender, RoutedEventArgs e)
         {
-            if (KeyPointListBox.SelectedItem != null)
+            if (sender is Button button && button.DataContext is string keyPoint)
             {
-                KeyPointListBox.Items.Remove(KeyPointListBox.SelectedItem);
-            }
-            else
-            {
-                MessageBox.Show("Please select a key point to remove.");
+                _viewModel.RemoveKeyPoint(keyPoint);
             }
         }
 
         private void AddStartDate(object sender, RoutedEventArgs e)
         {
-            if (StartDatePicker.SelectedDate.HasValue)
+            if (!startDatePicker.SelectedDate.HasValue)
             {
-                StartDateTextBox.Text = StartDatePicker.SelectedDate.Value.ToString("d");
+                MessageBox.Show("Please select a date.", "Validation Error",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
             }
-            else
+
+            if (!TimeSpan.TryParse(startTimePicker.Text, out TimeSpan time))
             {
-                MessageBox.Show("Please select a start date.");
+                MessageBox.Show("Please enter a valid time in HH:MM format.", "Validation Error",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
             }
+
+            _viewModel.AddStartDate(startDatePicker.SelectedDate.Value, time);
+            startTimePicker.Clear();
         }
 
         private void RemoveStartDate(object sender, RoutedEventArgs e)
         {
-            StartDateTextBox.Clear();
-            StartDatePicker.SelectedDate = null;
+            if (sender is Button button && button.DataContext is DateTime date)
+            {
+                _viewModel.RemoveStartDate(date);
+            }
         }
 
         private void AddImagePath(object sender, RoutedEventArgs e)
         {
-            if (!string.IsNullOrWhiteSpace(ImagePathTextBox.Text))
+            if (!string.IsNullOrWhiteSpace(imagePathTextBox.Text))
             {
-                ImageListBox.Items.Add(ImagePathTextBox.Text);
-                ImagePathTextBox.Clear();
-            }
-            else
-            {
-                MessageBox.Show("Please enter an image path.");
+                _viewModel.AddImagePath();
+                imagePathTextBox.Clear();
             }
         }
 
         private void RemoveImagePath(object sender, RoutedEventArgs e)
         {
-            if (ImageListBox.SelectedItem != null)
+            if (sender is Button button && button.DataContext is string path)
             {
-                ImageListBox.Items.Remove(ImageListBox.SelectedItem);
-            }
-            else
-            {
-                MessageBox.Show("Please select an image path to remove.");
+                _viewModel.RemoveImagePath(path);
             }
         }
 
-        private void SaveTour(object sender, RoutedEventArgs e)
+        private void AddTour(object sender, RoutedEventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(TourNameTextBox.Text))
+            if (_viewModel.SaveTour())
             {
-                MessageBox.Show("Please enter a tour name.");
-                return;
+                MessageBox.Show("Tour added successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
             }
-
-            if (KeyPointListBox.Items.Count == 0)
-            {
-                MessageBox.Show("Please add at least one key point.");
-                return;
-            }
-
-            if (string.IsNullOrWhiteSpace(StartDateTextBox.Text))
-            {
-                MessageBox.Show("Please select a start date.");
-                return;
-            }
-
-            Tour newTour = new Tour
-            {
-                Name = TourNameTextBox.Text,
-                KeyPoints = KeyPointListBox.Items.Cast<string>().ToList(),
-                StartDateTime = new List<DateTime>(){ DateTime.Parse(StartDateTextBox.Text)},
-                Images = ImageListBox.Items.Cast<string>().ToList(),
-                Id = _user.Id
-            };
-
-            _tourRepository.AddTour(newTour);
-
-            MessageBox.Show("Tour added successfully!");
-            Close();
         }
     }
 }

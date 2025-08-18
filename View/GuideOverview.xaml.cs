@@ -1,31 +1,46 @@
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Navigation;
 using BookingApp.Model;
+using BookingApp.View.GuideView;
 
 namespace BookingApp.View
 {
     public partial class GuideOverview : Window
     {
-        private readonly User _user;
+        public User LoggedInUser { get; set; }
+
+        public GuideOverview()
+        {
+            InitializeComponent();
+        }
 
         public GuideOverview(User user)
         {
+            LoggedInUser = user;
             InitializeComponent();
-            _user = user;
-
-            // Load home page by default
-            MainContent.Navigate(new GuideHomePage());
         }
 
         private void Home_Click(object sender, RoutedEventArgs e)
         {
             MainContent.Navigate(new GuideHomePage());
         }
+
         private void AddTour_Click(object sender, RoutedEventArgs e)
         {
-            var tourAdder = new TourAdder();
-            tourAdder.Show();
+            MainContent.Navigate(new TourAdder());
+
         }
 
+        private void LiveTour_Click(object sender, RoutedEventArgs e)
+        {
+            MainContent.Navigate(new LiveTour());
 
-    }
+        }
+
+        private void TourCancellation_Click(object sender, RoutedEventArgs e)
+        {
+            MainContent.Navigate(new TourCancellation());
+        }
+}
 }

@@ -19,6 +19,11 @@ namespace BookingApp.Model
             CheckedVisitorsIds = checkedVisitorsIds;
         }
 
+        public KeyPoint(string keyPointName)
+        {
+            KeyPointName = keyPointName;
+        }
+
         public string KeyPointName { get; set; }
         public List<int> CheckedVisitorsIds { get; set; }
 
@@ -43,7 +48,17 @@ namespace BookingApp.Model
         {
         }
 
-		public int GetStartVisitorCount()
+        public TourTracking(int tourId, int tourMaxNumberOfTourists, bool isActive, List<KeyPoint> keyPoints, string currentKeyPointName, DateTime startDateTime)
+        {
+           TourId = tourId;
+           MaxNumberOfTourists = tourMaxNumberOfTourists;
+           IsActive = isActive;
+           KeyPoints = keyPoints;
+           CurrentKeyPointName = currentKeyPointName;
+           StartDateTime = startDateTime;
+        }
+
+        public int GetStartVisitorCount()
 		{
 			return StartVisitorsIds.Count;
 		}
@@ -130,7 +145,7 @@ namespace BookingApp.Model
             var parts = keyPointString.Split('-');
             var keypointname = parts[0];
             var keyPoint = new KeyPoint { KeyPointName = keypointname };
-
+            keyPoint.CheckedVisitorsIds = new List<int>(); 
             if (parts.Length > 1)
             {
                 keyPoint.CheckedVisitorsIds = parts[1].Split(',')

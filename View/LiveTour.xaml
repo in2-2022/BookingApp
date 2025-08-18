@@ -1,0 +1,72 @@
+<Page x:Class="BookingApp.View.GuideView.LiveTour"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BookingApp.View"
+        mc:Ignorable="d"
+        Title="LiveTour" Height="650" Width="1100">
+    <Page.Resources>
+        <!-- Style for header content alignment -->
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+        <!-- Define a style for aligning text in DataGrid cells -->
+        <Style x:Key="DataGridCellTextBlockStyle" TargetType="TextBlock">
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <!-- Style for buttons within DataGrid -->
+        <Style TargetType="Button">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                            CornerRadius="20"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                              VerticalAlignment="Center"
+                              Content="{TemplateBinding Content}"/>
+                            
+                            
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Page.Resources>
+    <Grid Background="#2C3E50">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Title -->
+        <TextBlock Text="Your tours for today" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="36" FontWeight="Bold" Margin="10"/>
+
+        <!-- Data Grid Table -->
+        <DataGrid Background="White" x:Name="ReviewsGrid" Grid.Row="1" ItemsSource="{Binding Path=Tours}" AlternatingRowBackground="LightBlue" AutoGenerateColumns="False" CanUserAddRows="False" RowHeight="60" FontSize="24" Margin="10">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*"  ElementStyle="{StaticResource DataGridCellTextBlockStyle}"/>
+                <DataGridTextColumn Header="Date and time" Binding="{Binding StartTime}" Width="*" ElementStyle="{StaticResource DataGridCellTextBlockStyle}"/>
+                <DataGridTextColumn Header="Number of tourists" Binding="{Binding NumberOfVisitors}" Width="*" ElementStyle="{StaticResource DataGridCellTextBlockStyle}"/>
+                <DataGridTemplateColumn Header="Action" Width="*">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="Start" Tag="{Binding Id}" Margin="5" FontSize="20" Height="40" Background="LightCoral" Foreground="White"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Back to Main Menu Button -->
+        <Button Content="Back to tours Menu" Click="GoBackToMainMenu" Grid.Row="2" HorizontalAlignment="Right" VerticalAlignment="Bottom" FontSize="24" Height="60" Width="300" Background="LightCoral" Foreground="White" Margin="10"/>
+    </Grid>
+</Page>

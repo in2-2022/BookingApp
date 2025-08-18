@@ -25,6 +25,22 @@
                     Foreground="White" 
                     Background="#34495E" 
                     BorderBrush="Transparent"/>
+           
+            <Button Content="Live Tour" 
+                    Click="LiveTour_Click" 
+                    Margin="10" 
+                    Padding="10"
+                    Foreground="White" 
+                    Background="#34495E" 
+                    BorderBrush="Transparent"/>     
+            
+            <Button Content="Tour Cancellation" 
+                    Click="TourCancellation_Click" 
+                    Margin="10" 
+                    Padding="10"
+                    Foreground="White" 
+                    Background="#34495E" 
+                    BorderBrush="Transparent"/>                 
         </StackPanel>
 
         <!-- Main Content Frame -->
