@@ -76,13 +76,16 @@ public class ReservationService
             bool canBeRated = DateTime.Now <= r.CheckOutDate.AddDays(5) && DateTime.Now >= r.CheckOutDate
                             && !ownerRatingService.HasGuestAlreadyRated(r.Id, r.GuestId);
 
+            bool canBeRescheduled = DateTime.Now <= r.CheckInDate;
+
             return new ReservationDto
             {
                 ReservationId = r.Id,
                 AccommodationName = accommodation?.Name ?? "Unknown",
                 NumberOfNights = r.NumberOfNights,
                 CheckInDate = r.CheckInDate,
-                CanBeRated = canBeRated
+                CanBeRated = canBeRated,
+                CanBeRescheduled = canBeRescheduled
             };
         }).ToList();
     }

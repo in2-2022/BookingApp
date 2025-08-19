@@ -49,9 +49,32 @@ namespace BookingApp.Presentation.View
             var _ownerRatingService = new OwnerRatingService();
             var _reservationService = new ReservationService();
             var _accommodationService = new AccommodationService();
-            var bookingsPage = new GuestBookingPage(LoggedInUser, _ownerRatingService,  _reservationService,_accommodationService);
-            bookingsPage.LoggedInUser = LoggedInUser;
+            var _guestReschedulingRequestService = new GuestReschedulingRequestService();
+            var bookingsPage = new GuestBookingPage(LoggedInUser, _ownerRatingService,  _reservationService,_accommodationService, _guestReschedulingRequestService);
+            //bookingsPage.LoggedInUser = LoggedInUser;
             MainContent.Navigate(bookingsPage);
+        }
+
+        private void MyRequestsClick(object sender, RoutedEventArgs e)
+        {
+            var _guestReschedulingRequestService = new GuestReschedulingRequestService();
+            var myRequestsPage = new GuestRequestsPage(LoggedInUser, _guestReschedulingRequestService);
+            MainContent.Navigate(myRequestsPage);
+        }
+        
+      /*  private void UpdateNotificationButton()
+        {
+            int unread = _notificationRepository.CountUnread();
+            NotificationsButton.Content = $"Notifications ({unread})";
+        }  */
+
+        private void NotificationsClick(object sender, RoutedEventArgs e)
+        {
+            //doraditi
+          /*  var notificationService = new NotificationService();
+            var notificationsPage = new NotificationsPage(LoggedInUser, notificationService);
+            MainContent.Navigate(notificationsPage);  */
+
         }
     }
 }
