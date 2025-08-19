@@ -1,7 +1,7 @@
 <Window x:Class="BookingApp.Presentation.View.GuestOverview"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Guest Overview" Height="600" Width="900">
+        Title="Guest Overview" Height="700" Width="1000">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="150"/>
@@ -15,8 +15,10 @@
             <TextBlock  Text="Menu" FontWeight="Bold" FontSize="16" Margin="0 0 0 20" />
             <Button Content="Home" Margin="10 10 10 10" Click="HomeClick"  />
             <Button Content="Profile Page" Margin="10 10 10 10" Click="ProfilePageClick"/>
+            <Button x:Name="NotificationsButton" Content="Notifications(0)" Margin="10 10 10 10" Click="NotificationsClick"/>
             <Button Content="Search Accommodation" Margin="10 10 10 10" Click="SearchClick" />
             <Button Content="My Bookings" Margin="10 10 10 10" Click="MyBookingsClick" />
+            <Button Content="My Requests" Margin="10 10 10 10" Click="MyRequestsClick" />
         </StackPanel>
 
         <!-- Main content area -->

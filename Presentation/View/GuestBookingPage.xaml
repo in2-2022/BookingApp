@@ -33,6 +33,11 @@
                                         Visibility="{Binding CanBeRated, Converter={StaticResource BoolToVisibilityConverter}}"
                                         Tag="{Binding ReservationId}"
                                         Margin="0 10 0 0"/> 
+                                <Button Content="Send request for rescheduling the booking date"
+                                        Click="RescheduleClick"
+                                        Visibility="{Binding CanBeRescheduled, Converter={StaticResource BoolToVisibilityConverter}}"
+                                        Tag="{Binding ReservationId}"
+                                        Margin="0 10 0 0"/> 
                             </StackPanel>
                         </Border>
                     </DataTemplate>

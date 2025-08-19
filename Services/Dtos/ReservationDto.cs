@@ -9,6 +9,7 @@ public class ReservationDto
     public int NumberOfNights { get; set; }
     public DateTime CheckInDate { get; set; }
     public DateTime CheckOutDate => CheckInDate.AddDays(NumberOfNights);   //automatically calculated property
-    public bool CanBeRated { get; set; }
+    public bool CanBeRated { get; set; }  // true ako nije proslo 5 dana od boravka i nije vec ocenjen
+    public bool CanBeRescheduled { get; set; } //true ako nije jos zapoceo boravak, moze se vise puta poslati zahtev??
     
 }

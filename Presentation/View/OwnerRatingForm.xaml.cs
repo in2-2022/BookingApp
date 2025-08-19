@@ -71,7 +71,6 @@ public partial class OwnerRatingForm:Page
         }
     }
 
-    // Čistoća
     private void Cleanliness_Hover(object sender, MouseEventArgs e)
     {
         int val = int.Parse((sender as Button).Tag.ToString());

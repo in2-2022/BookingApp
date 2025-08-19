@@ -12,18 +12,21 @@ namespace BookingApp.Presentation.View
 {
     public partial class GuestBookingPage:Page
     {
-        public User LoggedInUser { get; set; }
+        private User LoggedInUser;
         private OwnerRatingService _ownerRatingService;
         private ReservationService _reservationService;
         private AccommodationService _accommodationService;
+        private GuestReschedulingRequestService _guestReschedulingRequestService;
         
-        public GuestBookingPage(User guest, OwnerRatingService ownerRatingService,  ReservationService reservationService, AccommodationService accommodationService)
+        public GuestBookingPage(User guest, OwnerRatingService ownerRatingService,  ReservationService reservationService, AccommodationService accommodationService,
+            GuestReschedulingRequestService guestReschedulingRequestService)
         {
             InitializeComponent();
             _ownerRatingService = ownerRatingService;
             LoggedInUser = guest;
             _reservationService = reservationService;
             _accommodationService = accommodationService;
+            _guestReschedulingRequestService = guestReschedulingRequestService;
 
             LoadReservations();
         }
@@ -42,6 +45,18 @@ namespace BookingApp.Presentation.View
                 var ratingPage = new OwnerRatingForm(reservationId, LoggedInUser, _ownerRatingService, _accommodationService, _reservationService);
                 NavigationService?.Navigate(ratingPage);
             }  
+        }
+
+        private void RescheduleClick(object sender, RoutedEventArgs e)
+        {
+            var button = sender as Button;
+            if (button?.Tag is int reservationId)
+            {
+                var reschedulingPage = new GuestReschedulingRequestForm(reservationId, LoggedInUser, _accommodationService,
+                    _reservationService, _guestReschedulingRequestService);
+                NavigationService?.Navigate(reschedulingPage);
+            }
+            
         }
         
         
