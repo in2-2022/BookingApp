@@ -23,9 +23,15 @@ namespace BookingApp.Model
         {
             KeyPointName = keyPointName;
         }
+        
+        public override string ToString()
+        {
+            string csvValue = KeyPointName;
+            return csvValue;
+        }        
 
         public string KeyPointName { get; set; }
-        public List<int> CheckedVisitorsIds { get; set; }
+        public List<int> CheckedVisitorsIds { get; set; } = new List<int>();
 
     }
 
@@ -33,38 +39,38 @@ namespace BookingApp.Model
     public class TourTracking : Serializer.ISerializable
     {
 
-        public TourTracking(int tourId, int maxNumberOfTourists, bool isActive, List<KeyPoint> keyPoints, string currentKeyPointName, DateTime startDateTime, List<int> startVisitorsIds)
+        public TourTracking(int tourId, int maxVisitorCount, bool isActive, List<KeyPoint> keyPoints, string currentKeyPointName, DateTime startDateTime, List<int> startVisitorsIds)
         {
             TourId = tourId;
-            MaxNumberOfTourists = maxNumberOfTourists;
+            MaxVisitorCount = maxVisitorCount;
             IsActive = isActive;
             KeyPoints = keyPoints;
             CurrentKeyPointName = currentKeyPointName;
             StartDateTime = startDateTime;
             StartVisitorsIds = startVisitorsIds;
         }
-
-        public TourTracking()
-        {
-        }
-
-        public TourTracking(int tourId, int tourMaxNumberOfTourists, bool isActive, List<KeyPoint> keyPoints, string currentKeyPointName, DateTime startDateTime)
+        
+        public TourTracking(int tourId, int maxVisitorCount, bool isActive, List<KeyPoint> keyPoints, string currentKeyPointName, DateTime startDateTime)
         {
            TourId = tourId;
-           MaxNumberOfTourists = tourMaxNumberOfTourists;
+           MaxVisitorCount = maxVisitorCount;
            IsActive = isActive;
            KeyPoints = keyPoints;
            CurrentKeyPointName = currentKeyPointName;
            StartDateTime = startDateTime;
         }
 
+        public TourTracking()
+        {
+            StartVisitorsIds = new List<int>();
+        }
         public int GetStartVisitorCount()
 		{
 			return StartVisitorsIds.Count;
 		}
         public int Id { get; set; }
         public int TourId { get; set; }
-        public int MaxNumberOfTourists { get; set; }
+        public int MaxVisitorCount { get; set; }
         public bool IsActive { get; set; }
         public List<KeyPoint> KeyPoints { get; set; }
         public string CurrentKeyPointName { get; set; }
@@ -72,7 +78,11 @@ namespace BookingApp.Model
         public List<int> StartVisitorsIds { get; set; }
         public int AvabileSpots { get; set; }
 
-
+        public override string ToString()
+        {
+            var keyPointsString = KeyPoints != null ? string.Join("; ", KeyPoints.Select(kp => kp.ToString())) : "No key points";
+            return $"Tour ID: {TourId}, Number of visitors: {StartVisitorsIds.Count}";
+        }
 
         public string[] ToCSV()
         {
@@ -80,12 +90,12 @@ namespace BookingApp.Model
             {
                 Id.ToString(),
                 TourId.ToString(),
-                MaxNumberOfTourists.ToString(),
+                MaxVisitorCount.ToString(),
                 IsActive.ToString(),
                 KeyPointsToCSV(),
                 CurrentKeyPointName ?? "",
                 StartDateTime.ToString("yyyy-MM-ddTHH:mm:ss"),
-                string.Join(",", StartVisitorsIds)
+                string.Join(",", StartVisitorsIds ?? new List<int>())
           };
 
             return csvValues;
@@ -160,7 +170,7 @@ namespace BookingApp.Model
         {
             Id = ConvertToInt(csvValues[0]);
             TourId = ConvertToInt(csvValues[1]);
-            MaxNumberOfTourists = ConvertToInt(csvValues[2]);
+            MaxVisitorCount = ConvertToInt(csvValues[2]);
             IsActive = ConvertToBool(csvValues[3]);
             KeyPoints = ConvertToKeyPoints(csvValues[4]);
             CurrentKeyPointName = csvValues[5];

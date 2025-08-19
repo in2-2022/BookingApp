@@ -50,7 +50,7 @@ namespace BookingApp.Repository
             List<TourTracking> trackings = GetAll().Where(r => r.TourId == tourId).ToList();
             foreach (TourTracking tracking in trackings)
             {
-                if (tracking.GetStartVisitorCount() < tracking.MaxNumberOfTourists)
+                if (tracking.GetStartVisitorCount() < tracking.MaxVisitorCount)
                 {
                     availableDates.Add(tracking.StartDateTime);
                 }
@@ -103,7 +103,7 @@ namespace BookingApp.Repository
             return _trackings.Max(r => r.Id) + 1;
         }
         
-        public List<TourTracking> GetAllEnded()
+      /*  public List<TourTracking> GetAllEnded()
         {
             var endedTrackings = GetAll();
             var trackings = endedTrackings
@@ -112,31 +112,44 @@ namespace BookingApp.Repository
             return trackings;
         }
         
-        public TourTracking GetEndedById(int id)
+    /*    public TourTracking GetEndedById(int id)
         {
             _trackings = _serializer.FromCSV(EndedFilePath);
             return _trackings.FirstOrDefault(u => u.Id == id);
         }   
+*/
+        public List<TourTracking> GetAllEnded()
+        {
+            _trackings = _serializer.FromCSV(EndedFilePath);
+            return _trackings;
+        }
 
+        public TourTracking GetEndedById(int id)
+        {
+            _trackings = _serializer.FromCSV(EndedFilePath);
+            return _trackings.FirstOrDefault(u => u.Id == id);
+        }
+
+        // ✅ Najposećenija tura - sigurnosna provera
         public TourTracking GetMostVisitedTour()
         {
             _trackings = _serializer.FromCSV(EndedFilePath);
-            var MostVisitedTour = _trackings[0];
-            foreach (var t in _trackings)
-                if (t.StartVisitorsIds.Count > MostVisitedTour.StartVisitorsIds.Count)
-                    MostVisitedTour = t;
-            return MostVisitedTour;
-        }        
-        
+            if (_trackings == null || _trackings.Count == 0) return null;
+
+            return _trackings.OrderByDescending(t => t.StartVisitorsIds.Count).FirstOrDefault();
+        }
+
+        // ✅ Najposećenija tura po godini
         public TourTracking GetMostVisitedTourByYear(DateTime selectedYear)
         {
-            _trackings = _serializer.FromCSV(EndedFilePath).FindAll(r => r.StartDateTime.Year == selectedYear.Year);
-            var MostVisitedTour = _trackings[0];
-            foreach (var t in _trackings)
-                if (t.StartVisitorsIds.Count > MostVisitedTour.StartVisitorsIds.Count)
-                    MostVisitedTour = t;
-            return MostVisitedTour;
-        }        
+            _trackings = _serializer.FromCSV(EndedFilePath)
+                .Where(r => r.StartDateTime.Year == selectedYear.Year)
+                .ToList();
+
+            if (_trackings == null || _trackings.Count == 0) return null;
+
+            return _trackings.OrderByDescending(t => t.StartVisitorsIds.Count).FirstOrDefault();
+        }     
         
         public List<TourTracking> GetAllActive()
         {
@@ -180,7 +193,7 @@ namespace BookingApp.Repository
         {
             if (tracking != null)
             {
-                int availableSpots = tracking.MaxNumberOfTourists - tracking.GetStartVisitorCount();
+                int availableSpots = tracking.MaxVisitorCount - tracking.GetStartVisitorCount();
                 return availableSpots;
             }
             return 0;

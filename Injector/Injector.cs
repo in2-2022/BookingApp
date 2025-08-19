@@ -10,7 +10,7 @@ public class Injector
 
         { typeof(IUserRepository), new UserRepository() },
         { typeof(ITourRepository), new TourRepository() },
-        
+        { typeof(IVisitorRepository), new VisitorRepository() },
         { typeof(ITourTrackingRepository), new TourTrackingRepository() },
         { typeof(IGuideRepository), new GuideRepository() },
        

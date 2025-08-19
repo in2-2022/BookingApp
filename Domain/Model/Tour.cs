@@ -139,7 +139,7 @@ namespace BookingApp.Model
                     ((int)Language).ToString() ?? "",
                     MaxNumberOfTourists.ToString() ?? "",
                     KeyPointsToString ?? "",
-                    StartDateTimeToString ?? "",
+                    StartDateTimeToString  ?? "",
                     DurationInHours.ToString() ?? "",
                     string.Join(",", Images) ?? ""
                 };
@@ -151,14 +151,14 @@ namespace BookingApp.Model
             {
                 Id = Convert.ToInt32(values[0]);
                 Name = values[1];
-                Location = new Location(values[2], values[3]);
-                Description = values[4];
-                Language = (Language)Convert.ToInt32(values[5]);
-                MaxNumberOfTourists = Convert.ToInt32(values[6]);
-                KeyPoints = values[7].Split(",").ToList();
-                StartDateTime = StartDateTimeFromCSV(values[8]);
-                DurationInHours = Convert.ToDouble(values[9]);
-                Images = values[10].Split(",").ToList();
+                Location = new Location(values[2]);
+                Description = values[3];
+                Language = (Language)Convert.ToInt32(values[4]);
+                MaxNumberOfTourists = Convert.ToInt32(values[5]);
+                KeyPoints = values[6].Split(",").ToList();
+                StartDateTime = StartDateTimeFromCSV(values[7]);
+                DurationInHours = Convert.ToDouble(values[8]);
+                Images = values[9].Split(",").ToList();
             }
 
         }

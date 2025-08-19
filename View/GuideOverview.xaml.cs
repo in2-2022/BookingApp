@@ -42,5 +42,10 @@ namespace BookingApp.View
         {
             MainContent.Navigate(new TourCancellation());
         }
+
+        private void TourStatistics_Click(object sender, RoutedEventArgs e)
+        {
+            MainContent.Navigate(new TourStatistics());
+        }
 }
 }

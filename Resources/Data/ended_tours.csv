@@ -1,10 +1,10 @@
-1|1|5|True|Statue of Liberty-5,8,11;Central Park-3,7;Empire State Building-6|Statue of Liberty|2024-08-01T10:00:00|1,2,3  
-4|2|4|True|Sydney Opera House-4,9;Harbour Bridge-3,8;Bondi Beach-5|Sydney Opera House|2024-08-04T09:30:00|1,4,7  
+1|1|5|True|Statue of Liberty-5,8,11;Central Park-3,7;Empire State Building-6|Statue of Liberty|2022-08-01T10:00:00|1,2,3  
+4|2|4|True|Sydney Opera House-4,9;Harbour Bridge-3,8;Bondi Beach-5|Sydney Opera House|2020-08-04T09:30:00|1,4,7  
 6|2|6|True|Sydney Opera House-1,15,19;Harbour Bridge-5,7;Bondi Beach-10|Harbour Bridge|2024-08-06T09:30:00|1,2,3  
 9|3|7|True|Burj Khalifa-4,13,17;Dubai Mall-8,10;Palm Jumeirah-11|Palm Jumeirah|2024-08-09T10:30:00|1,2,3  
-10|4|6|True|Petronas Towers-6,12;KL Tower-3,7;Batu Caves-10|Petronas Towers|2024-08-10T11:00:00|1,4  
+10|4|6|True|Petronas Towers-6,12;KL Tower-3,7;Batu Caves-10|Petronas Towers|2022-08-10T11:00:00|1,4  
 12|4|5|True|Petronas Towers-9,10;KL Tower-12,13;Batu Caves-14|KL Tower|2024-08-12T11:00:00|2,4,5  
 13|5|3|True|CN Tower-3,8;Ripley's Aquarium-5,6;Royal Ontario Museum-2|CN Tower|2024-08-13T09:00:00|1  
-15|5|7|True|CN Tower-1,13;Ripley's Aquarium-9,14;Royal Ontario Museum-8|CN Tower|2024-08-15T09:00:00|1,2,3  
+15|5|7|True|CN Tower-1,13;Ripley's Aquarium-9,14;Royal Ontario Museum-8|CN Tower|2021-08-15T09:00:00|1,2,3  
 16|6|6|True|Big Ben-5,10;London Eye-3,6;Tower Bridge-7|Big Ben|2024-08-16T10:00:00|1,3,5  
-18|6|5|True|Big Ben-11,14;London Eye-7,8;Tower Bridge-13|Tower Bridge|2024-08-18T10:00:00|1,2,3  
+18|6|5|True|Big Ben-11,14;London Eye-7,8;Tower Bridge-13|Tower Bridge|2023-08-18T10:00:00|1,2,3  

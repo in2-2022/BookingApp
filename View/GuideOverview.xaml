@@ -32,7 +32,15 @@
                     Padding="10"
                     Foreground="White" 
                     Background="#34495E" 
-                    BorderBrush="Transparent"/>     
+                    BorderBrush="Transparent"/> 
+            
+            <Button Content="Tour Statisitcs" 
+                    Click="TourStatistics_Click" 
+                    Margin="10" 
+                    Padding="10"
+                    Foreground="White" 
+                    Background="#34495E" 
+                    BorderBrush="Transparent"/>             
             
             <Button Content="Tour Cancellation" 
                     Click="TourCancellation_Click" 
