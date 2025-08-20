@@ -9,19 +9,19 @@ namespace BookingApp.Presentation.View;
 public partial class GuestRequestsPage : Page
 {
     private User LoggedInUser;
-    private GuestReschedulingRequestService _guestReschedulingRequestService;
+    private ReschedulingRequestService _reschedulingRequestService;
 
-    public GuestRequestsPage(User guest, GuestReschedulingRequestService guestReschedulingRequestService)
+    public GuestRequestsPage(User guest, ReschedulingRequestService reschedulingRequestService)
     {
         InitializeComponent();
         LoggedInUser = guest;
-        _guestReschedulingRequestService = guestReschedulingRequestService;
+        _reschedulingRequestService = reschedulingRequestService;
         LoadRequests();
     }
 
     private void LoadRequests()
     {
-        var requests = _guestReschedulingRequestService.GetAllRequestsForGuest(LoggedInUser.Id);
+        var requests = _reschedulingRequestService.GetAllRequestsForGuestView(LoggedInUser.Id);
         RequestsGrid.ItemsSource = requests;
     }
 

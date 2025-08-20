@@ -16,17 +16,17 @@ namespace BookingApp.Presentation.View
         private OwnerRatingService _ownerRatingService;
         private ReservationService _reservationService;
         private AccommodationService _accommodationService;
-        private GuestReschedulingRequestService _guestReschedulingRequestService;
+        private ReschedulingRequestService _reschedulingRequestService;
         
         public GuestBookingPage(User guest, OwnerRatingService ownerRatingService,  ReservationService reservationService, AccommodationService accommodationService,
-            GuestReschedulingRequestService guestReschedulingRequestService)
+            ReschedulingRequestService reschedulingRequestService)
         {
             InitializeComponent();
             _ownerRatingService = ownerRatingService;
             LoggedInUser = guest;
             _reservationService = reservationService;
             _accommodationService = accommodationService;
-            _guestReschedulingRequestService = guestReschedulingRequestService;
+            _reschedulingRequestService = reschedulingRequestService;
 
             LoadReservations();
         }
@@ -53,7 +53,7 @@ namespace BookingApp.Presentation.View
             if (button?.Tag is int reservationId)
             {
                 var reschedulingPage = new GuestReschedulingRequestForm(reservationId, LoggedInUser, _accommodationService,
-                    _reservationService, _guestReschedulingRequestService);
+                    _reservationService, _reschedulingRequestService);
                 NavigationService?.Navigate(reschedulingPage);
             }
             

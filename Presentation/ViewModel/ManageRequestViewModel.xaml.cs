@@ -1,9 +1,10 @@
 using System;
 using System.ComponentModel;
+using BookingApp.Domain.Model;
 using BookingApp.Model;
 using BookingApp.Services;
 
-namespace BookingApp.Presentation.View
+namespace BookingApp.Presentation.ViewModel
 {
     public class ManageRequestViewModel : INotifyPropertyChanged
     {
@@ -11,18 +12,18 @@ namespace BookingApp.Presentation.View
         private readonly UserService _userService;
         private readonly AccommodationService _accommodationService;
         private string _comment;
-        private ManageRequest.StatusType _status;
+        private ReschedulingRequest.StatusType _status;
 
-        public ManageRequest Request { get; }
+        public ReschedulingRequest Request { get; }
 
-        public ManageRequestViewModel(ManageRequest request, ReservationService reservationService)
+        public ManageRequestViewModel(ReschedulingRequest request, ReservationService reservationService)
         {
             Request = request;
             _reservationService = reservationService;
             _userService = new UserService();
             _accommodationService = new AccommodationService();
 
-            _comment = request.Comment;
+            _comment = request.OwnersComment;
             _status = request.Status;
         }
 
@@ -44,13 +45,13 @@ namespace BookingApp.Presentation.View
                 if (_comment != value)
                 {
                     _comment = value;
-                    Request.Comment = value; // update original model
+                    Request.OwnersComment = value; // update original model
                     OnPropertyChanged(nameof(Comment));
                 }
             }
         }
 
-        public ManageRequest.StatusType Status
+        public ReschedulingRequest.StatusType Status
         {
             get => _status;
             set

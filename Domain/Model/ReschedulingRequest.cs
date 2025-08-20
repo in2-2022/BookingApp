@@ -4,7 +4,7 @@ using ISerializable = BookingApp.Serializer.ISerializable;
 
 namespace BookingApp.Domain.Model
 {
-    public class GuestReschedulingRequest : ISerializable
+    public class ReschedulingRequest : ISerializable
     {
 
         public int Id { get; set; }
@@ -24,10 +24,9 @@ namespace BookingApp.Domain.Model
             OnHold  //2
         }
         public string OwnersComment { get; set; }
-        //public bool IsReadByGuest { get; set; } // za notifikacije
         public DateTime SentAt { get; set; }
         
-        public GuestReschedulingRequest(int id, int guestId, int ownerId, int reservationId, int accommodationId, DateTime oldStartDate, DateTime oldEndDate, DateTime newStartDate, DateTime newEndDate, StatusType status, string ownersComment, DateTime sentAt)
+        public ReschedulingRequest(int id, int guestId, int ownerId, int reservationId, int accommodationId, DateTime oldStartDate, DateTime oldEndDate, DateTime newStartDate, DateTime newEndDate, StatusType status, string ownersComment, DateTime sentAt)
         {
             Id = id;
             GuestId = guestId;
@@ -43,7 +42,7 @@ namespace BookingApp.Domain.Model
             SentAt = sentAt;
         }
         
-        public GuestReschedulingRequest(){}
+        public ReschedulingRequest(){}
 
         public string[] ToCSV()
         {

@@ -14,8 +14,7 @@ public class Injector
         {typeof(IOwnerRatingRepository), new OwnerRatingRepository() },
         {typeof(IGuestRatingRepository), new GuestRatingRepository() },
         {typeof(IUserRepository), new UserRepository() },
-        {typeof(IManageRequestRepository), new ManageRequestRepository()},
-        {typeof(IGuestReschedulingRequestRepository) , new GuestReschedulingRequestRepository()},
+        {typeof(IReschedulingRequestRepository) , new ReschedulingRequestRepository()},
         // Add more implementations here
     };
 
