@@ -15,24 +15,30 @@ namespace BookingApp.ViewModels
     {
         public ObservableCollection<TourTrackingViewModel> Tours { get; set; }
 
-        private readonly TourTrackingService _realizationService;
+        private readonly TourTrackingService _trackingService;
         private readonly TourService _tourService;
 
         public LiveTourViewModel()
         {
-            _realizationService = new TourTrackingService();
+            _trackingService = new TourTrackingService();
             _tourService = new TourService();
 
             Tours = new ObservableCollection<TourTrackingViewModel>();
 
-            _realizationService.GetByDate(DateTime.Now).ForEach(realization =>
-                Tours.Add(new TourTrackingViewModel(
-                    realization.Id,
-                    _tourService.GetById(realization.TourId).Name,
-                    realization.StartDateTime,
-                    realization.StartVisitorsIds.Count()
-                ))
-            );
+            _trackingService.GetByDate(DateTime.Now).ForEach(tracking =>
+            {
+                var tour = _tourService.GetById(tracking.TourId);
+                if (tour != null)
+                {
+                    Tours.Add(new TourTrackingViewModel(
+                        tracking.Id,
+                        tour.Name,
+                        tracking.StartDateTime,
+                        tracking.StartVisitorsIds.Count()
+                    ));
+                }
+
+            });
         }
 
 

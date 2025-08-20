@@ -29,18 +29,18 @@ namespace BookingApp.View.GuideView
 
         public void GetMostVisitedTour(object sender, RoutedEventArgs e)
         {
-            Button btn = sender as Button;
-            if (btn != null)
+            Button button = sender as Button;
+            if (button != null)
             {
                 _viewModel.GetMostVisitedTour();
             }
         }
         public void ChooseTour(object sender, RoutedEventArgs e)
         {
-            Button btn = sender as Button;
-            if (btn != null)
+            Button button = sender as Button;
+            if (button != null)
             {
-                var tour = btn.DataContext as TourTracking;
+                var tour = button.DataContext as TourTracking;
                 if (tour != null)
                     _viewModel.ChooseTour(tour);
             }

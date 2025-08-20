@@ -66,7 +66,5 @@
             </DataGrid.Columns>
         </DataGrid>
 
-        <!-- Back to Main Menu Button -->
-        <Button Content="Back to tours Menu" Click="GoBackToMainMenu" Grid.Row="2" HorizontalAlignment="Right" VerticalAlignment="Bottom" FontSize="24" Height="60" Width="300" Background="LightCoral" Foreground="White" Margin="10"/>
-    </Grid>
+</Grid>
 </Page>

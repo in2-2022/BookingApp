@@ -26,10 +26,7 @@ namespace BookingApp.View.GuideView
             this.DataContext = _viewModel;
         }
 
-        public void GoBackToMainMenu(object sender, RoutedEventArgs e)
-        {
-            YourToursMenu yourToursMenu = new YourToursMenu();
-        }
+
 
     }
 

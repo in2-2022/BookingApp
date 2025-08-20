@@ -10,26 +10,20 @@
     <list default="true" id="64ae32ca-9d77-47df-a991-a05566282fd5" name="Changes" comment="">
       <change afterPath="$USER_HOME$/AppData/Local/JetBrains/Rider2025.1/projects/rar$dia16960.4594.4bdc69b0/cache-state.xml" afterDir="false" />
       <change afterPath="$APPLICATION_CONFIG_DIR$/workspace/31QD8sp5n5B6MjFoD55D8lgIVJY.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Domain/Model/Visitor.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Domain/RepositoryInterfaces/IVisitorRepository.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Repository/VisitorRepository.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Resources/Data/visitors.csv" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Services/Dtos/TourTrackingDTO.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Services/Dtos/VisitorDTO.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Services/VisitorService.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/View/TourStatistics.xaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/View/TourStatistics.xaml.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/View/ViewModel/TourStatisitcsViewModel.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Model/Tour.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Model/Tour.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Model/TourTracking.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Model/TourTracking.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Injector/Injector.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Injector/Injector.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/TourTrackingRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/TourTrackingRepository.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Resources/Data/ended_tours.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/ended_tours.csv" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Resources/Data/tour_tracking.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/tour_tracking.csv" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Resources/Data/tours.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/tours.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/View/GuideOverview.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/View/GuideOverview.xaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/View/GuideOverview.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/View/GuideOverview.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Resources/Data/visitors.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/visitors.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/View/LiveTour.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/View/LiveTour.xaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/View/LiveTour.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/View/LiveTour.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/View/TourCancellationPage.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/View/TourCancellationPage.xaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/View/TourCancellationPage.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/View/TourCancellationPage.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/View/TourStatistics.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/View/TourStatistics.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/View/ViewModel/LiveTourViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/View/ViewModel/LiveTourViewModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/View/ViewModel/TourAdderViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/View/ViewModel/TourAdderViewModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/View/ViewModel/TourCancellationViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/View/ViewModel/TourCancellationViewModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/View/ViewModel/TourTrackingViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/View/ViewModel/TourTrackingViewModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/View/ViewModel/TourViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/View/ViewModel/TourViewModel.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -94,6 +88,7 @@
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
     &quot;settings.editor.selected.configurable&quot;: &quot;Errors&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;C:\\Users\\Marko\\.vscode\\extensions\\twxs.cmake-0.0.17\\node_modules\\typescript\\lib&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   },
   &quot;keyToStringList&quot;: {
@@ -161,6 +156,8 @@
       <workItem from="1755588619338" duration="6141000" />
       <workItem from="1755596415209" duration="1956000" />
       <workItem from="1755617659666" duration="4102000" />
+      <workItem from="1755694005481" duration="4449000" />
+      <workItem from="1755707377913" duration="1021000" />
     </task>
     <task id="LOCAL-00001" summary="napravljena klasa Tour">
       <option name="closed" value="true" />

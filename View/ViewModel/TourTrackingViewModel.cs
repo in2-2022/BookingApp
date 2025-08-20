@@ -19,7 +19,7 @@ namespace BookingApp.ViewModels
 
         public Tour Tour { get; set; }
         
-        public TourTracking Realization { get; set; }
+        public TourTracking Tracking { get; set; }
 
         private string _image;
         public string Image
@@ -53,23 +53,23 @@ namespace BookingApp.ViewModels
             NumberOfVisitors = numberOfVisitors;
         }
 
-        public TourTrackingViewModel(TourTracking realization)
+        public TourTrackingViewModel(TourTracking tracking)
         {
             _TourTrackingService = new TourTrackingService();
             _tourService = new TourService();
 
-            Tour = _tourService.GetById(realization.TourId);
+            Tour = _tourService.GetById(tracking.TourId);
 
-            Realization = realization;
+            Tracking = tracking;
 
             Image = Tour.Images[0];
 
             Location = Tour.Location.FullLocation;
 
-            List<KeyPoint> keyPoints = Realization.KeyPoints;
-            KeyPoints = new ObservableCollection<KeyPointDTO>(keyPoints.Select(t => new KeyPointDTO(t, _TourTrackingService.GetKeyPointStatus(realization, t))));
+            List<KeyPoint> keyPoints = Tracking.KeyPoints;
+            KeyPoints = new ObservableCollection<KeyPointDTO>(keyPoints.Select(t => new KeyPointDTO(t, _TourTrackingService.GetKeyPointStatus(tracking, t))));
 
-            StartTime = realization.StartDateTime;
+            StartTime = tracking.StartDateTime;
            
 
         }

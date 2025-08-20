@@ -108,7 +108,6 @@ namespace BookingApp.ViewModels
 
         private void DisplayTooltips()
         {
-            // Raise an event to notify the View to display all tooltips
             RequestDisplayTooltips?.Invoke();
         }
         public event Action RequestDisplayTooltips;

@@ -30,11 +30,11 @@ namespace BookingApp.ViewModels
             TourTrackings = new ObservableCollection<TourTracking>(_tourTrackingService.GetCancellableTours());
         }
 
-        public void CancelTour(TourTracking Tracking)
+        public void CancelTour(TourTracking tracking)
         {
          
-            _tourTrackingService.Delete(Tracking);
-            TourTrackings.Remove(Tracking);
+            _tourTrackingService.Delete(tracking);
+            TourTrackings.Remove(tracking);
         }
 
     }
