@@ -14,10 +14,12 @@ namespace BookingApp.Model
         public string Comment { get; set; }
         public DateTime CreationTime { get; set; }
         public int AccommodationId { get; set; }
+        public int ReservationId { get; set; }
+
 
         public GuestRating(){}
 
-        public GuestRating(int ownerid, int guestid, int cleanliness, int rules, string comment, DateTime creationTime,  int accommodationId)
+        public GuestRating(int ownerid, int guestid, int cleanliness, int rules, string comment, DateTime creationTime,  int accommodationId, int reservationId)
         {
             GuestId = guestid;
             OwnerId = ownerid;
@@ -26,6 +28,7 @@ namespace BookingApp.Model
             Comment = comment;
             CreationTime = creationTime;
             AccommodationId = accommodationId;
+            ReservationId = reservationId;
         }
 
         public void FromCSV(string[] values)
@@ -38,6 +41,7 @@ namespace BookingApp.Model
             Comment = string.Join(" ", values[5].Split(' '));
             CreationTime = Convert.ToDateTime(values[6]);
             AccommodationId = Convert.ToInt32(values[7]);
+            ReservationId = Convert.ToInt32(values[8]);
         }
 
         public string[] ToCSV()
@@ -51,7 +55,8 @@ namespace BookingApp.Model
                 Rules.ToString(),
                 Comment,
                 CreationTime.ToString(),
-                AccommodationId.ToString()
+                AccommodationId.ToString(),
+                ReservationId.ToString()
             };
 
             return csvValues.ToArray();

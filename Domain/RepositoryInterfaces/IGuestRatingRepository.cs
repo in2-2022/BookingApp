@@ -10,6 +10,8 @@ public interface IGuestRatingRepository
     List<GuestRating> GetAll();
     List<GuestRating> GetAllForGuest(int guestId);
     int GetNextId();
+    GuestRating GetById(int id);
+    void Add(GuestRating guestRating);
+
     
-    bool HasOwnerRatedGuest(int ownerId, int guestId);
 }

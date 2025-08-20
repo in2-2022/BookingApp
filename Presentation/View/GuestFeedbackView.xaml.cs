@@ -38,6 +38,7 @@ namespace BookingApp.Presentation.View
                 AccommodationName = _accommodationService.GetAccommodationNameById(r.AccommodationId), 
                 Cleanliness = r.Cleanliness,
                 OwnerCorrectness = r.OwnerCorectness,
+                ImagePaths = r.ImagePaths,
                 Comment = r.Comment
             }).ToList();
             

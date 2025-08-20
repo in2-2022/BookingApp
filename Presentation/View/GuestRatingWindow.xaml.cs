@@ -1,5 +1,5 @@
 using BookingApp.Model;
-using BookingApp.Repository;
+using BookingApp.Services;
 using System;
 using System.Collections.Generic;
 using System.Windows;
@@ -20,16 +20,23 @@ namespace BookingApp.Presentation.View
         private int _guestId;
         private int _ownerId;
         private int _accommodationId;
-        private GuestRatingRepository _guestRatingRepository;
+        private int _reservationId;
+        private GuestRatingService _guestRatingService;
+        private ReservationService _reservationService;
 
-        public GuestRatingWindow(int guestId, int ownerId, int accommodationId)
+        public GuestRating NewGuestRating { get; private set; }
+
+        public GuestRatingWindow(int guestId, int ownerId, int accommodationId, int reservationId)
         {
             InitializeComponent();
 
             _guestId = guestId;
             _ownerId = ownerId;
             _accommodationId = accommodationId;
-            _guestRatingRepository = new GuestRatingRepository();
+            _reservationId = reservationId;
+
+            _guestRatingService = new GuestRatingService();
+            _reservationService = new ReservationService();
 
             GenerateStars(CleanlinessStars, cleanlinessStars, Cleanliness_Hover, Cleanliness_Leave, Cleanliness_Click);
             GenerateStars(RuleStars, ruleStars, Rule_Hover, Rule_Leave, Rule_Click);
@@ -67,36 +74,16 @@ namespace BookingApp.Presentation.View
             }
         }
 
-        // Čistoća
-        private void Cleanliness_Hover(object sender, MouseEventArgs e)
-        {
-            int val = int.Parse((sender as Button).Tag.ToString());
-            HighlightStars(cleanlinessStars, val);
-        }
-
-        private void Cleanliness_Leave(object sender, MouseEventArgs e)
-        {
-            HighlightStars(cleanlinessStars, cleanlinessRating);
-        }
-
+        private void Cleanliness_Hover(object sender, MouseEventArgs e) => HighlightStars(cleanlinessStars, int.Parse((sender as Button).Tag.ToString()));
+        private void Cleanliness_Leave(object sender, MouseEventArgs e) => HighlightStars(cleanlinessStars, cleanlinessRating);
         private void Cleanliness_Click(object sender, RoutedEventArgs e)
         {
             cleanlinessRating = int.Parse((sender as Button).Tag.ToString());
             HighlightStars(cleanlinessStars, cleanlinessRating);
         }
 
-        // Pravila
-        private void Rule_Hover(object sender, MouseEventArgs e)
-        {
-            int val = int.Parse((sender as Button).Tag.ToString());
-            HighlightStars(ruleStars, val);
-        }
-
-        private void Rule_Leave(object sender, MouseEventArgs e)
-        {
-            HighlightStars(ruleStars, ruleRating);
-        }
-
+        private void Rule_Hover(object sender, MouseEventArgs e) => HighlightStars(ruleStars, int.Parse((sender as Button).Tag.ToString()));
+        private void Rule_Leave(object sender, MouseEventArgs e) => HighlightStars(ruleStars, ruleRating);
         private void Rule_Click(object sender, RoutedEventArgs e)
         {
             ruleRating = int.Parse((sender as Button).Tag.ToString());
@@ -113,19 +100,27 @@ namespace BookingApp.Presentation.View
 
             var rating = new GuestRating
             {
+                Id = _guestRatingService.GetNextId(),
                 GuestId = _guestId,
                 OwnerId = _ownerId,
                 Cleanliness = cleanlinessRating,
                 Rules = ruleRating,
                 Comment = CommentBox.Text,
                 CreationTime = DateTime.Now,
-                AccommodationId = _accommodationId
+                AccommodationId = _accommodationId,
+                ReservationId = _reservationId,
             };
 
-            _guestRatingRepository.Add(rating);
+            _guestRatingService.AddNewGuestRating(rating);
 
-            MessageBox.Show("Rating submitted successfully!");
-            this.Close();
+            var reservation = _reservationService.GetReservationById(_reservationId);
+            reservation.GuestRatingId = rating.Id;
+            _reservationService.UpdateReservation(reservation);
+
+            NewGuestRating = rating;
+
+            DialogResult = true;
+            Close();
         }
     }
 }

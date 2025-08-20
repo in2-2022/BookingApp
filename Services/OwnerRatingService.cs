@@ -14,6 +14,7 @@ public class OwnerRatingService
     private readonly IReservationRepository _reservationRepo;
     private readonly IAccommodationRepository _accommodationRepo;
     private readonly IGuestRatingRepository _guestRatingRepo;
+    private readonly GuestRatingService _guestRatingService;
 
     public OwnerRatingService()
     {
@@ -21,6 +22,7 @@ public class OwnerRatingService
         _reservationRepo = Injector.CreateInstance<IReservationRepository>();
         _accommodationRepo = Injector.CreateInstance<IAccommodationRepository>();
         _guestRatingRepo = Injector.CreateInstance<IGuestRatingRepository>();
+        _guestRatingService = new GuestRatingService();
     }
     
     public List<OwnerRating> GetGuestFeedbackForOwner(int ownerId)
@@ -30,7 +32,7 @@ public class OwnerRatingService
 
         foreach (var rating in allOwnerRatings)
         {
-            if (_guestRatingRepo.HasOwnerRatedGuest(ownerId, rating.GuestId))
+            if (_guestRatingService.HasOwnerRatedGuest(ownerId, rating.GuestId))
             {
                 filteredRatings.Add(rating);
             }

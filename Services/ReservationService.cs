@@ -128,6 +128,15 @@ public class ReservationService
         reservation.CheckInDate = newStartDate;
         _reservationRepo.Update(reservation);
     }
-    
+
+    public List<Reservation> GetAll()
+    {
+        return _reservationRepo.GetAll();
+    }
+
+    public void UpdateReservation(Reservation reservation)
+    {
+        _reservationRepo.Update(reservation);
+    }
     
 }

@@ -17,7 +17,7 @@
             <Button Content="Home" Margin="10" Click="Home_Click"/>
             <Button Content="Add New Accommodation" Margin="10" Click="AddAccommodation_Click"/>
             <Button Content="All Accommodations" Margin="10" Click="AllAccommodations_Click"/>
-            <Button Content="My Accommodations" Margin="10" Click="MyAccommodations_Click"/>
+            <Button Content="My Reservations" Margin="10" Click="MyReservations_Click"/>
             <Button Content="Ratings from Guests" Margin="10" Click="RatingsFromGuests_Click"/>
             <Button Content="Rescheduling Requests" Margin="10" Click="ReschedulingRequests_Click"/>
         </StackPanel>

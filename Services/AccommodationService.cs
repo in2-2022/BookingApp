@@ -57,4 +57,9 @@ public class AccommodationService
         var ac = _accommodationRepo.GetById(id);
         return ac != null ? ac.Name : string.Empty;
     }
+
+    public int? GetOwnerByAccommodationId(int id)
+    {
+        return _accommodationRepo.GetOwnerByAccommodationId(id);
+    }
 }
