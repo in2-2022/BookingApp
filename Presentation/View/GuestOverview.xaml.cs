@@ -49,7 +49,7 @@ namespace BookingApp.Presentation.View
             var _ownerRatingService = new OwnerRatingService();
             var _reservationService = new ReservationService();
             var _accommodationService = new AccommodationService();
-            var _guestReschedulingRequestService = new GuestReschedulingRequestService();
+            var _guestReschedulingRequestService = new ReschedulingRequestService();
             var bookingsPage = new GuestBookingPage(LoggedInUser, _ownerRatingService,  _reservationService,_accommodationService, _guestReschedulingRequestService);
             //bookingsPage.LoggedInUser = LoggedInUser;
             MainContent.Navigate(bookingsPage);
@@ -57,7 +57,7 @@ namespace BookingApp.Presentation.View
 
         private void MyRequestsClick(object sender, RoutedEventArgs e)
         {
-            var _guestReschedulingRequestService = new GuestReschedulingRequestService();
+            var _guestReschedulingRequestService = new ReschedulingRequestService();
             var myRequestsPage = new GuestRequestsPage(LoggedInUser, _guestReschedulingRequestService);
             MainContent.Navigate(myRequestsPage);
         }

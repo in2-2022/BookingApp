@@ -15,17 +15,17 @@ public partial class GuestReschedulingRequestForm : Page
         private DateTime OldStart, OldEnd;
         private AccommodationService _accommodationService;
         private ReservationService _reservationService;
-        private GuestReschedulingRequestService _guestReschedulingRequestService;
+        private ReschedulingRequestService _reschedulingRequestService;
 
         public GuestReschedulingRequestForm(int reservationId, User guest, AccommodationService accommodationService, 
-            ReservationService reservationService, GuestReschedulingRequestService guestReschedulingRequestService)
+            ReservationService reservationService, ReschedulingRequestService reschedulingRequestService)
         {
             InitializeComponent();
             LoggedInUser = guest;
             ReservationId = reservationId;
             _accommodationService = accommodationService;
             _reservationService = reservationService;
-            _guestReschedulingRequestService = guestReschedulingRequestService;
+            _reschedulingRequestService = reschedulingRequestService;
             
             var reservation = _reservationService.GetReservationById(reservationId);
             var accommodation = _accommodationService.GetById(reservation.AccommodationId);
@@ -64,9 +64,9 @@ public partial class GuestReschedulingRequestForm : Page
             }
 
             // kreiraj request i sacuvaj
-            var request = new GuestReschedulingRequest
+            var request = new ReschedulingRequest
             {
-                Id = _guestReschedulingRequestService.GetNextId(), 
+                Id = _reschedulingRequestService.GetNextId(), 
                 GuestId = LoggedInUser.Id,
                 OwnerId = accommodation.OwnerId,
                 ReservationId = reservation.Id,
@@ -75,12 +75,12 @@ public partial class GuestReschedulingRequestForm : Page
                 OldEndDate = OldEnd,
                 NewStartDate = newStart,
                 NewEndDate = newEnd,
-                Status = GuestReschedulingRequest.StatusType.OnHold,
+                Status = ReschedulingRequest.StatusType.OnHold,
                 OwnersComment = "",
                 SentAt = DateTime.Now
                 
             };
-            _guestReschedulingRequestService.SubmitRequest(request);
+            _reschedulingRequestService.SubmitRequest(request);
 
             var result = MessageBox.Show(
                 "Your request is sent and is now pending.\nWhen it gets accepted, you will be informed.\nYou can see all of your requests on the \"My Requests\" page.\nClick \"Okay\" to be redirected there.",

@@ -2,15 +2,17 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using BookingApp.Domain.Model;
 using BookingApp.Model;
 using BookingApp.Services;
+using BookingApp.Presentation.ViewModel;
 
 namespace BookingApp.Presentation.View
 {
     public partial class ReschedulingRequestsPage
     {
         private readonly ReservationService _reservationService;
-        private readonly ManageRequestService _manageRequestService;
+        private readonly ReschedulingRequestService _reschedulingRequestService;
         public User LoggedInUser { get; set; }
         public ObservableCollection<ManageRequestViewModel> Requests { get; set; }
 
@@ -18,11 +20,11 @@ namespace BookingApp.Presentation.View
         {
             InitializeComponent();
             _reservationService = new ReservationService();
-            _manageRequestService = new ManageRequestService();
+            _reschedulingRequestService = new ReschedulingRequestService();
             LoggedInUser = user;
 
             Requests = new ObservableCollection<ManageRequestViewModel>(
-                _manageRequestService.GetPendingRequestsForOwner(LoggedInUser.Id)
+                _reschedulingRequestService.GetPendingRequestsForOwner(LoggedInUser.Id)
                     .Select(r => new ManageRequestViewModel(r, _reservationService))
             );
 
@@ -33,12 +35,12 @@ namespace BookingApp.Presentation.View
         {
             if (sender is Button button && button.Tag is int requestId)
             {
-                var request = _manageRequestService.GetByManageRequestId(requestId);
-                _manageRequestService.AcceptRequest(request);
+                var request = _reschedulingRequestService.GetById(requestId);
+                _reschedulingRequestService.AcceptRequest(request);
 
                 var vm = Requests.FirstOrDefault(r => r.ManageRequestId == request.Id);
                 if (vm != null)
-                    vm.Status = ManageRequest.StatusType.Accept; // update UI
+                    vm.Status = ReschedulingRequest.StatusType.Accepted; // update UI
             }
         }
 
@@ -54,16 +56,16 @@ namespace BookingApp.Presentation.View
 
                 if (result == true)
                 {
-                    var request = _manageRequestService.GetByManageRequestId(requestId);
+                    var request = _reschedulingRequestService.GetById(requestId);
 
                     var vm = Requests.FirstOrDefault(r => r.ManageRequestId == request.Id);
                     if (vm != null)
                     {
                         vm.Comment = string.IsNullOrWhiteSpace(popup.Comment) ? null : popup.Comment;
-                        vm.Status = ManageRequest.StatusType.Decline;
+                        vm.Status = ReschedulingRequest.StatusType.Declined;
                     }
 
-                    _manageRequestService.DeclineRequest(request, popup.LeaveComment ? popup.Comment : null);
+                    _reschedulingRequestService.DeclineRequest(request, popup.LeaveComment ? popup.Comment : null);
                     
                     DataContext = null;
                     DataContext = this;

@@ -39,7 +39,7 @@ namespace BookingApp.Model
             Cleanliness = Convert.ToInt32(values[3]);
             Rules = Convert.ToInt32(values[4]);
             Comment = string.Join(" ", values[5].Split(' '));
-            CreationTime = Convert.ToDateTime(values[6]);
+            CreationTime = DateTime.Parse(values[6]);
             AccommodationId = Convert.ToInt32(values[7]);
             ReservationId = Convert.ToInt32(values[8]);
         }
@@ -54,7 +54,7 @@ namespace BookingApp.Model
                 Cleanliness.ToString(),
                 Rules.ToString(),
                 Comment,
-                CreationTime.ToString(),
+                CreationTime.ToString("yyyy-MM-dd"),
                 AccommodationId.ToString(),
                 ReservationId.ToString()
             };

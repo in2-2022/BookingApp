@@ -1,8 +1,0 @@
-1|3|3|3|1|2025-09-01|2025-09-02|Accept|
-2|1|1|3|2|2025-08-15|2025-08-19|Decline|not ok
-3|2|2|4|2|2025-09-01|2025-09-05|Decline|Requested dates overlap with another booking
-4|5|4|3|1|2025-09-01|2025-09-02|Accept|
-5|6|1|4|2|2025-09-10|2025-09-15|Decline|
-6|8|3|4|1|2025-09-01|2025-09-03|Decline|ne moze
-7|10|1|3|2|2025-11-05|2025-11-09|Accept|
-8|3|3|3|1|2025-07-30|2025-08-02|Decline|Owner unavailable for those dates

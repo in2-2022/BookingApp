@@ -74,11 +74,11 @@
 
                                 <!-- Accepted -->
                                 <TextBlock Text="✔" FontSize="28" Foreground="Green" HorizontalAlignment="Center" VerticalAlignment="Center"
-                                           Visibility="{Binding Status, Converter={StaticResource StatusToVisibilityConverter}, ConverterParameter=Accept}"/>
+                                           Visibility="{Binding Status, Converter={StaticResource StatusToVisibilityConverter}, ConverterParameter=Accepted}"/>
 
                                 <!-- Denied -->
                                 <TextBlock Text="🚫" FontSize="28" Foreground="Red" HorizontalAlignment="Center" VerticalAlignment="Center"
-                                           Visibility="{Binding Status, Converter={StaticResource StatusToVisibilityConverter}, ConverterParameter=Decline}"/>
+                                           Visibility="{Binding Status, Converter={StaticResource StatusToVisibilityConverter}, ConverterParameter=Declined}"/>
                             </Grid>
 
                         </Grid>
