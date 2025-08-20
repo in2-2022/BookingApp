@@ -83,6 +83,11 @@ namespace BookingApp.Repository
             _serializer.ToCSV(FilePath, _guestRatings);
             return guestRating;
         }
+
+        public GuestRating GetById(int id)
+        {
+            return _guestRatings.Find(c => c.Id == id);
+        }
         
     }
 }

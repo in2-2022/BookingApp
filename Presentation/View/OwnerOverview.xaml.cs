@@ -13,13 +13,19 @@ namespace BookingApp.Presentation.View
             InitializeComponent();
             _user = user;
 
+            
+            
             // Učitaj početnu stranicu za vlasnika smeštaja
-            MainContent.Navigate(new OwnerHomePage());
+            MainContent.Navigate(new OwnerHomePage(_user));
+            
         }
+        
+        
 
         private void Home_Click(object sender, RoutedEventArgs e)
         {
-            MainContent.Navigate(new OwnerHomePage());
+            MainContent.Navigate(new OwnerHomePage(_user));
+
         }
 
         
@@ -33,9 +39,9 @@ namespace BookingApp.Presentation.View
             MainContent.Navigate(new AllAccommodationsPage());
         }
 
-        private void MyAccommodations_Click(object sender, RoutedEventArgs e)
+        private void MyReservations_Click(object sender, RoutedEventArgs e)
         {
-            MainContent.Navigate(new MyAccommodationsPage(_user));
+            MainContent.Navigate(new MyReservationsPage(_user));
         }
 
         private void RatingsFromGuests_Click(object sender, RoutedEventArgs e)

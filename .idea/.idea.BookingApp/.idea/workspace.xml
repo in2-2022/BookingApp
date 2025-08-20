@@ -8,16 +8,32 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="64ae32ca-9d77-47df-a991-a05566282fd5" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Converter/BoolToAvailabilityConverter.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Presentation/View/MyReservationsPage.xaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Presentation/View/MyReservationsPage.xaml.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Model/OwnerRating.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Model/OwnerRating.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BookingApp.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/BookingApp.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Model/GuestRating.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Model/GuestRating.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Model/Reservation.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Model/Reservation.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/RepositoryInterfaces/IAccommodationRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/RepositoryInterfaces/IAccommodationRepository.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Domain/RepositoryInterfaces/IGuestRatingRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/RepositoryInterfaces/IGuestRatingRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/AllAccommodationsPage.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/AllAccommodationsPage.xaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/AllAccommodationsPage.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/AllAccommodationsPage.xaml.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Presentation/View/GuestFeedbackView.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/GuestFeedbackView.xaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/GuestFeedbackView.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/GuestFeedbackView.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/GuestRatingWindow.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/GuestRatingWindow.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/MyAccommodationsPage.xaml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/MyAccommodationsPage.xaml.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/OwnerHomePage.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/OwnerHomePage.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/OwnerOverview.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/OwnerOverview.xaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/OwnerOverview.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/OwnerOverview.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/AccommodationRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/AccommodationRepository.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Repository/GuestRatingRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/GuestRatingRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Resources/Data/guestRating.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/guestRating.csv" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Resources/Data/manageRequest.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/manageRequest.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Resources/Data/ownerRating.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/ownerRating.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Resources/Data/reservations.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/reservations.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Services/AccommodationService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Services/AccommodationService.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Services/GuestRatingService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Services/GuestRatingService.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Services/OwnerRatingService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Services/OwnerRatingService.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Services/ReservationService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Services/ReservationService.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -147,7 +163,7 @@
       <workItem from="1753179430571" duration="8090000" />
       <workItem from="1753197458813" duration="14449000" />
       <workItem from="1754730166757" duration="6605000" />
-      <workItem from="1755354784102" duration="1874000" />
+      <workItem from="1755354784102" duration="25996000" />
     </task>
     <task id="LOCAL-00001" summary="napravljena klasa Tour">
       <option name="closed" value="true" />

@@ -4,83 +4,89 @@
       Title="Guest Feedback">
 
     <Grid Margin="10">
-        <ListView x:Name="FeedbackList">
-            <ListView.View>
-                <GridView>
-                    <!-- Guest name -->
-                    <GridViewColumn Header="Guest" Width="120" DisplayMemberBinding="{Binding GuestName}" />
+        <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                      VerticalScrollBarVisibility="Auto"
+                      PanningMode="Both"
+                      CanContentScroll="True">
+            <ListView x:Name="FeedbackList"
+                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                      ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                <ListView.View>
+                    <GridView>
+                        <!-- Guest name -->
+                        <GridViewColumn Header="Guest" Width="120" DisplayMemberBinding="{Binding GuestName}" />
 
-                    <!-- Accommodation name -->
-                    <GridViewColumn Header="Accommodation" Width="150" DisplayMemberBinding="{Binding AccommodationName}" />
+                        <!-- Accommodation name -->
+                        <GridViewColumn Header="Accommodation" Width="150" DisplayMemberBinding="{Binding AccommodationName}" />
 
-                    <!-- Cleanliness rating -->
-                    <GridViewColumn Header="Cleanliness" Width="120">
-                        <GridViewColumn.CellTemplate>
-                            <DataTemplate>
-                                <ItemsControl ItemsSource="{Binding CleanlinessStars}">
-                                    <ItemsControl.ItemsPanel>
-                                        <ItemsPanelTemplate>
-                                            <StackPanel Orientation="Horizontal"/>
-                                        </ItemsPanelTemplate>
-                                    </ItemsControl.ItemsPanel>
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate>
-                                            <TextBlock Text="★" Foreground="Gold" FontSize="16" Margin="1,0"/>
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
-                            </DataTemplate>
-                        </GridViewColumn.CellTemplate>
-                    </GridViewColumn>
+                        <!-- Cleanliness rating -->
+                        <GridViewColumn Header="Cleanliness" Width="120">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <ItemsControl ItemsSource="{Binding CleanlinessStars}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <StackPanel Orientation="Horizontal"/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="★" Foreground="Gold" FontSize="16" Margin="1,0"/>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
 
-                    <!-- Owner's integrity rating -->
-                    <GridViewColumn Header="Owner's Integrity" Width="150">
-                        <GridViewColumn.CellTemplate>
-                            <DataTemplate>
-                                <ItemsControl ItemsSource="{Binding OwnerCorrectnessStars}">
-                                    <ItemsControl.ItemsPanel>
-                                        <ItemsPanelTemplate>
-                                            <StackPanel Orientation="Horizontal"/>
-                                        </ItemsPanelTemplate>
-                                    </ItemsControl.ItemsPanel>
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate>
-                                            <TextBlock Text="★" Foreground="Gold" FontSize="16" Margin="1,0"/>
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
-                            </DataTemplate>
-                        </GridViewColumn.CellTemplate>
-                    </GridViewColumn>
+                        <!-- Owner's integrity rating -->
+                        <GridViewColumn Header="Owner's Integrity" Width="150">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <ItemsControl ItemsSource="{Binding OwnerCorrectnessStars}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <StackPanel Orientation="Horizontal"/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="★" Foreground="Gold" FontSize="16" Margin="1,0"/>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
 
-                    <!-- Comment -->
-                    <GridViewColumn Header="Comment" Width="300" DisplayMemberBinding="{Binding Comment}" />
+                        <!-- Comment -->
+                        <GridViewColumn Header="Comment" Width="300" DisplayMemberBinding="{Binding Comment}" />
                     
-                    <!-- Guest uploaded images -->
-                    <GridViewColumn Header="Images" Width="200">
-                        <GridViewColumn.CellTemplate>
-                            <DataTemplate>
-                                <ItemsControl ItemsSource="{Binding ImagePaths}">
-                                    <ItemsControl.ItemsPanel>
-                                        <ItemsPanelTemplate>
-                                            <StackPanel Orientation="Horizontal"/>
-                                        </ItemsPanelTemplate>
-                                    </ItemsControl.ItemsPanel>
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate>
-                                            <Border HorizontalAlignment="Center" VerticalAlignment="Center">
-                                                <Image Source="{Binding}" Width="100" Height="100" Margin="2"/>
-                                            </Border>
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
-                            </DataTemplate>
-                        </GridViewColumn.CellTemplate>
-                    </GridViewColumn>
+                        <!-- Guest uploaded images -->
+                        <GridViewColumn Header="Images" Width="400">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <ItemsControl ItemsSource="{Binding ImagePaths}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <StackPanel Orientation="Horizontal"/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                    <Image Source="{Binding}" Width="100" Height="100" Margin="2" Stretch="Uniform"/>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
 
-
-                </GridView>
-            </ListView.View>
-        </ListView>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </ScrollViewer>
     </Grid>
 </Page>

@@ -47,6 +47,15 @@ namespace BookingApp.Repository
             return _accommodations.FirstOrDefault(a => a.Id == id);
         }
 
+        public int? GetOwnerByAccommodationId(int ownerId)
+        {
+            var accommodation = _accommodations.FirstOrDefault(a => a.OwnerId == ownerId);
+            if (accommodation == null)
+                return null; // nema smeštaja za tog vlasnika
+            return accommodation.Id;
+        }
+
+
      }    
 
 }

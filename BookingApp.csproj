@@ -113,7 +113,7 @@
     <Page Update="Presentation\View\GuestRatingWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Update="Presentation\View\MyAccommodationsPage.xaml">
+    <Page Update="Presentation\View\MyReservationsPage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Update="Presentation\View\OwnerHomePage.xaml">

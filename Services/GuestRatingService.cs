@@ -21,6 +21,11 @@ public class GuestRatingService
         _userRepo = Injector.CreateInstance<IUserRepository>();
     }
 
+    public GuestRating GetGuestRatingById(int id)
+    {
+        return _guestRatingRepo.GetById(id);
+    }
+
     public void Save(GuestRating guestRating)
     {
         _guestRatingRepo.Save(guestRating);
@@ -70,5 +75,11 @@ public class GuestRatingService
     {
         var allRatings = _guestRatingRepo.GetAll(); // dobija sve ocene
         return allRatings.Any(r => r.OwnerId == ownerId && r.GuestId == guestId);
+    }
+
+    public int AddNewGuestRating(GuestRating guestRating)
+    {
+        _guestRatingRepo.Add(guestRating);
+        return guestRating.Id;
     }
 }
