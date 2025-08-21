@@ -1,49 +1,109 @@
-using BookingApp.Model;
-using BookingApp.ViewModels;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+using BookingApp.Model;
+using BookingApp.ViewModels;
 
-namespace BookingApp.View.GuideView
+namespace BookingApp.View
 {
-
+    /// <summary>
+    /// Interaction logic for TourStatistics.xaml
+    /// </summary>
     public partial class TourStatistics : Page
     {
-        private readonly TourStatisticsViewModel _viewModel;
+        private TourStatisticsViewModel _viewModel;
+
         public TourStatistics()
         {
             InitializeComponent();
             _viewModel = new TourStatisticsViewModel();
-            this.DataContext = _viewModel;
+            DataContext = _viewModel;
         }
 
-        public void GetMostVisitedTour(object sender, RoutedEventArgs e)
+        private void ShowAllTimeButton_Click(object sender, RoutedEventArgs e)
         {
-            Button button = sender as Button;
-            if (button != null)
+            // Clear year selection to show all-time statistics
+            YearComboBox.SelectedItem = null;
+            
+            // Use the ViewModel method to reset to all-time statistics
+            _viewModel.ResetToAllTime();
+            
+            // Clear any selected tour statistics
+            ClearStatistics();
+        }
+
+        private void ToursDataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (ToursDataGrid.SelectedItem is TourTracking selectedTour)
             {
-                _viewModel.GetMostVisitedTour();
+                // Calculate age group statistics for selected tour
+                _viewModel.ChooseTour(selectedTour);
+                UpdateStatisticsDisplay();
+            }
+            else
+            {
+                ClearStatistics();
             }
         }
-        public void ChooseTour(object sender, RoutedEventArgs e)
+
+        private void UpdateStatisticsDisplay()
         {
-            Button button = sender as Button;
-            if (button != null)
+            if (_viewModel.SelectedTourStatistics != null && _viewModel.SelectedTourStatistics.Length >= 3)
             {
-                var tour = button.DataContext as TourTracking;
-                if (tour != null)
-                    _viewModel.ChooseTour(tour);
+                // Update the display with age group counts
+                Under18Count.Text = _viewModel.SelectedTourStatistics[0].ToString();
+                Adult18To50Count.Text = _viewModel.SelectedTourStatistics[1].ToString();
+                Over50Count.Text = _viewModel.SelectedTourStatistics[2].ToString();
+                
+                // Show the statistics panel and hide the prompt
+                StatisticsPanel.Visibility = Visibility.Visible;
+                StatisticsPrompt.Visibility = Visibility.Collapsed;
             }
+            else
+            {
+                ClearStatistics();
+            }
+        }
+
+        private void ClearStatistics()
+        {
+            // Hide statistics panel and show prompt
+            StatisticsPanel.Visibility = Visibility.Collapsed;
+            StatisticsPrompt.Visibility = Visibility.Visible;
+            
+            // Clear the data grid selection
+            ToursDataGrid.SelectedItem = null;
+            
+            // Reset statistics counts
+            Under18Count.Text = "0";
+            Adult18To50Count.Text = "0";
+            Over50Count.Text = "0";
+        }
+        
+    }
+
+    /// <summary>
+    /// Converter to calculate tour utilization percentage
+    /// </summary>
+    public class UtilizationConverter : IMultiValueConverter
+    {
+        public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)
+        {
+            if (values.Length == 2 && 
+                values[0] is int visitorCount && 
+                values[1] is int maxCapacity && 
+                maxCapacity > 0)
+            {
+                return (double)visitorCount / maxCapacity * 100;
+            }
+            return 0.0;
+        }
+
+        public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
         }
     }
 }

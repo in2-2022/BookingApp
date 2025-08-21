@@ -20,6 +20,7 @@ namespace BookingApp.Domain.RepositoryInterfaces
         List<TourTracking> GetAllByTourId(int tourId);
         TourTracking GetByTourIdAndDate(int tourId, DateTime dateTime);
         List<DateTime> GetAvailableDatesForTour(int tourId);
+        List<TourTracking> GetActiveByStartId(int touristId);
 
         TourTracking GetMostVisitedTourByYear(DateTime selectedYear);
         TourTracking GetMostVisitedTour();
@@ -33,6 +34,11 @@ namespace BookingApp.Domain.RepositoryInterfaces
         int NextId();
         void Delete(TourTracking tracking);
         TourTracking Update(TourTracking tracking);
+
+        TourTracking StartTour(int tourId, DateTime startDateTime, int maxVisitorCount, List<KeyPoint> keyPoints,
+            string currentKeyPointName, List<int> startVisitorsIds);
+
+        TourTracking EndTour(int trackingId);
     }
 }
 

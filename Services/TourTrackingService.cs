@@ -2,7 +2,6 @@ using BookingApp.Domain.RepositoryInterfaces;
 using BookingApp.Model;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace BookingApp.Services
 {
@@ -54,13 +53,13 @@ namespace BookingApp.Services
         {
             return _tourTrackingRepository.GetCancellableTours();
         }
-        public TourTracking Save(TourTracking Tracking)
+        public TourTracking Save(TourTracking tracking)
         {
-            return _tourTrackingRepository.Save(Tracking);
+            return _tourTrackingRepository.Save(tracking);
         }
-        public TourTracking SaveEnded(TourTracking Tracking)
+        public TourTracking SaveEnded(TourTracking tracking)
         {
-            return _tourTrackingRepository.SaveEnded(Tracking);
+            return _tourTrackingRepository.SaveEnded(tracking);
         }
         public List<TourTracking> GetAllEnded()
         {
@@ -70,29 +69,34 @@ namespace BookingApp.Services
         {
             return _tourTrackingRepository.GetAllActive();
         }
+        
+        public List<TourTracking> GetActiveByStartId(int touristId)
+        {
+            return _tourTrackingRepository.GetActiveByStartId(touristId);
+        }        
         public int NextId()
         {
             return _tourTrackingRepository.NextId();
         }
-        public void Delete(TourTracking Tracking)
+        public void Delete(TourTracking tracking)
         {
-            _tourTrackingRepository.Delete(Tracking);
+            _tourTrackingRepository.Delete(tracking);
         }
-        public TourTracking Update(TourTracking Tracking)
+        public TourTracking Update(TourTracking tracking)
         {
-            return _tourTrackingRepository.Update(Tracking);
+            return _tourTrackingRepository.Update(tracking);
         }
         public List<int> GetVisitorsIds(int id, string keyPointName)
         {
             return _tourTrackingRepository.GetVisitorsIds( id,  keyPointName);
         }
-        public int GetAvailableSpots(TourTracking Tracking)
+        public int GetAvailableSpots(TourTracking tracking)
         {
-            return _tourTrackingRepository.GetAvailableSpots( Tracking );
+            return _tourTrackingRepository.GetAvailableSpots( tracking );
         }
-        public string GetArrivalKeyPoint(int touristId, TourTracking Tracking)
+        public string GetArrivalKeyPoint(int touristId, TourTracking tracking)
         {
-            return _tourTrackingRepository.GetArrivalKeyPoint(touristId, Tracking );
+            return _tourTrackingRepository.GetArrivalKeyPoint(touristId, tracking );
         }
 
         public int GetKeyPointStatus(TourTracking tourTracking, KeyPoint keyPoint)
@@ -119,6 +123,14 @@ namespace BookingApp.Services
             }
             return 0;
         }
+        public TourTracking StartTour(int tourId, DateTime startDateTime, int maxVisitorCount, List<KeyPoint> keyPoints, string currentKeyPointName, List<int> startVisitorsIds)
+        {
+            return _tourTrackingRepository.StartTour(tourId, startDateTime, maxVisitorCount, keyPoints, currentKeyPointName, startVisitorsIds);
+        }
 
+        public TourTracking EndTour(int trackingId)
+        {
+            return _tourTrackingRepository.EndTour(trackingId);
+        }
     }
 }

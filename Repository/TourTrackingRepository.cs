@@ -174,7 +174,14 @@ namespace BookingApp.Repository
             }
             return ids;
         }
-        
+        public List<TourTracking> GetActiveByStartId(int touristId)
+        {
+            var activeTrackings = GetAllActive();
+            var trackings = activeTrackings
+                .Where(tracking => tracking.StartVisitorsIds.Contains(touristId))
+                .ToList();
+            return trackings;
+        } 
         public string GetArrivalKeyPoint(int touristId, TourTracking tracking)
         {
             if (tracking == null || tracking.KeyPoints == null)
@@ -215,6 +222,33 @@ public void Delete(TourTracking tracking)
             _trackings.Insert(index, tracking);
             _serializer.ToCSV(FilePath, _trackings);
             return tracking;
+        }
+        public TourTracking StartTour(int tourId, DateTime startDateTime, int maxVisitorCount, List<KeyPoint> keyPoints, string currentKeyPointName, List<int> startVisitorsIds)
+        {
+            var tracking = new TourTracking(
+                tourId,
+                maxVisitorCount,
+                true, // IsActive
+                keyPoints,
+                currentKeyPointName,
+                startDateTime,
+                startVisitorsIds
+            );
+
+            return Save(tracking);
+        }
+
+        public TourTracking EndTour(int trackingId)
+        {
+            var tracking = GetById(trackingId);
+            if (tracking == null || !tracking.IsActive)
+                return null;
+
+            tracking.IsActive = false;
+
+            Delete(tracking);
+
+            return SaveEnded(tracking);
         }
     }
 

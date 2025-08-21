@@ -71,7 +71,12 @@ namespace BookingApp.ViewModels
                 {
                     _selectedYear = value;
                     OnPropertyChanged(nameof(SelectedYear));
-                    GetMostVisitedTourByYear();
+                    
+                    // Only call GetMostVisitedTourByYear if a valid year is set
+                    if (value > 0)
+                    {
+                        GetMostVisitedTourByYear();
+                    }
                 }
             }
         }
@@ -95,7 +100,7 @@ namespace BookingApp.ViewModels
             _visitorService = new VisitorService();
             EndedTours = _tourTrackingService.GetAllEnded();
             GetMostVisitedTour();
-            GetAvaiableYears();
+            GetAvailableYears();
         }
 
         public void GetMostVisitedTour()
@@ -103,33 +108,74 @@ namespace BookingApp.ViewModels
             MostVisitedTour = _tourTrackingService.GetMostVisitedTour();
         }
 
-        public void GetAvaiableYears()
+        public void GetAvailableYears()
         {
             AllYears = new List<int>();
             foreach (var tour in EndedTours)
+            {
                 if (!AllYears.Contains(tour.StartDateTime.Year))
+                {
                     AllYears.Add(tour.StartDateTime.Year);
+                }
+            }
+            
+            // Sort years in descending order (most recent first)
+            AllYears.Sort((x, y) => y.CompareTo(x));
         }
 
         public void GetMostVisitedTourByYear()
         {
-            MostVisitedTour = _tourTrackingService.GetMostVisitedTourByYear(new DateTime(SelectedYear, 1, 1));
+            // Only filter by year if a valid year is selected
+            if (SelectedYear > 0)
+            {
+                MostVisitedTour = _tourTrackingService.GetMostVisitedTourByYear(new DateTime(SelectedYear, 1, 1));
+            }
+            else
+            {
+                // If no year selected or invalid year, show all-time most visited
+                GetMostVisitedTour();
+            }
         }
 
         public void ChooseTour(TourTracking tourTracking)
         {
-            SelectedTourStatistics = new int[3];
-            foreach (var id in tourTracking.StartVisitorsIds)
+            if (tourTracking == null)
             {
-                var visitor = _visitorService.GetById(id);
-                if (visitor.Age < 18)
-                    SelectedTourStatistics[0] += 1;
-                else if (visitor.Age < 50)
-                    SelectedTourStatistics[1] += 1;
-                else
-                    SelectedTourStatistics[2] += 1;
+                SelectedTourStatistics = null;
+                return;
             }
+
+            SelectedTourStatistics = new int[3]; // [under18, 18-50, over50]
+            
+            // Safety check for StartVisitorsIds
+            if (tourTracking.StartVisitorsIds != null)
+            {
+                foreach (var id in tourTracking.StartVisitorsIds)
+                {
+                    var visitor = _visitorService.GetById(id);
+                    if (visitor != null)
+                    {
+                        if (visitor.Age < 18)
+                            SelectedTourStatistics[0] += 1;
+                        else if (visitor.Age <= 50) // Changed from < 50 to <= 50 for clarity
+                            SelectedTourStatistics[1] += 1;
+                        else
+                            SelectedTourStatistics[2] += 1;
+                    }
+                }
+            }
+            
             OnPropertyChanged(nameof(SelectedTourStatistics)); 
+        }
+
+        /// <summary>
+        /// Reset to show all-time statistics (called from UI)
+        /// </summary>
+        public void ResetToAllTime()
+        {
+            _selectedYear = 0; // Set backing field directly to avoid triggering setter
+            OnPropertyChanged(nameof(SelectedYear));
+            GetMostVisitedTour();
         }
     }
 }
