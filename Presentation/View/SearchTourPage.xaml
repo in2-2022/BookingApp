@@ -61,8 +61,11 @@
                     <GridViewColumn Header="Duration" DisplayMemberBinding="{Binding DurationInHours}" Width="100"/>
                     <GridViewColumn Header="Language" DisplayMemberBinding="{Binding Language}" Width="100"/>
                     <GridViewColumn Header="Max Number of Tourists" DisplayMemberBinding="{Binding MaxNumberOfTourists}" Width="160"/>
+                    
+                    
                 </GridView>
             </ListView.View>
+           <!-- <Button Content="Book this tour" Width="80" Margin="150,0,0,0" Click="MakeReservation"/> -->
         </ListView>
     </Grid>
       

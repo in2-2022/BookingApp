@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using BookingApp.Model;
 using BookingApp.Repository;
+using BookingApp.Services;
 
 
 namespace BookingApp.Presentation.View
@@ -76,6 +77,27 @@ namespace BookingApp.Presentation.View
             if (_repo.GetAll().Count == 0)
             {
                 MessageBox.Show("No tours available.", "Search Results", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+        }
+        
+       public void MakeReservation(object sender, RoutedEventArgs e)
+        {
+            if (LoggedInUser == null || LoggedInUser.Role != User.UserRole.Tourist)
+            {
+                MessageBox.Show("You must be logged in as a tourist to book a tour.", "Booking Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            var button = sender as Button;
+            var selectedTour = button?.Tag as Tour;
+            var reservationService = new ReservationService();
+
+            if (selectedTour != null)
+            {
+                NavigationService?.Navigate(new BookTour(selectedTour, LoggedInUser, reservationService));
+            }
+            else
+            {
+                MessageBox.Show("Could not determine selected tour.", "Booking Error", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
         
