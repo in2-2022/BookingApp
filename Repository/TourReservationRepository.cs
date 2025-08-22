@@ -1,19 +1,14 @@
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
-using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using BookingApp.Domain.RepositoryInterfaces;
 using BookingApp.Model;
 using BookingApp.Serializer;
 
-namespace BookingApp.Repository
+namespace BookingApp.Repository;
+
+public class TourReservationRepository
 {
-	public class TourReservationRepository : ITourReservationRepository
-	{
-		/*private const string FilePath = "../../../Resources/Data/tours.csv";
+   private const string FilePath = "../../../Resources/Data/tour-reservations.csv";
 
 		private readonly Serializer<TourReservation> _serializer;
 
@@ -86,6 +81,35 @@ namespace BookingApp.Repository
 			_reservations.Insert(index, reservation); // keep ascending order of ids in file 
 			_serializer.ToCSV(FilePath, _reservations);
 			return reservation;
-		}*/
-	}
+		}
+        
+		public void CancelReservation(int reservationId)
+		{
+			// Pronađi rezervaciju
+			var reservation = _reservations.FirstOrDefault(r => r.Id == reservationId);
+
+			if (reservation == null)
+				throw new Exception("Rezervacija sa datim ID-jem ne postoji.");
+
+			// Proveri da li je već otkazana
+			if (reservation.Status == "Cancelled")
+				return;
+
+			// Promeni status rezervacije
+			reservation.Status = "Cancelled";
+
+			// Vraćanje slobodnih mesta na turi
+			var tourRepo = new TourRepository(); // možeš koristiti DI ako postoji
+			var tour = tourRepo.GetById(reservation.TourRealizationId);
+
+			if (tour != null)
+			{
+				tour.MaxNumberOfTourists += reservation.Participants.Count;
+				tourRepo.Update(tour);
+			}
+
+			// Sačuvaj izmene rezervacije u CSV
+			_serializer.ToCSV(FilePath, _reservations);
+		}
+    
 }

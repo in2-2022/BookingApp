@@ -8,9 +8,12 @@ namespace BookingApp.Presentation.View;
 
 public partial class TouristOverview : Window
 {
-        private readonly User _user;
+        private readonly User _loggedInUser; // trenutno ulogovani korisnik
+        private readonly TourService _tourService;
         
-        public User LoggedInUser { get; set; }
+        //private readonly User _user;
+        
+        //public User LoggedInUser { get; set; }
         
         private TourRepository _tourRepository;
     
@@ -20,7 +23,9 @@ public partial class TouristOverview : Window
         public TouristOverview(User user)
         {
             InitializeComponent();
-            _user = user;
+            _loggedInUser = user;
+            
+            _tourService = new TourService();
 
             // Load home page by default
             MainContent.Navigate(new TouristHomePage());
@@ -37,9 +42,8 @@ public partial class TouristOverview : Window
             
             
             var _tourService = new TourService();
-            //var searchPage = new SearchTourPage(_user, _tourService);
             var searchPage = new SearchTourPage();
-            searchPage.LoggedInUser = _user;
+            searchPage.LoggedInUser = _loggedInUser;
             MainContent.Navigate(searchPage);
         }
 

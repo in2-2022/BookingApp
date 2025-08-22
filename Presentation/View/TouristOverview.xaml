@@ -5,7 +5,7 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:local="clr-namespace:BookingApp.Presentation.View"
       mc:Ignorable="d"
-      Title="Tourist Overview" Height="450" Width="800">
+      Title="Tourist Overview" Height="700" Width="1000">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="150"/>

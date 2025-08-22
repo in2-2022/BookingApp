@@ -5,7 +5,7 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:local="clr-namespace:BookingApp.Presentation.View"
       mc:Ignorable="d"
-      Title="Search Tours" Height="450" Width="800">
+      Title="Search Tours" Height="500" Width="800">
    
       <Grid Margin="10">
         <Grid.RowDefinitions>
@@ -65,8 +65,11 @@
                     
                 </GridView>
             </ListView.View>
-           <!-- <Button Content="Book this tour" Width="80" Margin="150,0,0,0" Click="MakeReservation"/> -->
         </ListView>
+          <StackPanel Orientation="Horizontal" Grid.Row="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,0,10">
+              <Button Content="Book this tour" Width="80" Height="30" Margin="0,0,0,0" Click="ReserveButton_Click"/>
+              <Button Content="Go back" Width="80" Height="30" Margin="10,0,70,0" Click="BackButton_Click"/>
+          </StackPanel>
     </Grid>
       
       

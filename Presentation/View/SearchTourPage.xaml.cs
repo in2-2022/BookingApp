@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using BookingApp.Model;
@@ -10,14 +11,23 @@ namespace BookingApp.Presentation.View
 {
     public partial class SearchTourPage : Page
     {
-        private TourRepository _repo;
-
         public User LoggedInUser { get; set; }
+        
+        private TourRepository _repo;
+        private readonly TourService _tourService;
+        
+        private List<Tour> _currentTours;
+
+
+        
 
         public SearchTourPage()
         {
             InitializeComponent();
             _repo = new TourRepository();
+            
+            _tourService = new TourService();
+            
         }
         
         private void Search_Click(object sender, RoutedEventArgs e)
@@ -79,27 +89,28 @@ namespace BookingApp.Presentation.View
                 MessageBox.Show("No tours available.", "Search Results", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
-        
-       public void MakeReservation(object sender, RoutedEventArgs e)
-        {
-            if (LoggedInUser == null || LoggedInUser.Role != User.UserRole.Tourist)
-            {
-                MessageBox.Show("You must be logged in as a tourist to book a tour.", "Booking Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
-            var button = sender as Button;
-            var selectedTour = button?.Tag as Tour;
-            var reservationService = new ReservationService();
-
-            if (selectedTour != null)
-            {
-                NavigationService?.Navigate(new BookTour(selectedTour, LoggedInUser, reservationService));
-            }
-            else
-            {
-                MessageBox.Show("Could not determine selected tour.", "Booking Error", MessageBoxButton.OK, MessageBoxImage.Warning);
-            }
-        }
+       
+       private void ReserveButton_Click(object sender, RoutedEventArgs e)
+       {
+           if (ResultsListView.SelectedItem is Tour selectedTour)
+           {
+               var bookingPage = new TourBooking(selectedTour)
+               {
+                   LoggedInUser = this.LoggedInUser
+               };
+               this.NavigationService.Navigate(bookingPage);
+           }
+           else
+           {
+               MessageBox.Show("Izaberite turu pre rezervacije.", "Upozorenje", MessageBoxButton.OK, MessageBoxImage.Warning);
+           }
+       }
+       
+       private void BackButton_Click(object sender, RoutedEventArgs e)
+       {
+           if (this.NavigationService.CanGoBack)
+               this.NavigationService.GoBack();
+       }
         
 
     }

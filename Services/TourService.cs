@@ -1,56 +1,92 @@
-using BookingApp.Domain.RepositoryInterfaces;
-using BookingApp.Model;
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using BookingApp.Model;
+using BookingApp.Repository;
 
-namespace BookingApp.Services
+namespace BookingApp.Services;
+
+public class TourService
 {
-    public class TourService : ITourRepository
-    {
-        private readonly ITourRepository _tourRepository;
+     private readonly TourRepository _tourRepo;
+        private readonly TourReservationRepository _reservationRepo;
 
         public TourService()
         {
-            _tourRepository = Injector.CreateInstance<ITourRepository>();
+            _tourRepo = new TourRepository();
+            _reservationRepo = new TourReservationRepository();
         }
 
-        public List<Tour> GetAll()
+        // Dohvati sve ture
+        public List<Tour> GetAllTours()
         {
-            return _tourRepository.GetAll();
+            return _tourRepo.GetAll();
         }
 
-        public Tour GetByName(string name)
+        // Pretraga tura po parametrima
+        public List<Tour> SearchTours(string? city = null,
+                                      string? country = null,
+                                      double? maxDurationInHours = null,
+                                      Language? language = null,
+                                      int? requestedGroupSize = null)
         {
-            return _tourRepository.GetByName(name);
+            return _tourRepo.SearchTours(city, country, maxDurationInHours, language, requestedGroupSize);
         }
 
-        public Tour GetById(int id)
+        // Dohvati sve lokacije
+        public List<Location> GetAllLocations()
         {
-            return _tourRepository.GetById(id);
+            return _tourRepo.GetLocations();
         }
 
-        public List<Tour> GetAlternativeTours(Location location, string name)
+        // Dohvati sve jezike
+        public List<Language> GetAllLanguages()
         {
-            return _tourRepository.GetAlternativeTours(location, name);
+            return _tourRepo.GetLanguages();
         }
 
-
-        public List<Location> GetLocations()
+        // Dohvati alternativne ture na istoj lokaciji (osim odabrane)
+        public List<Tour> GetAlternativeTours(Location location, string tourName)
         {
-            return _tourRepository.GetLocations();
+            return _tourRepo.GetAlternativeTours(location, tourName);
         }
 
-        public List<Language> GetLanguages()
+        // Dohvati ture po lokaciji
+        public List<Tour> GetToursByLocation(Location location)
         {
-            return _tourRepository.GetLanguages();
+            return _tourRepo.GetToursByLocation(location);
         }
 
-        public void AddTour(Tour tour)
+        // Kreiranje rezervacije
+        public void CreateReservation(TourReservation reservation)
         {
-            _tourRepository.AddTour(tour);
+            if (reservation == null) throw new ArgumentNullException(nameof(reservation));
+
+            // Smanji broj slobodnih mesta
+            var tour = _tourRepo.GetById(reservation.TourRealizationId);
+            if (tour == null) throw new Exception("Tura ne postoji.");
+
+            if (tour.MaxNumberOfTourists < reservation.Participants.Count)
+                throw new Exception($"Nema dovoljno slobodnih mesta. Preostalo: {tour.MaxNumberOfTourists}");
+
+            tour.MaxNumberOfTourists -= reservation.Participants.Count;
+            _tourRepo.Update(tour);
+
+            // Sačuvaj rezervaciju
+            _reservationRepo.Save(reservation);
         }
 
-        
-    }
+        // Dohvati rezervacije za turu
+        public List<TourReservation> GetReservationsByTourId(int tourId)
+        {
+            return _reservationRepo.GetAll()
+                .Where(r => r.TourRealizationId == tourId)
+                .ToList();
+        }
+
+        // Otkazivanje rezervacije
+        public void CancelReservation(int reservationId)
+        {
+            _reservationRepo.CancelReservation(reservationId);
+        }
 }
-
