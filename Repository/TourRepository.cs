@@ -119,6 +119,33 @@ namespace BookingApp.Repository
                 (!requestedGroupSize.HasValue || requestedGroupSize.Value <= t.MaxNumberOfTourists)
             ).ToList();
         }
-
+        
+        public void Update(Tour updatedTour)
+        {
+            var index = _tours.FindIndex(t => t.Id == updatedTour.Id);
+            if (index != -1)
+            {
+                _tours[index] = updatedTour;
+                _serializer.ToCSV(FilePath, _tours);
+            }
+        }
+        
+        public void Close(int tourId)
+        {
+            var tour = _tours.FirstOrDefault(t => t.Id == tourId);
+            if (tour != null)
+            {
+                //tour.IsClosed = true;  // pretpostavka da Tour ima IsClosed
+                _serializer.ToCSV(FilePath, _tours);
+            }
+        }
+        
+        public List<Tour> GetToursByLocation(Location location)
+        {
+            return _tours.Where(t =>
+                t.Location.City.Equals(location.City, StringComparison.OrdinalIgnoreCase) &&
+                t.Location.Country.Equals(location.Country, StringComparison.OrdinalIgnoreCase)
+            ).ToList();
+        }
     }
 }

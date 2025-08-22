@@ -131,7 +131,8 @@ namespace BookingApp.Model
             {
                 Id.ToString() ?? "",
                 Name ?? "",
-                Location.ToString() ?? "",
+                Location?.City ?? "",
+                Location?.Country ?? "",   
                 Description ?? "",
                 ((int)Language).ToString() ?? "",
                 MaxNumberOfTourists.ToString() ?? "",
@@ -155,7 +156,7 @@ namespace BookingApp.Model
             KeyPoints = values[7].Split(",").ToList();
             StartDateTime = StartDateTimeFromCSV(values[8]);
             DurationInHours = Convert.ToDouble(values[9]);
-            Images = values[10].Split(",").ToList();
+            //Images = values[10].Split(",").ToList();
         }
        
     }

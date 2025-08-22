@@ -1,22 +1,33 @@
 using System;
+using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using BookingApp.Model;
 using BookingApp.Repository;
+using BookingApp.Services;
 
 
 namespace BookingApp.Presentation.View
 {
     public partial class SearchTourPage : Page
     {
-        private TourRepository _repo;
-
         public User LoggedInUser { get; set; }
+        
+        private TourRepository _repo;
+        private readonly TourService _tourService;
+        
+        private List<Tour> _currentTours;
+
+
+        
 
         public SearchTourPage()
         {
             InitializeComponent();
             _repo = new TourRepository();
+            
+            _tourService = new TourService();
+            
         }
         
         private void Search_Click(object sender, RoutedEventArgs e)
@@ -78,6 +89,28 @@ namespace BookingApp.Presentation.View
                 MessageBox.Show("No tours available.", "Search Results", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
+       
+       private void ReserveButton_Click(object sender, RoutedEventArgs e)
+       {
+           if (ResultsListView.SelectedItem is Tour selectedTour)
+           {
+               var bookingPage = new TourBooking(selectedTour)
+               {
+                   LoggedInUser = this.LoggedInUser
+               };
+               this.NavigationService.Navigate(bookingPage);
+           }
+           else
+           {
+               MessageBox.Show("Izaberite turu pre rezervacije.", "Upozorenje", MessageBoxButton.OK, MessageBoxImage.Warning);
+           }
+       }
+       
+       private void BackButton_Click(object sender, RoutedEventArgs e)
+       {
+           if (this.NavigationService.CanGoBack)
+               this.NavigationService.GoBack();
+       }
         
 
     }
