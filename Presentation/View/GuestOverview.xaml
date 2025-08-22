@@ -15,14 +15,7 @@
             <TextBlock  Text="Menu" FontWeight="Bold" FontSize="16" Margin="0 0 0 20" />
             <Button Content="Home" Margin="10 10 10 10" Click="HomeClick"  />
             <Button Content="Profile Page" Margin="10 10 10 10" Click="ProfilePageClick"/>
-            <!-- Notifications dugme sa brojem -->
-            <Button Command="{Binding OpenNotificationsCommand}" Margin="10">
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="Notifications (" />
-                    <TextBlock Text="{Binding UnreadCount}" FontWeight="Bold"/>
-                    <TextBlock Text=")" />
-                </StackPanel>
-            </Button>
+            <Button x:Name="NotificationsButton" Content="Notifications(0)" Margin="10 10 10 10" Click="NotificationsClick"/>
             <Button Content="Search Accommodation" Margin="10 10 10 10" Click="SearchClick" />
             <Button Content="My Bookings" Margin="10 10 10 10" Click="MyBookingsClick" />
             <Button Content="My Requests" Margin="10 10 10 10" Click="MyRequestsClick" />
