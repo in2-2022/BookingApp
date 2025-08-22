@@ -89,12 +89,10 @@ public partial class GuestReschedulingRequestForm : Page
 
             if (result == MessageBoxResult.OK)
             {
-                //doraditi...
-                //NavigationService.Navigate(new MyRequestsPage(guestId));
+                NavigationService.Navigate(new GuestRequestsPage(LoggedInUser,_reschedulingRequestService));
             }
-            else
-            {
-                // ostani na stranici
-            }
+            
+                // ako ne, ostani na stranici
+           
         }
     }   

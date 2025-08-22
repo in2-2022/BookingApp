@@ -8,29 +8,27 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="64ae32ca-9d77-47df-a991-a05566282fd5" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Domain/RepositoryInterfaces/IReschedulingRequestRepository.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Commands/RelayCommand.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Domain/RepositoryInterfaces/IGuestNotificationRepository.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Presentation/View/GuestNotificationsPage.xaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Presentation/View/GuestNotificationsPage.xaml.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Presentation/ViewModel/BaseViewModel.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Presentation/ViewModel/GuestNotificationsViewModel.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Presentation/ViewModel/GuestOverviewViewModel.xaml.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Repository/GuestNotificationRepository.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Resources/Data/guestNotifications.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Services/Dtos/GuestNotificationDto.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Services/GuestNotificationService.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BookingApp.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/BookingApp.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Model/GuestRating.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Model/GuestRating.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Model/GuestReschedulingRequest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Model/ReschedulingRequest.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Model/ManageRequest.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/RepositoryInterfaces/IGuestReschedulingRequestRepository.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/RepositoryInterfaces/IManageRequestRepository.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Converter/BoolToVisibilityConverter.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Converter/BoolToVisibilityConverter.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Model/GuestNotification.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Model/GuestNotification.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Injector/Injector.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Injector/Injector.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/GuestBookingPage.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/GuestBookingPage.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/GuestOverview.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/GuestOverview.xaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Presentation/View/GuestOverview.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/GuestOverview.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/GuestRequestsPage.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/GuestRequestsPage.xaml.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Presentation/View/GuestReschedulingRequestForm.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/GuestReschedulingRequestForm.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/ManageRequestViewModel.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/ViewModel/ManageRequestViewModel.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/ReschedulingRequestsView.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/ReschedulingRequestsView.xaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/ReschedulingRequestsView.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/ReschedulingRequestsView.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/GuestReschedulingRequestRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/ReschedulingRequestRepository.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/ManageRequestsRepository.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Resources/Data/guestRating.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/guestRating.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Resources/Data/guestReschedulingRequests.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/reschedulingRequests.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Resources/Data/manageRequest.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Services/GuestReschedulingRequestService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Services/ReschedulingRequestService.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Services/ManageRequestService.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Resources/Data/reschedulingRequests.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/reschedulingRequests.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Services/ReschedulingRequestService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Services/ReschedulingRequestService.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -90,7 +88,7 @@
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;refactor/merge-rescheduling-request-models&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;feat/guest-notifications&quot;,
     &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
@@ -164,6 +162,8 @@
       <workItem from="1755354784102" duration="25996000" />
       <workItem from="1755711385084" duration="3928000" />
       <workItem from="1755728029833" duration="1911000" />
+      <workItem from="1755731397768" duration="5607000" />
+      <workItem from="1755816663733" duration="5661000" />
     </task>
     <task id="LOCAL-00001" summary="napravljena klasa Tour">
       <option name="closed" value="true" />

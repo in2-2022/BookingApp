@@ -11,12 +11,14 @@ public class ReschedulingRequestService
     private readonly IReschedulingRequestRepository _reschedulingRequestRepo;
     private readonly IAccommodationRepository _accommodationRepo;
     private readonly ReservationService _reservationService;
+    private readonly GuestNotificationService _guestNotificationService;
 
     public ReschedulingRequestService()
     {
         _reschedulingRequestRepo = Injector.CreateInstance<IReschedulingRequestRepository>();
         _accommodationRepo = Injector.CreateInstance<IAccommodationRepository>();
         _reservationService = new ReservationService();
+        _guestNotificationService = new GuestNotificationService();
     }
 
     public int GetNextId()
@@ -94,12 +96,30 @@ public class ReschedulingRequestService
                 request.NewEndDate
             );
             _reschedulingRequestRepo.UpdateStatusAccept(request.Id);
+            
+            //gost dobija notifikaciju kada vlasnik odobri zahtev
+            var accommodation = _accommodationRepo.GetById(request.AccommodationId);
+            _guestNotificationService.CreateNotification(
+                request.GuestId,
+                request.Id,
+                $"Your request for date change for '{(accommodation.Name)}' " +
+                $"({request.NewStartDate:yyyy-MM-dd} - {request.NewEndDate:yyyy-MM-dd}) has been CONFIRMED."
+                );
         }
     }
         
     public void DeclineRequest(ReschedulingRequest request, string requestComment)  //vlasnik
     {
         _reschedulingRequestRepo.UpdateStatusDecline(request.Id, requestComment);
+        
+        //gost dobija notifikaciju kada vlasnik odbije zahtev
+        var accommodation = _accommodationRepo.GetById(request.AccommodationId);
+        _guestNotificationService.CreateNotification(
+            request.GuestId,
+            request.Id,
+            $"Your request for date change for '{accommodation.Name}' " +
+            $"({request.NewStartDate:yyyy-MM-dd} - {request.NewEndDate:yyyy-MM-dd}) has been DENIED."
+        );
     }
     
     
