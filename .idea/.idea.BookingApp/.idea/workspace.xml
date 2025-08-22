@@ -8,23 +8,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="64ae32ca-9d77-47df-a991-a05566282fd5" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Domain/Model/TourParticipant.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Resources/Data/tour-reservations.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Presentation/View/TouristProfilePage.xaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Presentation/View/TouristProfilePage.xaml.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Model/Tour.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Model/Tour.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Model/TourReservation.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Model/TourReservation.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/RepositoryInterfaces/ITourRepository.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/RepositoryInterfaces/ITourReservationRepository.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/BookTour.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TourBooking.xaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/BookTour.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TourBooking.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/SearchTourPage.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/SearchTourPage.xaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/SearchTourPage.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/SearchTourPage.xaml.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/TourRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/TourRepository.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/TourReservationRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/TourReservationRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Resources/Data/tour-reservations.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/tour-reservations.csv" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Resources/Data/tours.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/tours.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Services/TourService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Services/TourService.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -159,7 +149,7 @@
       <workItem from="1755354784102" duration="25996000" />
       <workItem from="1755711385084" duration="3928000" />
       <workItem from="1755728029833" duration="1911000" />
-      <workItem from="1755852599610" duration="19245000" />
+      <workItem from="1755852599610" duration="20896000" />
     </task>
     <task id="LOCAL-00001" summary="napravljena klasa Tour">
       <option name="closed" value="true" />

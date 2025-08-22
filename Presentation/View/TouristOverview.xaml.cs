@@ -35,6 +35,13 @@ public partial class TouristOverview : Window
         {
             MainContent.Navigate(new TouristHomePage());
         }
+        
+        private void TouristProfilePageClick(object sender, RoutedEventArgs e)
+        {
+            
+            var touristProfilePage = new TouristProfilePage(_loggedInUser);
+            MainContent.Navigate(touristProfilePage);
+        }
 
         private void Search_Click(object sender, RoutedEventArgs e)
         {
