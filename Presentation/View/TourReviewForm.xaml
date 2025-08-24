@@ -5,8 +5,69 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:local="clr-namespace:BookingApp.Presentation.View"
       mc:Ignorable="d"
-      Title="TourReviewForm" Height="450" Width="800">
-    <StackPanel Margin="20">
+      Title="TourReviewForm" Height="500" Width="800">
+    
+    <StackPanel Margin="20" VerticalAlignment="Top">
+
+        <TextBlock Text="Rate Knowledge of Guide:" FontWeight="Bold" Margin="0,0,0,5"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+            <RadioButton GroupName="KnowledgeRating" Content="1" Tag="1"/>
+            <RadioButton GroupName="KnowledgeRating" Content="2" Tag="2" Margin="5,0,0,0"/>
+            <RadioButton GroupName="KnowledgeRating" Content="3" Tag="3" Margin="5,0,0,0"/>
+            <RadioButton GroupName="KnowledgeRating" Content="4" Tag="4" Margin="5,0,0,0"/>
+            <RadioButton GroupName="KnowledgeRating" Content="5" Tag="5" Margin="5,0,0,0"/>
+        </StackPanel>
+
+        <TextBlock Text="Rate Language of Guide:" FontWeight="Bold" Margin="0,10,0,5"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+            <RadioButton GroupName="LanguageRating" Content="1" Tag="1"/>
+            <RadioButton GroupName="LanguageRating" Content="2" Tag="2" Margin="5,0,0,0"/>
+            <RadioButton GroupName="LanguageRating" Content="3" Tag="3" Margin="5,0,0,0"/>
+            <RadioButton GroupName="LanguageRating" Content="4" Tag="4" Margin="5,0,0,0"/>
+            <RadioButton GroupName="LanguageRating" Content="5" Tag="5" Margin="5,0,0,0"/>
+        </StackPanel>
+
+        <TextBlock Text="Rate Interestingness of Tour:" FontWeight="Bold" Margin="0,10,0,5"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+            <RadioButton GroupName="InterestingnessRating" Content="1" Tag="1"/>
+            <RadioButton GroupName="InterestingnessRating" Content="2" Tag="2" Margin="5,0,0,0"/>
+            <RadioButton GroupName="InterestingnessRating" Content="3" Tag="3" Margin="5,0,0,0"/>
+            <RadioButton GroupName="InterestingnessRating" Content="4" Tag="4" Margin="5,0,0,0"/>
+            <RadioButton GroupName="InterestingnessRating" Content="5" Tag="5" Margin="5,0,0,0"/>
+        </StackPanel>
+
+        <TextBlock Text="Comment:" FontWeight="Bold" Margin="0,10,0,5"/>
+        <TextBox x:Name="CommentBox" Height="80" AcceptsReturn="True" TextWrapping="Wrap"/>
+
+        <TextBlock Text="Tour Images:" FontWeight="Bold" Margin="0,10,0,5"/>
+        <StackPanel Orientation="Horizontal">
+            <Button Content="Add Image" Click="AddImage_Click"/>
+        </StackPanel>
+        <ListBox x:Name="ImagesList" Height="80" Margin="0,5,0,0"/>
+
+        <Button Content="Submit Review" Margin="0,20,0,0" Width="120" HorizontalAlignment="Center" Click="SubmitReview_Click"/>
+    </StackPanel>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <!--<StackPanel Margin="20">
         <TextBlock Text="Rate Knowledge:"/>
         <Slider x:Name="KnowledgeSlider" Minimum="1" Maximum="5" TickFrequency="1" IsSnapToTickEnabled="True"/>
 
@@ -20,5 +81,5 @@
         <TextBox x:Name="CommentBox" Height="60"/>
 
         <Button Content="Submit Review" Margin="0,10,0,0" Click="SubmitReview_Click"/>
-    </StackPanel>
+    </StackPanel>-->
 </Page>

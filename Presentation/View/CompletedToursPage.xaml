@@ -5,14 +5,14 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:local="clr-namespace:BookingApp.Presentation.View"
       mc:Ignorable="d"
-      Title="CompletedToursPage" Height="700" Width="1000">
+      Title="CompletedToursPage" Height="450" Width="800">
     <Grid Margin="10">
         <ListView x:Name="CompletedToursList">
             <ListView.View>
                 <GridView>
-                    <GridViewColumn Header="Tour Name" DisplayMemberBinding="{Binding Name}" Width="200"/>
-                    <GridViewColumn Header="Date" DisplayMemberBinding="{Binding Date}" Width="150"/>
-                    <GridViewColumn Header="Actions" Width="150">
+                    <GridViewColumn Header="Tour Name" DisplayMemberBinding="{Binding Name}" Width="400"/>
+                    <!--<GridViewColumn Header="Date" DisplayMemberBinding="{Binding Date}" Width="150"/>-->
+                    <GridViewColumn Header="Actions" Width="400">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <Button Content="Rate this tour" 

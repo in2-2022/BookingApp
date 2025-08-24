@@ -18,8 +18,18 @@ public partial class TouristProfilePage : Page
         InitializeComponent();
         LoggedInUser = loggedInUser;
 
-     
+        LoadUserData();
     }
+
+    private void LoadUserData()
+    {
+        if (LoggedInUser != null)
+        {
+            // Prikazujemo Username u TextBlock
+            NameText.Text = LoggedInUser.Username;
+        }
+    }
+    
     
     private void LogoutClick(object sender, RoutedEventArgs e)
     {

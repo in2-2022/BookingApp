@@ -8,20 +8,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="64ae32ca-9d77-47df-a991-a05566282fd5" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Domain/Model/TourReview.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Presentation/View/CompletedToursPage.xaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Presentation/View/CompletedToursPage.xaml.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Presentation/View/TourReviewForm.xaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Presentation/View/TourReviewForm.xaml.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Repository/TourReviewRepository.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Resources/Data/tour-reviews.csv" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Services/TourReviewService.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Model/Tour.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Model/Tour.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Resources/Data/guestNotifications.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/guestNotifications.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Resources/Data/reservations.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/reservations.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/CompletedToursPage.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/CompletedToursPage.xaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/TourReviewForm.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TourReviewForm.xaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/TourReviewForm.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TourReviewForm.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/TouristProfilePage.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TouristProfilePage.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Resources/Data/tour-reservations.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/tour-reservations.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Resources/Data/tour-reviews.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/tour-reviews.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Resources/Data/tours.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/tours.csv" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Services/TourService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Services/TourService.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />

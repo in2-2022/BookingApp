@@ -105,7 +105,7 @@ public class TourService
                 // Pretpostavljam da TourRealizationId zapravo pokazuje na Tour.Id ili neku realizaciju ture
                 var tour = _tourRepo.GetById(reservation.TourRealizationId);
 
-                if (tour != null && tour.IsCompleted) // ako imaš IsCompleted ili neki status
+                if (tour != null && tour.IsCompleted) 
                 {
                     completedTours.Add(tour);
                 }
