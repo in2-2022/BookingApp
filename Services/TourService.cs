@@ -89,4 +89,29 @@ public class TourService
         {
             _reservationRepo.CancelReservation(reservationId);
         }
+        
+        // Dohvati završene ture za turistu
+        public List<Tour> GetCompletedToursForTourist(int touristId)
+        {
+            // sve rezervacije tog turiste
+            var touristReservations = _reservationRepo.GetAll()
+                .Where(r => r.TouristId == touristId)
+                .ToList();
+
+            var completedTours = new List<Tour>();
+
+            foreach (var reservation in touristReservations)
+            {
+                // Pretpostavljam da TourRealizationId zapravo pokazuje na Tour.Id ili neku realizaciju ture
+                var tour = _tourRepo.GetById(reservation.TourRealizationId);
+
+                if (tour != null && tour.IsCompleted) // ako imaš IsCompleted ili neki status
+                {
+                    completedTours.Add(tour);
+                }
+            }
+
+            return completedTours;
+        }
+
 }

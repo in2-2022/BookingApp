@@ -1,0 +1,24 @@
+<Page x:Class="BookingApp.Presentation.View.TourReviewForm"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:local="clr-namespace:BookingApp.Presentation.View"
+      mc:Ignorable="d"
+      Title="TourReviewForm" Height="450" Width="800">
+    <StackPanel Margin="20">
+        <TextBlock Text="Rate Knowledge:"/>
+        <Slider x:Name="KnowledgeSlider" Minimum="1" Maximum="5" TickFrequency="1" IsSnapToTickEnabled="True"/>
+
+        <TextBlock Text="Rate Language:" Margin="0,10,0,0"/>
+        <Slider x:Name="LanguageSlider" Minimum="1" Maximum="5" TickFrequency="1" IsSnapToTickEnabled="True"/>
+
+        <TextBlock Text="Rate Interestingness:" Margin="0,10,0,0"/>
+        <Slider x:Name="InterestingnessSlider" Minimum="1" Maximum="5" TickFrequency="1" IsSnapToTickEnabled="True"/>
+
+        <TextBlock Text="Comment:" Margin="0,10,0,0"/>
+        <TextBox x:Name="CommentBox" Height="60"/>
+
+        <Button Content="Submit Review" Margin="0,10,0,0" Click="SubmitReview_Click"/>
+    </StackPanel>
+</Page>
