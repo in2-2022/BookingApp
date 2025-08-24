@@ -19,6 +19,13 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Content Include="Resources\Images\**\*.*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+
+  <ItemGroup>
     <Content Include="Resources\Data\accommodation.csv">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -53,6 +60,18 @@
     </Content>
     <None Remove="Resources\Images\profileIcon.png" />
     <Content Include="Resources\Images\profileIcon.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <None Remove="Resources\Images\ap2.jpg" />
+    <Content Include="Resources\Images\ap2.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <None Remove="Resources\Images\room1.jpg" />
+    <Content Include="Resources\Images\room1.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <None Remove="Resources\Images\room.jpg" />
+    <Content Include="Resources\Images\room.jpg">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
@@ -100,7 +119,7 @@
     <Page Update="Presentation\View\CommentsOverview.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Update="Presentation\View\GuestBookingPage.xaml">
+    <Page Update="Presentation\View\GuestBookingsPage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Update="Presentation\View\GuestHomePage.xaml">

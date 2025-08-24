@@ -2,6 +2,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using BookingApp.Model;
+using BookingApp.Presentation.ViewModel;
 using BookingApp.Services;
 
 namespace BookingApp.Presentation.View;
@@ -16,10 +17,11 @@ public partial class GuestRequestsPage : Page
         InitializeComponent();
         LoggedInUser = guest;
         _reschedulingRequestService = reschedulingRequestService;
-        LoadRequests();
+        DataContext = new GuestRequestsPageViewModel(guest, reschedulingRequestService);
+        //LoadRequests();
     }
 
-    private void LoadRequests()
+ /*   private void LoadRequests()
     {
         var requests = _reschedulingRequestService.GetAllRequestsForGuestView(LoggedInUser.Id);
         RequestsGrid.ItemsSource = requests;
@@ -28,5 +30,5 @@ public partial class GuestRequestsPage : Page
     private void RefreshClick(object sender, RoutedEventArgs e)
     {
         LoadRequests();
-    }
+    }  */
 }

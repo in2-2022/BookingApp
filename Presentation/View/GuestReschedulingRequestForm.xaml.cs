@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using BookingApp.Domain.Model;
 using BookingApp.Model;
+using BookingApp.Presentation.ViewModel;
 using BookingApp.Repository;
 using BookingApp.Services;
 
@@ -16,6 +17,8 @@ public partial class GuestReschedulingRequestForm : Page
         private AccommodationService _accommodationService;
         private ReservationService _reservationService;
         private ReschedulingRequestService _reschedulingRequestService;
+        
+        private readonly GuestReschedulingRequestFormViewModel guestReschedulingRequestFormViewModel;
 
         public GuestReschedulingRequestForm(int reservationId, User guest, AccommodationService accommodationService, 
             ReservationService reservationService, ReschedulingRequestService reschedulingRequestService)
@@ -27,7 +30,14 @@ public partial class GuestReschedulingRequestForm : Page
             _reservationService = reservationService;
             _reschedulingRequestService = reschedulingRequestService;
             
-            var reservation = _reservationService.GetReservationById(reservationId);
+            guestReschedulingRequestFormViewModel = new GuestReschedulingRequestFormViewModel(reservationId, guest, accommodationService,
+                reservationService, reschedulingRequestService);
+
+            guestReschedulingRequestFormViewModel.OnRequestSent += NavigateToRequestsPage;
+
+            DataContext = guestReschedulingRequestFormViewModel;
+            
+           /* var reservation = _reservationService.GetReservationById(reservationId);
             var accommodation = _accommodationService.GetById(reservation.AccommodationId);
             OldStart = reservation.CheckInDate;
             OldEnd = reservation.CheckOutDate;
@@ -35,10 +45,19 @@ public partial class GuestReschedulingRequestForm : Page
             AccommodationName.Text = $"Accommodation: {accommodation.Name}";
             OldDates.Text = $"{OldStart:yyyy-MM-dd} - {OldEnd:yyyy-MM-dd}";
             NewStart.SelectedDate = OldStart;
-            NewEnd.SelectedDate = OldEnd;
+            NewEnd.SelectedDate = OldEnd;  */
+        }
+        
+        
+        private void NavigateToRequestsPage()
+        {
+            MessageBox.Show("Your request is sent and is now pending.\nWhen it gets accepted, you will be informed.\nYou can see all of your requests on the \"My Requests\" page.", 
+                "Request sent", MessageBoxButton.OK, MessageBoxImage.Information);
+
+            NavigationService?.Navigate(new GuestRequestsPage(LoggedInUser, _reschedulingRequestService));
         }
 
-        private void SendRequestClick(object sender, RoutedEventArgs e)
+     /*   private void SendRequestClick(object sender, RoutedEventArgs e)
         {
             if (NewStart.SelectedDate == null || NewEnd.SelectedDate == null)
             {
@@ -94,5 +113,5 @@ public partial class GuestReschedulingRequestForm : Page
             
                 // ako ne, ostani na stranici
             
-        }
+        }  */
     }   

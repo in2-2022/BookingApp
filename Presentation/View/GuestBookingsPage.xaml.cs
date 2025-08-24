@@ -5,12 +5,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using BookingApp.Presentation.ViewModel;
 using BookingApp.Services;
 using BookingApp.Services.Dtos;
 
 namespace BookingApp.Presentation.View
 {
-    public partial class GuestBookingPage:Page
+    public partial class GuestBookingsPage:Page
     {
         private User LoggedInUser;
         private OwnerRatingService _ownerRatingService;
@@ -18,7 +19,9 @@ namespace BookingApp.Presentation.View
         private AccommodationService _accommodationService;
         private ReschedulingRequestService _reschedulingRequestService;
         
-        public GuestBookingPage(User guest, OwnerRatingService ownerRatingService,  ReservationService reservationService, AccommodationService accommodationService,
+        private readonly GuestBookingsViewModel guestBookingsViewModel;
+        
+        public GuestBookingsPage(User guest, OwnerRatingService ownerRatingService,  ReservationService reservationService, AccommodationService accommodationService,
             ReschedulingRequestService reschedulingRequestService)
         {
             InitializeComponent();
@@ -26,12 +29,19 @@ namespace BookingApp.Presentation.View
             LoggedInUser = guest;
             _reservationService = reservationService;
             _accommodationService = accommodationService;
-            _reschedulingRequestService = reschedulingRequestService;
-
-            LoadReservations();
+            _reschedulingRequestService = reschedulingRequestService;  
+           
+           guestBookingsViewModel = new GuestBookingsViewModel(guest, ownerRatingService, reservationService, accommodationService, reschedulingRequestService);
+           guestBookingsViewModel.OnRequestNavigation += NavigateToPage;
+           DataContext = guestBookingsViewModel;
+        }
+        
+        private void NavigateToPage(Page page)
+        {
+            NavigationService?.Navigate(page);
         }
 
-        public void LoadReservations()
+ /*       public void LoadReservations()
         {
             List<ReservationDto> reservations = _reservationService.GetReservationsForGuest(LoggedInUser.Id);
             BookingList.ItemsSource = reservations;
@@ -57,7 +67,7 @@ namespace BookingApp.Presentation.View
                 NavigationService?.Navigate(reschedulingPage);
             }
             
-        }
+        }    */
         
         
         

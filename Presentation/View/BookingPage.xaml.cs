@@ -1,14 +1,8 @@
 ﻿using BookingApp.Model;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Navigation;
-using BookingApp.Repository;
-using BookingApp.Serializer;
+using BookingApp.Presentation.ViewModel;
 using BookingApp.Services;
 
 namespace BookingApp.Presentation.View
@@ -27,9 +21,11 @@ namespace BookingApp.Presentation.View
             _guest = guest;
             _reservationService = reservationService;
             
+            DataContext = new BookingPageViewModel(accommodation, guest, reservationService);
+            
         }
 
-        private void FindDatesClick(object sender, RoutedEventArgs e)
+      /*  private void FindDatesClick(object sender, RoutedEventArgs e)
         {
             if (!int.TryParse(NightsInput.Text, out int nights) || nights < _accommodation.MinReservationDays)
             {
@@ -113,6 +109,6 @@ namespace BookingApp.Presentation.View
                 MessageBox.Show("Reservation confirmed!");
                 NavigationService.GoBack();
             
-        }
-    }
+        }  */
+    }   
 }

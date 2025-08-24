@@ -86,7 +86,7 @@ namespace BookingApp.Presentation.View
             var _reservationService = new ReservationService();
             var _accommodationService = new AccommodationService();
             var _guestReschedulingRequestService = new ReschedulingRequestService();
-            var bookingsPage = new GuestBookingPage(LoggedInUser, _ownerRatingService,  _reservationService,_accommodationService, _guestReschedulingRequestService);
+            var bookingsPage = new GuestBookingsPage(LoggedInUser, _ownerRatingService,  _reservationService,_accommodationService, _guestReschedulingRequestService);
             //bookingsPage.LoggedInUser = LoggedInUser;
             MainContent.Navigate(bookingsPage);
         }
