@@ -8,6 +8,7 @@ using BookingApp.Domain.Model;
 using BookingApp.Model;
 using System.Windows.Input;
 using System.Windows.Media;
+using BookingApp.Presentation.ViewModel;
 using Microsoft.Win32;
 
 namespace BookingApp.Presentation.View;
@@ -25,6 +26,8 @@ public partial class OwnerRatingForm:Page
     private int cleanlinessRating = 0;
     private int correctnessRating = 0;
     
+    private readonly OwnerRatingFormViewModel ownerRatingFormViewModel;
+    
     
     public OwnerRatingForm(int reservationId, User guest, OwnerRatingService ownerRatingService, AccommodationService accommodationService, ReservationService reservationService)
     {
@@ -35,10 +38,117 @@ public partial class OwnerRatingForm:Page
         _accommodationService = accommodationService;
         _reservationService = reservationService;
         
-        GenerateStars(CleanlinessInput, cleanlinessStars, Cleanliness_Hover, Cleanliness_Leave, Cleanliness_Click);
-        GenerateStars(CorrectnessInput, ruleStars, Correctness_Hover, Correctness_Leave, Correctness_Click);
+        ownerRatingFormViewModel = new OwnerRatingFormViewModel(reservationId, guest,
+            ownerRatingService, accommodationService, reservationService);
+
+        ownerRatingFormViewModel.OnRequestNavigation += NavigateToPage;
+
+        DataContext = ownerRatingFormViewModel;
+        
+        //GenerateStars(CleanlinessInput, ownerRatingFormViewModel, isCleanliness:true);
+        //GenerateStars(CorrectnessInput, ownerRatingFormViewModel, isCleanliness:false);
+        
+        GenerateStars(CleanlinessInput, cleanlinessStars, true);
+        GenerateStars(CorrectnessInput, ruleStars, false);
+        
+        //GenerateStars(CleanlinessInput, cleanlinessStars, Cleanliness_Hover, Cleanliness_Leave, Cleanliness_Click);
+        //GenerateStars(CorrectnessInput, ruleStars, Correctness_Hover, Correctness_Leave, Correctness_Click);
     }
     
+    private void NavigateToPage(Page page) =>
+        NavigationService?.Navigate(page);
+    
+    private void GenerateStars(StackPanel panel, List<Button> starsList, bool isCleanliness)
+    {
+        for (int i = 1; i <= 5; i++)
+        {
+            var star = new Button
+            {
+                Content = "★",
+                FontSize = 24,
+                Tag = i,
+                Foreground = Brushes.Gray,
+                Background = Brushes.Transparent,
+                BorderThickness = new Thickness(0),
+                Cursor = Cursors.Hand
+            };
+
+            // Hover
+            star.MouseEnter += (s, e) =>
+            {
+                int val = (int)(s as Button).Tag;
+                HighlightStars(starsList, val);
+            };
+            star.MouseLeave += (s, e) =>
+            {
+                HighlightStars(starsList, isCleanliness ? ownerRatingFormViewModel.CleanlinessRating : ownerRatingFormViewModel.CorrectnessRating);
+            };
+
+            // Click
+            star.Click += (s, e) =>
+            {
+                int val = (int)(s as Button).Tag;
+                if (isCleanliness)
+                    ownerRatingFormViewModel.CleanlinessRating = val;
+                else
+                    ownerRatingFormViewModel.CorrectnessRating = val;
+
+                HighlightStars(starsList, val);
+            };
+
+            starsList.Add(star);
+            panel.Children.Add(star);
+        }
+    }
+
+    private void HighlightStars(List<Button> stars, int value)
+    {
+        for (int i = 0; i < stars.Count; i++)
+        {
+            stars[i].Foreground = i < value ? Brushes.Gold : Brushes.Gray;
+        }
+    }
+    
+  /*  private void GenerateStars(StackPanel panel, OwnerRatingFormViewModel vm, bool isCleanliness)
+    {
+        for (int i = 1; i <= 5; i++)
+        {
+            var star = new Button
+            {
+                Content = "★",
+                FontSize = 24,
+                Tag = i,
+                Foreground = Brushes.Gray,
+                Background = Brushes.Transparent,
+                BorderThickness = new Thickness(0),
+                Cursor = Cursors.Hand
+            };
+
+            star.Click += (s, e) =>
+            {
+                if (isCleanliness)
+                    vm.CleanlinessRating = i;
+                else
+                    vm.CorrectnessRating = i;
+
+                HighlightStars(panel, i);
+            };
+
+            panel.Children.Add(star);
+        }
+    }
+    
+
+    private void HighlightStars(StackPanel panel, int value)
+    {
+        for (int i = 0; i < panel.Children.Count; i++)
+        {
+            var star = panel.Children[i] as Button;
+            star.Foreground = i < value ? Brushes.Gold : Brushes.Gray;
+        }
+    }   */
+    
+    /*
     private void GenerateStars(StackPanel panel, List<Button> list, MouseEventHandler hover, MouseEventHandler leave, RoutedEventHandler click)
     {
         for (int i = 1; i <= 5; i++)
@@ -179,7 +289,7 @@ public partial class OwnerRatingForm:Page
            ImagePathsList.Items.Add(relativePath);
        }
 
-    }
+    } */
 
 
 }

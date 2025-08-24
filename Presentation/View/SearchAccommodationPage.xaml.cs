@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using BookingApp.Presentation.ViewModel;
 using BookingApp.Services;
 
 
@@ -23,12 +24,13 @@ namespace BookingApp.Presentation.View
             InitializeComponent();
             LoggedInUser = guest;
             _accommodationService = accommodationService;
-            _reservationRepo = new ReservationRepository();
-            _accommodationRepo = new AccommodationRepository();
+           // _reservationRepo = new ReservationRepository();
+           // _accommodationRepo = new AccommodationRepository();
+            DataContext = new SearchAccommodationViewModel(LoggedInUser, accommodationService, new ReservationService());
         }
 
 
-
+/*
         private void SearchClick(object sender, RoutedEventArgs e)
         {
             // Get input values
@@ -105,6 +107,6 @@ namespace BookingApp.Presentation.View
             {
                 MessageBox.Show("Could not determine selected accommodation.", "Booking Error", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
-        }
+        }   */
     }
 }

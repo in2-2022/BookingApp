@@ -4,16 +4,35 @@
       Title="Make a request for reservation date change">
     <Grid Margin="12">
         <StackPanel Width="400">
+            <!--
             <TextBlock x:Name="AccommodationName" FontWeight="Bold" Margin="0,0,0,10"/>
+            <TextBlock>Old start - end:</TextBlock> -->
+            <TextBlock Text="Make a request for reservation date change" FontWeight="Bold" FontSize="18"></TextBlock>
+            <TextBlock Text="{Binding AccommodationName}" FontWeight="Bold" Margin="0,10,0,10"/>
             <TextBlock>Old start - end:</TextBlock>
-            <TextBlock x:Name="OldDates" Margin="0,0,0,10"/>
+            <TextBlock Margin="0,0,0,10">
+                <Run Text="{Binding OldStart, StringFormat=yyyy-MM-dd}"/>
+                <Run Text=" - "/>
+                <Run Text="{Binding OldEnd, StringFormat=yyyy-MM-dd}"/>
+            </TextBlock>
+
             
             <TextBlock>New Start Date:</TextBlock>
+            <DatePicker SelectedDate="{Binding NewStart}" Margin="0,0,0,10"/>
+            <TextBlock>New End Date:</TextBlock>
+            <DatePicker SelectedDate="{Binding NewEnd}" Margin="0,0,0,10"/>
+
+            <TextBlock>Click here to send a date change request to the owner:</TextBlock>
+            <Button Content="Send request" Width="120" Command="{Binding SendRequestCommand}" Margin="0,20,0,0"/>
+            
+            
+            <!--TextBlock>New Start Date:</TextBlock>
             <DatePicker x:Name="NewStart" Margin="0,0,0,10"/>
             <TextBlock>New End Date:</TextBlock>
             <DatePicker x:Name="NewEnd" Margin="0,0,0,10"/>
 
-            <Button Content="Send request" Width="120" Click="SendRequestClick" Margin="0,10,0,0"/>
+            <TextBlock>Click here to send a date change request to the owner:</TextBlock>
+            <Button Content="Send request" Width="120" Click="SendRequestClick" Margin="0,10,0,0"/>  --> 
         </StackPanel>
     </Grid>
 </Page>
