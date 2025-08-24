@@ -10,9 +10,27 @@
         <ListView x:Name="CompletedToursList">
             <ListView.View>
                 <GridView>
-                    <GridViewColumn Header="Tour Name" DisplayMemberBinding="{Binding Name}" Width="400"/>
-                    <!--<GridViewColumn Header="Date" DisplayMemberBinding="{Binding Date}" Width="150"/>-->
-                    <GridViewColumn Header="Actions" Width="400">
+                    <GridViewColumn Header="Tour Name" DisplayMemberBinding="{Binding Name}" Width="200"/>
+                    
+                    <!-- Lokacija: Grad, Država -->
+                    <GridViewColumn Header="Location" Width="200">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Location.FullLocation}" />
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    
+                    <!-- Opis ture -->
+                    <GridViewColumn Header="Description" Width="250">
+                        <GridViewColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Description}" TextWrapping="Wrap"/>
+                            </DataTemplate>
+                        </GridViewColumn.CellTemplate>
+                    </GridViewColumn>
+                    
+                    <GridViewColumn Header="Actions" Width="150">
                         <GridViewColumn.CellTemplate>
                             <DataTemplate>
                                 <Button Content="Rate this tour" 

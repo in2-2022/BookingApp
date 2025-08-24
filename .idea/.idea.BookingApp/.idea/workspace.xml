@@ -12,11 +12,6 @@
       <change beforePath="$PROJECT_DIR$/Presentation/View/CompletedToursPage.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/CompletedToursPage.xaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Presentation/View/TourReviewForm.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TourReviewForm.xaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Presentation/View/TourReviewForm.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TourReviewForm.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/TouristProfilePage.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TouristProfilePage.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Resources/Data/tour-reservations.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/tour-reservations.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Resources/Data/tour-reviews.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/tour-reviews.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Resources/Data/tours.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/tours.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Services/TourService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Services/TourService.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

@@ -54,7 +54,9 @@ public partial class TourReviewForm : Page
             }
             catch (System.Exception ex)
             {
-                MessageBox.Show("Error: " + ex.Message);
+                MessageBox.Show("Error: You have already submitted a review for this tour! ");
+                this.NavigationService.GoBack();
+                
             }
         }
 

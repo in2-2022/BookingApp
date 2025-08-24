@@ -9,7 +9,7 @@
     
     <StackPanel Margin="20" VerticalAlignment="Top">
 
-        <TextBlock Text="Rate Knowledge of Guide:" FontWeight="Bold" Margin="0,0,0,5"/>
+        <TextBlock Text="Rate Guide's Knowledge:" FontWeight="Bold" Margin="0,0,0,5"/>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
             <RadioButton GroupName="KnowledgeRating" Content="1" Tag="1"/>
             <RadioButton GroupName="KnowledgeRating" Content="2" Tag="2" Margin="5,0,0,0"/>
@@ -18,7 +18,7 @@
             <RadioButton GroupName="KnowledgeRating" Content="5" Tag="5" Margin="5,0,0,0"/>
         </StackPanel>
 
-        <TextBlock Text="Rate Language of Guide:" FontWeight="Bold" Margin="0,10,0,5"/>
+        <TextBlock Text="Rate Guide's Language Skills:" FontWeight="Bold" Margin="0,10,0,5"/>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
             <RadioButton GroupName="LanguageRating" Content="1" Tag="1"/>
             <RadioButton GroupName="LanguageRating" Content="2" Tag="2" Margin="5,0,0,0"/>
@@ -27,7 +27,7 @@
             <RadioButton GroupName="LanguageRating" Content="5" Tag="5" Margin="5,0,0,0"/>
         </StackPanel>
 
-        <TextBlock Text="Rate Interestingness of Tour:" FontWeight="Bold" Margin="0,10,0,5"/>
+        <TextBlock Text="Rate How Interesting the Tour was:" FontWeight="Bold" Margin="0,10,0,5"/>
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
             <RadioButton GroupName="InterestingnessRating" Content="1" Tag="1"/>
             <RadioButton GroupName="InterestingnessRating" Content="2" Tag="2" Margin="5,0,0,0"/>
