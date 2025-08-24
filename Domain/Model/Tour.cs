@@ -85,6 +85,15 @@ namespace BookingApp.Model
 
         public List<string> Images { get; set; }
         
+        public bool IsCompleted
+        {
+            get
+            {
+                // Ako postoji makar jedan termin u budućnosti, tura nije završena
+                return StartDateTime.All(dt => dt < DateTime.Now);
+            }
+        }
+        
         
         public Tour()
         {

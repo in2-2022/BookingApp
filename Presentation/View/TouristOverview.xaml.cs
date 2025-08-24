@@ -45,13 +45,17 @@ public partial class TouristOverview : Window
 
         private void Search_Click(object sender, RoutedEventArgs e)
         {
-           //MainContent.Navigate(new SearchTourPage());
-            
-            
+
             var _tourService = new TourService();
             var searchPage = new SearchTourPage();
             searchPage.LoggedInUser = _loggedInUser;
             MainContent.Navigate(searchPage);
+        }
+        
+        private void CompletedTours_Click(object sender, RoutedEventArgs e)
+        {
+            CompletedToursPage completedToursPage = new CompletedToursPage(_loggedInUser.Id);
+            MainContent.Navigate(completedToursPage);
         }
 
         
