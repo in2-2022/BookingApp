@@ -100,6 +100,7 @@ namespace BookingApp.Model
             KeyPoints = new List<string>();
             StartDateTime = new List<DateTime>();
             Images = new List<string>();
+            
         }
 
         public Tour(string name, Location location, string description, Language language, int maxTourists,
@@ -114,6 +115,7 @@ namespace BookingApp.Model
             StartDateTime = startDateTime;
             DurationInHours = durationInHours;
             Images = images;
+      
         }
         
         public string KeyPointsToString => string.Join(",", KeyPoints);
@@ -148,7 +150,8 @@ namespace BookingApp.Model
                 KeyPointsToString ?? "",
                 StartDateTimeToString  ?? "",
                 DurationInHours.ToString() ?? "",
-                string.Join(",", Images) ?? ""
+                string.Join(",", Images) ?? "",
+                
             };
 
             return csvValues;
@@ -166,6 +169,7 @@ namespace BookingApp.Model
             StartDateTime = StartDateTimeFromCSV(values[8]);
             DurationInHours = Convert.ToDouble(values[9]);
             //Images = values[10].Split(",").ToList();
+            
         }
        
     }

@@ -1,0 +1,7 @@
+1|1|11|true|Colosseum-1,2;Roman Forum-1;Palatine Hill-2|Colosseum|2025-09-13T00:00:00|7,8
+2|2|15|true|Eiffel Tower-3,4;Louvre-3;Seine River Cruise-4|Eiffel Tower|2025-12-21T00:00:00|3,4
+3|3|22|false|Astronomical Clock-5;Charles Bridge-5;Prague Castle-5|Astronomical Clock|2025-07-18T00:00:00|5
+4|4|9|true|Shibuya Crossing-6,7;Tokyo Tower-6;Akihabara-7|Shibuya Crossing|2025-04-30T00:00:00|6,7
+5|5|18|true|Flåm Railway-8;Nærøyfjord-8,9;Undredal-9|Flåm Railway|2025-07-25T00:00:00|8
+6|6|0|false|Colosseum-;Forum-|Colosseum|2025-09-01T10:00:00|
+7|7|8|true|Sistine Chapel-10;St. Peter's Basilica-10,11|Sistine Chapel|2025-09-02T09:00:00|1,3,8

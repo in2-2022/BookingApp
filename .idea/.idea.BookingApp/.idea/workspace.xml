@@ -8,10 +8,18 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="64ae32ca-9d77-47df-a991-a05566282fd5" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Domain/Model/TourNotification.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Domain/Model/TourRealization.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Presentation/View/ActiveToursPage.xaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Presentation/View/ActiveToursPage.xaml.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Repository/TourRealizationRepository.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Resources/Data/ended-realizations.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Resources/Data/tour-realizations.csv" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/CompletedToursPage.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/CompletedToursPage.xaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/TourReviewForm.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TourReviewForm.xaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/TourReviewForm.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TourReviewForm.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Model/Tour.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Model/Tour.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Resources/Data/tours.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/tours.csv" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -72,7 +80,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "3.tačka-turista",
+    "git-widget-placeholder": "4.tačka-turista",
     "ignore.virus.scanning.warn.message": "true",
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.eslint": "true",
@@ -148,6 +156,7 @@
       <workItem from="1755728029833" duration="1911000" />
       <workItem from="1755852599610" duration="21930000" />
       <workItem from="1756041807339" duration="320000" />
+      <workItem from="1756134282637" duration="6688000" />
     </task>
     <task id="LOCAL-00001" summary="napravljena klasa Tour">
       <option name="closed" value="true" />

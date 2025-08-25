@@ -57,6 +57,13 @@ public partial class TouristOverview : Window
             CompletedToursPage completedToursPage = new CompletedToursPage(_loggedInUser.Id);
             MainContent.Navigate(completedToursPage);
         }
+        
+        private void ActiveTours_Click(object sender, RoutedEventArgs e)
+        {
+            // Navigacija ka stranici ActiveToursPage
+            ActiveToursPage activeToursPage = new ActiveToursPage(_loggedInUser.Id);
+            MainContent.Navigate(activeToursPage);
+        }
 
         
 }
