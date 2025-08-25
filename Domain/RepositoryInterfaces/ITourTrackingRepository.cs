@@ -24,7 +24,11 @@ namespace BookingApp.Domain.RepositoryInterfaces
 
         TourTracking GetMostVisitedTourByYear(DateTime selectedYear);
         TourTracking GetMostVisitedTour();
-
+        
+        TourTracking MarkNextKeyPointVisited(int trackingId);
+        TourTracking AddVisitorToTracking(int trackingId, int touristId);
+        bool IsTourFinished(TourTracking tracking);
+        
         List<TourTracking> GetCancellableTours();
         TourTracking Save(TourTracking tracking);
         TourTracking SaveEnded(TourTracking tracking);

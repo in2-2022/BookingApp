@@ -3,6 +3,7 @@ using System.Windows.Controls;
 using System.Windows.Navigation;
 using BookingApp.Model;
 using BookingApp.View.GuideView;
+using BookingApp.Views;
 
 namespace BookingApp.View
 {
@@ -34,8 +35,8 @@ namespace BookingApp.View
 
         private void LiveTour_Click(object sender, RoutedEventArgs e)
         {
-            MainContent.Navigate(new LiveTour());
-
+            // Navigate to Live Tour user control
+            MainContent.Content = new LiveTour();
         }
 
         private void TourCancellation_Click(object sender, RoutedEventArgs e)

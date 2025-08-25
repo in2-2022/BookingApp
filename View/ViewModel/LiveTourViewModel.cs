@@ -25,7 +25,13 @@ namespace BookingApp.ViewModels
 
             Tours = new ObservableCollection<TourTrackingViewModel>();
 
-            _trackingService.GetByDate(DateTime.Now).ForEach(tracking =>
+            var todaysTours = _trackingService.GetByDate(DateTime.Now)
+                .Where(tracking => 
+                    tracking.StartDateTime.Date == DateTime.Now.Date && 
+                    tracking.StartVisitorsIds.Count > 0)               
+                .ToList();
+
+            foreach (var tracking in todaysTours)
             {
                 var tour = _tourService.GetById(tracking.TourId);
                 if (tour != null)
@@ -34,13 +40,10 @@ namespace BookingApp.ViewModels
                         tracking.Id,
                         tour.Name,
                         tracking.StartDateTime,
-                        tracking.StartVisitorsIds.Count()
+                        tracking.StartVisitorsIds.Count
                     ));
                 }
-
-            });
+            }
         }
-
-
     }
 }

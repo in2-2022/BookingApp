@@ -99,6 +99,27 @@ namespace BookingApp.Services
             return _tourTrackingRepository.GetArrivalKeyPoint(touristId, tracking );
         }
 
+        public List<TourTracking> GetTodayTours()
+        {
+            return GetByDate(DateTime.Now);
+        }
+        
+        public TourTracking MarkNextKeyPointVisited(int trackingId)
+        {
+            return _tourTrackingRepository.MarkNextKeyPointVisited(trackingId);
+        }
+
+        public TourTracking AddVisitorToTracking(int trackingId, int visitorId)
+        {
+            return _tourTrackingRepository.AddVisitorToTracking(trackingId, visitorId);
+        }
+
+        public bool IsTourFinished(TourTracking tracking)
+        {
+            return _tourTrackingRepository.IsTourFinished(tracking);
+        }
+
+        
         public int GetKeyPointStatus(TourTracking tourTracking, KeyPoint keyPoint)
         {
             List<KeyPoint> keyPoints = tourTracking.KeyPoints;

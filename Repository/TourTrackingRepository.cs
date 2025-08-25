@@ -195,7 +195,49 @@ namespace BookingApp.Repository
             }
             return null;
         }
+        public TourTracking MarkNextKeyPointVisited(int trackingId)
+        {
+            var tracking = GetById(trackingId);
+            if (tracking == null) return null;
 
+            var keyPoints = tracking.KeyPoints;
+            var currentIndex = keyPoints.FindIndex(kp => kp.KeyPointName == tracking.CurrentKeyPointName);
+
+            if (currentIndex < keyPoints.Count - 1)
+            {
+                // pomeramo na sledeću tačku
+                tracking.CurrentKeyPointName = keyPoints[currentIndex + 1].KeyPointName;
+                Update(tracking);
+            }
+
+            return tracking;
+        }
+
+        public TourTracking AddVisitorToTracking(int trackingId, int touristId)
+        {
+            var tracking = GetById(trackingId);
+            if (tracking == null) return null;
+
+            // dodajemo turista na trenutni key point
+            var keyPoint = tracking.KeyPoints.FirstOrDefault(kp => kp.KeyPointName == tracking.CurrentKeyPointName);
+            if (keyPoint != null && !keyPoint.CheckedVisitorsIds.Contains(touristId))
+            {
+                keyPoint.CheckedVisitorsIds.Add(touristId);
+                Update(tracking);
+            }
+
+            return tracking;
+        }
+
+        public bool IsTourFinished(TourTracking tracking)
+        {
+            // tura je završena ako je poslednji key point već aktivan
+            if (tracking == null || tracking.KeyPoints.Count == 0) return false;
+
+            var lastKeyPoint = tracking.KeyPoints.Last();
+            return tracking.CurrentKeyPointName == lastKeyPoint.KeyPointName;
+        }
+        
         public int GetAvailableSpots(TourTracking tracking)
         {
             if (tracking != null)
@@ -225,6 +267,11 @@ public void Delete(TourTracking tracking)
         }
         public TourTracking StartTour(int tourId, DateTime startDateTime, int maxVisitorCount, List<KeyPoint> keyPoints, string currentKeyPointName, List<int> startVisitorsIds)
         {
+            if (startVisitorsIds == null || startVisitorsIds.Count < 1)
+            {
+                return null;
+            }
+
             var tracking = new TourTracking(
                 tourId,
                 maxVisitorCount,
@@ -245,10 +292,8 @@ public void Delete(TourTracking tracking)
                 return null;
 
             tracking.IsActive = false;
-
-            Delete(tracking);
-
-            return SaveEnded(tracking);
+    
+            return Update(tracking);
         }
     }
 
