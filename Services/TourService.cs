@@ -22,6 +22,11 @@ public class TourService
         {
             return _tourRepo.GetAll();
         }
+        
+        public Tour GetById(int tourId)
+        {
+            return GetAllTours().FirstOrDefault(t => t.Id == tourId);
+        }
 
         // Pretraga tura po parametrima
         public List<Tour> SearchTours(string? city = null,

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using BookingApp.Domain.Model;
 using BookingApp.Serializer;
@@ -236,5 +237,16 @@ public class TourRealizationRepository
             _realizations.Insert(index, realization);
             _serializer.ToCSV(FilePath, _realizations);
             return realization;
+        }
+        
+        public void SaveAll(List<TourRealization> tourRealizations)
+        {
+            var lines = new List<string>();
+            foreach (var tr in tourRealizations)
+            {
+                lines.Add(string.Join("|", tr.ToCSV()));
+            }
+
+            File.WriteAllLines(FilePath, lines);
         }
     }

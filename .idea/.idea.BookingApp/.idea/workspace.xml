@@ -8,18 +8,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="64ae32ca-9d77-47df-a991-a05566282fd5" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Domain/Model/TourNotification.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Domain/Model/TourRealization.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Presentation/View/ActiveToursPage.xaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Presentation/View/ActiveToursPage.xaml.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Repository/TourRealizationRepository.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Resources/Data/ended-realizations.csv" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Resources/Data/tour-realizations.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Services/Dtos/TourRealizationDto.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Services/TourRealizationService.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Model/Tour.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Model/Tour.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Resources/Data/tours.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/tours.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/ActiveToursPage.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/ActiveToursPage.xaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/ActiveToursPage.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/ActiveToursPage.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/TourRealizationRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/TourRealizationRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Services/TourService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Services/TourService.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -73,30 +68,30 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    ".NET Project.BookingApp.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "4.tačka-turista",
-    "ignore.virus.scanning.warn.message": "true",
-    "kotlin-language-version-configured": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "configurable.group.editor",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;.NET Project.BookingApp.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;4.tačka-turista&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;configurable.group.editor&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   },
-  "keyToStringList": {
-    "com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File": [
-      "Xaml"
+  &quot;keyToStringList&quot;: {
+    &quot;com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File&quot;: [
+      &quot;Xaml&quot;
     ]
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration name="BookingApp" type="DotNetProject" factoryName=".NET Project">
       <option name="EXE_PATH" value="" />
@@ -156,7 +151,8 @@
       <workItem from="1755728029833" duration="1911000" />
       <workItem from="1755852599610" duration="21930000" />
       <workItem from="1756041807339" duration="320000" />
-      <workItem from="1756134282637" duration="6688000" />
+      <workItem from="1756134282637" duration="7454000" />
+      <workItem from="1756205924923" duration="6420000" />
     </task>
     <task id="LOCAL-00001" summary="napravljena klasa Tour">
       <option name="closed" value="true" />

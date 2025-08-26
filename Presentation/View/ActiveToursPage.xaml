@@ -6,22 +6,69 @@
       xmlns:local="clr-namespace:BookingApp.Presentation.View"
       mc:Ignorable="d"
       Title="ActiveToursPage" Height="450" Width="800">
-    <Grid Margin="20">
+    
+    <Grid Margin="10">
         <StackPanel>
             <TextBlock Text="My Active Tours"
                        FontSize="22"
                        FontWeight="Bold"
                        Margin="0,0,0,20"/>
 
-            <ListBox x:Name="ActiveToursListBox"
-                     DisplayMemberPath="DisplayInformation"
-                     Height="300"/>
+            <ListView x:Name="ActiveToursList"
+                      Height="300"
+                      Margin="0,0,0,20">
+                <ListView.View>
+                    <GridView>
+                        <!-- Naziv ture -->
+                        <GridViewColumn Header="Tour Name" DisplayMemberBinding="{Binding TourName}" Width="120"/>
+
+                        <!-- Lokacija: City, Country -->
+                        <GridViewColumn Header="Location" Width="150">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock>
+                                        <Run Text="{Binding Location.City}" />
+                                        <Run Text=", " />
+                                        <Run Text="{Binding Location.Country}" />
+                                    </TextBlock>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                        
+                        <!-- Opis ture -->
+                        <GridViewColumn Header="Description" Width="200">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Description}" TextWrapping="Wrap"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <!-- Trenutna ključna tačka -->
+                        <GridViewColumn Header="Current Key Point" DisplayMemberBinding="{Binding CurrentKeyPointName}" Width="150"/>
+
+                        
+                        
+                        <!-- Akcije -->
+                        <GridViewColumn Header="Actions" Width="150">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Content="Join this tour" 
+                                            Click="JoinTour_Click"
+                                            Tag="{Binding}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                    </GridView>
+                </ListView.View>
+            </ListView>
 
             <Button Content="Back"
-                    Margin="0,20,0,0"
                     Width="100"
                     HorizontalAlignment="Left"
                     Click="Back_Click"/>
         </StackPanel>
     </Grid>
+    
+    
 </Page>
