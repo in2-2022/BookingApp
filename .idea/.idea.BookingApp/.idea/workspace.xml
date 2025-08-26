@@ -11,10 +11,9 @@
       <change afterPath="$USER_HOME$/AppData/Local/JetBrains/Rider2025.1/projects/rar$dia16960.4594.4bdc69b0/cache-state.xml" afterDir="false" />
       <change afterPath="$APPLICATION_CONFIG_DIR$/workspace/31QD8sp5n5B6MjFoD55D8lgIVJY.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Resources/Data/tour-reviews.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/tour-reviews.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Services/Dtos/TourReviewDTO.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Services/Dtos/TourReviewDTO.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/View/TourReviewsPage.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/View/TourReviewsPage.xaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/View/ViewModel/TourReviewsViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/View/ViewModel/TourReviewsViewModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/View/LiveTour.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/View/LiveTour.xaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/View/LiveTour.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/View/LiveTour.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/View/ViewModel/LiveTourViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/View/ViewModel/LiveTourViewModel.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -158,7 +157,7 @@
       <workItem from="1756126478194" duration="41000" />
       <workItem from="1756148371194" duration="66000" />
       <workItem from="1756198043145" duration="1415000" />
-      <workItem from="1756216145600" duration="2657000" />
+      <workItem from="1756216145600" duration="3614000" />
     </task>
     <task id="LOCAL-00001" summary="napravljena klasa Tour">
       <option name="closed" value="true" />

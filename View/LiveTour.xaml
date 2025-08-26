@@ -117,8 +117,8 @@
                                                     Foreground="White"
                                                     BorderThickness="0"
                                                     FontWeight="Bold"
-                                                    Click="StartTour_Click"
-                                                    Tag="{Binding}"
+                                                    Command="{Binding Path=DataContext.StartTourCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    CommandParameter="{Binding}"
                                                     IsEnabled="{Binding Path=DataContext.CanStartTour, RelativeSource={RelativeSource AncestorType=UserControl}}">
                                                 <Button.Style>
                                                     <Style TargetType="Button">
@@ -175,8 +175,18 @@
                                     Foreground="White"
                                     BorderThickness="0"
                                     FontWeight="Bold"
-                                    Click="EndTourEarly_Click"
-                                    Visibility="{Binding IsActiveTourVisible}"/>
+                                    Command="{Binding EndTourEarlyCommand}"
+                                    Visibility="{Binding IsActiveTourVisible}">
+                                <Button.Style>
+                                    <Style TargetType="Button">
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="#C0392B"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
                         </Grid>
                     </Border>
                     
@@ -208,8 +218,21 @@
                                             Foreground="White"
                                             BorderThickness="0"
                                             FontWeight="Bold"
-                                            Click="MarkNextCheckpoint_Click"
-                                            IsEnabled="{Binding CanMarkNextCheckpoint}"/>
+                                            Command="{Binding MarkNextCheckpointCommand}"
+                                            IsEnabled="{Binding CanMarkNextCheckpoint}">
+                                        <Button.Style>
+                                            <Style TargetType="Button">
+                                                <Style.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter Property="Background" Value="#0056B3"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsEnabled" Value="False">
+                                                        <Setter Property="Background" Value="#6C757D"/>
+                                                    </Trigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
                                 </Grid>
                             </Border>
                             
@@ -237,8 +260,18 @@
                                                         Background="#28A745"
                                                         Foreground="White"
                                                         BorderThickness="0"
-                                                        Click="AddVisitor_Click"
-                                                        Tag="{Binding Id}"/>
+                                                        Command="{Binding Path=DataContext.AddVisitorCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        CommandParameter="{Binding Id}">
+                                                    <Button.Style>
+                                                        <Style TargetType="Button">
+                                                            <Style.Triggers>
+                                                                <Trigger Property="IsMouseOver" Value="True">
+                                                                    <Setter Property="Background" Value="#218838"/>
+                                                                </Trigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Button.Style>
+                                                </Button>
                                             </DataTemplate>
                                         </ItemsControl.ItemTemplate>
                                     </ItemsControl>
@@ -351,8 +384,21 @@
                                 FontSize="16"
                                 FontWeight="Bold"
                                 HorizontalAlignment="Center"
-                                Click="CompleteTour_Click"
-                                IsEnabled="{Binding CanCompleteTour}"/>
+                                Command="{Binding CompleteTourCommand}"
+                                IsEnabled="{Binding CanCompleteTour}">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Style.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="#218838"/>
+                                        </Trigger>
+                                        <Trigger Property="IsEnabled" Value="False">
+                                            <Setter Property="Background" Value="#6C757D"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
                     </Border>
                 </Grid>
             </Border>
