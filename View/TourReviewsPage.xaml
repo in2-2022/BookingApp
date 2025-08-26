@@ -35,7 +35,7 @@
 
                             <!-- Tura i datum -->
                             <TextBlock Text="{Binding TourName}"/>
-                            <TextBlock Text="{Binding CreationDate, StringFormat='dd.MM.yyyy HH:mm'}"/>
+                            <TextBlock Text="{Binding CreatedAt, StringFormat='dd.MM.yyyy HH:mm'}"/>
 
                             <!-- Komentar -->
                             <TextBlock Text="{Binding BonusComment}" TextWrapping="Wrap"/>

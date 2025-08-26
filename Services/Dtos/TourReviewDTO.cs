@@ -9,7 +9,6 @@ namespace BookingApp.ViewModels
     class TourReviewDto
     {
         public string TourName { get; set; }
-        public DateTime CreationDate { get; set; }
         public float AverageGrade { get; set; }
         public string TouristName { get; set; }
         public int Id { get; set; }
@@ -23,11 +22,14 @@ namespace BookingApp.ViewModels
         public List<string> Images { get; set; }
         public string ArrivalKeyPoint { get; set; }
         public bool IsReported { get; set; }
+        public DateTime CreatedAt { get; set; }
 
-        public TourReviewDto(string tourName, DateTime creationDate, float averageGrade, string touristName, int id, int touristId, int tourRealizationId, int tourId, int guideKnowledge, int guideLanguageSkills, int tourGrade, string bonusComment, List<string> images, string arrivalKeyPoint, bool isReported)
+        
+
+        public TourReviewDto(string tourName, DateTime createdAt, float averageGrade, string touristName, int id, int touristId, int tourRealizationId, int tourId, int guideKnowledge, int guideLanguageSkills, int tourGrade, string bonusComment, List<string> images, string arrivalKeyPoint, bool isReported)
         {
             TourName = tourName;
-            CreationDate = creationDate;
+            CreatedAt = CreatedAt;
             AverageGrade = (GuideKnowledge+GuideLanguageSkills+TourGrade)/3;
             TouristName = touristName;
             Id = id;
@@ -43,12 +45,15 @@ namespace BookingApp.ViewModels
             IsReported = isReported;
         }
 
-        public TourReviewDto(int id, string tourName, float averageGrade, string touristName)
+        public TourReviewDto(int id, string tourName, float averageGrade, string touristName, string bonusComment, string arrivalKeyPoint, DateTime createdAt)
         {
             Id = id;
             TourName = tourName;
             AverageGrade = averageGrade;
             TouristName = touristName;
+            BonusComment = bonusComment;
+            ArrivalKeyPoint = arrivalKeyPoint;
+            createdAt = createdAt;
         }
     }
 }

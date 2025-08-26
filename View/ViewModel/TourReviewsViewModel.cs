@@ -26,16 +26,36 @@ namespace BookingApp.ViewModels
             ShowReviews();
 
         }
-
+        
         public void ShowReviews()
         {
-            _tourReviewService.GetAll().ForEach(review => TourReviews.Add(new TourReviewDto(
-                review.Id,
-                _tourService.GetById(review.TourId).Name,
-                (float)Math.Round((float)(review.GuideKnowledge+review.TourGrade+review.GuideLanguageSkills)/3, 2),
-                _visitorService.GetById(review.TouristId).Name + " " +
-                _visitorService.GetById(review.TouristId).Surname)));
+            TourReviews.Clear(); // da se lista resetuje pri svakom pozivu
+
+            _tourReviewService.GetAll().ForEach(review =>
+            {
+                var tourName = _tourService.GetById(review.TourId).Name;
+                var tourist = _visitorService.GetById(review.TouristId);
+                var touristName = tourist.Name + " " + tourist.Surname;
+                var averageGrade = (float)Math.Round(
+                    (review.GuideKnowledge + review.TourGrade + review.GuideLanguageSkills) / 3.0f, 2);
+
+                var bonusComment = review.BonusComment;
+                var arrivalKeyPoint = review.ArrivalKeyPoint;
+                var createdAt = review.CreatedAt;
+
+                TourReviews.Add(new TourReviewDto(
+                    review.Id,
+                    tourName,
+                    averageGrade,
+                    touristName,
+                    bonusComment,
+                    arrivalKeyPoint,
+                    createdAt
+                ));
+            });
         }
+
+
 
         public void ReportReview(int reviewId)
         {
