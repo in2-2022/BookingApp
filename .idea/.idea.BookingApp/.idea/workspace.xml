@@ -10,19 +10,10 @@
     <list default="true" id="64ae32ca-9d77-47df-a991-a05566282fd5" name="Changes" comment="">
       <change afterPath="$USER_HOME$/AppData/Local/JetBrains/Rider2025.1/projects/rar$dia16960.4594.4bdc69b0/cache-state.xml" afterDir="false" />
       <change afterPath="$APPLICATION_CONFIG_DIR$/workspace/31QD8sp5n5B6MjFoD55D8lgIVJY.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Converter/InverseBoolToVisibilityConverter.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Domain/Model/TourReview.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Repository/TourReviewRepository.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Resources/Data/tour-reviews.csv" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Services/Dtos/TourReviewDTO.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Services/TourReviewService.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/View/TourReviewsPage.xaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/View/TourReviewsPage.xaml.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/View/ViewModel/TourReviewsViewModel.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/App.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/App.xaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/View/GuideOverview.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/View/GuideOverview.xaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/View/GuideOverview.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/View/GuideOverview.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Resources/Data/ended_tours.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/ended_tours.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Resources/Data/tour_tracking.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/tour_tracking.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Resources/Data/tours.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/tours.csv" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
