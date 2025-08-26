@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Navigation;
+using BookingApp.Domain.Model;
 using BookingApp.Model;
 using BookingApp.View.GuideView;
 using BookingApp.Views;
@@ -35,10 +36,14 @@ namespace BookingApp.View
 
         private void LiveTour_Click(object sender, RoutedEventArgs e)
         {
-            // Navigate to Live Tour user control
             MainContent.Content = new LiveTour();
         }
 
+        private void TourReviewReport_Click(object sender, RoutedEventArgs e)
+        {
+            MainContent.Navigate(new TourReviews());  // koristi naziv tvoje XAML klase
+        }
+        
         private void TourCancellation_Click(object sender, RoutedEventArgs e)
         {
             MainContent.Navigate(new TourCancellation());
@@ -48,5 +53,7 @@ namespace BookingApp.View
         {
             MainContent.Navigate(new TourStatistics());
         }
+        
+        
 }
 }

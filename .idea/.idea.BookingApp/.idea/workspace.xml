@@ -10,16 +10,19 @@
     <list default="true" id="64ae32ca-9d77-47df-a991-a05566282fd5" name="Changes" comment="">
       <change afterPath="$USER_HOME$/AppData/Local/JetBrains/Rider2025.1/projects/rar$dia16960.4594.4bdc69b0/cache-state.xml" afterDir="false" />
       <change afterPath="$APPLICATION_CONFIG_DIR$/workspace/31QD8sp5n5B6MjFoD55D8lgIVJY.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Converter/InverseBoolToVisibilityConverter.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Domain/Model/TourReview.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Repository/TourReviewRepository.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Resources/Data/tour-reviews.csv" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Services/Dtos/TourReviewDTO.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Services/TourReviewService.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/View/TourReviewsPage.xaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/View/TourReviewsPage.xaml.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/View/ViewModel/TourReviewsViewModel.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/RepositoryInterfaces/ITourTrackingRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/RepositoryInterfaces/ITourTrackingRepository.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/TourTrackingRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/TourTrackingRepository.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Services/TourTrackingService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Services/TourTrackingService.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/App.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/App.xaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/View/GuideOverview.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/View/GuideOverview.xaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/View/GuideOverview.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/View/GuideOverview.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/View/LiveTour.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/View/LiveTour.xaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/View/LiveTour.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/View/LiveTour.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/View/ViewModel/LiveTourViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/View/ViewModel/LiveTourViewModel.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/View/YourToursMenu.xaml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/View/YourToursMenu.xaml.cs" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -160,6 +163,9 @@
       <workItem from="1755806791463" duration="3492000" />
       <workItem from="1755971419492" duration="4011000" />
       <workItem from="1756019896864" duration="713000" />
+      <workItem from="1756126478194" duration="41000" />
+      <workItem from="1756148371194" duration="66000" />
+      <workItem from="1756198043145" duration="1415000" />
     </task>
     <task id="LOCAL-00001" summary="napravljena klasa Tour">
       <option name="closed" value="true" />
