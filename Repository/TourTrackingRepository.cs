@@ -130,7 +130,7 @@ namespace BookingApp.Repository
             return _trackings.FirstOrDefault(u => u.Id == id);
         }
 
-        // ✅ Najposećenija tura - sigurnosna provera
+      
         public TourTracking GetMostVisitedTour()
         {
             _trackings = _serializer.FromCSV(EndedFilePath);
@@ -139,7 +139,7 @@ namespace BookingApp.Repository
             return _trackings.OrderByDescending(t => t.StartVisitorsIds.Count).FirstOrDefault();
         }
 
-        // ✅ Najposećenija tura po godini
+   
         public TourTracking GetMostVisitedTourByYear(DateTime selectedYear)
         {
             _trackings = _serializer.FromCSV(EndedFilePath)
@@ -292,8 +292,11 @@ public void Delete(TourTracking tracking)
                 return null;
 
             tracking.IsActive = false;
+            SaveEnded(tracking);
     
-            return Update(tracking);
+            Delete(tracking);
+    
+            return tracking;
         }
     }
 

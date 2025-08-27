@@ -12,7 +12,6 @@ namespace BookingApp.ViewModels
 {
     public class LiveTourViewModel : ViewModelBase
     {
-        #region Private Fields
         private readonly TourTrackingService _trackingService;
         private readonly TourService _tourService;
         private readonly VisitorService _touristService;
@@ -20,9 +19,7 @@ namespace BookingApp.ViewModels
         private TourTracking _activeTracking;
         private string _activeTourTitle = "No Active Tour";
         private string _currentCheckpoint = "";
-        #endregion
 
-        #region Public Properties
         public ObservableCollection<TourTrackingViewModel> Tours { get; set; }
         public ObservableCollection<KeyPointDTO> KeyPoints { get; set; }
         public ObservableCollection<Visitor> AvailableVisitors { get; set; }
@@ -44,17 +41,13 @@ namespace BookingApp.ViewModels
         public bool CanCompleteTour => _activeTracking != null;
         public Visibility IsActiveTourVisible => _activeTracking != null ? Visibility.Visible : Visibility.Collapsed;
         public Visibility NoActiveTourVisible => _activeTracking == null ? Visibility.Visible : Visibility.Collapsed;
-        #endregion
 
-        #region Commands
         public ICommand StartTourCommand { get; }
         public ICommand MarkNextCheckpointCommand { get; }
         public ICommand AddVisitorCommand { get; }
         public ICommand CompleteTourCommand { get; }
         public ICommand EndTourEarlyCommand { get; }
-        #endregion
 
-        #region Constructor
         public LiveTourViewModel()
         {
             _trackingService = new TourTrackingService();
@@ -65,7 +58,6 @@ namespace BookingApp.ViewModels
             KeyPoints = new ObservableCollection<KeyPointDTO>();
             AvailableVisitors = new ObservableCollection<Visitor>();
 
-            // Initialize commands
             StartTourCommand = new RelayCommand(StartTour, _ => CanStartTour);
             MarkNextCheckpointCommand = new RelayCommand(_ => MarkNextCheckpoint(), _ => CanMarkNextCheckpoint);
             AddVisitorCommand = new RelayCommand(AddVisitor);
@@ -75,9 +67,7 @@ namespace BookingApp.ViewModels
             LoadTodaysTours();
             CheckForActiveTour();
         }
-        #endregion
 
-        #region Private Methods
         private void LoadTodaysTours()
         {
             Tours.Clear();
@@ -191,9 +181,7 @@ namespace BookingApp.ViewModels
             OnPropertyChanged(nameof(IsActiveTourVisible));
             OnPropertyChanged(nameof(NoActiveTourVisible));
         }
-        #endregion
 
-        #region Command Implementations
         private void StartTour(object parameter)
         {
             if (_activeTracking != null)
@@ -215,11 +203,12 @@ namespace BookingApp.ViewModels
             try
             {
                 var tracking = selectedTour.Tracking;
+                
                 tracking.IsActive = true;
-                tracking.CurrentKeyPointName = tracking.KeyPoints.First().KeyPointName;
+                tracking.CurrentKeyPointName = tracking.KeyPoints.FirstOrDefault()?.KeyPointName ?? "";
 
-                _trackingService.Update(tracking);
-                _activeTracking = tracking;
+                var updatedTracking = _trackingService.Update(tracking);
+                _activeTracking = updatedTracking;
 
                 var tour = _tourService.GetById(tracking.TourId);
                 ActiveTourTitle = $"Active: {tour.Name}";
@@ -369,6 +358,5 @@ namespace BookingApp.ViewModels
         {
             MessageBox.Show(message, title, MessageBoxButton.OK, icon);
         }
-        #endregion
     }
 }

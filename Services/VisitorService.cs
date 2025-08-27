@@ -2,6 +2,7 @@ using BookingApp.Domain.RepositoryInterfaces;
 using BookingApp.Model;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace BookingApp.Services
 {
@@ -19,11 +20,19 @@ namespace BookingApp.Services
             return _visitorRepository.GetAll();
         }
 
-        public List<Visitor> GetAllByIds(List<int> ids)
+      /*  public List<Visitor> GetAllByIds(List<int> ids)
         {
             return _visitorRepository.GetAllByIds(ids);
         }
-
+        */
+        public List<Visitor> GetAllByIds(List<int> visitorIds)
+        {
+            if (visitorIds == null || visitorIds.Count == 0)
+                return new List<Visitor>();
+    
+            var allVisitors = GetAll();
+            return allVisitors.Where(v => visitorIds.Contains(v.Id)).ToList();
+        }
 
         public Visitor GetByName(string name)
         {

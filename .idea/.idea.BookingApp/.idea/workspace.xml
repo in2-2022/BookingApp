@@ -11,8 +11,11 @@
       <change afterPath="$USER_HOME$/AppData/Local/JetBrains/Rider2025.1/projects/rar$dia16960.4594.4bdc69b0/cache-state.xml" afterDir="false" />
       <change afterPath="$APPLICATION_CONFIG_DIR$/workspace/31QD8sp5n5B6MjFoD55D8lgIVJY.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/View/LiveTour.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/View/LiveTour.xaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/View/LiveTour.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/View/LiveTour.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/RepositoryInterfaces/ITourTrackingRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/RepositoryInterfaces/ITourTrackingRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Repository/TourTrackingRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/TourTrackingRepository.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Services/Dtos/KeyPointDTO.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Services/Dtos/KeyPointDTO.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Services/TourTrackingService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Services/TourTrackingService.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Services/VisitorService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Services/VisitorService.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/View/ViewModel/LiveTourViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/View/ViewModel/LiveTourViewModel.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -72,6 +75,7 @@
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;Test&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
@@ -158,6 +162,9 @@
       <workItem from="1756148371194" duration="66000" />
       <workItem from="1756198043145" duration="1415000" />
       <workItem from="1756216145600" duration="3614000" />
+      <workItem from="1756280743015" duration="109000" />
+      <workItem from="1756292004668" duration="107000" />
+      <workItem from="1756307410811" duration="2060000" />
     </task>
     <task id="LOCAL-00001" summary="napravljena klasa Tour">
       <option name="closed" value="true" />
