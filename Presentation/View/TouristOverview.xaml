@@ -22,6 +22,7 @@
             <Button Content="Search Tours" Margin="10 10 10 10" Click="Search_Click" />
             <Button Content="Completed Tours" Margin="10 10 10 10" Click="CompletedTours_Click" />
             <Button Content="Active Tours" Margin="10 10 10 10" Click="ActiveTours_Click" />
+            <Button Content="My Requests" Margin="10 10 10 10" Click="MyRequests_Click" />
         </StackPanel>
 
         <!-- Main content area -->
