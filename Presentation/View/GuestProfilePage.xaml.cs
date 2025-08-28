@@ -13,15 +13,15 @@ public partial class GuestProfilePage:Page
     private readonly GuestRatingService _guestRatingService;
     private readonly User LoggedInUser;
 
-    public GuestProfilePage(User loggedInUser, GuestRatingService guestRatingService)
+    public GuestProfilePage(User loggedInUser)
     {
         InitializeComponent();
         LoggedInUser = loggedInUser;
         //_ownerRatingService = ownerRatingService;
-        _guestRatingService = guestRatingService;
+        //_guestRatingService = guestRatingService;
         
         
-        var vm = new GuestProfilePageViewModel(loggedInUser, guestRatingService);
+        var vm = new GuestProfilePageViewModel(loggedInUser);
         vm.OnLogout = () =>
         {
             var result = MessageBox.Show(

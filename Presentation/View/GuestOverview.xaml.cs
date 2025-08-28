@@ -13,20 +13,15 @@ namespace BookingApp.Presentation.View
     public partial class GuestOverview : Window, INotifyPropertyChanged
     {
         public User LoggedInUser { get; set; }
-        private AccommodationRepository _accommodationRepository;
-        private OwnerRatingRepository _ownerRatingRepository = new OwnerRatingRepository();
-        private ReservationRepository _reservationRepository = new ReservationRepository();
         public GuestOverviewViewModel OverviewViewModel { get; set; }
-        private readonly GuestNotificationService _guestNotificationService = new GuestNotificationService();
         public static Frame MainFrameInstance;
         public static GuestOverviewViewModel OverviewVMInstance;  
         public GuestOverview(User user)
         {
             InitializeComponent();
             LoggedInUser = user;
-            _accommodationRepository=new AccommodationRepository();
             
-            OverviewViewModel = new GuestOverviewViewModel(LoggedInUser.Id, new GuestNotificationService());
+            OverviewViewModel = new GuestOverviewViewModel(LoggedInUser.Id);
             DataContext = OverviewViewModel;
             MainFrameInstance = MainContent;
             OverviewVMInstance = OverviewViewModel;  
@@ -53,7 +48,7 @@ namespace BookingApp.Presentation.View
                     if (result == MessageBoxResult.Yes)
                     {
                         // Navigiraj direktno na notifications page
-                        var notificationsPage = new GuestNotificationsPage(LoggedInUser.Id, new GuestNotificationService());
+                        var notificationsPage = new GuestNotificationsPage(LoggedInUser.Id);
                         MainFrameInstance.Navigate(notificationsPage);
                     }
                 }
@@ -67,34 +62,26 @@ namespace BookingApp.Presentation.View
 
         private void ProfilePageClick(object sender, RoutedEventArgs e)
         {
-            var _guestRatingService =  new GuestRatingService();
-            var guestProfilePage = new GuestProfilePage(LoggedInUser, _guestRatingService);
+            var guestProfilePage = new GuestProfilePage(LoggedInUser);
             MainContent.Navigate(guestProfilePage);
         }
 
         private void SearchClick(object sender, RoutedEventArgs e)
         {
-            var _accommodationService = new AccommodationService();
-            var searchPage = new SearchAccommodationPage(LoggedInUser, _accommodationService);
+            var searchPage = new SearchAccommodationPage(LoggedInUser);
             searchPage.LoggedInUser = LoggedInUser;
             MainContent.Navigate(searchPage);
         }
 
         private void MyBookingsClick(object sender, RoutedEventArgs e)
         {
-            var _ownerRatingService = new OwnerRatingService();
-            var _reservationService = new ReservationService();
-            var _accommodationService = new AccommodationService();
-            var _guestReschedulingRequestService = new ReschedulingRequestService();
-            var bookingsPage = new GuestBookingsPage(LoggedInUser, _ownerRatingService,  _reservationService,_accommodationService, _guestReschedulingRequestService);
-            //bookingsPage.LoggedInUser = LoggedInUser;
+            var bookingsPage = new GuestBookingsPage(LoggedInUser);
             MainContent.Navigate(bookingsPage);
         }
 
         private void MyRequestsClick(object sender, RoutedEventArgs e)
         {
-            var _guestReschedulingRequestService = new ReschedulingRequestService();
-            var myRequestsPage = new GuestRequestsPage(LoggedInUser, _guestReschedulingRequestService);
+            var myRequestsPage = new GuestRequestsPage(LoggedInUser);
             MainContent.Navigate(myRequestsPage);
         }
         public event PropertyChangedEventHandler PropertyChanged;

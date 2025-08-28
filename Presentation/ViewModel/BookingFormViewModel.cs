@@ -73,23 +73,6 @@ namespace BookingApp.Presentation.ViewModel
             }
         }
 
-     /*   private int _numberOfGuests;
-        public int NumberOfGuests
-        {
-            get => _numberOfGuests;
-            set
-            {
-                if (value < 1 || value > _accommodation.MaxGuestsNumber)
-                {
-                    MessageBox.Show($"Number of guests must be between 1 and {_accommodation.MaxGuestsNumber}.");
-                    return;
-                }
-                _numberOfGuests = value;
-                OnPropertyChanged();
-                //_numberOfGuests = value; OnPropertyChanged();
-            }
-        }  */
-
         public ICommand ConfirmReservationCommand { get; }
         
         public ICommand IncreaseGuestsCommand { get; }
@@ -135,15 +118,7 @@ namespace BookingApp.Presentation.ViewModel
             int index = AvailableDates.IndexOf(SelectedDate);
             var start = _rawAvailableDates[index];
 
-            var reservation = new Reservation
-            {
-                Id = _reservationService.GetNextId(),
-                GuestId = _guest.Id,
-                AccommodationId = _accommodation.Id,
-                CheckInDate = start,
-                NumberOfNights = _numberOfNights,
-                NumberOfGuests = NumberOfGuests
-            };
+            var reservation = BuildReservation();
 
             _reservationService.CreateReservation(reservation);
 
@@ -153,11 +128,26 @@ namespace BookingApp.Presentation.ViewModel
 
             if (result == MessageBoxResult.OK)
             {
-                NavigateAction?.Invoke(new GuestBookingsPage(_guest,new OwnerRatingService(), new ReservationService(),
-                    new AccommodationService(), new ReschedulingRequestService()));
+                NavigateAction?.Invoke(new GuestBookingsPage(_guest));
             }
             
             
+        }
+
+        private Reservation BuildReservation()
+        {
+            int index = AvailableDates.IndexOf(SelectedDate);
+            var start = _rawAvailableDates[index];
+
+            return new Reservation
+            {
+                Id = _reservationService.GetNextId(),
+                GuestId = _guest.Id,
+                AccommodationId = _accommodation.Id,
+                CheckInDate = start,
+                NumberOfNights = _numberOfNights,
+                NumberOfGuests = NumberOfGuests
+            };
         }
     }
 }

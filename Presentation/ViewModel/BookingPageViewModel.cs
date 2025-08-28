@@ -41,13 +41,6 @@ namespace BookingApp.Presentation.ViewModel
             set { _numberOfNights = value; OnPropertyChanged(); }
         }
 
-       /*private int _numberOfNights;
-        public int NumberOfNights
-        {
-            get => _numberOfNights;
-            set { _numberOfNights = value; OnPropertyChanged(); }
-        }  */
-
         private DateTime? _fromDate;
         public DateTime? FromDate
         {

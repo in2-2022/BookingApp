@@ -13,20 +13,18 @@ namespace BookingApp.Presentation.View;
 
 public partial class GuestNotificationsPage : Page
 {
-    private readonly GuestNotificationService _guestNotificationService;
 
     public ObservableCollection<GuestNotificationDto> Notifications { get; set; }
 
     public User LoggedInUser { get; }
 
-    public GuestNotificationsPage(int guestId, GuestNotificationService notificationService)
+    public GuestNotificationsPage(int guestId)
     {
         InitializeComponent();
         //LoggedInUser = user;
-        _guestNotificationService = notificationService;
         
 
-        DataContext = new GuestNotificationsViewModel(guestId, notificationService);
+        DataContext = new GuestNotificationsViewModel(guestId);
     }
 
 }

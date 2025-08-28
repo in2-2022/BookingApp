@@ -21,17 +21,12 @@ namespace BookingApp.Presentation.View
         
         private readonly GuestBookingsViewModel guestBookingsViewModel;
         
-        public GuestBookingsPage(User guest, OwnerRatingService ownerRatingService,  ReservationService reservationService, AccommodationService accommodationService,
-            ReschedulingRequestService reschedulingRequestService)
+        public GuestBookingsPage(User guest)
         {
             InitializeComponent();
-            _ownerRatingService = ownerRatingService;
             LoggedInUser = guest;
-            _reservationService = reservationService;
-            _accommodationService = accommodationService;
-            _reschedulingRequestService = reschedulingRequestService;  
            
-           guestBookingsViewModel = new GuestBookingsViewModel(guest, ownerRatingService, reservationService, accommodationService, reschedulingRequestService);
+           guestBookingsViewModel = new GuestBookingsViewModel(guest);
            guestBookingsViewModel.OnRequestNavigation += NavigateToPage;
            DataContext = guestBookingsViewModel;
         }

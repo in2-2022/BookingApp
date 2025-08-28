@@ -11,16 +11,15 @@ namespace BookingApp.Presentation.ViewModel
     public class GuestRequestsPageViewModel : BaseViewModel
     {
         private readonly User _guest;
-        private readonly ReschedulingRequestService _reschedulingRequestService;
+        private readonly ReschedulingRequestService _reschedulingRequestService = new ReschedulingRequestService();
 
         public ObservableCollection<GuestReschedulingRequestDto> Requests { get; set; }
 
         public ICommand RefreshCommand { get; }
 
-        public GuestRequestsPageViewModel(User guest, ReschedulingRequestService reschedulingRequestService)
+        public GuestRequestsPageViewModel(User guest)
         {
             _guest = guest;
-            _reschedulingRequestService = reschedulingRequestService;
 
             Requests = new ObservableCollection<GuestReschedulingRequestDto>();
             LoadRequests();

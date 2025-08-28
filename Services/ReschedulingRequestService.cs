@@ -30,32 +30,11 @@ public class ReschedulingRequestService
     {
         return _reschedulingRequestRepo.GetById(id);
     }
-    
-    public List<ReschedulingRequest> GetAll()
-    {
-        return _reschedulingRequestRepo.GetAll();
-    }
 
     public void SubmitRequest(ReschedulingRequest request)
     {
         _reschedulingRequestRepo.Save(request);
     }
-    
-    public void UpdateComment(int requestId, string newComment) //za vlasnika
-    {
-        _reschedulingRequestRepo.UpdateComment(requestId, newComment);
-    }
-    
-    public List<ReschedulingRequest> FindByStatus(ReschedulingRequest.StatusType status)
-    {
-        return _reschedulingRequestRepo.FindByStatus(status);
-    }
-    
-    public List<ReschedulingRequest> GetRequestsByGuestId(int guestId)
-    {
-        return _reschedulingRequestRepo.GetAllForGuest(guestId);
-    }
-    
 
     public List<GuestReschedulingRequestDto> GetAllRequestsForGuestView(int guestId)   //za prikaz svih zahteva(my requests page kod gosta)
     {
@@ -72,10 +51,6 @@ public class ReschedulingRequestService
         }).ToList();
     }
     
-    public List<ReschedulingRequest> GetRequestsForOwner(int ownerId)
-    {
-        return _reschedulingRequestRepo.GetAllForOwner(ownerId);
-    }
     
     public List<ReschedulingRequest> GetPendingRequestsForOwner(int ownerId)  //za vlasnika
     {

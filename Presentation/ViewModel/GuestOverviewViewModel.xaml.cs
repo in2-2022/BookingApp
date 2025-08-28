@@ -11,24 +11,23 @@ namespace BookingApp.Presentation.ViewModel;
 
 public class GuestOverviewViewModel : BaseViewModel
 {
-    private readonly GuestNotificationService _notificationService;
+    private readonly GuestNotificationService _notificationService = new GuestNotificationService();
     private readonly int _guestId;
 
     public int UnreadCount => _notificationService.GetUnreadCount(_guestId);
 
     public ICommand OpenNotificationsCommand { get; }
 
-    public GuestOverviewViewModel(int guestId, GuestNotificationService notificationService)
+    public GuestOverviewViewModel(int guestId)
     {
         _guestId = guestId;
-        _notificationService = notificationService;
 
         OpenNotificationsCommand = new RelayCommand(_ => OpenNotifications());
     }
 
     private void OpenNotifications()
     {
-        var page = new GuestNotificationsPage(_guestId, _notificationService);
+        var page = new GuestNotificationsPage(_guestId);
 
         GuestOverview.MainFrameInstance.Navigate(page);
         OnPropertyChanged(nameof(UnreadCount)); // osvezi broj

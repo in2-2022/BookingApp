@@ -62,235 +62,48 @@ public partial class OwnerRatingForm:Page
     {
         for (int i = 1; i <= 5; i++)
         {
-            var star = new Button
-            {
-                Content = "★",
-                FontSize = 24,
-                Tag = i,
-                Foreground = Brushes.Gray,
-                Background = Brushes.Transparent,
-                BorderThickness = new Thickness(0),
-                Cursor = Cursors.Hand
-            };
-
-            // Hover
-            star.MouseEnter += (s, e) =>
-            {
-                int val = (int)(s as Button).Tag;
-                HighlightStars(starsList, val);
-            };
-            star.MouseLeave += (s, e) =>
-            {
-                HighlightStars(starsList, isCleanliness ? ownerRatingFormViewModel.CleanlinessRating : ownerRatingFormViewModel.CorrectnessRating);
-            };
-
-            // Click
-            star.Click += (s, e) =>
-            {
-                int val = (int)(s as Button).Tag;
-                if (isCleanliness)
-                    ownerRatingFormViewModel.CleanlinessRating = val;
-                else
-                    ownerRatingFormViewModel.CorrectnessRating = val;
-
-                HighlightStars(starsList, val);
-            };
-
+            var star = CreateStarButton(i, isCleanliness, starsList);
             starsList.Add(star);
             panel.Children.Add(star);
         }
     }
-
-    private void HighlightStars(List<Button> stars, int value)
+    private Button CreateStarButton(int value, bool isCleanliness, List<Button> starsList)
     {
-        for (int i = 0; i < stars.Count; i++)
+        var star = new Button
         {
-            stars[i].Foreground = i < value ? Brushes.Gold : Brushes.Gray;
-        }
-    }
-    
-  /*  private void GenerateStars(StackPanel panel, OwnerRatingFormViewModel vm, bool isCleanliness)
-    {
-        for (int i = 1; i <= 5; i++)
-        {
-            var star = new Button
-            {
-                Content = "★",
-                FontSize = 24,
-                Tag = i,
-                Foreground = Brushes.Gray,
-                Background = Brushes.Transparent,
-                BorderThickness = new Thickness(0),
-                Cursor = Cursors.Hand
-            };
-
-            star.Click += (s, e) =>
-            {
-                if (isCleanliness)
-                    vm.CleanlinessRating = i;
-                else
-                    vm.CorrectnessRating = i;
-
-                HighlightStars(panel, i);
-            };
-
-            panel.Children.Add(star);
-        }
-    }
-    
-
-    private void HighlightStars(StackPanel panel, int value)
-    {
-        for (int i = 0; i < panel.Children.Count; i++)
-        {
-            var star = panel.Children[i] as Button;
-            star.Foreground = i < value ? Brushes.Gold : Brushes.Gray;
-        }
-    }   */
-    
-    /*
-    private void GenerateStars(StackPanel panel, List<Button> list, MouseEventHandler hover, MouseEventHandler leave, RoutedEventHandler click)
-    {
-        for (int i = 1; i <= 5; i++)
-        {
-            var star = new Button
-            {
-                Content = "★",
-                FontSize = 24,
-                Tag = i,
-                Foreground = Brushes.Gray,
-                Background = Brushes.Transparent,
-                BorderThickness = new Thickness(0),
-                Cursor = Cursors.Hand
-            };
-
-            star.MouseEnter += hover;
-            star.MouseLeave += leave;
-            star.Click += click;
-
-            list.Add(star);
-            panel.Children.Add(star);
-        }
-    }
-    
-    private void HighlightStars(List<Button> stars, int value)
-    {
-        for (int i = 0; i < stars.Count; i++)
-        {
-            stars[i].Foreground = i < value ? Brushes.Gold : Brushes.Gray;
-        }
-    }
-
-    private void Cleanliness_Hover(object sender, MouseEventArgs e)
-    {
-        int val = int.Parse((sender as Button).Tag.ToString());
-        HighlightStars(cleanlinessStars, val);
-    }
-
-    private void Cleanliness_Leave(object sender, MouseEventArgs e)
-    {
-        HighlightStars(cleanlinessStars, cleanlinessRating);
-    }
-
-    private void Cleanliness_Click(object sender, RoutedEventArgs e)
-    {
-        cleanlinessRating = int.Parse((sender as Button).Tag.ToString());
-        HighlightStars(cleanlinessStars, cleanlinessRating);
-    }
-
-    // Pravila
-    private void Correctness_Hover(object sender, MouseEventArgs e)
-    {
-        int val = int.Parse((sender as Button).Tag.ToString());
-        HighlightStars(ruleStars, val);
-    }
-
-    private void Correctness_Leave(object sender, MouseEventArgs e)
-    {
-        HighlightStars(ruleStars, correctnessRating);
-    }
-
-    private void Correctness_Click(object sender, RoutedEventArgs e)
-    {
-        correctnessRating = int.Parse((sender as Button).Tag.ToString());
-        HighlightStars(ruleStars, correctnessRating);
-    }
-
-    public void ConfirmOwnerRatingClick(object sender, RoutedEventArgs e)
-    {
-        string comment = CommentInput.Text;
-      
-      List<string> imagePaths = ImagePathsList.Items
-          .Cast<string>()
-          .ToList();
-        
-        var reservation = _reservationService.GetReservationById(ReservationId);
-        if (reservation == null)
-        {
-            MessageBox.Show("Reservation not found.");
-            return;
-        }
-
-        var accommodation = _accommodationService.GetById(reservation.AccommodationId);
-        
-        var rating = new OwnerRating
-        {
-            Id = _ownerRatingService.GetNextId(),
-            GuestId = LoggedInUser.Id,
-            OwnerId = accommodation.OwnerId,
-            AccommodationId = reservation.AccommodationId,
-            ReservationId = reservation.Id,
-            Cleanliness = cleanlinessRating,
-            OwnerCorectness = correctnessRating,
-            Comment = comment,
-            ImagePaths = imagePaths,
-            RatedAt = DateTime.Now
+            Content = "★",
+            FontSize = 24,
+            Tag = value,
+            Foreground = Brushes.Gray,
+            Background = Brushes.Transparent,
+            BorderThickness = new Thickness(0),
+            Cursor = Cursors.Hand
         };
 
-        _ownerRatingService.SubmitRating(rating);
+        star.MouseEnter += (s, e) => HighlightStars(starsList, value);
+        star.MouseLeave += (s, e) =>
+            HighlightStars(starsList, isCleanliness ? ownerRatingFormViewModel.CleanlinessRating : ownerRatingFormViewModel.CorrectnessRating);
 
-        var result = MessageBox.Show(
-            "Your rating is confirmed.\nClick OK to be redirected to the Home page.",
-            "Rating Submitted",
-            MessageBoxButton.OK,
-            MessageBoxImage.Information
-        );
-
-        if (result == MessageBoxResult.OK)
+        star.Click += (s, e) =>
         {
-            NavigationService?.Navigate(new GuestHomePage()); 
-        }
+            if (isCleanliness)
+                ownerRatingFormViewModel.CleanlinessRating = value;
+            else
+                ownerRatingFormViewModel.CorrectnessRating = value;
+
+            HighlightStars(starsList, value);
+        };
+
+        return star;
     }
     
-    private void AddImagePathClick(object sender, RoutedEventArgs e)
+    private void HighlightStars(List<Button> stars, int value)
     {
-       var dialog = new OpenFileDialog
-       {
-           Title = "Select an Image",
-           Filter = "Image Files (*.jpg;*.jpeg;*.png)|*.jpg;*.jpeg;*.png",
-           Multiselect = false,
-           InitialDirectory = System.IO.Path.GetFullPath("../../../Resources/Images") // adjust path if needed
-       };
-
-       bool? result = dialog.ShowDialog();
-       if (result == true)
-       {
-           string selectedPath = dialog.FileName;
-           // Resolve project root
-           string projectRoot = System.IO.Path.GetFullPath("../");
-
-           // Make relative path
-           Uri fullPathUri = new Uri(selectedPath);
-           Uri relativeUri = new Uri(projectRoot);
-           string relativePath = relativeUri.MakeRelativeUri(fullPathUri).ToString();
-
-           relativePath = relativePath.Replace('\\', '/');
-
-           ImagePathsList.Items.Add(relativePath);
-       }
-
-    } */
-
+        for (int i = 0; i < stars.Count; i++)
+        {
+            stars[i].Foreground = i < value ? Brushes.Gold : Brushes.Gray;
+        }
+    }
 
 }
     
