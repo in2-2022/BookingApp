@@ -1,19 +1,19 @@
-1|1|20|True|Colosseum-7,19,42;Roman Forum-3,25;Palatine Hill-12,33,45|Colosseum|2025-06-15T09:00:00|7,12,19,33,42
-2|1|20|True|Colosseum-6,14,38;Roman Forum-9,27,48;Palatine Hill-2,17,44|Colosseum|2025-07-20T09:00:00|2,6
-6|2|15|True|Eiffel Tower-12,39,41;Louvre-5,21,33;Seine River Cruise-7,18,29|Eiffel Tower|2024-07-10T21:00:00|7,12,18,21,29,33
-7|2|15|True|Eiffel Tower-3,16,42;Louvre-8,29,35;Seine River Cruise-11,30,47|Eiffel Tower|2025-07-15T21:00:00|3,8,11,29
-8|2|15|True|Eiffel Tower-6,24,43;Louvre-2,19,35;Seine River Cruise-13,26,50|Eiffel Tower|2025-07-20T21:00:00|2,19
-9|2|15|True|Eiffel Tower-9,22,48;Louvre-6,17,39;Seine River Cruise-3,14,27|Eiffel Tower|2025-07-21T21:00:00|3,17,39
-10|2|15|True|Eiffel Tower-5,11,36;Louvre-8,33,45;Seine River Cruise-2,19,44|Eiffel Tower|2025-07-22T21:00:00|5,8,19,44
-11|3|25|True|Astronomical Clock-7,13,29;Charles Bridge-1,18,40;Prague Castle-10,36,49|Astronomical Clock|2022-06-01T10:30:00|7,10
-12|3|25|True|Astronomical Clock-6,21,38;Charles Bridge-3,14,39;Prague Castle-9,28,47|Astronomical Clock|2025-07-10T10:30:00|14,38
-13|3|25|True|Astronomical Clock-1,17,33;Charles Bridge-5,22,46;Prague Castle-7,26,41|Astronomical Clock|2025-07-18T10:30:00|1,7
-14|3|25|True|Astronomical Clock-4,19,35;Charles Bridge-2,15,37;Prague Castle-8,23,43|Astronomical Clock|2025-07-19T10:30:00|2,4,8
-15|3|25|True|Astronomical Clock-3,14,29;Charles Bridge-6,18,30;Prague Castle-10,31,45|Astronomical Clock|2025-07-20T10:30:00|6,10
-16|4|12|True|Shibuya Crossing-5,11,34;Tokyo Tower-9,22,40;Akihabara-6,17,39|Shibuya Crossing|2025-06-05T14:00:00|5,9
-17|4|12|True|Shibuya Crossing-2,19,36;Tokyo Tower-8,33,44;Akihabara-1,23,48|Shibuya Crossing|2025-07-18T14:00:00|19,36
-18|4|12|True|Shibuya Crossing-7,13,29;Tokyo Tower-1,18,38;Akihabara-10,36,50|Shibuya Crossing|2025-07-22T14:00:00|1,13,50
-19|4|12|True|Shibuya Crossing-6,21,37;Tokyo Tower-3,14,39;Akihabara-9,28,42|Shibuya Crossing|2025-07-23T14:00:00|14,21
-20|4|12|True|Shibuya Crossing-1,17,33;Tokyo Tower-5,22,46;Akihabara-7,26,41|Shibuya Crossing|2025-07-24T14:00:00|17,22,46
-21|5|18|True|Flåm Railway-4,19,35;Nærøyfjord-2,15,37;Undredal-8,23,43|Flåm Railway|2025-06-10T08:00:00|8,23,43
-22|5|18|True|Flåm Railway-3,14,29;Nærøyfjord-6,18,30;Undredal-10,31,45|Flåm Railway|2025-07-25T08:00:00|3,6,31
+1|1|20|True|Colosseum-7,42;Roman Forum-19;Palatine Hill-12,33|Colosseum|2025-06-15T09:00:00|7,12,19,33,42
+2|1|20|True|Colosseum-6;Roman Forum-;Palatine Hill-2|Colosseum|2025-07-20T09:00:00|2,6
+6|2|15|True|Eiffel Tower-12;Louvre-21,33;Seine River Cruise-7,18,29|Eiffel Tower|2024-07-10T21:00:00|7,12,18,21,29,33
+7|2|15|True|Eiffel Tower-3;Louvre-8,29;Seine River Cruise-11|Eiffel Tower|2025-07-15T21:00:00|3,8,11,29
+8|2|15|True|Eiffel Tower-;Louvre-2,19;Seine River Cruise-|Eiffel Tower|2025-07-20T21:00:00|2,19
+9|2|15|True|Eiffel Tower-;Louvre-17,39;Seine River Cruise-3|Eiffel Tower|2025-07-21T21:00:00|3,17,39
+10|2|15|True|Eiffel Tower-5;Louvre-8;Seine River Cruise-19,44|Eiffel Tower|2025-07-22T21:00:00|5,8,19,44
+11|3|25|True|Astronomical Clock-7;Charles Bridge-;Prague Castle-10|Astronomical Clock|2022-06-01T10:30:00|7,10
+12|3|25|True|Astronomical Clock-38;Charles Bridge-14;Prague Castle-|Astronomical Clock|2025-07-10T10:30:00|14,38
+13|3|25|True|Astronomical Clock-1;Charles Bridge-;Prague Castle-7|Astronomical Clock|2025-07-18T10:30:00|1,7
+14|3|25|True|Astronomical Clock-4;Charles Bridge-2;Prague Castle-8|Astronomical Clock|2025-07-19T10:30:00|2,4,8
+15|3|25|True|Astronomical Clock-;Charles Bridge-6;Prague Castle-10|Astronomical Clock|2025-07-20T10:30:00|6,10
+16|4|12|True|Shibuya Crossing-5;Tokyo Tower-9;Akihabara-|Shibuya Crossing|2025-06-05T14:00:00|5,9
+17|4|12|True|Shibuya Crossing-19,36;Tokyo Tower-;Akihabara-|Shibuya Crossing|2025-07-18T14:00:00|19,36
+18|4|12|True|Shibuya Crossing-13;Tokyo Tower-1;Akihabara-50|Shibuya Crossing|2025-07-22T14:00:00|1,13,50
+19|4|12|True|Shibuya Crossing-21;Tokyo Tower-14;Akihabara-|Shibuya Crossing|2025-07-23T14:00:00|14,21
+20|4|12|True|Shibuya Crossing-17;Tokyo Tower-22;Akihabara-26|Shibuya Crossing|2025-07-24T14:00:00|17,22,46
+21|5|18|True|Flåm Railway-;Nærøyfjord-;Undredal-8,23,43|Flåm Railway|2025-06-10T08:00:00|8,23,43
+22|5|18|True|Flåm Railway-3;Nærøyfjord-6;Undredal-31|Flåm Railway|2025-07-25T08:00:00|3,6,31
