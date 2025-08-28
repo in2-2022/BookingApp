@@ -13,24 +13,19 @@ namespace BookingApp.Presentation.ViewModel
     public class GuestBookingsViewModel : BaseViewModel
     {
         private readonly User _guest;
-        private readonly OwnerRatingService _ownerRatingService;
-        private readonly ReservationService _reservationService;
-        private readonly AccommodationService _accommodationService;
-        private readonly ReschedulingRequestService _reschedulingRequestService;
+        private readonly OwnerRatingService _ownerRatingService = new OwnerRatingService();
+        private readonly ReservationService _reservationService =  new ReservationService();
+        private readonly AccommodationService _accommodationService =  new AccommodationService();
+        private readonly ReschedulingRequestService _reschedulingRequestService =  new ReschedulingRequestService();
 
         public ObservableCollection<ReservationDto> Reservations { get; set; }
 
         public ICommand RateCommand { get; }
         public ICommand RescheduleCommand { get; }
 
-        public GuestBookingsViewModel(User guest, OwnerRatingService ownerRatingService, ReservationService reservationService,
-            AccommodationService accommodationService, ReschedulingRequestService reschedulingRequestService)
+        public GuestBookingsViewModel(User guest)
         {
             _guest = guest;
-            _ownerRatingService = ownerRatingService;
-            _reservationService = reservationService;
-            _accommodationService = accommodationService;
-            _reschedulingRequestService = reschedulingRequestService;
 
             Reservations = new ObservableCollection<ReservationDto>(_reservationService.GetReservationsForGuest(_guest.Id));
 
@@ -50,8 +45,7 @@ namespace BookingApp.Presentation.ViewModel
         {
             if (parameter is int reservationId)
             {
-                OnRequestNavigation?.Invoke(new GuestReschedulingRequestForm(reservationId, _guest, _accommodationService,
-                    _reservationService, _reschedulingRequestService));
+                OnRequestNavigation?.Invoke(new GuestReschedulingRequestForm(reservationId, _guest));
             }
         }
 

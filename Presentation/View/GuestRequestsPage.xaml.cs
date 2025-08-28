@@ -10,14 +10,12 @@ namespace BookingApp.Presentation.View;
 public partial class GuestRequestsPage : Page
 {
     private User LoggedInUser;
-    private ReschedulingRequestService _reschedulingRequestService;
 
-    public GuestRequestsPage(User guest, ReschedulingRequestService reschedulingRequestService)
+    public GuestRequestsPage(User guest)
     {
         InitializeComponent();
         LoggedInUser = guest;
-        _reschedulingRequestService = reschedulingRequestService;
-        DataContext = new GuestRequestsPageViewModel(guest, reschedulingRequestService);
+        DataContext = new GuestRequestsPageViewModel(guest);
         //LoadRequests();
     }
 

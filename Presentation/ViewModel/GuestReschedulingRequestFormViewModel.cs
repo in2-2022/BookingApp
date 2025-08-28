@@ -13,9 +13,9 @@ namespace BookingApp.Presentation.ViewModel
     {
         private readonly User _guest;
         private readonly int _reservationId;
-        private readonly AccommodationService _accommodationService;
-        private readonly ReservationService _reservationService;
-        private readonly ReschedulingRequestService _reschedulingRequestService;
+        private readonly AccommodationService _accommodationService = new AccommodationService();
+        private readonly ReservationService _reservationService = new ReservationService();
+        private readonly ReschedulingRequestService _reschedulingRequestService  = new ReschedulingRequestService();
 
         public string AccommodationName { get; set; }
         public DateTime OldStart { get; set; }
@@ -39,15 +39,10 @@ namespace BookingApp.Presentation.ViewModel
 
         public event Action OnRequestSent;
 
-        public GuestReschedulingRequestFormViewModel(int reservationId, User guest,
-            AccommodationService accommodationService, ReservationService reservationService,
-            ReschedulingRequestService reschedulingRequestService)
+        public GuestReschedulingRequestFormViewModel(int reservationId, User guest)
         {
             _guest = guest;
             _reservationId = reservationId;
-            _accommodationService = accommodationService;
-            _reservationService = reservationService;
-            _reschedulingRequestService = reschedulingRequestService;
 
             LoadReservationData();
 
@@ -68,32 +63,51 @@ namespace BookingApp.Presentation.ViewModel
 
         private void SendRequest(object obj)
         {
+            if (!ValidateDates()) return;
+            
+            var reservation = _reservationService.GetReservationById(_reservationId);
+            var accommodation = _accommodationService.GetById(reservation.AccommodationId);
+
+            var request = BuildReschedulingRequest(reservation, accommodation);
+
+            _reschedulingRequestService.SubmitRequest(request);
+
+            OnRequestSent?.Invoke();
+        }
+        
+        private bool ValidateDates()
+        {
             if (NewStart == null || NewEnd == null)
             {
                 MessageBox.Show("Choose new start and end dates.");
-                return;
+                return false;
             }
 
             var newStart = NewStart.Value.Date;
             var newEnd = NewEnd.Value.Date;
 
+            if (newStart > newEnd)
+            {
+                MessageBox.Show("Start date must be before end date.");
+                return false;
+            }
+
             var reservation = _reservationService.GetReservationById(_reservationId);
             var accommodation = _accommodationService.GetById(reservation.AccommodationId);
             var numberOfDays = (newEnd - newStart).Days + 1;
 
-            if (newStart > newEnd)
-            {
-                MessageBox.Show("Start date must be before end date.");
-                return;
-            }
-
             if (numberOfDays < accommodation.MinReservationDays)
             {
                 MessageBox.Show($"Minimum number of days for this accommodation is {accommodation.MinReservationDays}.");
-                return;
+                return false;
             }
 
-            var request = new ReschedulingRequest
+            return true;
+        }
+        
+        private ReschedulingRequest BuildReschedulingRequest(Reservation reservation, Accommodation accommodation)
+        {
+            return new ReschedulingRequest
             {
                 Id = _reschedulingRequestService.GetNextId(),
                 GuestId = _guest.Id,
@@ -102,16 +116,12 @@ namespace BookingApp.Presentation.ViewModel
                 AccommodationId = accommodation.Id,
                 OldStartDate = OldStart,
                 OldEndDate = OldEnd,
-                NewStartDate = newStart,
-                NewEndDate = newEnd,
+                NewStartDate = NewStart.Value.Date,
+                NewEndDate = NewEnd.Value.Date,
                 Status = ReschedulingRequest.StatusType.OnHold,
                 OwnersComment = "",
                 SentAt = DateTime.Now
             };
-
-            _reschedulingRequestService.SubmitRequest(request);
-
-            OnRequestSent?.Invoke();
         }
     }
 }

@@ -11,8 +11,8 @@ namespace BookingApp.Presentation.ViewModel;
 
 public class SearchAccommodationViewModel: BaseViewModel
 {
-    private readonly AccommodationService _accommodationService;
-        private readonly ReservationService _reservationService;
+    private readonly AccommodationService _accommodationService = new AccommodationService();
+        private readonly ReservationService _reservationService = new ReservationService();
         private readonly User _loggedInUser;
 
         public string Name { get; set; }
@@ -52,13 +52,10 @@ public class SearchAccommodationViewModel: BaseViewModel
         public ICommand IncreaseDaysCommand { get; }
         public ICommand DecreaseDaysCommand { get; }
 
-        public SearchAccommodationViewModel(User loggedInUser, AccommodationService accommodationService, ReservationService reservationService)
+        public SearchAccommodationViewModel(User loggedInUser)
         {
             _loggedInUser = loggedInUser;
-            _accommodationService = accommodationService;
-            _reservationService = reservationService;
-
-            //Results = new ObservableCollection<Accommodation>(_accommodationService.GetAll());
+            
             Results = new ObservableCollection<Accommodation>();
 
             SearchCommand = new RelayCommand(_ => Search());

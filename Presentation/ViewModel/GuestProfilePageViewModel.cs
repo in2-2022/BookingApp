@@ -11,13 +11,12 @@ namespace BookingApp.Presentation.ViewModel
 {
     public class GuestProfilePageViewModel : BaseViewModel
     {
-        private readonly GuestRatingService _guestRatingService;
+        private readonly GuestRatingService _guestRatingService = new GuestRatingService();
         private readonly User _loggedInUser;
 
-        public GuestProfilePageViewModel(User loggedInUser, GuestRatingService guestRatingService)
+        public GuestProfilePageViewModel(User loggedInUser)
         {
             _loggedInUser = loggedInUser;
-            _guestRatingService = guestRatingService;
 
             Username = _loggedInUser.Username;
 

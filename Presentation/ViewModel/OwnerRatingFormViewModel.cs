@@ -72,10 +72,17 @@ namespace BookingApp.Presentation.ViewModel
                 MessageBox.Show("Reservation not found.");
                 return;
             }
+            var rating = BuildOwnerRating(reservation);
+            _ownerRatingService.SubmitRating(rating);
+            NotifyAndNavigate();
 
+        }
+
+        private OwnerRating BuildOwnerRating(Reservation reservation)
+        {
             var accommodation = _accommodationService.GetById(reservation.AccommodationId);
-
-            var rating = new OwnerRating
+            
+            return new OwnerRating
             {
                 Id = _ownerRatingService.GetNextId(),
                 GuestId = _guest.Id,
@@ -88,9 +95,11 @@ namespace BookingApp.Presentation.ViewModel
                 ImagePaths = ImagePaths.ToList(),
                 RatedAt = DateTime.Now
             };
+            
+        }
 
-            _ownerRatingService.SubmitRating(rating);
-
+        private void NotifyAndNavigate()
+        {
             var result = MessageBox.Show(
                 "Your rating is confirmed.\nClick OK to be redirected to the Home page.",
                 "Rating Submitted",
@@ -129,8 +138,6 @@ namespace BookingApp.Presentation.ViewModel
                 relativePath = relativePath.Replace('\\', '/');
 
                 ImagePaths.Add(relativePath);
-               // string path = dialog.FileName;
-              // ImagePaths.Add(path);
             }
         }
     }

@@ -11,17 +11,16 @@ namespace BookingApp.Presentation.ViewModel;
 
 public class GuestNotificationsViewModel:BaseViewModel
 {
-    private readonly GuestNotificationService _notificationService;
+    private readonly GuestNotificationService _notificationService = new GuestNotificationService();
     private readonly int _guestId;
 
     public ObservableCollection<GuestNotificationDto> Notifications { get; set; }
 
     public ICommand MarkAsReadCommand { get; }
 
-    public GuestNotificationsViewModel(int guestId, GuestNotificationService notificationService)
+    public GuestNotificationsViewModel(int guestId)
     {
         _guestId = guestId;
-        _notificationService = notificationService;
 
         Notifications = new ObservableCollection<GuestNotificationDto>(
             _notificationService.GetGuestNotifications(_guestId)
@@ -41,8 +40,7 @@ public class GuestNotificationsViewModel:BaseViewModel
         
         GuestOverview.OverviewVMInstance.RefreshUnreadCount();  //smanji broj neprocitanih kada se klikne
         var requestsPage = new GuestRequestsPage(
-            new User { Id = _guestId }, // ovde prosledi stvarnog usera
-            new ReschedulingRequestService()
+            new User { Id = _guestId } // ovde prosledi stvarnog usera
         );
         GuestOverview.MainFrameInstance.Navigate(requestsPage);
 
