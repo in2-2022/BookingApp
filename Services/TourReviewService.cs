@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using BookingApp.Domain.Model;
 using BookingApp.Repository;
+using BookingApp.Services.Dtos;
 
 namespace BookingApp.Services;
 
@@ -24,35 +25,28 @@ public class TourReviewService
 
     
         /// Dodaje novu recenziju
-        public void SubmitReview(
-            int tourId,
-            int tourRealizationId,
-            int touristId,
-            int knowledgeRating,
-            int languageRating,
-            int interestingnessRating,
-            string comment,
-            List<string> images)
+        public void SubmitReview(TourReviewDto reviewDto)
         {
-            if (!CanReview(tourRealizationId, touristId))
+            if (!CanReview(reviewDto.TourRealizationId, reviewDto.TouristId))
                 throw new InvalidOperationException("Turista je već ostavio recenziju za ovu turu.");
 
             var review = new TourReview
             {
-                TourId = tourId,
-                TourRealizationId = tourRealizationId,
-                TouristId = touristId,
-                GuideKnowledge = knowledgeRating,
-                GuideLanguageSkills = languageRating,
-                TourGrade = interestingnessRating,
-                BonusComment = comment,
-                Images = images ?? new List<string>(),
-                CreatedAt = DateTime.Now,
+                TourId = reviewDto.TourId,
+                TourRealizationId = reviewDto.TourRealizationId,
+                TouristId = reviewDto.TouristId,
+                GuideKnowledge = reviewDto.KnowledgeRating,
+                GuideLanguageSkills = reviewDto.LanguageRating,
+                TourGrade = reviewDto.InterestingnessRating,
+                BonusComment = reviewDto.Comment,
+                Images = reviewDto.Images ?? new List<string>(),
+                CreatedAt = reviewDto.CreatedAt,
                 IsReported = false
             };
 
             _reviewRepository.Add(review);
         }
+
         
         /// Vraća sve recenzije za turu
    

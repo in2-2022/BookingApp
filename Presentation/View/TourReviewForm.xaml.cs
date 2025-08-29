@@ -1,8 +1,10 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using BookingApp.Services;
+using BookingApp.Services.Dtos;
 using Microsoft.Win32;
 
 namespace BookingApp.Presentation.View;
@@ -48,15 +50,29 @@ public partial class TourReviewForm : Page
 
             try
             {
-                _reviewService.SubmitReview(_tourId, _tourId, _touristId, knowledge, language, interestingness, comment, images);
+                // Kreiramo DTO sa svim podacima
+                var reviewDto = new TourReviewDto
+                {
+                    TourId = _tourId,
+                    //TourRealizationId = _tourRealizationId, 
+                    TouristId = _touristId,
+                    KnowledgeRating = knowledge,
+                    LanguageRating = language,
+                    InterestingnessRating = interestingness,
+                    Comment = comment,
+                    Images = images
+                };
+
+                // Poziv metode sa DTO
+                _reviewService.SubmitReview(reviewDto);
+
                 MessageBox.Show("Review submitted successfully!");
                 this.NavigationService.GoBack();
             }
-            catch (System.Exception ex)
+            catch (InvalidOperationException ex)
             {
-                MessageBox.Show("Error: You have already submitted a review for this tour! ");
+                MessageBox.Show("Error: You have already submitted a review for this tour!");
                 this.NavigationService.GoBack();
-                
             }
         }
 
