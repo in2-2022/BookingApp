@@ -301,6 +301,14 @@ namespace BookingApp.ViewModels
         {
             if (_activeTracking == null) return;
 
+            // Only allow completion if tour is finished (i.e., on last checkpoint)
+            if (!_trackingService.IsTourFinished(_activeTracking))
+            {
+                ShowMessage("You can only complete the tour after reaching the final checkpoint.",
+                    "Cannot Complete Tour", MessageBoxImage.Warning);
+                return;
+            }
+
             var result = MessageBox.Show("Are you sure you want to complete this tour?",
                 "Complete Tour", MessageBoxButton.YesNo, MessageBoxImage.Question);
 
