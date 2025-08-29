@@ -10,13 +10,8 @@
     <list default="true" id="64ae32ca-9d77-47df-a991-a05566282fd5" name="Changes" comment="">
       <change afterPath="$USER_HOME$/AppData/Local/JetBrains/Rider2025.1/projects/rar$dia16960.4594.4bdc69b0/cache-state.xml" afterDir="false" />
       <change afterPath="$APPLICATION_CONFIG_DIR$/workspace/31QD8sp5n5B6MjFoD55D8lgIVJY.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Model/TourTracking.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Model/TourTracking.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/TourTrackingRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/TourTrackingRepository.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Resources/Data/ended_tours.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/ended_tours.csv" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Resources/Data/tour_tracking.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/tour_tracking.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/View/ViewModel/LiveTourViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/View/ViewModel/LiveTourViewModel.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/View/ViewModel/TourAdderViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/View/ViewModel/TourAdderViewModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Resources/Data/tours.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/tours.csv" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -166,7 +161,7 @@
       <workItem from="1756292004668" duration="107000" />
       <workItem from="1756307410811" duration="2060000" />
       <workItem from="1756367012756" duration="1664000" />
-      <workItem from="1756485886416" duration="707000" />
+      <workItem from="1756485886416" duration="1039000" />
     </task>
     <task id="LOCAL-00001" summary="napravljena klasa Tour">
       <option name="closed" value="true" />
