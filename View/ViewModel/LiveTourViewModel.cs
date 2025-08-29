@@ -78,6 +78,8 @@ namespace BookingApp.ViewModels
                          t.StartDateTime.Date == DateTime.Now.Date &&
                          t.StartVisitorsIds.Count > 0))
             {
+                var endedTracking = _trackingService.GetEndedById(tracking.Id);
+                if (endedTracking != null) continue;
                 var tour = _tourService.GetById(tracking.TourId);
                 if (tour != null)
                 {

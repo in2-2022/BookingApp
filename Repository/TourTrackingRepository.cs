@@ -26,8 +26,9 @@ namespace BookingApp.Repository
 
         public List<TourTracking> GetAll()
         {
-            return _trackings;
+            return _serializer.FromCSV(FilePath);
         }
+
 
         public TourTracking GetById(int id)
         {
@@ -291,11 +292,10 @@ public void Delete(TourTracking tracking)
             if (tracking == null || !tracking.IsActive)
                 return null;
 
+            tracking = SaveEnded(tracking);
             tracking.IsActive = false;
-            SaveEnded(tracking);
-    
-            Delete(tracking);
-    
+            Update(tracking);
+            
             return tracking;
         }
     }

@@ -269,7 +269,7 @@ namespace BookingApp.ViewModels
             {
                 int tourId = _tourService.GetByName(tour.Name).Id;
                 var keyPoints = tour.KeyPoints.Select(kp => new KeyPoint(kp)).ToList();
-                var tourTracking = new TourTracking(tourId, tour.MaxNumberOfTourists, true, keyPoints, tour.KeyPoints.First(), date);
+                var tourTracking = new TourTracking(tourId, tour.MaxNumberOfTourists, false, keyPoints, tour.KeyPoints.First(), date);
                 _tourTrackingService.Save(tourTracking);
             }
         }

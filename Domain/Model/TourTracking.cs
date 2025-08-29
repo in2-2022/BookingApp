@@ -100,15 +100,12 @@ namespace BookingApp.Model
 
             return csvValues;
         }
-        public string KeyPointsToString => string.Join(",", KeyPoints);
+        public string KeyPointsToString => string.Join(";", KeyPoints.Select(kp => kp.KeyPointName));
 
         public string KeyPointsToCSV()
         {
-            if (checkKeyPointsVisitors())
-                return string.Join(";", KeyPoints.Select(kp =>
-                        $"{kp.KeyPointName}-{string.Join(",", kp.CheckedVisitorsIds)}"));
-            else
-                return KeyPointsToString;
+            return string.Join(";", KeyPoints.Select(kp =>
+                $"{kp.KeyPointName}-{string.Join(",", kp.CheckedVisitorsIds)}"));
         }
 
         public bool checkKeyPointsVisitors()
@@ -146,24 +143,22 @@ namespace BookingApp.Model
         private List<KeyPoint> ConvertToKeyPoints(string keyPointsString)
         {
             return keyPointsString.Split(';')
-                                  .Select(ConvertToKeyPoint)
-                                  .ToList();
+                .Select(ConvertToKeyPoint)
+                .ToList();
         }
 
         private KeyPoint ConvertToKeyPoint(string keyPointString)
         {
             var parts = keyPointString.Split('-');
             var keypointname = parts[0];
-            var keyPoint = new KeyPoint { KeyPointName = keypointname };
-            keyPoint.CheckedVisitorsIds = new List<int>(); 
-            if (parts.Length > 1)
+            var keyPoint = new KeyPoint { KeyPointName = keypointname, CheckedVisitorsIds = new List<int>() };
+            if (parts.Length > 1 && !string.IsNullOrWhiteSpace(parts[1]))
             {
                 keyPoint.CheckedVisitorsIds = parts[1].Split(',')
-                                                     .Select(id => ConvertToInt(id))
-                                                     .Where(id => id != -1)
-                                                     .ToList();
+                    .Select(id => ConvertToInt(id))
+                    .Where(id => id != -1)
+                    .ToList();
             }
-
             return keyPoint;
         }
         public void FromCSV(string[] csvValues)
