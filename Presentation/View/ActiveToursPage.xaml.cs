@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Navigation;
 using BookingApp.Domain.Model;
 using BookingApp.Model;
 using BookingApp.Repository;
@@ -77,59 +78,38 @@ public partial class ActiveToursPage : Page
         var dto = button?.Tag as TourRealizationDto;
         if (dto == null) return;
 
+        AddTourist(dto);
+        ShowOtherVisitors(dto, _touristId);
+    }
+
+    private void AddTourist(TourRealizationDto dto)
+    {
         var tourRealization = dto.Original;
 
-        // 1. Provera da li je turista već prisutan
         if (!tourRealization.StartVisitorsIds.Contains(_touristId))
         {
-            // Dodaj turista u listu StartVisitorsIds
             tourRealization.StartVisitorsIds.Add(_touristId);
-
-            // Sačuvaj promene u bazi/datoteci preko servisa
             _tourRealizationService.UpdateTourRealization(tourRealization);
-
             MessageBox.Show($"You joined tour: {dto.TourName}");
         }
         else
         {
             MessageBox.Show($"You have successfully joined the tour: {dto.TourName}");
         }
+    }
 
-        // 2. Prikaz prisutnih turista (ko je vodič dodao)
+    private void ShowOtherVisitors(TourRealizationDto dto, int touristId)
+    {
+        var tourRealization = dto.Original;
         var presentVisitors = _tourRealizationService.GetPresentVisitors(tourRealization);
+        var otherVisitors = presentVisitors.Where(id => id != touristId).ToList();
 
-        // Opcionalno filtriranje: ne uključuj samog sebe u listu
-        var otherVisitors = presentVisitors.Where(id => id != _touristId).ToList();
+        string message = otherVisitors.Count > 0
+            ? $"Guide confirmed your presence on tour {dto.TourName}.\nOther tourists present: {string.Join(", ", otherVisitors.Select(id => $"Tourist #{id}"))}"
+            : $"Guide confirmed your presence on tour {dto.TourName}.\nNo other tourists are present yet.";
 
-        if (otherVisitors.Count > 0)
-        {
-            MessageBox.Show(
-                $"Guide confirmed your presence on tour {dto.TourName}.\n" +
-                $"Other tourists present: {string.Join(", ", otherVisitors.Select(id => $"Tourist #{id}"))}"
-            );
-        }
-        else
-        {
-            MessageBox.Show(
-                $"Guide confirmed your presence on tour {dto.TourName}.\n" +
-                $"No other tourists are present yet."
-            );
-        }
-
-
-
-
-
-
-
-        /* var button = sender as Button;
-        var selectedTour = button?.Tag as TourRealization;
-        if (selectedTour == null) return;
-
-        var tour = _tourRealizationService.GetTour(selectedTour);
-
-        MessageBox.Show($"You joined tour: {tour.Name}");
-    */}
+        MessageBox.Show(message);
+    }
 
     private void Back_Click(object sender, RoutedEventArgs e)
     {

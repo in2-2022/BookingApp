@@ -8,7 +8,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="64ae32ca-9d77-47df-a991-a05566282fd5" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Converter/CsvConverter.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Services/Dtos/TourReviewDto.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Services/TourReservationService.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" afterDir="false" />
+
       <change beforePath="$PROJECT_DIR$/Domain/Model/Accommodation.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Model/Accommodation.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Presentation/View/AddAccommodationPage.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/AddAccommodationPage.xaml.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Presentation/View/AllAccommodationsPage.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/AllAccommodationsPage.xaml" afterDir="false" />
@@ -25,6 +29,7 @@
       <change beforePath="$PROJECT_DIR$/Resources/Data/reservations.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/reservations.csv" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Services/AccommodationService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Services/AccommodationService.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Services/ReschedulingRequestService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Services/ReschedulingRequestService.cs" afterDir="false" />
+
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -89,7 +94,9 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
     "RunOnceActivity.git.unshallow": "true",
+
     "git-widget-placeholder": "owner/refactor1",
+
     "ignore.virus.scanning.warn.message": "true",
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.eslint": "true",
