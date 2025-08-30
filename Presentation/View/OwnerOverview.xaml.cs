@@ -31,7 +31,7 @@ namespace BookingApp.Presentation.View
         
         private void AddAccommodation_Click(object sender, RoutedEventArgs e)
         {
-            MainContent.Navigate (new AddAccommodationPage());
+            MainContent.Navigate (new AddAccommodationPage(_user));
         }
 
         private void AllAccommodations_Click(object sender, RoutedEventArgs e)
