@@ -31,60 +31,60 @@ namespace BookingApp.Presentation.View
         private void LoadReservations()
         {
             var myAccommodations = _accommodationService.GetAll().Where(a => a.OwnerId == LoggedInUser.Id).ToList();
-            var reservations = new List<ReservationViewModel>();
-
-            foreach (var acc in myAccommodations)
-            {
-                var resForAcc = _reservationService.GetAll().Where(r => r.AccommodationId == acc.Id).ToList();
-
-                foreach (var r in resForAcc)
-                {
-                    var guest = _userService.GetGuestNameById(r.GuestId);
-
-                    var rating = _guestRatingService.GetAll()
-                        .FirstOrDefault(gr => gr.ReservationId == r.Id);
-
-
-                    reservations.Add(new ReservationViewModel
-                    {
-                        ReservationId = r.Id,
-                        GuestId = r.GuestId,
-                        GuestName = guest,
-                        AccommodationName = acc.Name,
-                        AccommodationImage = acc.ImagePaths.FirstOrDefault(),
-                        CheckInDate = r.CheckInDate,
-                        CheckOutDate = r.CheckOutDate,
-                        CleanlinessRating = rating?.Cleanliness,
-                        RuleRespectRating = rating?.Rules,
-                        Comment = rating?.Comment ?? "",
-                        GuestRatingId = r.GuestRatingId != 0 ? r.GuestRatingId : (int?)null,
-                        CanRate = r.CheckOutDate <= DateTime.Now 
-                                  && rating == null 
-                                  && (DateTime.Now - r.CheckOutDate).TotalDays <= 5
-
-                    });
-                }
-            }
-
-            ReservationsList.ItemsSource = reservations.OrderByDescending(r => r.CheckInDate);
-            
-            var unrated = reservations
-                .Where(res => res.CanRate)
+            var reservations = myAccommodations
+                .SelectMany(acc => GetReservationsForAccommodation(acc))
+                .OrderByDescending(r => r.CanRate) // neocenjene prve
+                .ThenByDescending(r => r.CheckInDate)
                 .ToList();
 
-            if (unrated.Any())
-            {
-                string message = "Podsetnik: imate " + unrated.Count + " gosta koje još niste ocenili. Rok je 5 dana nakon odjave.";
-                MessageBox.Show(message, "Podsetnik za ocenjivanje", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
+            ReservationsList.ItemsSource = reservations;
+            ShowUnratedReminder(reservations);
+        }
 
+
+        private IEnumerable<ReservationViewModel> GetReservationsForAccommodation(Accommodation accommodation)
+        {
+            var reservationsForAcc = _reservationService.GetAll()
+                .Where(r => r.AccommodationId == accommodation.Id);
+
+            foreach (var r in reservationsForAcc)
+            {
+                var guest = _userService.GetGuestNameById(r.GuestId);
+                var rating = _guestRatingService.GetAll()
+                    .FirstOrDefault(gr => gr.ReservationId == r.Id);
+
+                yield return new ReservationViewModel
+                {
+                    ReservationId = r.Id,
+                    GuestId = r.GuestId,
+                    GuestName = guest,
+                    AccommodationName = accommodation.Name,
+                    AccommodationImage = accommodation.ImagePaths.FirstOrDefault(),
+                    CheckInDate = r.CheckInDate,
+                    CheckOutDate = r.CheckOutDate,
+                    CleanlinessRating = rating?.Cleanliness,
+                    RuleRespectRating = rating?.Rules,
+                    Comment = rating?.Comment ?? "",
+                    GuestRatingId = r.GuestRatingId != 0 ? r.GuestRatingId : (int?)null,
+                    CanRate = r.CheckOutDate <= DateTime.Now
+                              && rating == null
+                              && (DateTime.Now - r.CheckOutDate).TotalDays <= 5
+                };
+            }
+        }
+
+        private void ShowUnratedReminder(List<ReservationViewModel> reservations)
+        {
+            var unrated = reservations.Where(r => r.CanRate).ToList();
+            if (!unrated.Any()) return;
+
+            string message = $"You have {unrated.Count} guests that are not yet rated. You can submit the rating within 5 days after checkout.";
+            MessageBox.Show(message, "Reminder", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         private void RateGuest_Click(object sender, RoutedEventArgs e)
         {
-            var button = sender as Button;
-            var reservation = button.DataContext as ReservationViewModel;
-            if (reservation == null) return;
+            if (sender is not Button button || button.DataContext is not ReservationViewModel reservation) return;
 
             var rateWindow = new GuestRatingWindow(
                 reservation.GuestId,
@@ -96,19 +96,23 @@ namespace BookingApp.Presentation.View
             if (rateWindow.ShowDialog() == true)
             {
                 var newRating = rateWindow.NewGuestRating;
-
-                reservation.CleanlinessRating = newRating.Cleanliness;
-                reservation.RuleRespectRating = newRating.Rules;
-                reservation.Comment = newRating.Comment;
-                reservation.GuestRatingId = newRating.Id;
-                reservation.CanRate = false;
-
-                ReservationsList.Items.Refresh();
-                
-                var res = _reservationService.GetReservationById(reservation.ReservationId);
-                res.GuestRatingId = newRating.Id;   // poveži rezervaciju sa GuestRating-om
-                _reservationService.UpdateReservation(res); 
+                ApplyRatingToReservation(reservation, newRating);
             }
+        }
+
+        private void ApplyRatingToReservation(ReservationViewModel reservation, GuestRating newRating)
+        {
+            reservation.CleanlinessRating = newRating.Cleanliness;
+            reservation.RuleRespectRating = newRating.Rules;
+            reservation.Comment = newRating.Comment;
+            reservation.GuestRatingId = newRating.Id;
+            reservation.CanRate = false;
+
+            ReservationsList.Items.Refresh();
+
+            var res = _reservationService.GetReservationById(reservation.ReservationId);
+            res.GuestRatingId = newRating.Id;
+            _reservationService.UpdateReservation(res);
         }
     }
 
@@ -127,26 +131,15 @@ namespace BookingApp.Presentation.View
         public int? GuestRatingId { get; set; }
         public bool CanRate { get; set; }
 
-        public List<string> CleanlinessStars
-        {
-            get
-            {
-                var stars = new List<string>();
-                for (int i = 1; i <= 5; i++)
-                    stars.Add(i <= CleanlinessRating ? "Gold" : "LightGray");
-                return stars;
-            }
-        }
+        public List<string> CleanlinessStars => GenerateStars(CleanlinessRating);
+        public List<string> RuleRespectStars => GenerateStars(RuleRespectRating);
 
-        public List<string> RuleRespectStars
+        private List<string> GenerateStars(int? rating)
         {
-            get
-            {
-                var stars = new List<string>();
-                for (int i = 1; i <= 5; i++)
-                    stars.Add(i <= RuleRespectRating ? "Gold" : "LightGray");
-                return stars;
-            }
+            var stars = new List<string>();
+            for (int i = 1; i <= 5; i++)
+                stars.Add(i <= rating ? "Gold" : "LightGray");
+            return stars;
         }
     }
 }

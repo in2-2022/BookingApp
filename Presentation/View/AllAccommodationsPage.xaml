@@ -42,6 +42,11 @@
                                     <TextBlock Text="Min reservation days: " FontWeight="Bold"/>
                                     <TextBlock Text="{Binding MinReservationDays}"/>
                                 </StackPanel>
+                                
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Cancellation days number: " FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding CancellationDaysNumber}"/>
+                                </StackPanel>
                             </StackPanel>
 
                             <!-- DESNA STRANA - jedna slika -->

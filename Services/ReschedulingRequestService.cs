@@ -56,7 +56,6 @@ public class ReschedulingRequestService
     {
         return _reschedulingRequestRepo
             .GetAllForOwner(ownerId)
-            .Where(r => r.Status == ReschedulingRequest.StatusType.OnHold)
             .ToList();
     }
     

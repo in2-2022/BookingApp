@@ -47,7 +47,7 @@ public class AccommodationService
         _accommodationRepo.Add(accommodation);
     }
 
-    public int NextId()
+    public int GetNextId()
     {
         return _accommodationRepo.NextId();
     }

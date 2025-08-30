@@ -10,7 +10,7 @@ namespace BookingApp.Repository
 {
     public class AccommodationRepository: IAccommodationRepository
     {
-        private const string FilePath = "Resources/Data/accommodation.csv";
+        private const string FilePath = "../../../Resources/Data/accommodation.csv";
         private List<Accommodation> _accommodations;
         private readonly Serializer<Accommodation> _serializer;
 
@@ -40,6 +40,7 @@ namespace BookingApp.Repository
         {
             _accommodations.Add(accommodation);
             _serializer.ToCSV(FilePath, _accommodations);
+            _accommodations = _serializer.FromCSV(FilePath);
         }
         
         public Accommodation GetById(int id)

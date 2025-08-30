@@ -66,15 +66,11 @@ namespace BookingApp.Repository
 
         public void Update(Reservation reservation)
         {
-            var existing = GetById(reservation.Id);
-            if (existing != null)
-            {
-                var index = _reservations.IndexOf(existing);
+            _reservations = _serializer.FromCSV(FilePath);
+            var index = _reservations.FindIndex(r => r.Id == reservation.Id);
+            if (index >= 0)
                 _reservations[index] = reservation;
-                _reservations.RemoveAt(index);
-                _reservations.Insert(index, reservation);
-                _reservations = _serializer.FromCSV(FilePath);
-            }
+            _serializer.ToCSV(FilePath, _reservations);
         }
 
         

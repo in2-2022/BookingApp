@@ -23,12 +23,13 @@ namespace BookingApp.Model
         public AccommodationType Type { get; set; }
         public int MaxGuestsNumber { get; set; }
         public int MinReservationDays { get; set; }
+        public int CancellationDaysNumber  { get; set; }
         public List<string> ImagePaths { get; set; }
 
         public Accommodation()
         {}
 
-        public Accommodation(int id, string name, int ownerId, string country, string city, AccommodationType type, int maxGuestsNumber, int minReservationDays, List<string> imagePaths)
+        public Accommodation(int id, string name, int ownerId, string country, string city, AccommodationType type, int maxGuestsNumber, int minReservationDays, int cancellationDaysNumber, List<string> imagePaths)
         {
             Id = id;
             Name = name;
@@ -38,6 +39,7 @@ namespace BookingApp.Model
             Type = type;
             MaxGuestsNumber = maxGuestsNumber;
             MinReservationDays = minReservationDays;
+            CancellationDaysNumber = cancellationDaysNumber;
             ImagePaths = imagePaths;
         }
 
@@ -53,6 +55,7 @@ namespace BookingApp.Model
                 Type.ToString(),              
                 MaxGuestsNumber.ToString(),   
                 MinReservationDays.ToString(),
+                CancellationDaysNumber.ToString(),
                 string.Join(",", ImagePaths) 
             };
         }
@@ -67,7 +70,8 @@ namespace BookingApp.Model
             Type = Enum.Parse<AccommodationType>(values[5]); 
             MaxGuestsNumber = int.Parse(values[6]);       
             MinReservationDays = int.Parse(values[7]);
-            ImagePaths = values[8].Split(',').ToList(); 
+            CancellationDaysNumber = int.Parse(values[8]);
+            ImagePaths = values[9].Split(',').ToList(); 
         }
     }
 

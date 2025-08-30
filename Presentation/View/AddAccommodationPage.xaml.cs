@@ -11,16 +11,34 @@ namespace BookingApp.Presentation.View
     public partial class AddAccommodationPage : Page
     {
         private AccommodationService _accommodationService;
+        public User LoggedInUser { get; set; }
 
-        public AddAccommodationPage()
+        public AddAccommodationPage(User user)
         {
             InitializeComponent();
             _accommodationService = new AccommodationService();
+            LoggedInUser = user;
         }
-
+        
         private void AddAccommodation(object sender, RoutedEventArgs e)
         {
-            // Provera da su sva polja popunjena
+            if (!AreFieldsValid())
+                return;
+
+            if (!TryParseInputs(out var inputs))
+                return;
+
+            if (!TryParseAccommodationType(out Accommodation.AccommodationType type))
+                return;
+
+            var newAccommodation = CreateAccommodation(inputs, type);
+            _accommodationService.AddAccommodation(newAccommodation);
+
+            ClearForm();
+            MessageBox.Show("Accommodation successfully added!");
+        }
+        private bool AreFieldsValid()
+        {
             if (string.IsNullOrWhiteSpace(NameTextBox.Text) ||
                 string.IsNullOrWhiteSpace(CountryTextBox.Text) ||
                 string.IsNullOrWhiteSpace(CityTextBox.Text) ||
@@ -31,54 +49,64 @@ namespace BookingApp.Presentation.View
                 string.IsNullOrWhiteSpace(ImagePathTextBox.Text))
             {
                 MessageBox.Show("All fields are required!");
-                return;
+                return false;
             }
+            return true;
+        }
 
-            // Validacija da su numeričke vrednosti validne
+        private record ParsedInputs(int MaxGuests, int MinDays, int CancellationDays);
+
+        private bool TryParseInputs(out ParsedInputs result)
+        {
+            result = null;
             if (!int.TryParse(MaxGuestsNumberTextBox.Text, out int maxGuests) ||
                 !int.TryParse(MinReservationDaysTextBox.Text, out int minDays) ||
                 !int.TryParse(CancellationDaysNumberTextBox.Text, out int cancellationDays))
             {
                 MessageBox.Show("Please enter valid numbers.");
-                return;
+                return false;
             }
 
-            // Konverzija tipa
-            if (!Enum.TryParse(TypeComboBox.Text, out Accommodation.AccommodationType type))
-            {
-                MessageBox.Show("Invalid accommodation type. Use: Apartment, House, or Cottage.");
-                return;
-            }
+            result = new ParsedInputs(maxGuests, minDays, cancellationDays);
+            return true;
+        }
 
-            // Kreiranje instance
-            var newAccommodation = new Accommodation
+        private bool TryParseAccommodationType(out Accommodation.AccommodationType type)
+        {
+            type = Accommodation.AccommodationType.Apartment; // default
+            if (TypeComboBox.SelectedItem is ComboBoxItem selectedItem && Enum.TryParse(selectedItem.Content.ToString(), out type))
             {
-                Id = _accommodationService.NextId(),
+                return true;
+            }
+            return false;
+        }
+
+        private Accommodation CreateAccommodation(ParsedInputs inputs, Accommodation.AccommodationType type)
+        {
+            return new Accommodation
+            {
+                Id = _accommodationService.GetNextId(),
                 Name = NameTextBox.Text,
-                OwnerId = 1, // ili pokupi iz logovanog korisnika ako postoji logika
-                Country = "", // ako koristiš city i country odvojeno
-                City = CountryTextBox.Text,
+                OwnerId = LoggedInUser.Id,
+                Country = CountryTextBox.Text,
+                City = CityTextBox.Text,
                 Type = type,
-                MaxGuestsNumber = maxGuests,
-                MinReservationDays = minDays,
+                MaxGuestsNumber = inputs.MaxGuests,
+                MinReservationDays = inputs.MinDays,
+                CancellationDaysNumber = inputs.CancellationDays,
                 ImagePaths = new List<string> { ImagePathTextBox.Text.Trim() }
             };
+        }
 
-            // Dodaj u repozitorijum
-            _accommodationService.AddAccommodation(newAccommodation);
-            
-
-            // Očisti forme
+        private void ClearForm()
+        {
             NameTextBox.Clear();
             CityTextBox.Clear();
             CountryTextBox.Clear();
-            //TypeComboBox.ClearValue();
             MaxGuestsNumberTextBox.Clear();
             MinReservationDaysTextBox.Clear();
             CancellationDaysNumberTextBox.Clear();
             ImagePathTextBox.Clear();
-
-            MessageBox.Show("Accommodation successfully added!");
         }
 
         private void Cancel(object sender, RoutedEventArgs e)
