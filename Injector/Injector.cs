@@ -16,6 +16,7 @@ public class Injector
         {typeof(IUserRepository), new UserRepository() },
         {typeof(IReschedulingRequestRepository) , new ReschedulingRequestRepository()},
         {typeof(IGuestNotificationRepository), new GuestNotificationRepository()},
+        {typeof(IOwnerNotificationRepository), new OwnerNotificationRepository()},
         // Add more implementations here
     };
 

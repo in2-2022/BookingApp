@@ -22,6 +22,9 @@ namespace BookingApp.Model
         //public string RejectionReason { get; set; }
         public bool HasDateChangeRequest { get; set; }
         public int? GuestRatingId { get; set; }
+        
+        //dodato
+        public bool IsCanceled { get; set; } = false;
 
         public Reservation(int id, int accommodationId, int guestId, int numberOfGuests, int numberOfNights, DateTime checkInDate, /*string rejectionReason,*/ bool hasDateChangeRequest, int guestRatingId)
         {
@@ -52,12 +55,13 @@ namespace BookingApp.Model
                 //RejectionReason,
                 HasDateChangeRequest.ToString(),
                 GuestRatingId.HasValue ? GuestRatingId.Value.ToString() : "",
+                IsCanceled.ToString()
             };
         }
 
         public void FromCSV(string[] values)
         {
-            if (values.Length != 9)
+            if (values.Length != 10)
             {
                 throw new ArgumentException("Invalid number of values for Reservation.");
             }
@@ -71,6 +75,7 @@ namespace BookingApp.Model
             //RejectionReason = values[7];
             HasDateChangeRequest = bool.Parse(values[7]);
             GuestRatingId = string.IsNullOrEmpty(values[8]) ? (int?)null : int.Parse(values[8]);
+            IsCanceled = bool.Parse(values[9]);
         }
 
     }
