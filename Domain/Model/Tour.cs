@@ -159,13 +159,14 @@ namespace BookingApp.Model
         Name = values[1];
         Location = ParseLocation(values[2], values[3]);
         Description = values[4];
-        Language = (Language)Convert.ToInt32(values[5]);
+        Language = values.Length > 5 ? (Language)Convert.ToInt32(values[5]) : Language.English;
         MaxNumberOfTourists = Convert.ToInt32(values[6]);
         KeyPoints = ParseKeyPoints(values[7]);
         StartDateTime = ParseStartDates(values[8]);
         DurationInHours = Convert.ToDouble(values[9]);
-        // Images = values[10].Split(",").ToList();
+        Images = values.Length > 10 ? values[10].Split(",").ToList() : new List<string>();
     }
+
     
     // Helper metode (private)
 
