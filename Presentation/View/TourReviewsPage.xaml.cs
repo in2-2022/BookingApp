@@ -25,8 +25,6 @@ namespace BookingApp.View.GuideView
                     MessageBoxButton.OK, 
                     MessageBoxImage.Information);
 
-                // Osveži prikaz
-                _viewModel.TourReviews.Clear();
                 _viewModel.ShowReviews();
             }
         }

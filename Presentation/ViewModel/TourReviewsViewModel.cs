@@ -12,52 +12,57 @@ namespace BookingApp.ViewModels
 {
     internal class TourReviewsViewModel
     {
-        private readonly TourReviewService _tourReviewService;
+        private readonly TourReviewRepository _tourReviewRepository;
         private readonly TourService _tourService;
         private readonly VisitorService _visitorService;
-        private readonly TourReviewRepository _tourReviewRepository;
 
-        public List<TourReviewDto> TourReviews { get; set; }
+        public List<TourReviewDisplayDto> TourReviews { get; set; }
 
         public TourReviewsViewModel()
         {
-            _tourReviewService = new TourReviewService();
+            _tourReviewRepository = new TourReviewRepository();
             _tourService = new TourService();
             _visitorService = new VisitorService();
-            TourReviews = new List<TourReviewDto>();
-            _tourReviewRepository = new TourReviewRepository(); 
+            TourReviews = new List<TourReviewDisplayDto>();
 
             ShowReviews();
-
         }
         
         public void ShowReviews()
         {
             TourReviews.Clear(); // da se lista resetuje pri svakom pozivu
 
-            _tourReviewRepository.GetAll().ForEach(review =>
+            // Load data directly from CSV
+            var reviews = _tourReviewRepository.GetAll();
+            
+            foreach (var review in reviews)
             {
-                var tourName = _tourService.GetById(review.TourId).Name;
+                // Look up tour name and tourist name only for display
+                var tour = _tourService.GetById(review.TourId);
+                var tourName = tour?.Name ?? "Nepoznata tura";
+                
                 var tourist = _visitorService.GetById(review.TouristId);
-                var touristName = tourist.Name + " " + tourist.Surname;
-                var averageGrade = (float)Math.Round(
-                    (review.GuideKnowledge + review.TourGrade + review.GuideLanguageSkills) / 3.0f, 2);
+                var touristName = tourist != null ? $"{tourist.Name} {tourist.Surname}" : "Nepoznat turista";
 
-                var bonusComment = review.BonusComment;
-                var arrivalKeyPoint = review.ArrivalKeyPoint;
-                var createdAt = review.CreatedAt;
-
-                TourReviews.Add(new TourReviewDto(
-
-                ));
-            });
+                TourReviews.Add(new TourReviewDisplayDto
+                {
+                    Id = review.Id,
+                    TourName = tourName,
+                    AverageGrade = (float)Math.Round(
+                        (review.GuideKnowledge + review.GuideLanguageSkills + review.TourGrade) / 3.0f, 2),
+                    TouristName = touristName,
+                    BonusComment = review.BonusComment ?? "",
+                    ArrivalKeyPoint = review.ArrivalKeyPoint ?? "",
+                    CreatedAt = review.CreatedAt,
+                    IsReported = review.IsReported // Load directly from CSV
+                });
+            }
         }
-
-
 
         public void ReportReview(int reviewId)
         {
-            _tourReviewService.ReportReview(reviewId);
+            // Only change IsReported from False to True in CSV
+            _tourReviewRepository.ReportReview(reviewId);
         }
     }
 }
