@@ -36,33 +36,6 @@ namespace BookingApp.Presentation.View
             NavigationService?.Navigate(page);
         }
 
- /*       public void LoadReservations()
-        {
-            List<ReservationDto> reservations = _reservationService.GetReservationsForGuest(LoggedInUser.Id);
-            BookingList.ItemsSource = reservations;
-        }
-        
-        private void RateClick(object sender, RoutedEventArgs e)
-        {
-            var button = sender as Button;
-            if (button?.Tag is int reservationId)
-            {
-                var ratingPage = new OwnerRatingForm(reservationId, LoggedInUser, _ownerRatingService, _accommodationService, _reservationService);
-                NavigationService?.Navigate(ratingPage);
-            }  
-        }
-
-        private void RescheduleClick(object sender, RoutedEventArgs e)
-        {
-            var button = sender as Button;
-            if (button?.Tag is int reservationId)
-            {
-                var reschedulingPage = new GuestReschedulingRequestForm(reservationId, LoggedInUser, _accommodationService,
-                    _reservationService, _reschedulingRequestService);
-                NavigationService?.Navigate(reschedulingPage);
-            }
-            
-        }    */
         
         
         

@@ -22,6 +22,7 @@ namespace BookingApp.Presentation.ViewModel
 
         public ICommand RateCommand { get; }
         public ICommand RescheduleCommand { get; }
+        public ICommand CancelCommand { get; }
 
         public GuestBookingsViewModel(User guest)
         {
@@ -31,6 +32,24 @@ namespace BookingApp.Presentation.ViewModel
 
             RateCommand = new RelayCommand(Rate);
             RescheduleCommand = new RelayCommand(Reschedule);
+            CancelCommand = new RelayCommand(Cancel);
+        }
+
+        private void Cancel(object parameter)
+        {
+            if (parameter is int reservationId)
+            {
+                _reservationService.CancelReservation(reservationId);
+                
+
+                System.Windows.MessageBox.Show(
+                    $"This reservation has been successfully canceled.");
+
+                // Osveži listu rezervacija za gosta
+                Reservations =
+                    new ObservableCollection<ReservationDto>(_reservationService.GetReservationsForGuest(_guest.Id));
+                OnPropertyChanged(nameof(Reservations));
+            }
         }
 
         private void Rate(object parameter)

@@ -12,6 +12,8 @@ public class ReservationService
     private readonly IReservationRepository _reservationRepo;
     private readonly IAccommodationRepository _accommodationRepo;
     private readonly IOwnerRatingRepository _ownerRatingRepo;
+    private readonly AccommodationService _accommodationService = new AccommodationService();
+    private readonly OwnerNotificationService _ownerNotificationService = new OwnerNotificationService();
 
     public ReservationService()
     {
@@ -50,6 +52,8 @@ public class ReservationService
 
         foreach (var res in reservations)
         {
+            if (res.IsCanceled)
+                continue; // ignorisi otkazane rezervacije
             var resStart = res.CheckInDate;
             var resEnd = res.CheckOutDate;
 
@@ -76,7 +80,15 @@ public class ReservationService
             bool canBeRated = DateTime.Now <= r.CheckOutDate.AddDays(5) && DateTime.Now >= r.CheckOutDate
                             && !ownerRatingService.HasGuestAlreadyRated(r.Id, r.GuestId);
 
-            bool canBeRescheduled = DateTime.Now <= r.CheckInDate;
+            bool canBeRescheduled = DateTime.Now <= r.CheckInDate && !r.IsCanceled;
+
+            bool canBeCancelled = !r.IsCanceled; // ne moze otkazati već otkazanu
+            if (canBeCancelled)
+            {
+                // minimum 1 dan pre check-in  ili prema vlasnikovom podesavanju
+                int minDeadlineDays = Math.Max(1, accommodation.CancellationDaysNumber);
+                canBeCancelled = DateTime.Now <= r.CheckInDate.AddDays(-minDeadlineDays);
+            }
 
             return new ReservationDto
             {
@@ -85,7 +97,8 @@ public class ReservationService
                 NumberOfNights = r.NumberOfNights,
                 CheckInDate = r.CheckInDate,
                 CanBeRated = canBeRated,
-                CanBeRescheduled = canBeRescheduled
+                CanBeRescheduled = canBeRescheduled,
+                CanBeCancelled = canBeCancelled
             };
         }).ToList();
     }
@@ -138,5 +151,26 @@ public class ReservationService
     {
         _reservationRepo.Update(reservation);
     }
+    public void CancelReservation(int reservationId)
+         {
+             var reservation = _reservationRepo.GetById(reservationId);
+     
+             reservation.IsCanceled = true;
+             _reservationRepo.Update(reservation); 
+             
+             var accommodation = _accommodationService.GetById(reservation.AccommodationId);
+             
+             
+             if (accommodation != null)
+             {
+                _ownerNotificationService.CreateNotification(accommodation.OwnerId,
+                    $"A guest has canceled a reservation in one of your accommodations: Accommodation: {accommodation.Name}," +
+                    $"for dates: {reservation.CheckInDate:yyyy-MM-dd} - {reservation.CheckOutDate:yyyy-MM-dd}"
+                    ); 
+             } 
+             
+         }
+
+  
     
 }

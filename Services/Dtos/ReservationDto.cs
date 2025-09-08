@@ -12,4 +12,6 @@ public class ReservationDto
     public bool CanBeRated { get; set; }  // true ako nije proslo 5 dana od boravka i nije vec ocenjen
     public bool CanBeRescheduled { get; set; } //true ako nije jos zapoceo boravak, moze se vise puta poslati zahtev??
     
+    public bool CanBeCancelled { get; set; }  //true ako je ostalo bar 24h do boravka ili neki drugi broj dana ako je tako vlasnik odredio
+    
 }
