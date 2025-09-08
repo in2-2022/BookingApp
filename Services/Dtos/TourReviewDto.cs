@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
 
-namespace BookingApp.Services.Dtos;
-
 public class TourReviewDto
 {
     /// DTO za slanje podataka o recenziji ture

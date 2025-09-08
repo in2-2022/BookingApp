@@ -3,6 +3,7 @@ using BookingApp.Repository;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows;
+using BookingApp.View;
 
 namespace BookingApp.Presentation.View
 {

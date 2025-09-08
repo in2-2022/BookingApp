@@ -6,6 +6,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using BookingApp.Repository;
 
 namespace BookingApp.ViewModels
 {
@@ -14,6 +15,7 @@ namespace BookingApp.ViewModels
         private readonly TourReviewService _tourReviewService;
         private readonly TourService _tourService;
         private readonly VisitorService _visitorService;
+        private readonly TourReviewRepository _tourReviewRepository;
 
         public List<TourReviewDto> TourReviews { get; set; }
 
@@ -23,6 +25,8 @@ namespace BookingApp.ViewModels
             _tourService = new TourService();
             _visitorService = new VisitorService();
             TourReviews = new List<TourReviewDto>();
+            _tourReviewRepository = new TourReviewRepository(); 
+
             ShowReviews();
 
         }
@@ -31,7 +35,7 @@ namespace BookingApp.ViewModels
         {
             TourReviews.Clear(); // da se lista resetuje pri svakom pozivu
 
-            _tourReviewService.GetAll().ForEach(review =>
+            _tourReviewRepository.GetAll().ForEach(review =>
             {
                 var tourName = _tourService.GetById(review.TourId).Name;
                 var tourist = _visitorService.GetById(review.TouristId);
@@ -44,13 +48,7 @@ namespace BookingApp.ViewModels
                 var createdAt = review.CreatedAt;
 
                 TourReviews.Add(new TourReviewDto(
-                    review.Id,
-                    tourName,
-                    averageGrade,
-                    touristName,
-                    bonusComment,
-                    arrivalKeyPoint,
-                    createdAt
+
                 ));
             });
         }

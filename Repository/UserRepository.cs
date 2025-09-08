@@ -41,9 +41,6 @@ namespace BookingApp.Repository
             return _serializer.FromCSV(FilePath); 
         }
 
-        public User GetUserById(int userId)
-        {
-            return _users.FirstOrDefault(u => u.Id == userId);
-        }        
+      
     }
 }
