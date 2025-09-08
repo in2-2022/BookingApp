@@ -4,6 +4,7 @@ using System.Linq;
 using BookingApp.Domain.Model;
 using BookingApp.Repository;
 using BookingApp.Services.Dtos;
+using BookingApp.ViewModels;
 
 namespace BookingApp.Services;
 
@@ -46,7 +47,11 @@ public class TourReviewService
 
             _reviewRepository.Add(review);
         }
-
+        
+        public List<TourReview> GetAll()
+        {
+            return _reviewRepository.GetAll();
+        }        
         
         /// Vraća sve recenzije za turu
    

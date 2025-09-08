@@ -2,16 +2,21 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using BookingApp.Domain.RepositoryInterfaces;
 using BookingApp.Model;
 using BookingApp.Serializer;
 
 namespace BookingApp.Repository
 {
-    public class TourRepository
+    public class TourRepository : ITourRepository
     {
         private const string FilePath = "../../../Resources/Data/tours.csv";
 
         private readonly Serializer<Tour> _serializer;
+
+    private readonly TourTrackingRepository _trackingRepository;
 
         private List<Tour> _tours;
 
@@ -21,7 +26,10 @@ namespace BookingApp.Repository
             _tours = _serializer.FromCSV(FilePath);
         }
 
-        public List<Tour> GetAll() => _tours;
+        public List<Tour> GetAll()
+        {
+            return _tours;
+        }
 
         public List<Location> GetLocations()
         {
@@ -52,10 +60,13 @@ namespace BookingApp.Repository
 
         public void AddTour(Tour tour)
         {
-            tour.Id = (_tours.Count > 0) ? _tours.Last().Id + 1 : 0;
+            tour.Id = 0;
+            if (_tours.Count > 0)
+                tour.Id = _tours.Last().Id + 1;
             _tours.Add(tour);
-            SaveTours();
+            _serializer.ToCSV(FilePath, _tours);
         }
+
 
         public List<Tour> SearchTours(
             string? city = null,

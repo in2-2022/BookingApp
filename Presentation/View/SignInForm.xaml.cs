@@ -81,12 +81,12 @@ namespace BookingApp.Presentation.View
                 GuestOverview guestOverview = new GuestOverview(user);
                 guestOverview.Show();
             }
-           /* else if (user.Role == User.UserRole.Guide)
+           else if (user.Role == User.UserRole.Guide)
             {
                 // Show Guide Overview
                 GuideOverview guideOverview = new GuideOverview(user);
                 guideOverview.Show();
-            }*/
+            }
             else if (user.Role == User.UserRole.Tourist)
             {
                 // Show Tourist Overview
