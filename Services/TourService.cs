@@ -1,3 +1,5 @@
+using BookingApp.Domain.RepositoryInterfaces;
+using BookingApp.Model;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -6,22 +8,33 @@ using BookingApp.Repository;
 
 namespace BookingApp.Services;
 
-public class TourService
+public class TourService 
 {
      private readonly TourRepository _tourRepo;
         private readonly TourReservationRepository _reservationRepo;
+    
+        private readonly ITourRepository _tourRepository;
 
         public TourService()
         {
             _tourRepo = new TourRepository();
+            _tourRepository = Injector.CreateInstance<ITourRepository>();
             _reservationRepo = new TourReservationRepository();
         }
 
+        public List<Tour> GetAll()
+        {
+            return _tourRepository.GetAll();
+        }
         // Dohvati sve ture
         public List<Tour> GetAllTours()
         {
             return _tourRepo.GetAll();
         }
+        public Tour GetByName(string name)
+        {
+            return _tourRepository.GetByName(name);
+        }        
         
         public Tour GetById(int tourId)
         {
@@ -49,7 +62,22 @@ public class TourService
         {
             return _tourRepo.GetLanguages();
         }
+        
+        public List<Location> GetLocations()
+        {
+            return _tourRepository.GetLocations();
+        }
 
+        public List<Language> GetLanguages()
+        {
+            return _tourRepository.GetLanguages();
+        }
+
+        public void AddTour(Tour tour)
+        {
+            _tourRepository.AddTour(tour);
+        }
+        
         // Dohvati alternativne ture na istoj lokaciji (osim odabrane)
         public List<Tour> GetAlternativeTours(Location location, string tourName)
         {

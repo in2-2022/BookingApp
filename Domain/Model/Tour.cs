@@ -1,11 +1,14 @@
 using System;
 using System.Collections.Generic;
+using System.Data.Common;
 using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xaml.Schema;
 using BookingApp.Model;
+using System.Runtime.Serialization;
+
 using BookingApp.Serializer;
 
 namespace BookingApp.Model
@@ -39,6 +42,13 @@ namespace BookingApp.Model
             City = city;
             Country = country;
         }
+
+        public Location(string location)
+        {
+            City = location.Split(',')[0];
+            Country = location.Split(',')[1];
+        }
+        
         public string FullLocation
         {
             get
@@ -49,22 +59,31 @@ namespace BookingApp.Model
                     return Country;
                 return City + ", " + Country;
             }
+        }        
+
+        public override string ToString()
+        {
+            return City + "," + Country;
         }
 
     }
-    
-    public class Tour : ISerializable
-{
-    public int Id { get; set; }
-    public string Name { get; set; }
-    public Location Location { get; set; }
-    public string Description { get; set; }
-    public Language Language { get; set; }
-    public int MaxNumberOfTourists { get; set; }
-    public List<string> KeyPoints { get; set; }
-    public List<DateTime> StartDateTime { get; set; }
-    public double DurationInHours { get; set; }
-    public List<string> Images { get; set; }
+
+
+
+    public class Tour : Serializer.ISerializable
+        {
+            public int Id { get; set; }
+            public string Name { get; set; }
+            public Location Location { get; set; }
+            public string Description { get; set; }
+
+            public Language Language { get; set; }
+
+            public int MaxNumberOfTourists { get; set; }
+            public List<string> KeyPoints { get; set; }
+            public List<DateTime> StartDateTime { get; set; }
+            public double DurationInHours { get; set; }
+            public List<string> Images { get; set; }
 
     public bool IsCompleted => StartDateTime.All(dt => dt < DateTime.Now);
 
@@ -100,7 +119,22 @@ namespace BookingApp.Model
     {
         return ParseStartDates(csv);
     }
+        public string ImagesToString => string.Join(", ", Images);
 
+        public string FullKeypoints => string.Join(" - ", KeyPoints);
+
+        public string GetInfo => "\n Tour name: " + Name + "\n Location: " + Location + "\n Language: " + Language + "\n Key points: " + FullKeypoints + "\n";
+
+         /*   public List<DateTime> StartDateTimeFromCSV(string csv)
+            {
+                List<DateTime> starts = new List<DateTime>();
+                int numberOfStarts = csv.Split(",").Length;
+
+                for (int i = 0; i < numberOfStarts; i++)
+                    starts.Add(Convert.ToDateTime(csv.Split(",")[i]));
+                return starts;
+            }
+*/
     public string[] ToCSV()
     {
         return new string[]
@@ -125,13 +159,14 @@ namespace BookingApp.Model
         Name = values[1];
         Location = ParseLocation(values[2], values[3]);
         Description = values[4];
-        Language = (Language)Convert.ToInt32(values[5]);
+        Language = values.Length > 5 ? (Language)Convert.ToInt32(values[5]) : Language.English;
         MaxNumberOfTourists = Convert.ToInt32(values[6]);
         KeyPoints = ParseKeyPoints(values[7]);
         StartDateTime = ParseStartDates(values[8]);
         DurationInHours = Convert.ToDouble(values[9]);
-        // Images = values[10].Split(",").ToList();
+        Images = values.Length > 10 ? values[10].Split(",").ToList() : new List<string>();
     }
+
     
     // Helper metode (private)
 

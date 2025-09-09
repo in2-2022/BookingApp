@@ -1,0 +1,23 @@
+1|1|20|False|Colosseum-7,42;Roman Forum-19;Palatine Hill-12,33|Colosseum|2025-06-15T09:00:00|7,12,19,33,42
+2|1|20|False|Colosseum-6;Roman Forum-;Palatine Hill-2|Colosseum|2025-07-20T09:00:00|2,6
+3|1|20|False|Colosseum-;Roman Forum-;Palatine Hill-|Colosseum|2025-08-30T09:00:00|12,23,39,47
+4|1|20|False|Colosseum-;Roman Forum-;Palatine Hill-|Colosseum|2025-11-21T09:00:00|16,17,18
+5|1|20|False|Colosseum-;Roman Forum-;Palatine Hill-|Colosseum|2026-05-15T09:00:00|3,11,14,29
+6|2|15|False|Eiffel Tower-12;Louvre-21,33;Seine River Cruise-7,18,29|Eiffel Tower|2024-07-10T21:00:00|7,12,18,21,29,33
+7|2|15|False|Eiffel Tower-3;Louvre-8,29;Seine River Cruise-11|Eiffel Tower|2025-07-15T21:00:00|3,8,11,29
+8|2|15|False|Eiffel Tower-;Louvre-2,19;Seine River Cruise-|Eiffel Tower|2025-07-20T21:00:00|2,19
+9|2|15|False|Eiffel Tower-;Louvre-17,39;Seine River Cruise-3|Eiffel Tower|2025-07-21T21:00:00|3,17,39
+10|2|15|False|Eiffel Tower-5;Louvre-8;Seine River Cruise-19,44|Eiffel Tower|2025-07-22T21:00:00|5,8,19,44
+11|3|25|False|Astronomical Clock-7;Charles Bridge-;Prague Castle-10|Astronomical Clock|2022-06-01T10:30:00|7,10
+12|3|25|False|Astronomical Clock-38;Charles Bridge-14;Prague Castle-|Astronomical Clock|2025-07-10T10:30:00|14,38
+13|3|25|False|Astronomical Clock-1;Charles Bridge-;Prague Castle-7|Astronomical Clock|2025-07-18T10:30:00|1,7
+14|3|25|False|Astronomical Clock-4;Charles Bridge-2;Prague Castle-8|Astronomical Clock|2025-07-19T10:30:00|2,4,8
+15|3|25|False|Astronomical Clock-;Charles Bridge-6;Prague Castle-10|Astronomical Clock|2025-07-20T10:30:00|6,10
+16|4|12|False|Shibuya Crossing-5;Tokyo Tower-9;Akihabara-|Shibuya Crossing|2025-06-05T14:00:00|5,9
+17|4|12|False|Shibuya Crossing-19,36;Tokyo Tower-;Akihabara-|Shibuya Crossing|2025-07-18T14:00:00|19,36
+18|4|12|False|Shibuya Crossing-13;Tokyo Tower-1;Akihabara-50|Shibuya Crossing|2025-07-22T14:00:00|1,13,50
+19|4|12|False|Shibuya Crossing-21;Tokyo Tower-14;Akihabara-|Shibuya Crossing|2025-07-23T14:00:00|14,21
+20|4|12|False|Shibuya Crossing-17;Tokyo Tower-22;Akihabara-26|Shibuya Crossing|2025-07-24T14:00:00|17,22,46
+21|5|18|False|Flåm Railway-;Nærøyfjord-;Undredal-8,23,43|Flåm Railway|2025-06-10T08:00:00|8,23,43
+22|5|18|False|Flåm Railway-3;Nærøyfjord-6;Undredal-31|Flåm Railway|2025-07-25T08:00:00|3,6,31
+23|5|18|False|Flåm Railway-;Nærøyfjord-;Undredal-|Undredal|2025-08-29T19:00:00|12,18,38

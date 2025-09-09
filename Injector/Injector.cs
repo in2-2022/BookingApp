@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using BookingApp.Domain.RepositoryInterfaces;
 using BookingApp.Repository;
-
-//namespace BookingApp.Injector;
+using System;
+using System.Collections.Generic;
 
 public class Injector
 {
@@ -16,8 +16,11 @@ public class Injector
         {typeof(IUserRepository), new UserRepository() },
         {typeof(IReschedulingRequestRepository) , new ReschedulingRequestRepository()},
         {typeof(IGuestNotificationRepository), new GuestNotificationRepository()},
-        {typeof(IOwnerNotificationRepository), new OwnerNotificationRepository()},
-        // Add more implementations here
+        { typeof(ITourRepository), new TourRepository() },
+        { typeof(IVisitorRepository), new VisitorRepository() },
+        { typeof(ITourTrackingRepository), new TourTrackingRepository() },
+        { typeof(IGuideRepository), new GuideRepository() },
+       
     };
 
     public static T CreateInstance<T>()
