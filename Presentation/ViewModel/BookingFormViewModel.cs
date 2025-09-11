@@ -85,7 +85,7 @@ namespace BookingApp.Presentation.ViewModel
             if (!_rawAvailableDates.Any())
             {
                 var altFrom = to.AddDays(1);
-                var altTo = altFrom.AddDays(30);
+                var altTo = altFrom.AddMonths(4);
                 _rawAvailableDates = _reservationService.FindAvailableStartDates(_accommodation.Id, altFrom, altTo, _numberOfNights);
 
                 if (!_rawAvailableDates.Any())

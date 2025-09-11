@@ -27,7 +27,7 @@ namespace BookingApp.Presentation.View
             OverviewVMInstance = OverviewViewModel;  
 
             // Load home page by default
-            MainContent.Navigate(new GuestHomePage());
+            MainContent.Navigate(new GuestHomePage(LoggedInUser));
             this.Loaded += GuestOverviewLoaded;  //loadujemo guest overview i ako ima neprocitanih poruka, izadje pop up
         }
         
@@ -57,7 +57,7 @@ namespace BookingApp.Presentation.View
 
         private void HomeClick(object sender, RoutedEventArgs e)
         {
-            MainContent.Navigate(new GuestHomePage());
+            MainContent.Navigate(new GuestHomePage(LoggedInUser));
         }
 
         private void ProfilePageClick(object sender, RoutedEventArgs e)

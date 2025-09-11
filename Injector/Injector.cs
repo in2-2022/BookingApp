@@ -20,6 +20,7 @@ public class Injector
         { typeof(IVisitorRepository), new VisitorRepository() },
         { typeof(ITourTrackingRepository), new TourTrackingRepository() },
         { typeof(IGuideRepository), new GuideRepository() },
+        {typeof(IOwnerNotificationRepository), new OwnerNotificationRepository()},
        
     };
 
