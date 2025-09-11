@@ -109,7 +109,7 @@ namespace BookingApp.Presentation.ViewModel
 
             if (result == MessageBoxResult.OK)
             {
-                OnRequestNavigation?.Invoke(new GuestHomePage());
+                OnRequestNavigation?.Invoke(new GuestHomePage(_guest));
             }
         }
 

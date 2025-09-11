@@ -10,16 +10,12 @@ namespace BookingApp.Services;
 public class ReservationService
 {
     private readonly IReservationRepository _reservationRepo;
-    private readonly IAccommodationRepository _accommodationRepo;
-    private readonly IOwnerRatingRepository _ownerRatingRepo;
     private readonly AccommodationService _accommodationService = new AccommodationService();
     private readonly OwnerNotificationService _ownerNotificationService = new OwnerNotificationService();
 
     public ReservationService()
     {
         _reservationRepo = Injector.CreateInstance<IReservationRepository>();
-        _accommodationRepo = Injector.CreateInstance<IAccommodationRepository>();
-        _ownerRatingRepo = Injector.CreateInstance<IOwnerRatingRepository>();
     }
     
     public Reservation GetReservationById(int id)
@@ -74,7 +70,7 @@ public class ReservationService
 
         return reservations.Select(r =>
         {
-            var accommodation = _accommodationRepo.GetById(r.AccommodationId);
+            var accommodation = _accommodationService.GetById(r.AccommodationId);
             var ownerRatingService = new OwnerRatingService();
             
             bool canBeRated = DateTime.Now <= r.CheckOutDate.AddDays(5) && DateTime.Now >= r.CheckOutDate
