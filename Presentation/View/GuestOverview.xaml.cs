@@ -84,6 +84,12 @@ namespace BookingApp.Presentation.View
             var myRequestsPage = new GuestRequestsPage(LoggedInUser);
             MainContent.Navigate(myRequestsPage);
         }
+
+        private void ForumsClick(object sender, RoutedEventArgs e)
+        {
+            var forumsPage = new ForumsPage(LoggedInUser);
+            MainContent.Navigate(forumsPage);
+        }
         public event PropertyChangedEventHandler PropertyChanged;
         protected void OnPropertyChanged(string propertyName) =>
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));

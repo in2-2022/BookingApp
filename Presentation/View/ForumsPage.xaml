@@ -1,0 +1,34 @@
+<Page x:Class="BookingApp.Presentation.View.ForumsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <StackPanel Margin="20">
+        <TextBlock FontSize="22" Text="Welcome to Forums Page" Margin="0,0,0,10"/>
+        <TextBlock FontSize="14" Text="Have questions about certain locations? Check out these forums and look at other guest experiences." Margin="0,0,0,20"/>
+
+        <TextBlock FontSize="18" Text="All available forums:" Margin="0,0,0,10"/>
+
+        <ScrollViewer Height="300">
+            <ItemsControl ItemsSource="{Binding Forums}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="Gray" BorderThickness="1" Padding="10" Margin="5">
+                            <StackPanel Orientation="Vertical">
+                                <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="Bold"/>
+                                <TextBlock Text="{Binding Location}" FontSize="14"/>
+                                <Button Content="View Forum"
+                                        Command="{Binding DataContext.ViewForumCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                        CommandParameter="{Binding}" Width="100" Margin="0,5,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <TextBlock FontSize="14" Text="Didn’t find what you were looking for?"/>
+        <Button Content="Create new forum"
+                Command="{Binding CreateForumCommand}"
+                Width="200" Margin="0,5,0,0"/>
+    </StackPanel>
+</Page>

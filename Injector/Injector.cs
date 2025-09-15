@@ -21,6 +21,8 @@ public class Injector
         { typeof(ITourTrackingRepository), new TourTrackingRepository() },
         { typeof(IGuideRepository), new GuideRepository() },
         {typeof(IOwnerNotificationRepository), new OwnerNotificationRepository()},
+        {typeof(IForumRepository), new ForumRepository()},
+        {typeof(IForumCommentRepository), new ForumCommentRepository()},
        
     };
 

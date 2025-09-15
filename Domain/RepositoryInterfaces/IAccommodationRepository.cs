@@ -11,4 +11,5 @@ public interface IAccommodationRepository
     Accommodation GetById(int id);
     Accommodation GetByOwnerId(int ownerId);
     int? GetOwnerByAccommodationId(int id);
+    List<int> GetOwnersByLocation(string location);
 }
