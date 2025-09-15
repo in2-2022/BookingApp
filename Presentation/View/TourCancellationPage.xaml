@@ -4,47 +4,204 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       mc:Ignorable="d"
-      Title="TourCancellation" Height="450" Width="800">
-    
-    <Grid>
-        <DataGrid x:Name="ToursGrid"
-                  Grid.Row="1"
-                  ItemsSource="{Binding TourTrackings}"
-                  AlternatingRowBackground="LightBlue"
-                  AutoGenerateColumns="False"
-                  CanUserAddRows="False">
-            
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="ID" Binding="{Binding Id}" />
-                <DataGridTextColumn Header="Max Tourists" Binding="{Binding MaxVisitorCount}" />
+      Title="Tour Cancellation"
+      Height="768"
+      Width="1024"
+      Background="#F8F9FA">
 
-                <DataGridTemplateColumn Header="Key Points">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                            <TextBlock Text="{Binding KeyPointsToString}" />
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
+    <Page.Resources>
+        <!-- Paleta boja iz LiveTour.xaml -->
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#2C3E50"/>   <!-- Tamno plava -->
+        <SolidColorBrush x:Key="SecondaryBrush" Color="#34495E"/> <!-- Sekundarna tamno plava -->
+        <SolidColorBrush x:Key="AccentBrush" Color="#E74C3C"/>    <!-- Crvena -->
+        <SolidColorBrush x:Key="AccentHoverBrush" Color="#C0392B"/>
+        <SolidColorBrush x:Key="SuccessBrush" Color="#27AE60"/>   <!-- Zelena -->
+        <SolidColorBrush x:Key="SuccessHoverBrush" Color="#218838"/>
+        <SolidColorBrush x:Key="InfoBrush" Color="#007BFF"/>      <!-- Plava -->
+        <SolidColorBrush x:Key="InfoHoverBrush" Color="#0056B3"/>
+        <SolidColorBrush x:Key="BorderBrush" Color="#BDC3C7"/>    <!-- Siva -->
+        <SolidColorBrush x:Key="TextSecondaryBrush" Color="#7F8C8D"/>
+        <SolidColorBrush x:Key="BackgroundBrush" Color="#F8F9FA"/>
+        <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF"/>
 
-                <DataGridTextColumn Header="Start Date/Time"
-                                    Binding="{Binding StartDateTime, StringFormat=\{0:dd.MM.yyyy HH:mm\}}" />
+        <!-- Dugme stil -->
+        <Style x:Key="ActionButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="MinWidth" Value="100"/>
+            <Setter Property="MinHeight" Value="36"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="{StaticResource AccentHoverBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#922B21"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Background" Value="#95A5A6"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
 
-                <!-- Action button -->
-                <DataGridTemplateColumn Header="Action" Width="Auto">
-                    <DataGridTemplateColumn.CellTemplate>
-                        <DataTemplate>
-                            <Button Content="Cancel"
-                                    Click="CancelTour"
-                                    Background="LightCoral"
-                                    Foreground="White"
-                                    Padding="5,2"
-                                    Margin="2"
-                                    />
-                        </DataTemplate>
-                    </DataGridTemplateColumn.CellTemplate>
-                </DataGridTemplateColumn>
+        <!-- DataGrid Header -->
+        <Style x:Key="DataGridHeaderStyle" TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="BorderThickness" Value="0,0,1,0"/>
+            <Setter Property="BorderBrush" Value="#1E2A35"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        </Style>
 
-            </DataGrid.Columns>
-        </DataGrid>
+        <!-- DataGrid Cell -->
+        <Style x:Key="DataGridCellStyle" TargetType="DataGridCell">
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#D1ECF1"/>
+                    <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- DataGrid Row -->
+        <Style x:Key="DataGridRowStyle" TargetType="DataGridRow">
+            <Setter Property="MinHeight" Value="40"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#ECF0F1"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Page.Resources>
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header Section -->
+        <Border Grid.Row="0"
+                Background="{StaticResource PrimaryBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="0,0,0,1"
+                Padding="24,20"
+                Margin="0,0,0,24">
+            <StackPanel>
+                <TextBlock Text="Tour Cancellation"
+                           FontSize="28"
+                           FontWeight="Bold"
+                           Foreground="White"
+                           Margin="0,0,0,8"/>
+                <TextBlock Text="Cancel scheduled tours"
+                           FontSize="16"
+                           Foreground="#D0D3D4"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Main Content Area -->
+        <Border Grid.Row="1"
+                Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="0">
+
+            <DataGrid x:Name="ToursGrid"
+                      ItemsSource="{Binding TourTrackings}"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      CanUserDeleteRows="False"
+                      CanUserResizeRows="False"
+                      GridLinesVisibility="None"
+                      HeadersVisibility="Column"
+                      SelectionMode="Single"
+                      SelectionUnit="FullRow"
+                      AlternatingRowBackground="#FAFBFC"
+                      Background="{StaticResource SurfaceBrush}"
+                      RowBackground="{StaticResource SurfaceBrush}"
+                      ColumnHeaderStyle="{StaticResource DataGridHeaderStyle}"
+                      CellStyle="{StaticResource DataGridCellStyle}"
+                      RowStyle="{StaticResource DataGridRowStyle}"
+                      FontFamily="Segoe UI"
+                      IsReadOnly="True">
+
+                <DataGrid.Columns>
+                    <!-- Tour ID Column -->
+                    <DataGridTextColumn Header="Tour ID"
+                                        Binding="{Binding Id}"
+                                        Width="100"
+                                        MinWidth="80"/>
+
+                    <!-- Capacity Column -->
+                    <DataGridTextColumn Header="Max Capacity"
+                                        Binding="{Binding MaxVisitorCount}"
+                                        Width="120"
+                                        MinWidth="100"/>
+
+                    <!-- Key Points Column -->
+                    <DataGridTemplateColumn Header="Key Points"
+                                            Width="300"
+                                            MinWidth="250">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding KeyPointsToString}"
+                                           TextWrapping="Wrap"
+                                           Margin="0,4"
+                                           FontSize="13"
+                                           Foreground="{StaticResource SecondaryBrush}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <!-- Start Date/Time Column -->
+                    <DataGridTextColumn Header="Scheduled Date &amp; Time"
+                                        Binding="{Binding StartDateTime, StringFormat=\{0:dd.MM.yyyy HH:mm\}}"
+                                        Width="180"
+                                        MinWidth="160"/>
+
+                    <!-- Action Column -->
+                    <DataGridTemplateColumn Header="Actions"
+                                            Width="140"
+                                            MinWidth="120">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="Cancel Tour"
+                                        Click="CancelTour"
+                                        Style="{StaticResource ActionButtonStyle}"
+                                        ToolTip="Cancel this scheduled tour"
+                                        AutomationProperties.Name="Cancel tour button"
+                                        AutomationProperties.HelpText="Click to cancel the selected tour"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
     </Grid>
 </Page>

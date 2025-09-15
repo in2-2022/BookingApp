@@ -8,6 +8,7 @@
     <Application.Resources>
         <conv:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
         <converters:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter"/>
-        
+        <converters:RatingToStarsConverter x:Key="RatingToStarsConverter"/>
+       
     </Application.Resources>
 </Application>

@@ -3,61 +3,248 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:local="clr-namespace:BookingApp.Converters"
       mc:Ignorable="d"
-      Title="Tour Reviews">
+      Title="Tour Reviews"
+      MaxWidth="1024" 
+      MaxHeight="768"
+      FontSize="16"
+      Background="#F8F9FA">
 
-    <Grid>
+    <Page.Resources>
+        <!-- Konverter za zvezdice -->
+        <local:RatingToStarsConverter x:Key="RatingToStarsConverter"/>
+
+        <!-- Header -->
+        <Style x:Key="HeaderStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="28"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#2C3E50"/>
+            <Setter Property="Margin" Value="0,0,0,20"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+        </Style>
+
+        <!-- Review card -->
+        <Style x:Key="ReviewCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#DEE2E6"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Margin" Value="0,0,0,16"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#000000" Opacity="0.08" ShadowDepth="2" BlurRadius="4"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="TouristNameStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#2C3E50"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+        </Style>
+
+        <Style x:Key="TourInfoStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Foreground" Value="#34495E"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+
+        <Style x:Key="CommentStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Foreground" Value="#495057"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="LineHeight" Value="24"/>
+            <Setter Property="Margin" Value="0,12,0,12"/>
+            <Setter Property="Padding" Value="16"/>
+            <Setter Property="Background" Value="#F8F9FA"/>
+        </Style>
+
+        <Style x:Key="KeyPointStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="#6C757D"/>
+            <Setter Property="FontStyle" Value="Italic"/>
+            <Setter Property="Margin" Value="0,0,0,16"/>
+        </Style>
+
+        <!-- Warning -->
+        <Style x:Key="WarningStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#E74C3C"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="Margin" Value="0,8,0,12"/>
+        </Style>
+
+        <!-- Report button -->
+        <Style x:Key="ReportButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#E74C3C"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="20,12"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+            <Setter Property="MinWidth" Value="160"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#C0392B"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#A93226"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ListViewStyle" TargetType="ListView">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+            <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
+            <Setter Property="Padding" Value="20"/>
+        </Style>
+    </Page.Resources>
+
+    <Grid Margin="20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Naslov -->
-        <TextBlock Text="Recenzije turista" 
-                   FontSize="20" 
-                   FontWeight="Bold"/>
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Orientation="Vertical" Margin="0,0,0,20">
+            <Border Background="#2C3E50" Padding="20,16">
+                <StackPanel>
+    
+            
+                    <TextBlock Text="📝 Tourist Reviews" 
+                               FontSize="28"
+                               FontWeight="Bold"
+                               Foreground="White"
+                               HorizontalAlignment="Center"
+                               AutomationProperties.HeadingLevel="Level1"/>
+                </StackPanel>
+            </Border>
+    
+            <Rectangle Height="3" 
+                       Fill="#007BFF" 
+                       Width="200" 
+                       HorizontalAlignment="Center" 
+                       Margin="0,10,0,0"/>
+        </StackPanel>
 
-        <!-- Lista recenzija -->
-        <ListView Grid.Row="1" 
-                  ItemsSource="{Binding TourReviews}" 
-                  Name="ReviewsList">
 
-            <ListView.ItemTemplate>
-                <DataTemplate>
-                    <Border BorderBrush="Gray" BorderThickness="1">
-                        <StackPanel>
-                            <!-- Turista i ocena -->
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{Binding TouristName}" FontWeight="Bold"/>
-                                <TextBlock Text=" | Ocena: "/>
-                                <TextBlock Text="{Binding AverageGrade}"/>
+        <!-- Reviews -->
+        <ScrollViewer Grid.Row="1" 
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled"
+                      Padding="0,0,10,0">
+            
+            <ListView ItemsSource="{Binding TourReviews}" 
+                      Name="ReviewsList"
+                      Style="{StaticResource ListViewStyle}"
+                      AutomationProperties.Name="Lista recenzija turista">
+
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource ReviewCardStyle}"
+                                AutomationProperties.Name="{Binding TouristName, StringFormat='Recenzija korisnika {0}'}">
+                            
+                            <StackPanel>
+                                <!-- Tourist Name + Rating -->
+                                <DockPanel Margin="0,0,0,16">
+                                    <StackPanel DockPanel.Dock="Left">
+                                        <TextBlock Text="{Binding TouristName}" 
+                                                   Style="{StaticResource TouristNameStyle}"/>
+                                        
+                                        <!-- Dinamičke zvezdice -->
+                                        <ItemsControl ItemsSource="{Binding AverageGrade, Converter={StaticResource RatingToStarsConverter}}">
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <StackPanel Orientation="Horizontal"/>
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding}" 
+                                                               FontSize="18" 
+                                                               Foreground="#F39C12" 
+                                                               Margin="0,0,4,0"/>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </DockPanel>
+
+                                <!-- Tour Info -->
+                                <StackPanel Margin="0,0,0,16">
+                                    <TextBlock Text="{Binding TourName, StringFormat='🏛️ Tura: {0}'}" 
+                                               Style="{StaticResource TourInfoStyle}"
+                                               FontWeight="SemiBold"/>
+                                    
+                                    <TextBlock Text="{Binding CreatedAt, StringFormat='📅 Datum: {0:dd.MM.yyyy HH:mm}'}" 
+                                               Style="{StaticResource TourInfoStyle}"/>
+                                    
+                                    <TextBlock Text="{Binding ArrivalKeyPoint, StringFormat='📍 Pridružio se kod: {0}'}" 
+                                               Style="{StaticResource KeyPointStyle}"/>
+                                </StackPanel>
+
+                                <!-- Comment -->
+                                <Border Background="#F8F9FA" 
+                                        CornerRadius="6" 
+                                        Padding="16" 
+                                        Margin="0,0,0,16"
+                                        BorderBrush="#DEE2E6" 
+                                        BorderThickness="1">
+                                    <TextBlock Text="{Binding BonusComment}" 
+                                               Style="{StaticResource CommentStyle}"
+                                               Background="Transparent"
+                                               Padding="0"
+                                               Margin="0"/>
+                                </Border>
+
+                                <!-- Warning + Button -->
+                                <DockPanel>
+                                    <Border DockPanel.Dock="Left"
+                                            Background="#E74C3C" 
+                                            CornerRadius="6" 
+                                            Padding="12,8"
+                                            Visibility="{Binding IsReported, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="⚠️" FontSize="16" Margin="0,0,8,0" Foreground="White"/>
+                                            <TextBlock Text="Nevalidna recenzija" 
+                                                       FontSize="16"
+                                                       FontWeight="Bold"
+                                                       Foreground="White"/>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <Button Content="🚨 Prijavi recenziju" 
+                                            Style="{StaticResource ReportButtonStyle}"
+                                            Tag="{Binding Id}" 
+                                            Click="ReportReview_Click"
+                                            Visibility="{Binding IsReported, Converter={StaticResource InverseBoolToVisibilityConverter}}"/>
+                                </DockPanel>
                             </StackPanel>
-
-                            <!-- Tura i datum -->
-                            <TextBlock Text="{Binding TourName}"/>
-                            <TextBlock Text="{Binding CreatedAt, StringFormat='dd.MM.yyyy HH:mm'}"/>
-
-                            <!-- Komentar -->
-                            <TextBlock Text="{Binding BonusComment}" TextWrapping="Wrap"/>
-
-                            <!-- Ključna tačka -->
-                            <TextBlock Text="{Binding ArrivalKeyPoint, StringFormat='Pridružio se kod: {0}'}"/>
-
-                            <!-- Status recenzije -->
-                            <TextBlock Text="⚠ Nevalidna recenzija" 
-                                       Foreground="Red" 
-                                       FontWeight="Bold"
-                                       Visibility="{Binding IsReported, Converter={StaticResource BoolToVisibilityConverter}}"/>
-
-                            <!-- Dugme prijave -->
-                            <Button Content="Prijavi recenziju" 
-                                    Tag="{Binding Id}" 
-                                    Click="ReportReview_Click"
-                                    Visibility="{Binding IsReported, Converter={StaticResource InverseBoolToVisibilityConverter}}"/>
-                        </StackPanel>
-                    </Border>
-                </DataTemplate>
-            </ListView.ItemTemplate>
-        </ListView>
+                        </Border>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </ScrollViewer>
     </Grid>
 </Page>
