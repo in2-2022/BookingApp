@@ -6,4 +6,5 @@ public class ForumDto
     public string Name { get; set; }
     public string Location { get; set; }
     public string Status { get; set; }
+    public bool IsUseful { get; set; }
 }

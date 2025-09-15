@@ -18,7 +18,6 @@ public class ForumsViewModel : BaseViewModel
 
     public ObservableCollection<ForumDto> Forums { get; set; }
     private readonly User _loggedInUser;
-
     public ICommand ViewForumCommand { get; }
     public ICommand CreateForumCommand { get; }
 
@@ -33,7 +32,8 @@ public class ForumsViewModel : BaseViewModel
                     Id = f.Id,
                     Name = f.Name,
                     Location = f.Location,
-                    Status = f.Status.ToString()
+                    Status = f.Status.ToString(),
+                    IsUseful = f.IsUseful
                 })
         );
 

@@ -7,4 +7,5 @@ public class ForumCommentDto
     public string UserType { get; set; }
     public string CreationTime { get; set; }
     public string UserName { get; set; }
+    public bool IsHighlighted { get; set; }
 }

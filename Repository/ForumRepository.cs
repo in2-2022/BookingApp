@@ -3,6 +3,7 @@ using System.Linq;
 using BookingApp.Domain.Model;
 using BookingApp.Domain.RepositoryInterfaces;
 using BookingApp.Serializer;
+using System;
 
 namespace BookingApp.Repository;
 
@@ -11,11 +12,17 @@ public class ForumRepository : IForumRepository
     private readonly Serializer<Forum> _serializer;
     private const string FilePath = "../../../Resources/Data/forums.csv";
     private List<Forum> _forums;
+    private readonly IForumCommentRepository _forumCommentRepo;
     
     public ForumRepository()
     {
         _serializer = new Serializer<Forum>();
         _forums = _serializer.FromCSV(FilePath);
+        _forumCommentRepo = new ForumCommentRepository();
+        foreach (var forum in _forums) //povezi odgovarajuce komentare za forum
+        {
+            forum.Comments = _forumCommentRepo.GetByForumId(forum.Id);
+        }
     }
     public List<Forum> GetAll()
     {
