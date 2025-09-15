@@ -67,11 +67,8 @@ namespace BookingApp.View.GuideView
 
         private void AddImagePath(object sender, RoutedEventArgs e)
         {
-            if (!string.IsNullOrWhiteSpace(imagePathTextBox.Text))
-            {
                 _viewModel.AddImagePath();
                 imagePathTextBox.Clear();
-            }
         }
 
         private void RemoveImagePath(object sender, RoutedEventArgs e)
