@@ -55,6 +55,23 @@ namespace BookingApp.Repository
                 return null; // nema smeštaja za tog vlasnika
             return accommodation.Id;
         }
+        
+        public List<int> GetOwnersByLocation(string location)
+        {
+            var parts = location.Split(',', StringSplitOptions.TrimEntries);
+            if (parts.Length != 2) return new List<int>(); // loš format
+
+            var city = parts[0];
+            var country = parts[1];
+
+            return _accommodations
+                .Where(a =>
+                    string.Equals(a.City, city, StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(a.Country, country, StringComparison.OrdinalIgnoreCase))
+                .Select(a => a.OwnerId)
+                .Distinct()
+                .ToList();
+        }
 
 
      }    

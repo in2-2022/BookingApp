@@ -26,6 +26,7 @@
             <Button Content="Search Accommodation" Margin="10 10 10 10" Click="SearchClick" />
             <Button Content="My Bookings" Margin="10 10 10 10" Click="MyBookingsClick" />
             <Button Content="My Requests" Margin="10 10 10 10" Click="MyRequestsClick" />
+            <Button Content="Forums" Margin="10 10 10 10" Click="ForumsClick" />
         </StackPanel>
 
         <!-- Main content area -->
