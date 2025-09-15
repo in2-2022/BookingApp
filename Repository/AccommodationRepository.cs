@@ -56,13 +56,8 @@ namespace BookingApp.Repository
             return accommodation.Id;
         }
         
-        public List<int> GetOwnersByLocation(string location)
+        public List<int> GetOwnersByLocation(string city, string country)
         {
-            var parts = location.Split(',', StringSplitOptions.TrimEntries);
-            if (parts.Length != 2) return new List<int>(); // loš format
-
-            var city = parts[0];
-            var country = parts[1];
 
             return _accommodations
                 .Where(a =>

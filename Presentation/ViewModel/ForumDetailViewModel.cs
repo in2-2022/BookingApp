@@ -16,16 +16,22 @@ public class ForumDetailViewModel : BaseViewModel
     private readonly ForumCommentService _commentService;
     private readonly UserService _userService;
     private readonly User _loggedInUser;
-    private readonly Forum _forum;
+    private Forum _forum;
 
     public string ForumName { get; set; }
     public string ForumLocation { get; set; }
+    
+    public string ForumStatus { get; set; }
+    public bool IsForumOpen => _forum.Status == Forum.ForumStatus.Open;
+    public bool IsUseful { get; set; }
     public ObservableCollection<ForumCommentDto> Comments { get; set; }
+    public string NewCommentText { get; set; }
     
     public bool CanCloseForum => _forum.CreatorId == _loggedInUser.Id 
                                  && _forum.Status == Forum.ForumStatus.Open;
 
     public ICommand CloseForumCommand { get; }
+    public ICommand SubmitCommentCommand { get; }
 
     public ForumDetailViewModel(int forumId, User user)
     {
@@ -35,28 +41,66 @@ public class ForumDetailViewModel : BaseViewModel
         _loggedInUser = user;
         _forum = _forumService.GetForumById(forumId);
 
-        var forum = _forumService.GetAllForums().First(f => f.Id == forumId);
-        ForumName = forum.Name;
-        ForumLocation = forum.Location;
-
-        var comments = _commentService.GetByForumId(forumId)
+        ForumName = _forum.Name;
+        ForumLocation = _forum.Location;
+        IsUseful = _forum.IsUseful;
+        ForumStatus = _forum.Status.ToString();
+        
+        LoadComments();
+        
+        CloseForumCommand = new RelayCommand(_ => CloseForum());
+        SubmitCommentCommand = new RelayCommand(_ => SubmitComment(), _ => !string.IsNullOrWhiteSpace(NewCommentText));
+    }
+    
+    private void LoadComments()
+    {
+        var comments = _commentService.GetByForumId(_forum.Id)
             .Select(c => new ForumCommentDto
             {
                 Id = c.Id,
                 Text = c.Text,
                 UserType = c.UserType.ToString(),
                 UserName = GetUserName(c.UserId),
-                CreationTime = c.CreationTime.ToString("yyyy-MM-dd")
+                CreationTime = c.CreationTime.ToString("yyyy-MM-dd"),
+                IsHighlighted = c.IsHighlighted
             });
-
         Comments = new ObservableCollection<ForumCommentDto>(comments);
-        CloseForumCommand = new RelayCommand(_ => CloseForum());
+        OnPropertyChanged(nameof(Comments));
+        OnPropertyChanged(nameof(IsUseful));
+        
     }
+    
+    private void SubmitComment()
+    {
+        var newComment = _commentService.AddComment(_forum.Id, _loggedInUser.Id, 
+            ForumComment.UserStatus.Guest, NewCommentText);
+
+        if (newComment != null)
+        {
+            MessageBox.Show("Comment added successfully!", "Success");
+            NewCommentText = string.Empty;
+            OnPropertyChanged(nameof(NewCommentText));
+            
+            // ponovo povuci forum jer je mozda promenjen IsUseful
+            _forum = _forumService.GetForumById(_forum.Id);
+            IsUseful = _forum.IsUseful;
+            LoadComments(); // refresh
+        }
+        else
+        {
+            MessageBox.Show("Forum is closed. You cannot comment.", "Error");
+        }
+    }
+    
+    
+    
     private void CloseForum()
     {
         _forumService.CloseForum(_forum.Id, _loggedInUser.Id);
         MessageBox.Show("Forum closed successfully!", "Success");
-        OnPropertyChanged(nameof(CanCloseForum)); // osveži vidljivost
+        OnPropertyChanged(nameof(CanCloseForum)); //  vidljivost forum dugmeta
+        OnPropertyChanged(nameof(IsForumOpen));
+        OnPropertyChanged(nameof(ForumStatus));
     }
     
     private string GetUserName(int userId)

@@ -9,7 +9,7 @@ public class ForumService
 {
     private readonly IForumRepository _forumRepo;
     private readonly IForumCommentRepository _forumCommentRepo;
-    private readonly ForumCommentService _forumCommentService = new ForumCommentService();
+    //private readonly ForumCommentService _forumCommentService = new ForumCommentService();
     private readonly OwnerNotificationService _ownerNotificationService = new OwnerNotificationService();
     private readonly AccommodationService _accommodationService = new AccommodationService();
 
@@ -30,6 +30,10 @@ public class ForumService
             Status = Forum.ForumStatus.Open,
             IsUseful = false
         };
+        
+        var parts = location.Split(',', StringSplitOptions.TrimEntries);
+        var forumCity = parts[0];
+        var forumCountry = parts[1];
 
         // prvi komentar
         var comment = new ForumComment
@@ -44,13 +48,20 @@ public class ForumService
             CreationTime = DateTime.Now,
             ReportCount = 0
         };
+        
+        var commentService = new ForumCommentService();
+        if (comment.UserType == ForumComment.UserStatus.Guest &&
+            commentService.HasGuestVisitedLocation(guestId, forumCity, forumCountry))
+        {
+            comment.IsHighlighted = true;
+        }
 
         forum.Comments.Add(comment);
         _forumRepo.Save(forum);
-        _forumCommentService.Save(comment);
+        _forumCommentRepo.Save(comment);
 
         // obavesti vlasnike sa smestajem na toj lokaciji
-        var owners = _accommodationService.GetOwnersByLocation(location);
+        var owners = _accommodationService.GetOwnersByLocation(forumCity,forumCountry);
         foreach (var owner in owners)
         {
             _ownerNotificationService.CreateNotification(owner, 
@@ -74,6 +85,11 @@ public class ForumService
     public List<Forum> GetAllForums()
     {
         return _forumRepo.GetAll();
+    }
+
+    public void Update(Forum forum)
+    {
+        _forumRepo.Update(forum);
     }
 
     public Forum GetForumById(int forumId)

@@ -63,8 +63,8 @@ public class AccommodationService
         return _accommodationRepo.GetOwnerByAccommodationId(id);
     }
 
-    public List<int> GetOwnersByLocation(string location)
+    public List<int> GetOwnersByLocation(string city, string country)
     {
-        return _accommodationRepo.GetOwnersByLocation(location);
+        return _accommodationRepo.GetOwnersByLocation(city,country);
     }
 }

@@ -14,8 +14,20 @@
                     <DataTemplate>
                         <Border BorderBrush="Gray" BorderThickness="1" Padding="10" Margin="5">
                             <StackPanel Orientation="Vertical">
-                                <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="Bold"/>
-                                <TextBlock Text="{Binding Location}" FontSize="14"/>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Image Source="../../Resources/Images/medal.png"
+                                           Width="40" Height="40" Margin="0,0,5,0"
+                                           Visibility="{Binding IsUseful, Converter={StaticResource BoolToVisibilityConverter}}">
+                                        <Image.ToolTip>
+                                            <ToolTip Content="This forum has been rated as useful because there are plenty of comments by users who were on this location and by owners who own accommodations on this location."/>
+                                        </Image.ToolTip>
+                                    </Image>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="Bold"/>
+                                        <TextBlock Text="{Binding Location}" FontSize="14"/>
+                                        <TextBlock Text="{Binding Status}" FontSize="12"/>
+                                    </StackPanel>
+                                </StackPanel>
                                 <Button Content="View Forum"
                                         Command="{Binding DataContext.ViewForumCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                         CommandParameter="{Binding}" Width="100" Margin="0,5,0,0"/>
@@ -26,7 +38,9 @@
             </ItemsControl>
         </ScrollViewer>
 
-        <TextBlock FontSize="14" Text="Didn’t find what you were looking for?"/>
+        <TextBlock FontSize="14" Text="Didn’t find what you were looking for?
+        Click here to create a new forum for a specific
+        location:"/>
         <Button Content="Create new forum"
                 Command="{Binding CreateForumCommand}"
                 Width="200" Margin="0,5,0,0"/>
