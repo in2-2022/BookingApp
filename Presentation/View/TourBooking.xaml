@@ -3,96 +3,52 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-      xmlns:local="clr-namespace:BookingApp.Presentation.View"
       mc:Ignorable="d"
       Title="BookTour" Height="500" Width="800">
-    
-      <Grid Margin="16">
+
+    <Grid Margin="16">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>   <!-- unos broja osoba -->
-            <RowDefinition Height="*"/>      <!-- tabela učesnika -->
-            <RowDefinition Height="Auto"/>   <!-- dugmad -->
-            <RowDefinition Height="Auto"/>   <!-- alternativne ture -->
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
         <!-- Unos osnovnih podataka -->
-        <StackPanel Orientation="Horizontal"  Grid.Row="0">
-            <TextBlock Text="Number of People:" 
-                       VerticalAlignment="Center"
-                       FontWeight="Bold"/>
-            <TextBox x:Name="PeopleCountTextBox" Width="80" Margin="10,0,8,0"/>
-            <Button x:Name="AddParticipantsBtn" 
-                    Content="Enter Information" 
-                    Click="AddParticipantsBtn_Click"
-                    Padding="8,4"/>
+        <StackPanel Orientation="Horizontal" Grid.Row="0">
+            <TextBlock Text="Number of People:" VerticalAlignment="Center" FontWeight="Bold"/>
+            <TextBox Text="{Binding PeopleCount, UpdateSourceTrigger=PropertyChanged}" Width="80" Margin="10,0,8,0"/>
+            <Button Content="Enter Information" Command="{Binding AddParticipantsCommand}" Padding="8,4"/>
         </StackPanel>
 
         <!-- Tabela učesnika -->
         <GroupBox Header="Participants" Grid.Row="1" Margin="0,12,0,12">
-            <DataGrid x:Name="ParticipantsGrid" 
-                      AutoGenerateColumns="False" 
-                      CanUserAddRows="True"
-                      IsReadOnly="False">
+            <DataGrid ItemsSource="{Binding Participants}" AutoGenerateColumns="False" CanUserAddRows="True" IsReadOnly="False">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="First Name" 
-                                        Binding="{Binding FirstName}" 
-                                        Width="*" />
-                    <DataGridTextColumn Header="Last Name" 
-                                        Binding="{Binding LastName}" 
-                                        Width="*" />
-                    <DataGridTextColumn Header="Age" 
-                                        Binding="{Binding Age}" 
-                                        Width="80" />
+                    <DataGridTextColumn Header="First Name" Binding="{Binding FirstName}" Width="*"/>
+                    <DataGridTextColumn Header="Last Name" Binding="{Binding LastName}" Width="*"/>
+                    <DataGridTextColumn Header="Age" Binding="{Binding Age}" Width="80"/>
                 </DataGrid.Columns>
             </DataGrid>
         </GroupBox>
 
         <!-- Dugmad za akcije -->
-        <StackPanel Grid.Row="2" Orientation="Horizontal" 
-                    HorizontalAlignment="Right" >
-            <Button x:Name="ReserveButton" 
-                    Content="Reserve" 
-                    Click="ReserveButton_Click"
-                    Padding="12,6"/>
-            <Button x:Name="CancelButton" 
-                    Content="Cancel" 
-                    Click="CancelButton_Click"
-                    Margin="10,0,0,0"
-                    Padding="12,6"/>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Reserve" Command="{Binding ReserveCommand}" Padding="12,6"/>
+            <Button Content="Cancel" Command="{Binding CancelCommand}" Margin="10,0,0,0" Padding="12,6"/>
         </StackPanel>
 
         <!-- Alternativne ture -->
-        <Border Grid.Row="3" Margin="0,16,0,0" Padding="12" 
-                BorderBrush="Gray" BorderThickness="1"
-                CornerRadius="6" Background="#FFF8F8F8"
-                Visibility="Collapsed"
-                x:Name="AlternativesPanel">
+        <Border Grid.Row="3" Margin="0,16,0,0" Padding="12" BorderBrush="Gray" BorderThickness="1" CornerRadius="6" Background="#FFF8F8F8" Visibility="{Binding AreAlternativesVisible, Converter={StaticResource BoolToVisibilityConverter}}">
             <StackPanel>
-                <TextBlock Text="Alternative tours on the same location:" 
-                           FontWeight="Bold" Margin="0,0,0,8"/>
-                <ListBox x:Name="AlternativesList" 
-                         DisplayMemberPath="Name"
-                         Height="150"/>
-                
+                <TextBlock Text="Alternative tours on the same location:" FontWeight="Bold" Margin="0,0,0,8"/>
+                <ListBox ItemsSource="{Binding AlternativeTours}" DisplayMemberPath="Name" SelectedItem="{Binding SelectedAlternative}" Height="150"/>
+
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
-                    <Button x:Name="ReserveAlternativeBtn" 
-                            Content="Reserve Selected"
-                            Click="ReserveAlternativeBtn_Click"
-                            Padding="12,6"/>
-                    <Button x:Name="CancelAlternativeBtn" 
-                            Content="Cancel" 
-                            Click="CancelAlternativeBtn_Click"
-                            Margin="10,0,0,0"
-                            Padding="12,6"/>
+                    <Button Content="Reserve Selected" Command="{Binding ReserveAlternativeCommand}" Padding="12,6"/>
+                    <Button Content="Cancel" Command="{Binding CancelAlternativeCommand}" Margin="10,0,0,0" Padding="12,6"/>
                 </StackPanel>
-                
-                
             </StackPanel>
         </Border>
-        
     </Grid>
-      
-      
-      
-      
 </Page>

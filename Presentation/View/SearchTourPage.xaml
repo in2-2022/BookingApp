@@ -3,11 +3,26 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-      xmlns:local="clr-namespace:BookingApp.Presentation.View"
+      xmlns:vm="clr-namespace:BookingApp.Presentation.ViewModel"
+      xmlns:sys="clr-namespace:System;assembly=mscorlib"
+      xmlns:model="clr-namespace:BookingApp.Model"
       mc:Ignorable="d"
       Title="Search Tours" Height="500" Width="800">
-   
-      <Grid Margin="10">
+    
+    <!-- RESURSI STRANICE -->
+    <Page.Resources>
+        <!-- ObjectDataProvider za enum Language -->
+        <ObjectDataProvider x:Key="LanguagesProvider" 
+                            MethodName="GetValues"
+                            ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="model:Language"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+    </Page.Resources>
+
+
+    <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
@@ -15,63 +30,47 @@
 
         <StackPanel Orientation="Vertical" Margin="0,0,0,10">
             <WrapPanel Margin="0,0,0,10">
-                
-               
                 <Label Content="City:" Width="70" Margin="10,0,0,0"/>
-                <TextBox x:Name="CityInput" Width="120"/>
+                <TextBox Text="{Binding City, UpdateSourceTrigger=PropertyChanged}" Width="120"/>
 
                 <Label Content="Country:" Width="60" Margin="10,0,0,0"/>
-                <TextBox x:Name="CountryInput" Width="100"/>
-                
+                <TextBox Text="{Binding Country, UpdateSourceTrigger=PropertyChanged}" Width="100"/>
+
                 <Label Content="Duration:" Width="70" Margin="10,0,0,0"/>
-                <TextBox x:Name="DurationInput" Width="50"/>
+                <TextBox Text="{Binding Duration, UpdateSourceTrigger=PropertyChanged}" Width="50"/>
             </WrapPanel>
 
             <WrapPanel Margin="10,0,0,10">
                 <Label Content="Language:" Width="70"/>
-                <ComboBox x:Name="TypeComboBox" Width="120">
-                    <ComboBoxItem>English</ComboBoxItem>
-                    <ComboBoxItem>Spanish</ComboBoxItem>
-                    <ComboBoxItem>Russian</ComboBoxItem>
-                    <ComboBoxItem>French</ComboBoxItem>
-                    <ComboBoxItem>German</ComboBoxItem>
-                    <ComboBoxItem>Italian</ComboBoxItem>
-                    <ComboBoxItem>Mandarin</ComboBoxItem>
-                    <ComboBoxItem>Hindi</ComboBoxItem>
-                    <ComboBoxItem>Serbian</ComboBoxItem>
-                </ComboBox>
+                <ComboBox ItemsSource="{Binding Source={StaticResource LanguagesProvider}}"
+                          SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}"
+                          Width="120"/>
+
 
                 <Label Content="Number of Tourists:" Width="120" Margin="10,0,0,0"/>
-                <TextBox x:Name="GuestsInput" Width="50"/>
+                <TextBox Text="{Binding Guests, UpdateSourceTrigger=PropertyChanged}" Width="50"/>
 
-
-                <Button Content="Search" Width="80" Margin="150,0,0,0" Click="Search_Click"/>
-                <Button Content="View All" Width="80" Margin="10,0,0,0" Click="ViewAll_Click"/> 
+                <Button Content="Search" Width="80" Margin="150,0,0,0" Command="{Binding SearchCommand}"/>
+                <Button Content="View All" Width="80" Margin="10,0,0,0" Command="{Binding ViewAllCommand}"/>
             </WrapPanel>
         </StackPanel>
 
-        <ListView x:Name="ResultsListView" Grid.Row="1">
+        <ListView Grid.Row="1" ItemsSource="{Binding Tours}" SelectedItem="{Binding SelectedTour}">
             <ListView.View>
                 <GridView>
-                  
-                        
                     <GridViewColumn Header="Name" DisplayMemberBinding="{Binding Name}" Width="120"/>
                     <GridViewColumn Header="City" DisplayMemberBinding="{Binding Location.City}" Width="100"/>
                     <GridViewColumn Header="Country" DisplayMemberBinding="{Binding Location.Country}" Width="100"/>
                     <GridViewColumn Header="Duration" DisplayMemberBinding="{Binding DurationInHours}" Width="100"/>
                     <GridViewColumn Header="Language" DisplayMemberBinding="{Binding Language}" Width="100"/>
                     <GridViewColumn Header="Max Number of Tourists" DisplayMemberBinding="{Binding MaxNumberOfTourists}" Width="160"/>
-                    
-                    
                 </GridView>
             </ListView.View>
         </ListView>
-          <StackPanel Orientation="Horizontal" Grid.Row="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,0,10">
-              <Button Content="Book this tour" Width="80" Height="30" Margin="0,0,0,0" Click="ReserveButton_Click"/>
-              <Button Content="Go back" Width="80" Height="30" Margin="10,0,70,0" Click="BackButton_Click"/>
-          </StackPanel>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,0,10">
+            <Button Content="Book this tour" Width="80" Height="30" Command="{Binding ReserveCommand}"/>
+            <Button Content="Go back" Width="80" Height="30" Margin="10,0,70,0" Command="{Binding BackCommand}"/>
+        </StackPanel>
     </Grid>
-      
-      
-      
 </Page>
