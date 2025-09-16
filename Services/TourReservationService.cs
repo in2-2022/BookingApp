@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using BookingApp.Domain.Model;
+using BookingApp.Domain.RepositoryInterfaces;
 using BookingApp.Model;
 using BookingApp.Repository;
 
@@ -9,14 +10,23 @@ namespace BookingApp.Services;
 
 public class TourReservationService
 {
-     private readonly TourRepository _tourRepo;
+     /*private readonly TourRepository _tourRepo;
         private readonly TourReservationRepository _reservationRepo;
 
         public TourReservationService(TourRepository tourRepo, TourReservationRepository reservationRepo)
         {
             _tourRepo = tourRepo;
             _reservationRepo = reservationRepo;
-        }
+        }*/
+     
+     private readonly ITourRepository _tourRepo;
+     private readonly ITourReservationRepository _reservationRepo;
+
+     public TourReservationService(ITourRepository tourRepo, ITourReservationRepository reservationRepo)
+     {
+         _tourRepo = tourRepo;
+         _reservationRepo = reservationRepo;
+     }
 
         /// <summary>
         /// Kreira i čuva rezervaciju, ažurira slobodna mesta ture

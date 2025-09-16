@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using BookingApp.Domain.Model;
+using BookingApp.Domain.RepositoryInterfaces;
 using BookingApp.Repository;
 using BookingApp.Services.Dtos;
 
@@ -9,11 +10,12 @@ namespace BookingApp.Services;
 
 public class TourReviewService
 {
-    private readonly TourReviewRepository _reviewRepository;
+    //private readonly TourReviewRepository _reviewRepository;
+    private readonly ITourReviewRepository _reviewRepository;
 
         public TourReviewService()
         {
-            _reviewRepository = new TourReviewRepository();
+            _reviewRepository = Injector.CreateInstance<ITourReviewRepository>();
         }
         
         /// Proverava da li turista može da ostavi ocenu za određenu realizaciju ture

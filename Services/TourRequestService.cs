@@ -1,16 +1,18 @@
 using System.Collections.Generic;
 using BookingApp.Domain.Model;
+using BookingApp.Domain.RepositoryInterfaces;
 using BookingApp.Repository;
 
 namespace BookingApp.Services;
 
 public class TourRequestService
 {
-    private readonly TourRequestRepository _repository;
-
+    //private readonly TourRequestRepository _repository;
+    private readonly ITourRequestRepository _repository;
     public TourRequestService()
     {
-        _repository = new TourRequestRepository();
+        //_repository = new TourRequestRepository();
+        _repository = Injector.CreateInstance<ITourRequestRepository>();
     }
 
     public List<TourRequest> GetAll()

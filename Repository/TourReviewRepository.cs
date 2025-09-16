@@ -1,11 +1,12 @@
 using System.Collections.Generic;
 using System.Linq;
 using BookingApp.Domain.Model;
+using BookingApp.Domain.RepositoryInterfaces;
 using BookingApp.Serializer;
 
 namespace BookingApp.Repository;
 
-public class TourReviewRepository
+public class TourReviewRepository : ITourReviewRepository
 {
     private const string FilePath = "../../../Resources/Data/tour-reviews.csv";
         private readonly Serializer<TourReview> _serializer;
