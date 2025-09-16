@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using BookingApp.Domain.Model;
+using BookingApp.Domain.RepositoryInterfaces;
 using BookingApp.Model;
 using BookingApp.Repository;
 
@@ -8,11 +9,14 @@ namespace BookingApp.Services;
 
 public class TourRealizationService
 {
-    private readonly TourRealizationRepository _tourRealizationRepository;
-
+    //private readonly TourRealizationRepository _tourRealizationRepository;
+    private readonly ITourRealizationRepository _tourRealizationRepository;
+    private readonly ITourRepository _tourRepository;
     public TourRealizationService()
     {
-        _tourRealizationRepository = new TourRealizationRepository();
+       // _tourRealizationRepository = new TourRealizationRepository();
+       _tourRealizationRepository = Injector.CreateInstance<ITourRealizationRepository>();
+       _tourRepository = Injector.CreateInstance<ITourRepository>();
     }
 
     public List<TourRealization> GetActiveToursForTourist(int touristId)

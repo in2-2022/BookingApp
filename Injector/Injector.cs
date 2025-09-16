@@ -23,6 +23,7 @@ public class Injector
         {typeof(IOwnerNotificationRepository), new OwnerNotificationRepository()},
         {typeof(IForumRepository), new ForumRepository()},
         {typeof(IForumCommentRepository), new ForumCommentRepository()},
+        {typeof(ITourRealizationRepository), new TourRealizationRepository() } 
        
     };
 
