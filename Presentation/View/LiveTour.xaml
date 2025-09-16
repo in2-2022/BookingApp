@@ -4,7 +4,10 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              mc:Ignorable="d" 
-             d:DesignHeight="800" d:DesignWidth="1200">
+             MaxWidth="1024"
+             MaxHeight="768"
+             d:DesignHeight="768" 
+             d:DesignWidth="1024">
     
     <Grid>
         <Grid.RowDefinitions>
@@ -12,114 +15,163 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         
-        <!-- Header -->
+        <!-- Header with Navigation Context -->
         <Border Grid.Row="0" Background="#2C3E50" Padding="20">
-            <TextBlock Text="Live Tour Management" 
-                       FontSize="24" 
-                       FontWeight="Bold" 
-                       Foreground="White" 
-                       HorizontalAlignment="Center"/>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <!-- Main Title -->
+                <TextBlock Grid.Column="1"
+                           Text="Live Tour Management" 
+                           FontSize="28" 
+                           FontWeight="Bold" 
+                           Foreground="White" 
+                           HorizontalAlignment="Center"
+                           AutomationProperties.Name="Live Tour Management - Main Application Screen"
+                           AutomationProperties.HelpText="Manage and monitor active tours, track progress through checkpoints"/>
+            </Grid>
         </Border>
         
         <!-- Main Content -->
         <Grid Grid.Row="1" Margin="20">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="400"/>
+                <ColumnDefinition Width="420"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
             
             <!-- Left Panel - Tours List -->
-            <Border Grid.Column="0" BorderBrush="#BDC3C7" BorderThickness="1" Margin="0,0,10,0">
+            <Border Grid.Column="0" 
+                    BorderBrush="#BDC3C7" 
+                    BorderThickness="2" 
+                    Margin="0,0,15,0"
+                    AutomationProperties.Name="Tours list panel"
+                    AutomationProperties.HelpText="List of today's scheduled tours. Select a tour to begin management.">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="*"/>
                     </Grid.RowDefinitions>
                     
-                    <Border Grid.Row="0" Background="#34495E">
-                        <TextBlock Text="Today's Tours" 
-                                   FontSize="18" 
-                                   FontWeight="Bold" 
-                                   Foreground="White" 
-                                   Padding="15,10"
-                                   HorizontalAlignment="Center"/>
+                    <Border Grid.Row="0" Background="#34495E" Padding="15,15">
+                        <StackPanel>
+                            <TextBlock Text="Today's Tours" 
+                                       FontSize="20" 
+                                       FontWeight="Bold" 
+                                       Foreground="White" 
+                                       HorizontalAlignment="Center"
+                                       AutomationProperties.Name="Today's Tours Section"/>
+                            <TextBlock Text="{Binding Tours.Count, StringFormat='Total: {0} tours scheduled'}" 
+                                       FontSize="12" 
+                                       Foreground="#BDC3C7" 
+                                       HorizontalAlignment="Center"
+                                       Margin="0,5,0,0"/>
+                        </StackPanel>
                     </Border>
                     
-                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <ScrollViewer Grid.Row="1" 
+                                  VerticalScrollBarVisibility="Auto"
+                                  AutomationProperties.Name="Tours list container">
                         <ItemsControl ItemsSource="{Binding Tours}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <Border Margin="10" 
+                                    <Border Margin="15,15,15,10" 
                                             BorderBrush="#E74C3C" 
-                                            BorderThickness="2" 
+                                            BorderThickness="3" 
                                             Background="White"
-                                            Cursor="Hand">
+                                            Cursor="Hand"
+                                            MinHeight="180"
+                                            AutomationProperties.Name="{Binding Name, StringFormat='Tour: {0}'}"
+                                            AutomationProperties.HelpText="Tour details available - press Enter to start this tour">
                                         <Border.Style>
                                             <Style TargetType="Border">
                                                 <Setter Property="Effect">
                                                     <Setter.Value>
-                                                        <DropShadowEffect ShadowDepth="3" BlurRadius="5" Opacity="0.3"/>
+                                                        <DropShadowEffect ShadowDepth="4" BlurRadius="6" Opacity="0.4"/>
                                                     </Setter.Value>
                                                 </Setter>
                                                 <Style.Triggers>
                                                     <Trigger Property="IsMouseOver" Value="True">
                                                         <Setter Property="Effect">
                                                             <Setter.Value>
-                                                                <DropShadowEffect ShadowDepth="5" BlurRadius="10" Opacity="0.5"/>
+                                                                <DropShadowEffect ShadowDepth="6" BlurRadius="12" Opacity="0.6"/>
                                                             </Setter.Value>
                                                         </Setter>
+                                                        <Setter Property="BorderBrush" Value="#C0392B"/>
+                                                        <Setter Property="BorderThickness" Value="4"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsFocused" Value="True">
+                                                        <Setter Property="BorderBrush" Value="#007BFF"/>
+                                                        <Setter Property="BorderThickness" Value="4"/>
                                                     </Trigger>
                                                 </Style.Triggers>
                                             </Style>
                                         </Border.Style>
                                         
-                                        <Grid Margin="15">
+                                        <Grid Margin="20">
                                             <Grid.RowDefinitions>
                                                 <RowDefinition Height="Auto"/>
                                                 <RowDefinition Height="Auto"/>
                                                 <RowDefinition Height="Auto"/>
                                                 <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="*"/>
                                                 <RowDefinition Height="Auto"/>
                                             </Grid.RowDefinitions>
                                             
                                             <TextBlock Grid.Row="0" 
                                                        Text="{Binding Name}" 
-                                                       FontSize="16" 
+                                                       FontSize="18" 
                                                        FontWeight="Bold" 
                                                        Foreground="#2C3E50"
-                                                       TextWrapping="Wrap"/>
+                                                       TextWrapping="Wrap"
+                                                       Margin="0,0,0,8"/>
                                             
-                                            <TextBlock Grid.Row="1" 
-                                                       Text="{Binding Location}" 
-                                                       FontSize="12" 
-                                                       Foreground="#7F8C8D"
-                                                       Margin="0,5,0,0"/>
+                                            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,6">
+                                                <TextBlock Text="📍 " FontSize="14" VerticalAlignment="Center"/>
+                                                <TextBlock Text="{Binding Location}" 
+                                                           FontSize="14" 
+                                                           Foreground="#7F8C8D"
+                                                           TextWrapping="Wrap"
+                                                           VerticalAlignment="Center"/>
+                                            </StackPanel>
                                             
-                                            <TextBlock Grid.Row="2" 
-                                                       Text="{Binding DateShow}" 
-                                                       FontSize="14" 
-                                                       Foreground="#34495E"
-                                                       Margin="0,5,0,0"/>
+                                            <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,6">
+                                                <TextBlock Text="🕒 " FontSize="14" VerticalAlignment="Center"/>
+                                                <TextBlock Text="{Binding DateShow}" 
+                                                           FontSize="16" 
+                                                           FontWeight="SemiBold"
+                                                           Foreground="#34495E"
+                                                           VerticalAlignment="Center"/>
+                                            </StackPanel>
                                             
-                                            <TextBlock Grid.Row="3" 
-                                                       FontSize="12" 
-                                                       Foreground="#27AE60"
-                                                       Margin="0,5,0,0">
-                                                <Run Text="Visitors: "/>
-                                                <Run Text="{Binding NumberOfVisitors}"/>
-                                            </TextBlock>
+                                            <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,0,0,6">
+                                                <TextBlock Text="👥 " FontSize="14" VerticalAlignment="Center"/>
+                                                <TextBlock FontSize="14" 
+                                                           Foreground="#27AE60"
+                                                           VerticalAlignment="Center">
+                                                    <Run Text="Visitors: "/>
+                                                    <Run Text="{Binding NumberOfVisitors}" FontWeight="Bold"/>
+                                                </TextBlock>
+                                            </StackPanel>
                                             
-                                            <Button Grid.Row="4" 
+                                            <Button Grid.Row="5" 
                                                     Content="Start Tour" 
                                                     Margin="0,10,0,0"
-                                                    Padding="10,5"
+                                                    Padding="15,12"
                                                     Background="#E74C3C"
                                                     Foreground="White"
                                                     BorderThickness="0"
                                                     FontWeight="Bold"
+                                                    FontSize="16"
+                                                    MinHeight="44"
                                                     Command="{Binding Path=DataContext.StartTourCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                     CommandParameter="{Binding}"
-                                                    IsEnabled="{Binding Path=DataContext.CanStartTour, RelativeSource={RelativeSource AncestorType=UserControl}}">
+                                                    IsEnabled="{Binding Path=DataContext.CanStartTour, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    AutomationProperties.Name="{Binding Name, StringFormat='Start tour: {0}'}"
+                                                    AutomationProperties.HelpText="Begin managing this tour and track visitor progress">
                                                 <Button.Style>
                                                     <Style TargetType="Button">
                                                         <Style.Triggers>
@@ -128,6 +180,11 @@
                                                             </Trigger>
                                                             <Trigger Property="IsEnabled" Value="False">
                                                                 <Setter Property="Background" Value="#95A5A6"/>
+                                                                <Setter Property="Content" Value="Not Available"/>
+                                                            </Trigger>
+                                                            <Trigger Property="IsFocused" Value="True">
+                                                                <Setter Property="BorderBrush" Value="#007BFF"/>
+                                                                <Setter Property="BorderThickness" Value="2"/>
                                                             </Trigger>
                                                         </Style.Triggers>
                                                     </Style>
@@ -143,7 +200,11 @@
             </Border>
             
             <!-- Right Panel - Active Tour Management -->
-            <Border Grid.Column="1" BorderBrush="#BDC3C7" BorderThickness="1">
+            <Border Grid.Column="1" 
+                    BorderBrush="#BDC3C7" 
+                    BorderThickness="2"
+                    AutomationProperties.Name="Active tour management panel"
+                    AutomationProperties.HelpText="Monitor and control the currently active tour">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -152,36 +213,49 @@
                     </Grid.RowDefinitions>
                     
                     <!-- Active Tour Header -->
-                    <Border Grid.Row="0" Background="#27AE60">
+                    <Border Grid.Row="0" Background="#27AE60" Padding="20,15">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             
-                            <TextBlock Grid.Column="0"
-                                       Text="{Binding ActiveTourTitle}" 
-                                       FontSize="18" 
-                                       FontWeight="Bold" 
-                                       Foreground="White" 
-                                       Padding="15,10"
-                                       VerticalAlignment="Center"/>
+                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding ActiveTourTitle}" 
+                                           FontSize="20" 
+                                           FontWeight="Bold" 
+                                           Foreground="White"
+                                           AutomationProperties.Name="{Binding ActiveTourTitle, StringFormat='Currently active tour: {0}'}"
+                                           TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding ActiveTourSubtitle}" 
+                                           FontSize="12" 
+                                           Foreground="#D5F4E6" 
+                                           Margin="0,2,0,0"/>
+                            </StackPanel>
                             
                             <Button Grid.Column="1"
                                     Content="End Tour Early"
-                                    Margin="10"
-                                    Padding="10,5"
+                                    Margin="15,0,0,0"
+                                    Padding="15,10"
                                     Background="#E74C3C"
                                     Foreground="White"
                                     BorderThickness="0"
                                     FontWeight="Bold"
+                                    FontSize="14"
+                                    MinHeight="44"
                                     Command="{Binding EndTourEarlyCommand}"
-                                    Visibility="{Binding IsActiveTourVisible}">
+                                    Visibility="{Binding IsActiveTourVisible}"
+                                    AutomationProperties.Name="End active tour early"
+                                    AutomationProperties.HelpText="Terminate the current tour before completion">
                                 <Button.Style>
                                     <Style TargetType="Button">
                                         <Style.Triggers>
                                             <Trigger Property="IsMouseOver" Value="True">
                                                 <Setter Property="Background" Value="#C0392B"/>
+                                            </Trigger>
+                                            <Trigger Property="IsFocused" Value="True">
+                                                <Setter Property="BorderBrush" Value="White"/>
+                                                <Setter Property="BorderThickness" Value="2"/>
                                             </Trigger>
                                         </Style.Triggers>
                                     </Style>
@@ -191,8 +265,11 @@
                     </Border>
                     
                     <!-- Active Tour Content -->
-                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Visibility="{Binding IsActiveTourVisible}">
-                        <Grid Margin="20">
+                    <ScrollViewer Grid.Row="1" 
+                                  VerticalScrollBarVisibility="Auto" 
+                                  Visibility="{Binding IsActiveTourVisible}"
+                                  AutomationProperties.Name="Active tour details and controls">
+                        <Grid Margin="25">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
@@ -200,26 +277,58 @@
                             </Grid.RowDefinitions>
                             
                             <!-- Current Checkpoint Info -->
-                            <Border Grid.Row="0" Background="#F8F9FA" BorderBrush="#DEE2E6" BorderThickness="1" Padding="15" Margin="0,0,0,20">
+                            <Border Grid.Row="0" 
+                                    Background="#F8F9FA" 
+                                    BorderBrush="#007BFF" 
+                                    BorderThickness="3" 
+                                    Padding="20" 
+                                    Margin="0,0,0,25"
+                                    AutomationProperties.Name="Current checkpoint information"
+                                    AutomationProperties.HelpText="Shows the current location in the tour and allows progression to next checkpoint">
                                 <Grid>
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
                                     </Grid.RowDefinitions>
                                     
-                                    <TextBlock Grid.Row="0" Text="Current Checkpoint" FontSize="16" FontWeight="Bold" Foreground="#495057"/>
-                                    <TextBlock Grid.Row="1" Text="{Binding CurrentCheckpoint}" FontSize="20" FontWeight="Bold" Foreground="#28A745" Margin="0,5,0,0"/>
-                                    <Button Grid.Row="2" 
-                                            Content="Mark Next Checkpoint" 
-                                            Margin="0,10,0,0"
-                                            Padding="15,8"
+                                    <TextBlock Grid.Row="0" 
+                                               Text="📍 Current Checkpoint" 
+                                               FontSize="18" 
+                                               FontWeight="Bold" 
+                                               Foreground="#495057"
+                                               Margin="0,0,0,8"/>
+                                    
+                                    <TextBlock Grid.Row="1" 
+                                               Text="{Binding CurrentCheckpoint}" 
+                                               FontSize="24" 
+                                               FontWeight="Bold" 
+                                               Foreground="#28A745" 
+                                               Margin="0,0,0,8"
+                                               TextWrapping="Wrap"
+                                               AutomationProperties.Name="{Binding CurrentCheckpoint, StringFormat='Currently at checkpoint: {0}'}"/>
+                                    
+                                    <TextBlock Grid.Row="2" 
+                                               Text="{Binding CurrentCheckpointDetails}" 
+                                               FontSize="14" 
+                                               Foreground="#6C757D" 
+                                               Margin="0,0,0,15"
+                                               TextWrapping="Wrap"/>
+                                    
+                                    <Button Grid.Row="3" 
+                                            Content="▶ Mark Next Checkpoint" 
+                                            Padding="20,12"
                                             Background="#007BFF"
                                             Foreground="White"
                                             BorderThickness="0"
                                             FontWeight="Bold"
+                                            FontSize="16"
+                                            MinHeight="48"
                                             Command="{Binding MarkNextCheckpointCommand}"
-                                            IsEnabled="{Binding CanMarkNextCheckpoint}">
+                                            IsEnabled="{Binding CanMarkNextCheckpoint}"
+                                            AutomationProperties.Name="Mark next checkpoint"
+                                            AutomationProperties.HelpText="Move the tour group to the next stop on the itinerary">
                                         <Button.Style>
                                             <Style TargetType="Button">
                                                 <Style.Triggers>
@@ -228,6 +337,11 @@
                                                     </Trigger>
                                                     <Trigger Property="IsEnabled" Value="False">
                                                         <Setter Property="Background" Value="#6C757D"/>
+                                                        <Setter Property="Content" Value="⏸ Cannot Progress"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsFocused" Value="True">
+                                                        <Setter Property="BorderBrush" Value="White"/>
+                                                        <Setter Property="BorderThickness" Value="2"/>
                                                     </Trigger>
                                                 </Style.Triggers>
                                             </Style>
@@ -237,16 +351,37 @@
                             </Border>
                             
                             <!-- Available Visitors -->
-                            <Border Grid.Row="1" Background="#F8F9FA" BorderBrush="#DEE2E6" BorderThickness="1" Padding="15" Margin="0,0,0,20">
+                            <Border Grid.Row="1" 
+                                    Background="#F8F9FA" 
+                                    BorderBrush="#28A745" 
+                                    BorderThickness="2" 
+                                    Padding="20" 
+                                    Margin="0,0,0,25"
+                                    AutomationProperties.Name="Visitor management section"
+                                    AutomationProperties.HelpText="Add visitors who have arrived at the current checkpoint">
                                 <Grid>
                                     <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="*"/>
                                     </Grid.RowDefinitions>
                                     
-                                    <TextBlock Grid.Row="0" Text="Add Visitor to Current Checkpoint" FontSize="16" FontWeight="Bold" Foreground="#495057" Margin="0,0,0,10"/>
+                                    <TextBlock Grid.Row="0" 
+                                               Text="👥 Add Visitor to Current Checkpoint" 
+                                               FontSize="18" 
+                                               FontWeight="Bold" 
+                                               Foreground="#495057" 
+                                               Margin="0,0,0,10"/>
                                     
-                                    <ItemsControl Grid.Row="1" ItemsSource="{Binding AvailableVisitors}">
+                                    <TextBlock Grid.Row="1" 
+                                               Text="{Binding AvailableVisitorsCount, StringFormat='Available visitors: {0}'}" 
+                                               FontSize="12" 
+                                               Foreground="#6C757D" 
+                                               Margin="0,0,0,15"/>
+                                    
+                                    <ItemsControl Grid.Row="2" 
+                                                  ItemsSource="{Binding AvailableVisitors}"
+                                                  AutomationProperties.Name="Available visitors list">
                                         <ItemsControl.ItemsPanel>
                                             <ItemsPanelTemplate>
                                                 <WrapPanel Orientation="Horizontal"/>
@@ -255,18 +390,27 @@
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
                                                 <Button Content="{Binding Name}"
-                                                        Margin="5"
-                                                        Padding="10,5"
+                                                        Margin="8,6"
+                                                        Padding="15,10"
                                                         Background="#28A745"
                                                         Foreground="White"
                                                         BorderThickness="0"
+                                                        FontSize="14"
+                                                        MinHeight="40"
+                                                        MinWidth="80"
                                                         Command="{Binding Path=DataContext.AddVisitorCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
-                                                        CommandParameter="{Binding Id}">
+                                                        CommandParameter="{Binding Id}"
+                                                        AutomationProperties.Name="{Binding Name, StringFormat='Add visitor: {0}'}"
+                                                        AutomationProperties.HelpText="Mark this visitor as present at current checkpoint">
                                                     <Button.Style>
                                                         <Style TargetType="Button">
                                                             <Style.Triggers>
                                                                 <Trigger Property="IsMouseOver" Value="True">
                                                                     <Setter Property="Background" Value="#218838"/>
+                                                                </Trigger>
+                                                                <Trigger Property="IsFocused" Value="True">
+                                                                    <Setter Property="BorderBrush" Value="White"/>
+                                                                    <Setter Property="BorderThickness" Value="2"/>
                                                                 </Trigger>
                                                             </Style.Triggers>
                                                         </Style>
@@ -279,30 +423,54 @@
                             </Border>
                             
                             <!-- Checkpoints Progress -->
-                            <Border Grid.Row="2" Background="#F8F9FA" BorderBrush="#DEE2E6" BorderThickness="1" Padding="15">
+                            <Border Grid.Row="2" 
+                                    Background="#F8F9FA" 
+                                    BorderBrush="#FFC107" 
+                                    BorderThickness="2" 
+                                    Padding="20"
+                                    AutomationProperties.Name="Tour progress overview"
+                                    AutomationProperties.HelpText="Visual progress tracker showing completed, current, and upcoming checkpoints">
                                 <Grid>
                                     <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="*"/>
                                     </Grid.RowDefinitions>
                                     
-                                    <TextBlock Grid.Row="0" Text="Tour Progress" FontSize="16" FontWeight="Bold" Foreground="#495057" Margin="0,0,0,15"/>
+                                    <TextBlock Grid.Row="0" 
+                                               Text="📊 Tour Progress Tracker" 
+                                               FontSize="18" 
+                                               FontWeight="Bold" 
+                                               Foreground="#495057" 
+                                               Margin="0,0,0,10"/>
                                     
-                                    <ItemsControl Grid.Row="1" ItemsSource="{Binding KeyPoints}">
+                                    <TextBlock Grid.Row="1" 
+                                               Text="{Binding ProgressSummary}" 
+                                               FontSize="14" 
+                                               Foreground="#6C757D" 
+                                               Margin="0,0,0,20"
+                                               TextWrapping="Wrap"/>
+                                    
+                                    <ItemsControl Grid.Row="2" 
+                                                  ItemsSource="{Binding KeyPoints}"
+                                                  AutomationProperties.Name="Checkpoint progress list">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
-                                                <Border Margin="0,5" 
-                                                        BorderBrush="#DEE2E6" 
-                                                        BorderThickness="1" 
-                                                        Padding="15,10">
+                                                <Border Margin="0,8" 
+                                                        BorderThickness="2" 
+                                                        Padding="20,15"
+                                                        MinHeight="70"
+                                                        AutomationProperties.Name="{Binding Name, StringFormat='Checkpoint: {0}'}"
+                                                        AutomationProperties.HelpText="Checkpoint status and visitor information available">
                                                     <Border.Style>
                                                         <Style TargetType="Border">
                                                             <Style.Triggers>
                                                                 <DataTrigger Binding="{Binding Status}" Value="0">
                                                                     <Setter Property="Background" Value="#F8F9FA"/>
+                                                                    <Setter Property="BorderBrush" Value="#DEE2E6"/>
                                                                 </DataTrigger>
                                                                 <DataTrigger Binding="{Binding Status}" Value="1">
-                                                                    <Setter Property="Background" Value="#D1ECF1"/>
+                                                                    <Setter Property="Background" Value="#CCE5FF"/>
                                                                     <Setter Property="BorderBrush" Value="#007BFF"/>
                                                                 </DataTrigger>
                                                                 <DataTrigger Binding="{Binding Status}" Value="2">
@@ -315,45 +483,76 @@
                                                     
                                                     <Grid>
                                                         <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="Auto"/>
                                                             <ColumnDefinition Width="*"/>
                                                             <ColumnDefinition Width="Auto"/>
                                                             <ColumnDefinition Width="Auto"/>
                                                         </Grid.ColumnDefinitions>
                                                         
-                                                        <TextBlock Grid.Column="0" 
-                                                                   Text="{Binding Name}" 
-                                                                   FontSize="14" 
-                                                                   FontWeight="Bold" 
-                                                                   VerticalAlignment="Center"/>
-                                                        
-                                                        <TextBlock Grid.Column="1" 
-                                                                   FontSize="12" 
-                                                                   VerticalAlignment="Center"
-                                                                   Margin="10,0">
-                                                            <Run Text="Visitors: "/>
-                                                            <Run Text="{Binding VisitorCount}"/>
-                                                        </TextBlock>
-                                                        
-                                                        <Ellipse Grid.Column="2" 
-                                                                 Width="20" 
-                                                                 Height="20" 
-                                                                 VerticalAlignment="Center">
-                                                            <Ellipse.Style>
-                                                                <Style TargetType="Ellipse">
+                                                        <!-- Status Icon -->
+                                                        <Border Grid.Column="0" 
+                                                                Width="32" 
+                                                                Height="32" 
+                                                                CornerRadius="16"
+                                                                VerticalAlignment="Center"
+                                                                Margin="0,0,15,0">
+                                                            <Border.Style>
+                                                                <Style TargetType="Border">
                                                                     <Style.Triggers>
                                                                         <DataTrigger Binding="{Binding Status}" Value="0">
-                                                                            <Setter Property="Fill" Value="#6C757D"/>
+                                                                            <Setter Property="Background" Value="#6C757D"/>
                                                                         </DataTrigger>
                                                                         <DataTrigger Binding="{Binding Status}" Value="1">
-                                                                            <Setter Property="Fill" Value="#007BFF"/>
+                                                                            <Setter Property="Background" Value="#007BFF"/>
                                                                         </DataTrigger>
                                                                         <DataTrigger Binding="{Binding Status}" Value="2">
-                                                                            <Setter Property="Fill" Value="#28A745"/>
+                                                                            <Setter Property="Background" Value="#28A745"/>
                                                                         </DataTrigger>
                                                                     </Style.Triggers>
                                                                 </Style>
-                                                            </Ellipse.Style>
-                                                        </Ellipse>
+                                                            </Border.Style>
+                                                            <TextBlock HorizontalAlignment="Center" 
+                                                                       VerticalAlignment="Center" 
+                                                                       Foreground="White" 
+                                                                       FontWeight="Bold"
+                                                                       FontSize="16">
+                                                                <TextBlock.Style>
+                                                                    <Style TargetType="TextBlock">
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding Status}" Value="0">
+                                                                                <Setter Property="Text" Value="⏸"/>
+                                                                            </DataTrigger>
+                                                                            <DataTrigger Binding="{Binding Status}" Value="1">
+                                                                                <Setter Property="Text" Value="▶"/>
+                                                                            </DataTrigger>
+                                                                            <DataTrigger Binding="{Binding Status}" Value="2">
+                                                                                <Setter Property="Text" Value="✓"/>
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </TextBlock.Style>
+                                                            </TextBlock>
+                                                        </Border>
+                                                        
+                                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                            <TextBlock Text="{Binding Name}" 
+                                                                       FontSize="16" 
+                                                                       FontWeight="Bold" 
+                                                                       Margin="0,0,0,4"
+                                                                       TextWrapping="Wrap"/>
+                                                            <TextBlock Text="{Binding StatusDescription}" 
+                                                                       FontSize="12" 
+                                                                       Foreground="#6C757D"/>
+                                                        </StackPanel>
+                                                        
+                                                        <TextBlock Grid.Column="2" 
+                                                                   FontSize="14" 
+                                                                   FontWeight="SemiBold"
+                                                                   VerticalAlignment="Center"
+                                                                   Margin="15,0">
+                                                            <Run Text="👥 "/>
+                                                            <Run Text="{Binding VisitorCount}"/>
+                                                        </TextBlock>
                                                     </Grid>
                                                 </Border>
                                             </DataTemplate>
@@ -365,43 +564,112 @@
                     </ScrollViewer>
                     
                     <!-- No Active Tour Message -->
-                    <Grid Grid.Row="1" Visibility="{Binding NoActiveTourVisible}">
-                        <TextBlock Text="No active tour. Please select a tour from the list to start." 
-                                   FontSize="16" 
-                                   Foreground="#6C757D"
-                                   HorizontalAlignment="Center"
-                                   VerticalAlignment="Center"
-                                   TextAlignment="Center"/>
+                    <Grid Grid.Row="1" 
+                          Visibility="{Binding NoActiveTourVisible}"
+                          AutomationProperties.Name="No active tour message">
+                        <Border Background="#F8F9FA" 
+                                BorderBrush="#DEE2E6" 
+                                BorderThickness="2"
+                                Padding="40"
+                                Margin="25">
+                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <TextBlock Text="🚌" 
+                                           FontSize="48" 
+                                           HorizontalAlignment="Center"
+                                           Margin="0,0,0,20"/>
+                                <TextBlock Text="No Active Tour" 
+                                           FontSize="24" 
+                                           FontWeight="Bold"
+                                           Foreground="#6C757D"
+                                           HorizontalAlignment="Center"
+                                           Margin="0,0,0,10"/>
+                                <TextBlock Text="Please select a tour from the list to start management" 
+                                           FontSize="16" 
+                                           Foreground="#6C757D"
+                                           HorizontalAlignment="Center"
+                                           TextAlignment="Center"
+                                           TextWrapping="Wrap"
+                                           AutomationProperties.Name="No active tour selected. Please choose a tour from the left panel to begin management."/>
+                            </StackPanel>
+                        </Border>
                     </Grid>
                     
                     <!-- Complete Tour Button -->
-                    <Border Grid.Row="2" Background="#F8F9FA" BorderBrush="#DEE2E6" BorderThickness="0,1,0,0" Padding="20" Visibility="{Binding IsActiveTourVisible}">
-                        <Button Content="Complete Tour" 
-                                Padding="20,10"
-                                Background="#28A745"
-                                Foreground="White"
-                                BorderThickness="0"
-                                FontSize="16"
-                                FontWeight="Bold"
-                                HorizontalAlignment="Center"
-                                Command="{Binding CompleteTourCommand}"
-                                IsEnabled="{Binding CanCompleteTour}">
-                            <Button.Style>
-                                <Style TargetType="Button">
-                                    <Style.Triggers>
-                                        <Trigger Property="IsMouseOver" Value="True">
-                                            <Setter Property="Background" Value="#218838"/>
-                                        </Trigger>
-                                        <Trigger Property="IsEnabled" Value="False">
-                                            <Setter Property="Background" Value="#6C757D"/>
-                                        </Trigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Button.Style>
-                        </Button>
+                    <Border Grid.Row="2" 
+                            Background="#F8F9FA" 
+                            BorderBrush="#DEE2E6" 
+                            BorderThickness="0,2,0,0" 
+                            Padding="25,20" 
+                            Visibility="{Binding IsActiveTourVisible}">
+                        <StackPanel>
+                            <!-- Progress Summary -->
+                            <TextBlock Text="{Binding CompletionStatus}" 
+                                       FontSize="14" 
+                                       Foreground="#6C757D"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,0,0,15"
+                                       AutomationProperties.Name="Tour completion status"/>
+                            
+                            <Button Content="🏁 Complete Tour" 
+                                    Padding="25,15"
+                                    Background="#28A745"
+                                    Foreground="White"
+                                    BorderThickness="0"
+                                    FontSize="18"
+                                    FontWeight="Bold"
+                                    MinHeight="50"
+                                    MinWidth="200"
+                                    HorizontalAlignment="Center"
+                                    Command="{Binding CompleteTourCommand}"
+                                    IsEnabled="{Binding CanCompleteTour}"
+                                    AutomationProperties.Name="Complete active tour"
+                                    AutomationProperties.HelpText="Finish the current tour and mark it as completed">
+                                <Button.Style>
+                                    <Style TargetType="Button">
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="#218838"/>
+                                            </Trigger>
+                                            <Trigger Property="IsEnabled" Value="False">
+                                                <Setter Property="Background" Value="#6C757D"/>
+                                                <Setter Property="Content" Value="⏸ Cannot Complete"/>
+                                            </Trigger>
+                                            <Trigger Property="IsFocused" Value="True">
+                                                <Setter Property="BorderBrush" Value="#007BFF"/>
+                                                <Setter Property="BorderThickness" Value="3"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+                        </StackPanel>
                     </Border>
                 </Grid>
             </Border>
         </Grid>
+        
+        <!-- Screen Reader Navigation Helper -->
+        <Border Grid.Row="0" 
+                Grid.RowSpan="2" 
+                Background="Transparent" 
+                IsHitTestVisible="False"
+                AutomationProperties.Name="Live Tour Management Interface"
+                AutomationProperties.HelpText="Navigate between tour list on left and active tour controls on right using Tab key. Press F1 for keyboard shortcuts."/>
     </Grid>
+    
+    <!-- Keyboard Navigation Instructions (Hidden but accessible to screen readers) -->
+    <UserControl.Resources>
+        <Style x:Key="AccessibilityInfoStyle" TargetType="TextBlock">
+            <Setter Property="Visibility" Value="Collapsed"/>
+            <Setter Property="AutomationProperties.Name" Value="Keyboard Navigation Help"/>
+            <Setter Property="AutomationProperties.HelpText" Value="Use Tab to navigate between controls. Use Arrow keys within lists. Press Enter or Space to activate buttons. Press Escape to return to tour list from active tour panel."/>
+        </Style>
+    </UserControl.Resources>
+    
+    <!-- Focus Management and Keyboard Shortcuts -->
+    <UserControl.InputBindings>
+        <KeyBinding Key="F1" Command="{Binding ShowKeyboardHelpCommand}"/>
+        <KeyBinding Key="Escape" Command="{Binding ReturnToTourListCommand}"/>
+        <KeyBinding Key="F5" Command="{Binding RefreshToursCommand}"/>
+    </UserControl.InputBindings>
 </UserControl>
