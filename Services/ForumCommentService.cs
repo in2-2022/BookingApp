@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using BookingApp.Domain.Model;
 using BookingApp.Domain.RepositoryInterfaces;
+using BookingApp.Model;
 
 namespace BookingApp.Services;
 
@@ -12,6 +13,7 @@ public class ForumCommentService
     private readonly ForumService _forumService =  new ForumService();
     private readonly ReservationService  _reservationService = new ReservationService();
     private readonly AccommodationService _accommodationService = new AccommodationService();
+    private readonly UserService _userService = new UserService();
 
     public ForumCommentService()
     {
@@ -28,8 +30,8 @@ public class ForumCommentService
         return _forumCommentRepo.GetByForumId(forumId);
     }
 
-    //za vlasnika je potrebno dodatno proveriti da li ima smestaj na toj lokaciji
-    public ForumComment AddComment(int forumId, int userId, ForumComment.UserStatus userType, string text)
+    //za vlasnika je potrebno dodatno proveriti da li ima smestaj na toj lokaciji ili nekako drugacije implementirati
+    public ForumComment AddComment(int forumId, int userId, string text)
     {
         var forum = _forumService.GetForumById(forumId);
         if (forum == null || forum.Status == Forum.ForumStatus.Closed)
@@ -38,6 +40,7 @@ public class ForumCommentService
 
         var forumCity = parts[0];
         var forumCountry = parts[1];
+        var user = _userService.GetUserById(userId);
 
         var newComment = new ForumComment
         {
@@ -45,7 +48,7 @@ public class ForumCommentService
             ForumId = forumId,
             Text = text,
             CreationTime = DateTime.Now,
-            UserType = userType,
+            UserType = user.Role.ToString(),
             UserId = userId,
             IsHighlighted = false,
             IsReported = false,
@@ -53,7 +56,7 @@ public class ForumCommentService
         };
         
         // ako je guest bio na lokaciji, oznaci komentar
-        if (userType == ForumComment.UserStatus.Guest && HasGuestVisitedLocation(userId, forumCity, forumCountry))
+        if (user.Role == User.UserRole.Guest && HasGuestVisitedLocation(userId, forumCity, forumCountry))
             newComment.IsHighlighted = true;
         
         _forumCommentRepo.Save(newComment);
@@ -80,8 +83,8 @@ public class ForumCommentService
     
     private void UpdateForumUsefulness(Forum forum)
     {
-        int guestHighlighted = forum.Comments.Count(c => c.UserType == ForumComment.UserStatus.Guest && c.IsHighlighted);
-        int ownerComments = forum.Comments.Count(c => c.UserType == ForumComment.UserStatus.Owner); 
+        int guestHighlighted = forum.Comments.Count(c => c.UserType == "Guest" && c.IsHighlighted);
+        int ownerComments = forum.Comments.Count(c => c.UserType == "Owner"); 
         //samo vlasnici koji imaju smestaj na lokaciji foruma mogu komentarisati, pa je dovoljno samo izbrojati owner komentare
         if (guestHighlighted >= 20 && ownerComments >= 10)
         {
