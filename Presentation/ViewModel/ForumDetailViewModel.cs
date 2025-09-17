@@ -72,8 +72,7 @@ public class ForumDetailViewModel : BaseViewModel
     
     private void SubmitComment()
     {
-        var newComment = _commentService.AddComment(_forum.Id, _loggedInUser.Id, 
-            ForumComment.UserStatus.Guest, NewCommentText);
+        var newComment = _commentService.AddComment(_forum.Id, _loggedInUser.Id, NewCommentText);
 
         if (newComment != null)
         {

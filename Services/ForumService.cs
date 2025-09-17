@@ -41,7 +41,7 @@ public class ForumService
             Id = _forumCommentRepo.GetNextId(),
             ForumId = forum.Id,
             Text = firstCommentText,
-            UserType = ForumComment.UserStatus.Guest,
+            UserType = "Guest",
             UserId = guestId,
             IsHighlighted = false,
             IsReported = false,
@@ -50,8 +50,7 @@ public class ForumService
         };
         
         var commentService = new ForumCommentService();
-        if (comment.UserType == ForumComment.UserStatus.Guest &&
-            commentService.HasGuestVisitedLocation(guestId, forumCity, forumCountry))
+        if (commentService.HasGuestVisitedLocation(guestId, forumCity, forumCountry))
         {
             comment.IsHighlighted = true;
         }
