@@ -3,35 +3,36 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using BookingApp.Domain.Model;
+using BookingApp.Model;
+using BookingApp.Presentation.ViewModel;
 using BookingApp.Services;
 
 namespace BookingApp.Presentation.View;
-
 public partial class MyRequestsPage : Page
 {
-    private readonly TourRequestService _service;
-    private readonly int _touristId; // aktivni korisnik (turista)
-
-    public MyRequestsPage(int touristId)
+    public MyRequestsPage()
     {
         InitializeComponent();
-        _service = new TourRequestService();
-        _touristId = touristId;
+        
+        /*var mainWindow = Application.Current.MainWindow as MainWindow;
+        touristId = mainWindow?.CurrentUser?.Id ?? 0;
+*/
+        var vm = new MyRequestsPageViewModel();
 
-        LoadRequests();
-    }
-    
-    private void LoadRequests()
-    {
-        List<TourRequest> requests = _service.GetByTouristId(_touristId);
+        // Delegat za navigaciju na CreateTourRequestPage
+        vm.NavigateToCreateRequest = () =>
+        {
+            var createPage = new CreateTourRequestPage();
+            this.NavigationService?.Navigate(createPage);
+        };
 
-        RequestsList.ItemsSource = requests;
-    }
- 
+        // Delegat za back (ako želiš da imaš dugme za povratak)
+        vm.GoBackAction = () =>
+        {
+            if (this.NavigationService?.CanGoBack == true)
+                this.NavigationService.GoBack();
+        };
 
-    private void CreateNewRequest_Click(object sender, RoutedEventArgs e)
-    {
-        // Navigacija na stranicu za kreiranje novog zahteva
-        NavigationService?.Navigate(new CreateTourRequestPage(_touristId));       
+        DataContext = vm;
     }
 }

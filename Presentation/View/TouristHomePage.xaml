@@ -3,15 +3,139 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-      xmlns:vm="clr-namespace:BookingApp.Presentation.ViewModel"
+      xmlns:local="clr-namespace:BookingApp.Presentation.View"
+      xmlns:converter="clr-namespace:BookingApp.Converter"
       mc:Ignorable="d"
-      Title="TouristHomePage" Height="450" Width="800">
+      Title="TouristHomePage"
+      Width="430" Height="750"
+      Background="White">
+
+    <Page.Resources>
+        <!-- Converter za placeholder vidljivost -->
+        <converter:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+    </Page.Resources>
 
     <Grid>
-        <TextBlock Text="{Binding WelcomeMessage}"
-                   HorizontalAlignment="Center"
-                   VerticalAlignment="Center"
-                   FontSize="24"
-                   FontWeight="Bold"/>
+        <!-- Action Bar -->
+        <Grid Background="#FF2196F3" Height="60" VerticalAlignment="Top">
+            <TextBlock Text="Search Tours" Foreground="White" FontSize="20" FontWeight="Bold" VerticalAlignment="Center" Margin="10,0,0,0"/>
+            <Button Width="30" Height="30" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0"
+                    Background="Transparent" BorderBrush="Transparent">
+                <Image Source="/Assets/bell.png" Stretch="Uniform"/>
+            </Button>
+        </Grid>
+
+        <!-- Content -->
+        <ScrollViewer Margin="0,60,0,80">
+            <StackPanel Margin="20,10,20,10" VerticalAlignment="Top">
+                
+                <!-- Country -->
+                <Grid Height="40">
+                    <TextBox x:Name="CountryTextBox" FontSize="16" Padding="10,0,40,0"/>
+                    <TextBlock Text="Country" Foreground="Gray" FontSize="16" VerticalAlignment="Center" Margin="10,0,40,0"
+                               IsHitTestVisible="False"
+                               Visibility="{Binding Text.IsEmpty, ElementName=CountryTextBox, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                    <Button Width="30" Height="30" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,5,0"
+                            Background="Transparent" BorderBrush="Transparent">
+                        <Image Source="/Assets/microphone.png" Stretch="Uniform"/>
+                    </Button>
+                </Grid>
+
+                <!-- City -->
+                <Grid Height="40">
+                    <TextBox x:Name="CityTextBox" FontSize="16" Padding="10,0,40,0"/>
+                    <TextBlock Text="City" Foreground="Gray" FontSize="16" VerticalAlignment="Center" Margin="10,0,40,0"
+                               IsHitTestVisible="False"
+                               Visibility="{Binding Text.IsEmpty, ElementName=CityTextBox, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                    <Button Width="30" Height="30" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,5,0"
+                            Background="Transparent" BorderBrush="Transparent">
+                        <Image Source="/Assets/microphone.png" Stretch="Uniform"/>
+                    </Button>
+                </Grid>
+
+                <!-- Language -->
+                <Grid Height="40">
+                    <TextBox x:Name="LanguageTextBox" FontSize="16" Padding="10,0,40,0"/>
+                    <TextBlock Text="Language" Foreground="Gray" FontSize="16" VerticalAlignment="Center" Margin="10,0,40,0"
+                               IsHitTestVisible="False"
+                               Visibility="{Binding Text.IsEmpty, ElementName=LanguageTextBox, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                    <Button Width="30" Height="30" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,5,0"
+                            Background="Transparent" BorderBrush="Transparent">
+                        <Image Source="/Assets/microphone.png" Stretch="Uniform"/>
+                    </Button>
+                </Grid>
+
+                <!-- Number of People -->
+                <Grid Height="40">
+                    <TextBox x:Name="PeopleCountTextBox" FontSize="16" Padding="10,0,40,0"/>
+                    <TextBlock Text="Number of People" Foreground="Gray" FontSize="16" VerticalAlignment="Center" Margin="10,0,40,0"
+                               IsHitTestVisible="False"
+                               Visibility="{Binding Text.IsEmpty, ElementName=PeopleCountTextBox, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                    <Button Width="30" Height="30" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,5,0"
+                            Background="Transparent" BorderBrush="Transparent">
+                        <Image Source="/Assets/microphone.png" Stretch="Uniform"/>
+                    </Button>
+                </Grid>
+
+                <!-- Duration -->
+                <Grid Height="40">
+                    <TextBox x:Name="DurationTextBox" FontSize="16" Padding="10,0,40,0"/>
+                    <TextBlock Text="Duration" Foreground="Gray" FontSize="16" VerticalAlignment="Center" Margin="10,0,40,0"
+                               IsHitTestVisible="False"
+                               Visibility="{Binding Text.IsEmpty, ElementName=DurationTextBox, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                    <Button Width="30" Height="30" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,5,0"
+                            Background="Transparent" BorderBrush="Transparent">
+                        <Image Source="/Assets/microphone.png" Stretch="Uniform"/>
+                    </Button>
+                </Grid>
+
+                <!-- Search Button -->
+                <Button Height="50" Background="#FF4CAF50" Foreground="White" FontSize="18" Margin="0,20,0,10">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Image Source="/Assets/search.png" Width="24" Height="24" Margin="0,0,5,0"/>
+                        <TextBlock Text="Search"/>
+                    </StackPanel>
+                </Button>
+
+                <!-- View All Tours Button -->
+                <Button Height="50" Background="#FF2196F3" Foreground="White" FontSize="18">
+                    <TextBlock Text="View All Tours" HorizontalAlignment="Center"/>
+                </Button>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Bottom Navigation -->
+        <Grid Height="70" VerticalAlignment="Bottom" Background="White">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Search -->
+            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                <Image Source="/Assets/search.png" Width="24" Height="24" HorizontalAlignment="Center"/>
+                <TextBlock Text="Search" FontSize="12" HorizontalAlignment="Center"/>
+            </StackPanel>
+
+            <!-- Reservations -->
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <Image Source="/Assets/calendar.png" Width="24" Height="24" HorizontalAlignment="Center"/>
+                <TextBlock Text="Reservations" FontSize="12" HorizontalAlignment="Center"/>
+            </StackPanel>
+
+            <!-- Feedback -->
+            <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                <Image Source="/Assets/star.png" Width="24" Height="24" HorizontalAlignment="Center"/>
+                <TextBlock Text="Feedback" FontSize="12" HorizontalAlignment="Center"/>
+            </StackPanel>
+
+            <!-- Requests -->
+            <StackPanel Grid.Column="3" VerticalAlignment="Center">
+                <Image Source="/Assets/edit.png" Width="24" Height="24" HorizontalAlignment="Center"/>
+                <TextBlock Text="Requests" FontSize="12" HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Grid>
     </Grid>
 </Page>

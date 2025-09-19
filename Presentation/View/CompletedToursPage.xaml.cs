@@ -2,37 +2,32 @@ using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using BookingApp.Model;
+using BookingApp.Presentation.ViewModel;
 using BookingApp.Services;
 
 namespace BookingApp.Presentation.View;
 
 public partial class CompletedToursPage : Page
 {
-    private readonly int _touristId;
-    private readonly TourService _tourService;
-
     public CompletedToursPage(int touristId)
     {
         InitializeComponent();
-        _touristId = touristId;
-        _tourService = new TourService();
 
-        LoadCompletedTours();
-    }
+        var vm = new CompletedToursPageViewModel(touristId);
 
-    private void LoadCompletedTours()
-    {
-        List<Tour> completedTours = _tourService.GetCompletedToursForTourist(_touristId);
-        CompletedToursList.ItemsSource = completedTours;
-    }
+        // Poveži navigaciju iz VM sa NavigationService od Page-a
+        vm.NavigateToReviewForm = tour =>
+        {
+            var reviewForm = new TourReviewForm(tour.Id, touristId);
+            this.NavigationService?.Navigate(reviewForm);
+        };
 
-    private void RateTour_Click(object sender, RoutedEventArgs e)
-    {
-        var button = sender as Button;
-        var selectedTour = button?.Tag as Tour;
-        if (selectedTour == null) return;
+        vm.GoBackAction = () =>
+        {
+            if (this.NavigationService?.CanGoBack == true)
+                this.NavigationService.GoBack();
+        };
 
-        TourReviewForm reviewForm = new TourReviewForm(selectedTour.Id, _touristId);
-        this.NavigationService.Navigate(reviewForm);
+        DataContext = vm;
     }
 }

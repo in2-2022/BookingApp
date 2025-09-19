@@ -1,0 +1,79 @@
+using System;
+using System.Collections.ObjectModel;
+using System.Linq;
+using BookingApp.Commands;
+using BookingApp.Model;
+using BookingApp.Presentation.View;
+using BookingApp.Services;
+using BookingApp.ViewModels;
+using System.Windows.Controls;
+
+namespace BookingApp.Presentation.ViewModel;
+public class SearchedToursPageViewModel : ViewModelBase
+{
+    private readonly TourService _tourService;
+    
+    
+
+    public ObservableCollection<Tour> Tours { get; set; } = new ObservableCollection<Tour>();
+    
+    public Action GoBackAction { get; set; }
+    
+    public Action<Tour> BookTourAction { get; set; }
+
+    public RelayCommand GoBackCommand { get; }
+    
+    public RelayCommand BookTourCommand { get; }
+    public RelayCommand NotificationsCommand { get; }
+
+    public SearchedToursPageViewModel(string country, string city, string language, int? numberOfPeople, int? duration)
+    {
+        _tourService = new TourService();
+        
+        // Test dummy podataka
+        Tours.Add(new Tour
+        {
+            Name = "Test Tour",
+            DurationInHours = 3,
+            Language = 0,
+            MaxNumberOfTourists = 10,
+            Location = new Location
+            {
+                City = "Belgrade",
+                Country = "Serbia"
+            }
+        });
+
+        var filteredTours = _tourService.GetAllTours().Where(t =>
+            (string.IsNullOrEmpty(country) || t.Location.Country.ToLower().Contains(country.ToLower())) &&
+            (string.IsNullOrEmpty(city) || t.Location.City.ToLower().Contains(city.ToLower())) &&
+            (string.IsNullOrEmpty(language) || t.Language.ToString().ToLower().Contains(language.ToLower())) &&
+            (!numberOfPeople.HasValue || numberOfPeople.Value <= t.MaxNumberOfTourists) &&
+            (!duration.HasValue || duration.Value == t.DurationInHours)
+        );
+
+        //Tours = new ObservableCollection<Tour>(filteredTours);
+
+        foreach (var tour in filteredTours)
+        {
+            Tours.Add(tour);
+        }
+
+        
+        GoBackCommand = new RelayCommand(_ => GoBackAction?.Invoke());
+        
+        
+        // Book This Tour dugme
+        BookTourCommand = new RelayCommand(param =>
+        {
+            if (param is Tour tour)
+                BookTourAction?.Invoke(tour);
+        });
+        
+        
+        NotificationsCommand = new RelayCommand(_ =>
+        {
+            // Logika za notifikacije
+        });
+    }
+}

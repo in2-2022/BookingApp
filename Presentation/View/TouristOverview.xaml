@@ -1,35 +1,151 @@
-<Window x:Class="BookingApp.Presentation.View.TouristOverview"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:vm="clr-namespace:BookingApp.Presentation.ViewModel"
-        mc:Ignorable="d"
-        Title="Tourist Overview" Height="700" Width="1000">
-    
+<Page x:Class="BookingApp.Presentation.View.TouristOverview"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:vm="clr-namespace:BookingApp.Presentation.ViewModel"
+      Title="TouristOverviewPage">
 
-    <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="150"/>
-            <ColumnDefinition Width="*"/>
-        </Grid.ColumnDefinitions>
+    <Page.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <Style TargetType="TextBox" x:Key="WatermarkTextBox">
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="FontSize" Value="18"/> <!-- veći font -->
+            <Setter Property="Height" Value="50"/> <!-- veća visina -->
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Grid>
+                            <ScrollViewer x:Name="PART_ContentHost"/>
+                            <TextBlock Text="{TemplateBinding Tag}" 
+                                       Foreground="Gray" 
+                                       Margin="10,0,0,0"
+                                       VerticalAlignment="Center"
+                                       IsHitTestVisible="False"
+                                       Visibility="{Binding Text.IsEmpty, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
 
-        <!-- Sidebar -->
-        <StackPanel Background="#EEE">
-            <TextBlock Text="Menu" FontWeight="Bold" FontSize="16" Margin="10 0 0 20"/>
-            
-            <Button Content="Home" Margin="10" Command="{Binding NavigateHomeCommand}" />
-            <Button Content="Profile Page" Margin="10" Command="{Binding NavigateProfileCommand}" />
-            <Button Content="Search Tours" Margin="10" Command="{Binding NavigateSearchCommand}" />
-            <Button Content="Completed Tours" Margin="10" Command="{Binding NavigateCompletedToursCommand}" />
-            <Button Content="Active Tours" Margin="10" Command="{Binding NavigateActiveToursCommand}" />
-            <Button Content="My Requests" Margin="10" Command="{Binding NavigateMyRequestsCommand}" />
-        </StackPanel>
+    <Grid Background="White" Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Action bar -->
+        <DockPanel Grid.Row="0" Background="#FF2C3E50" Height="60" VerticalAlignment="Top">
+            <TextBlock Text="Search Tours"
+                       Foreground="White"
+                       FontSize="22"
+                       VerticalAlignment="Center"
+                       Margin="10,0,0,0"/>
+            <Button DockPanel.Dock="Right"
+                    Width="40" Height="40"
+                    Margin="100,0,0,0"
+                    VerticalAlignment="Center"
+                    Content="🔔"
+                    Command="{Binding NotificationsCommand}"/>
+        </DockPanel>
 
         <!-- Main content -->
-        <Frame x:Name="MainContent"
-               Grid.Column="1"
-               NavigationUIVisibility="Hidden"
-               Content="{Binding CurrentPage}" />
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Margin="20,20" VerticalAlignment="Top" > <!-- više spacing -->
+
+                <!-- Country -->
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <TextBox Width="260"
+                             Text="{Binding Country, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{StaticResource WatermarkTextBox}"
+                             Tag="Country"/>
+                    <Button Content="🎤" Width="60" Height="50" Margin="10,0,0,0"
+                            Command="{Binding VoiceInputCountryCommand}"/>
+                </StackPanel>
+
+                <!-- City -->
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <TextBox Width="260"
+                             Text="{Binding City, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{StaticResource WatermarkTextBox}"
+                             Tag="City"/>
+                    <Button Content="🎤" Width="60" Height="50" Margin="10,0,0,0"
+                            Command="{Binding VoiceInputCityCommand}"/>
+                </StackPanel>
+
+                <!-- Language -->
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <TextBox Width="260"
+                             Text="{Binding Language, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{StaticResource WatermarkTextBox}"
+                             Tag="Language"/>
+                    <Button Content="🎤" Width="60" Height="50" Margin="10,0,0,0"
+                            Command="{Binding VoiceInputLanguageCommand}"/>
+                </StackPanel>
+
+                <!-- Number of People -->
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <TextBox Width="260"
+                             Text="{Binding NumberOfPeople, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{StaticResource WatermarkTextBox}"
+                             Tag="Number of People"/>
+                    <Button Content="🎤" Width="60" Height="50" Margin="10,0,0,0"
+                            Command="{Binding VoiceInputPeopleCommand}"/>
+                </StackPanel>
+
+                <!-- Duration -->
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <TextBox Width="260"
+                             Text="{Binding Duration, UpdateSourceTrigger=PropertyChanged}"
+                             Style="{StaticResource WatermarkTextBox}"
+                             Tag="Duration"/>
+                    <Button Content="🎤" Width="60" Height="50" Margin="10,0,0,0"
+                            Command="{Binding VoiceInputDurationCommand}"/>
+                </StackPanel>
+
+                <!-- Action buttons -->
+                <StackPanel Margin="0,20" HorizontalAlignment="Center" >
+                    <Button Width="180" Height="60" Content="🔍 Search" Margin="0,0,0,10" Command="{Binding SearchCommand}"/>
+                    <Button Width="180" Height="60" Content="View All Tours" Command="{Binding ViewAllToursCommand}"/>
+                </StackPanel>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Bottom navigation -->
+        <Grid Grid.Row="2" Height="80" Background="#FFF0F0F0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Search -->
+            <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                <Button Content="🔍" Command="{Binding NavigateSearchCommand}" Width="50" Height="50"/>
+                <TextBlock Text="Search" HorizontalAlignment="Center" FontSize="14"/>
+            </StackPanel>
+
+            <!-- Reservations -->
+            <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                <Button Content="📒" Command="{Binding NavigateReservationsCommand}" Width="50" Height="50"/>
+                <TextBlock Text="Reservations" HorizontalAlignment="Center" FontSize="14"/>
+            </StackPanel>
+
+            <!-- Feedback -->
+            <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                <Button Content="⭐" Command="{Binding NavigateFeedbackCommand}" Width="50" Height="50"/>
+                <TextBlock Text="Feedback" HorizontalAlignment="Center" FontSize="14"/>
+            </StackPanel>
+
+            <!-- Requests -->
+            <StackPanel Grid.Column="3" HorizontalAlignment="Center">
+                <Button Content="✏️" Command="{Binding NavigateRequestsCommand}" Width="50" Height="50"/>
+                <TextBlock Text="Requests" HorizontalAlignment="Center" FontSize="14"/>
+            </StackPanel>
+        </Grid>
+
     </Grid>
-</Window>
+</Page>

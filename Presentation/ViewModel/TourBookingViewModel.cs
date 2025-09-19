@@ -1,3 +1,4 @@
+using System;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
@@ -14,6 +15,8 @@ namespace BookingApp.Presentation.ViewModel;
 public class TourBookingViewModel : ViewModelBase
     {
         private readonly TourReservationService _reservationService;
+        
+        public Action GoBackAction { get; set; }
 
         public User LoggedInUser { get; set; }
         public Tour SelectedTour { get; private set; }
@@ -61,11 +64,13 @@ public class TourBookingViewModel : ViewModelBase
         public ICommand CancelCommand { get; }
         public ICommand ReserveAlternativeCommand { get; }
         public ICommand CancelAlternativeCommand { get; }
+        
+        public ICommand GoBackCommand { get; }
 
-        public TourBookingViewModel(Tour selectedTour, User loggedInUser)
+        public TourBookingViewModel(Tour selectedTour)
         {
             SelectedTour = selectedTour;
-            LoggedInUser = loggedInUser;
+            //LoggedInUser = loggedInUser;
 
             _reservationService = new TourReservationService(new TourRepository(), new TourReservationRepository());
             Participants = new ObservableCollection<TourParticipant>();
@@ -77,6 +82,7 @@ public class TourBookingViewModel : ViewModelBase
             CancelCommand = new RelayCommand(_ => Cancel());
             ReserveAlternativeCommand = new RelayCommand(_ => ReserveAlternative());
             CancelAlternativeCommand = new RelayCommand(_ => CancelAlternative());
+            GoBackCommand = new RelayCommand(_ => GoBackAction?.Invoke());
         }
 
         private void AddParticipants()

@@ -123,7 +123,7 @@ namespace BookingApp.Presentation.ViewModel;
         {
             if (SelectedTour != null)
             {
-                var bookingPage = new TourBooking(SelectedTour, LoggedInUser);
+                var bookingPage = new TourBooking(SelectedTour);
                 {
                     LoggedInUser = this.LoggedInUser;
                 };

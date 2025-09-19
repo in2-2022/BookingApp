@@ -3,44 +3,60 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-      xmlns:local="clr-namespace:BookingApp.Presentation.View"
       mc:Ignorable="d"
       Title="CompletedToursPage" Height="450" Width="800">
+
     <Grid Margin="10">
-        <ListView x:Name="CompletedToursList">
-            <ListView.View>
-                <GridView>
-                    <GridViewColumn Header="Tour Name" DisplayMemberBinding="{Binding Name}" Width="200"/>
-                    
-                    <!-- Lokacija: Grad, Država -->
-                    <GridViewColumn Header="Location" Width="200">
-                        <GridViewColumn.CellTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding Location.FullLocation}" />
-                            </DataTemplate>
-                        </GridViewColumn.CellTemplate>
-                    </GridViewColumn>
-                    
-                    <!-- Opis ture -->
-                    <GridViewColumn Header="Description" Width="250">
-                        <GridViewColumn.CellTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding Description}" TextWrapping="Wrap"/>
-                            </DataTemplate>
-                        </GridViewColumn.CellTemplate>
-                    </GridViewColumn>
-                    
-                    <GridViewColumn Header="Actions" Width="150">
-                        <GridViewColumn.CellTemplate>
-                            <DataTemplate>
-                                <Button Content="Rate this tour" 
-                                        Click="RateTour_Click"
-                                        Tag="{Binding}" />
-                            </DataTemplate>
-                        </GridViewColumn.CellTemplate>
-                    </GridViewColumn>
-                </GridView>
-            </ListView.View>
-        </ListView>
+        <StackPanel>
+            <TextBlock Text="Completed Tours"
+                       FontSize="22"
+                       FontWeight="Bold"
+                       Margin="0,0,0,20"/>
+
+            <ListView ItemsSource="{Binding CompletedTours}"
+                      Height="300"
+                      Margin="0,0,0,20">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="Tour Name" DisplayMemberBinding="{Binding Name}" Width="200"/>
+
+                        <GridViewColumn Header="Location" Width="200">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock>
+                                        <Run Text="{Binding Location.City}" />
+                                        <Run Text=", " />
+                                        <Run Text="{Binding Location.Country}" />
+                                    </TextBlock>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <GridViewColumn Header="Description" Width="250">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Description}" TextWrapping="Wrap"/>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <GridViewColumn Header="Actions" Width="150">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Content="Rate this tour"
+                                            Command="{Binding DataContext.RateTourCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                            CommandParameter="{Binding}" />
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+
+            <Button Content="Back"
+                    Width="100"
+                    HorizontalAlignment="Left"
+                    Command="{Binding BackCommand}" />
+        </StackPanel>
     </Grid>
 </Page>

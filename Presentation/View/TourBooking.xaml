@@ -4,51 +4,99 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       mc:Ignorable="d"
-      Title="BookTour" Height="500" Width="800">
+      Title="BookTour"
+      Background="White">
+
+    <Page.Resources>
+        <!-- Watermark Style -->
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+        <Style TargetType="TextBox" x:Key="WatermarkTextBox">
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Grid>
+                            <ScrollViewer x:Name="PART_ContentHost"/>
+                            <TextBlock Text="{TemplateBinding Tag}"
+                                       Foreground="Gray"
+                                       Margin="10,0,0,0"
+                                       VerticalAlignment="Center"
+                                       IsHitTestVisible="False"
+                                       Visibility="{Binding Text.IsEmpty, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BoolToVis}}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
 
     <Grid Margin="16">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/> <!-- Action Bar -->
+            <RowDefinition Height="Auto"/> <!-- Tour Info -->
+            <RowDefinition Height="*"/>    <!-- Tourist Info -->
+            <RowDefinition Height="Auto"/> <!-- See Availability / Reserve -->
         </Grid.RowDefinitions>
 
-        <!-- Unos osnovnih podataka -->
-        <StackPanel Orientation="Horizontal" Grid.Row="0">
-            <TextBlock Text="Number of People:" VerticalAlignment="Center" FontWeight="Bold"/>
-            <TextBox Text="{Binding PeopleCount, UpdateSourceTrigger=PropertyChanged}" Width="80" Margin="10,0,8,0"/>
-            <Button Content="Enter Information" Command="{Binding AddParticipantsCommand}" Padding="8,4"/>
+        <!-- Action Bar -->
+        <DockPanel Grid.Row="0" Height="60" Background="#FF2C3E50" VerticalAlignment="Top">
+            <Button Content="← Back"
+                    Command="{Binding GoBackCommand}"
+                    Width="60"
+                    Height="40"
+                    Margin="10,0"
+                    VerticalAlignment="Center"/>
+            <TextBlock Text="Make a Reservation"
+                       Foreground="White"
+                       FontSize="22"
+                       VerticalAlignment="Center"
+                       Margin="20,0,0,0"/>
+        </DockPanel>
+
+        <!-- Selected Tour Info -->
+        <StackPanel Grid.Row="1" Background="#FFF0F0F0" Margin="0,12,0,12">
+            <TextBlock Text="{Binding SelectedTour.Name}" FontSize="20" FontWeight="Bold"/>
+            <TextBlock Text="{Binding SelectedTour.Location.City}" FontSize="18"/>
+            <TextBlock Text="{Binding SelectedTour.Location.Country}" FontSize="18"/>
+            <TextBlock Text="{Binding SelectedTour.DurationInHours}" FontSize="18"/>
+            <TextBlock Text="{Binding SelectedTour.Language}" FontSize="18"/>
+            <TextBlock Text="{Binding SelectedTour.MaxNumberOfTourists}" FontSize="18"/>
         </StackPanel>
 
-        <!-- Tabela učesnika -->
-        <GroupBox Header="Participants" Grid.Row="1" Margin="0,12,0,12">
-            <DataGrid ItemsSource="{Binding Participants}" AutoGenerateColumns="False" CanUserAddRows="True" IsReadOnly="False">
-                <DataGrid.Columns>
-                    <DataGridTextColumn Header="First Name" Binding="{Binding FirstName}" Width="*"/>
-                    <DataGridTextColumn Header="Last Name" Binding="{Binding LastName}" Width="*"/>
-                    <DataGridTextColumn Header="Age" Binding="{Binding Age}" Width="80"/>
-                </DataGrid.Columns>
-            </DataGrid>
-        </GroupBox>
-
-        <!-- Dugmad za akcije -->
-        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
-            <Button Content="Reserve" Command="{Binding ReserveCommand}" Padding="12,6"/>
-            <Button Content="Cancel" Command="{Binding CancelCommand}" Margin="10,0,0,0" Padding="12,6"/>
-        </StackPanel>
-
-        <!-- Alternativne ture -->
-        <Border Grid.Row="3" Margin="0,16,0,0" Padding="12" BorderBrush="Gray" BorderThickness="1" CornerRadius="6" Background="#FFF8F8F8" Visibility="{Binding AreAlternativesVisible, Converter={StaticResource BoolToVisibilityConverter}}">
-            <StackPanel>
-                <TextBlock Text="Alternative tours on the same location:" FontWeight="Bold" Margin="0,0,0,8"/>
-                <ListBox ItemsSource="{Binding AlternativeTours}" DisplayMemberPath="Name" SelectedItem="{Binding SelectedAlternative}" Height="150"/>
-
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
-                    <Button Content="Reserve Selected" Command="{Binding ReserveAlternativeCommand}" Padding="12,6"/>
-                    <Button Content="Cancel" Command="{Binding CancelAlternativeCommand}" Margin="10,0,0,0" Padding="12,6"/>
-                </StackPanel>
+        <!-- Tourist Info -->
+        <StackPanel Grid.Row="2" Margin="0,0,0,0" VerticalAlignment="Top">
+            <TextBlock Text="Tourist Info:" FontSize="20" FontWeight="Bold" Margin="0,0,0,12"/>
+            
+            <!-- Number of People -->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                <TextBlock Text="Number of People:" FontSize="18" VerticalAlignment="Center"/>
+                <TextBox Text="{Binding PeopleCount, UpdateSourceTrigger=PropertyChanged}" 
+                         Width="80" Height="50" FontSize="18" Margin="12,0,0,0"/>
+                <Button Content="Enter" Command="{Binding AddParticipantsCommand}" 
+                        Padding="12,6" Margin="12,0,0,0"/>
             </StackPanel>
-        </Border>
+
+            <!-- Participants -->
+            <ItemsControl ItemsSource="{Binding Participants}" Margin="0,0,0,12">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" Margin="0,6,0,6">
+                            <TextBox Text="{Binding FirstName}" Width="120" Height="50" FontSize="18" Margin="0,0,6,0" Tag="First Name" Style="{StaticResource WatermarkTextBox}"/>
+                            <TextBox Text="{Binding LastName}" Width="120" Height="50" FontSize="18" Margin="0,0,6,0" Tag="Last Name" Style="{StaticResource WatermarkTextBox}"/>
+                            <TextBox Text="{Binding Age}" Width="80" Height="50" FontSize="18" Tag="Age" Style="{StaticResource WatermarkTextBox}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+
+        <!-- See Availability / Reserve -->
+        <StackPanel Grid.Row="3" HorizontalAlignment="Center" Margin="0,12,0,12">
+            
+            <Button Content="✅ Reserve" Command="{Binding ReserveCommand}" Width="200" Height="60" FontSize="20"/>
+        </StackPanel>
+
     </Grid>
 </Page>

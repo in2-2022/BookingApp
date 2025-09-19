@@ -13,9 +13,23 @@ namespace BookingApp.Presentation.View;
 
 public partial class TourBooking : Page
 {
-    public TourBooking(Tour selectedTour, User loggedInUser)
+    
+    public TourBookingViewModel ViewModel { get; }
+    public TourBooking(Tour selectedTour)
     {
         InitializeComponent();
-        DataContext = new TourBookingViewModel(selectedTour, loggedInUser);
+        
+        // Prosledi parametar u ViewModel
+        ViewModel = new TourBookingViewModel(selectedTour);
+
+        
+        // Back dugme
+        ViewModel.GoBackAction = () =>
+        {
+            if (this.NavigationService != null && this.NavigationService.CanGoBack)
+                this.NavigationService.GoBack();
+        };
+
+        DataContext = ViewModel;
     }
 }

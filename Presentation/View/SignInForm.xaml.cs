@@ -90,9 +90,10 @@ namespace BookingApp.Presentation.View
             }
             else if (user.Role == User.UserRole.Tourist)
             {
-                // Show Tourist Overview
-                TouristOverview touristOverview = new TouristOverview(user);
-                touristOverview.Show();
+                // Otvori MainWindow i prikaži TouristOverviewPage u Frame-u
+                MainWindow mainWindow = new MainWindow(user);
+                mainWindow.Show();
+                mainWindow.MainFrame.Navigate(new TouristOverview());
             }    
 
         }

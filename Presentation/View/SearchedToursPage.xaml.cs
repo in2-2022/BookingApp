@@ -1,0 +1,51 @@
+using System.Windows.Controls;
+using BookingApp.Presentation.ViewModel;
+
+namespace BookingApp.Presentation.View;
+
+
+public partial class SearchedToursPage : Page
+{
+    public SearchedToursPageViewModel ViewModel;
+    
+    private readonly string _country;
+    private readonly string _city;
+    private readonly string _language;
+    private readonly int? _numberOfPeople; // <- nullable int
+    private readonly int? _duration;       // <- nullable int
+
+    public SearchedToursPage(string country, string city, string language, int? numberOfPeople, int? duration)
+    {
+        InitializeComponent();
+
+        /*_country = country;
+        _city = city;
+        _language = language;
+        _numberOfPeople = numberOfPeople;
+        _duration = duration;*/
+
+        /// Prosleđivanje parametara direktno u ViewModel
+        //DataContext = new SearchedToursPageViewModel(country, city, language, numberOfPeople, duration);
+        
+        // Kreiraj ViewModel
+        ViewModel = new SearchedToursPageViewModel(country, city, language, numberOfPeople, duration);
+        
+        // Postavi delegat *nakon InitializeComponent*, ali ne koristi NavigationService u konstruktoru ViewModel-a
+        ViewModel.GoBackAction = () =>
+        {
+            // U runtime-u, NavigationService će biti inicijalizovan kada je Page već u Frame-u
+            if (this.NavigationService != null && this.NavigationService.CanGoBack)
+                this.NavigationService.GoBack();
+        };
+        
+        ViewModel.BookTourAction = tour =>
+        {
+            if (this.NavigationService != null)
+                this.NavigationService.Navigate(new TourBooking(tour));
+        };
+
+        DataContext = ViewModel;
+        
+    }
+}
+
