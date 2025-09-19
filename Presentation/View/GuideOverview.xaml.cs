@@ -20,14 +20,35 @@ namespace BookingApp.View
         public GuideOverview()
         {
             InitializeComponent();
-            UpdateCurrentPageIndicator("Home Dashboard");
+            LoadProfilePage();
         }
 
         public GuideOverview(User user)
         {
             LoggedInUser = user;
             InitializeComponent();
-            UpdateCurrentPageIndicator("Home Dashboard");
+            LoadProfilePage();
+        }
+
+        private void LoadProfilePage()
+        {
+            MainContent.Navigate(new GuideProfilePage(
+                LoggedInUser, 
+                // Callback for StartNewTour button - navigates to LiveTour
+                navigateToLiveTour: () => {
+                    MainContent.Content = new LiveTour();
+                    UpdateCurrentPageIndicator("Live Tour Management");
+                    UpdateActiveButton(LiveTourButton);
+                },
+                // Callback for ManageTour buttons in tour cards - also navigates to LiveTour
+                navigateToManageTour: (tourViewModel) => {
+                    MainContent.Content = new LiveTour();
+                    UpdateCurrentPageIndicator("Live Tour Management");
+                    UpdateActiveButton(LiveTourButton);
+                }
+            ));
+            UpdateCurrentPageIndicator("Guide Profile");
+            UpdateActiveButton(ProfilePageButton);
         }
 
         private void ToggleMenu_Click(object sender, RoutedEventArgs e)
@@ -64,37 +85,9 @@ namespace BookingApp.View
             MenuToggleButton.Focus();
         }
 
-        private void Home_Click(object sender, RoutedEventArgs e)
-        {
-            MainContent.Navigate(new GuideHomePage());
-            UpdateCurrentPageIndicator("Home Dashboard");
-            UpdateActiveButton(sender as Button);
-            CloseDrawer();
-        }
-
         private void ProfilePage_Click(object sender, RoutedEventArgs e)
         {
-            MainContent.Navigate(new GuideProfilePage(
-                LoggedInUser, 
-                // Callback for StartNewTour button - navigates to LiveTour
-                navigateToLiveTour: () => {
-                    MainContent.Content = new LiveTour();
-                    UpdateCurrentPageIndicator("Live Tour Management");
-                    UpdateActiveButton(LiveTourButton); // Update the active button to LiveTour
-                },
-                // Callback for ManageTour buttons in tour cards - also navigates to LiveTour
-                navigateToManageTour: (tourViewModel) => {
-                    MainContent.Content = new LiveTour();
-                    UpdateCurrentPageIndicator("Live Tour Management");
-                    UpdateActiveButton(LiveTourButton); // Update the active button to LiveTour
-                    
-                    // Optional: You could pass tour information to LiveTour if needed
-                    // For example, if LiveTour constructor accepts parameters:
-                    // MainContent.Content = new LiveTour(tourViewModel.TrackingId);
-                }
-            ));
-            UpdateCurrentPageIndicator("Guide Profile");
-            UpdateActiveButton(sender as Button);
+            LoadProfilePage();
             CloseDrawer();
         }
 
@@ -181,7 +174,6 @@ namespace BookingApp.View
 
         private void ResetButtonStyles()
         {
-            if (HomeButton != null) HomeButton.Background = System.Windows.Media.Brushes.Transparent;
             if (ProfilePageButton != null) ProfilePageButton.Background = System.Windows.Media.Brushes.Transparent;
             if (AddTourButton != null) AddTourButton.Background = System.Windows.Media.Brushes.Transparent;
             if (LiveTourButton != null) LiveTourButton.Background = System.Windows.Media.Brushes.Transparent;
