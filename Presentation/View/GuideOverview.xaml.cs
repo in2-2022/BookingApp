@@ -8,6 +8,7 @@ using BookingApp.Model;
 using BookingApp.Presentation.View;
 using BookingApp.View.GuideView;
 using BookingApp.Views;
+using BookingApp.ViewModels;
 
 namespace BookingApp.View
 {
@@ -28,7 +29,6 @@ namespace BookingApp.View
             InitializeComponent();
             UpdateCurrentPageIndicator("Home Dashboard");
         }
-
 
         private void ToggleMenu_Click(object sender, RoutedEventArgs e)
         {
@@ -59,15 +59,41 @@ namespace BookingApp.View
             isDrawerOpen = false;
             var storyboard = (Storyboard)FindResource("CloseDrawer");
             storyboard.Begin();
-            
+
             // Return focus to menu button for accessibility
             MenuToggleButton.Focus();
         }
-        
+
         private void Home_Click(object sender, RoutedEventArgs e)
         {
             MainContent.Navigate(new GuideHomePage());
             UpdateCurrentPageIndicator("Home Dashboard");
+            UpdateActiveButton(sender as Button);
+            CloseDrawer();
+        }
+
+        private void ProfilePage_Click(object sender, RoutedEventArgs e)
+        {
+            MainContent.Navigate(new GuideProfilePage(
+                LoggedInUser, 
+                // Callback for StartNewTour button - navigates to LiveTour
+                navigateToLiveTour: () => {
+                    MainContent.Content = new LiveTour();
+                    UpdateCurrentPageIndicator("Live Tour Management");
+                    UpdateActiveButton(LiveTourButton); // Update the active button to LiveTour
+                },
+                // Callback for ManageTour buttons in tour cards - also navigates to LiveTour
+                navigateToManageTour: (tourViewModel) => {
+                    MainContent.Content = new LiveTour();
+                    UpdateCurrentPageIndicator("Live Tour Management");
+                    UpdateActiveButton(LiveTourButton); // Update the active button to LiveTour
+                    
+                    // Optional: You could pass tour information to LiveTour if needed
+                    // For example, if LiveTour constructor accepts parameters:
+                    // MainContent.Content = new LiveTour(tourViewModel.TrackingId);
+                }
+            ));
+            UpdateCurrentPageIndicator("Guide Profile");
             UpdateActiveButton(sender as Button);
             CloseDrawer();
         }
@@ -95,7 +121,7 @@ namespace BookingApp.View
             UpdateActiveButton(sender as Button);
             CloseDrawer();
         }
-        
+
         private void TourCancellation_Click(object sender, RoutedEventArgs e)
         {
             MainContent.Navigate(new TourCancellation());
@@ -111,13 +137,13 @@ namespace BookingApp.View
             UpdateActiveButton(sender as Button);
             CloseDrawer();
         }
-        
+
         private void SignOut_Click(object sender, RoutedEventArgs e)
         {
             var result = MessageBox.Show(
-                "Are you sure you want to sign out?", 
-                "Confirm Sign Out", 
-                MessageBoxButton.YesNo, 
+                "Are you sure you want to sign out?",
+                "Confirm Sign Out",
+                MessageBoxButton.YesNo,
                 MessageBoxImage.Question);
 
             if (result == MessageBoxResult.Yes)
@@ -128,12 +154,13 @@ namespace BookingApp.View
                 this.Close();
             }
         }
+
         private void UpdateCurrentPageIndicator(string pageTitle)
         {
             if (CurrentPageIndicator != null)
             {
                 CurrentPageIndicator.Text = pageTitle;
-                
+
                 // Update window title for accessibility
                 this.Title = $"Guide Overview - {pageTitle}";
             }
@@ -143,7 +170,7 @@ namespace BookingApp.View
         {
             // Reset all navigation button backgrounds
             ResetButtonStyles();
-            
+
             // Highlight the active button
             if (activeButton != null)
             {
@@ -154,14 +181,15 @@ namespace BookingApp.View
 
         private void ResetButtonStyles()
         {
-            // Reset all navigation buttons to default style
             if (HomeButton != null) HomeButton.Background = System.Windows.Media.Brushes.Transparent;
+            if (ProfilePageButton != null) ProfilePageButton.Background = System.Windows.Media.Brushes.Transparent;
             if (AddTourButton != null) AddTourButton.Background = System.Windows.Media.Brushes.Transparent;
             if (LiveTourButton != null) LiveTourButton.Background = System.Windows.Media.Brushes.Transparent;
             if (TourReviewButton != null) TourReviewButton.Background = System.Windows.Media.Brushes.Transparent;
             if (TourStatisticsButton != null) TourStatisticsButton.Background = System.Windows.Media.Brushes.Transparent;
             if (TourCancellationButton != null) TourCancellationButton.Background = System.Windows.Media.Brushes.Transparent;
         }
+
         protected override void OnKeyDown(System.Windows.Input.KeyEventArgs e)
         {
             // Handle keyboard shortcuts
@@ -170,15 +198,14 @@ namespace BookingApp.View
                 CloseDrawer();
                 e.Handled = true;
             }
-            else if (e.Key == System.Windows.Input.Key.M && 
+            else if (e.Key == System.Windows.Input.Key.M &&
                      (System.Windows.Input.Keyboard.Modifiers & System.Windows.Input.ModifierKeys.Alt) == System.Windows.Input.ModifierKeys.Alt)
             {
                 ToggleMenu_Click(this, new RoutedEventArgs());
                 e.Handled = true;
             }
-            
+
             base.OnKeyDown(e);
         }
-
     }
 }

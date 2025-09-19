@@ -258,6 +258,13 @@
                                     AutomationProperties.Name="Navigate to Home Dashboard"
                                     AutomationProperties.HelpText="View the main dashboard with overview of current activities"/>
                             
+                            <Button x:Name="ProfilePageButton"
+                                    Content="Guide Profile" 
+                                    Style="{StaticResource NavigationButtonStyle}"
+                                    Click="ProfilePage_Click"
+                                    AutomationProperties.Name="Navigate to Guide Profile Page"
+                                    AutomationProperties.HelpText="View and edit your guide profile"/>
+
                             <Button x:Name="AddTourButton"
                                     Content="Create New Tour" 
                                     Style="{StaticResource NavigationButtonStyle}"
