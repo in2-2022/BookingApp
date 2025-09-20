@@ -1,74 +1,125 @@
-using System.Collections.Generic;
-using System.Linq;
 using BookingApp.Domain.Model;
 using BookingApp.Domain.RepositoryInterfaces;
+using BookingApp.Model;
 using BookingApp.Serializer;
+using Org.BouncyCastle.Asn1.Ocsp;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
-namespace BookingApp.Repository;
-
-public class TourRequestRepository : ITourRequestRepository
+namespace BookingApp.Repository
 {
-    private const string FilePath = "../../../Resources/Data/tour-requests.csv";
+    public class TourRequestRepository : ITourRequestRepository
+    {
+        private const string FilePath = "../../../Resources/Data/tour-requests.csv";
+
         private readonly Serializer<TourRequest> _serializer;
 
-        private List<TourRequest> _tourRequests;
+        private List<TourRequest> _requests;
 
         public TourRequestRepository()
         {
             _serializer = new Serializer<TourRequest>();
-            _tourRequests = _serializer.FromCSV(FilePath);
+            _requests = _serializer.FromCSV(FilePath);
         }
 
         public List<TourRequest> GetAll()
         {
-            _tourRequests = _serializer.FromCSV(FilePath);
-            return _tourRequests;
+            _requests = _serializer.FromCSV(FilePath);
+            return _requests;
         }
 
         public TourRequest GetById(int id)
         {
-            _tourRequests = _serializer.FromCSV(FilePath);
-            return _tourRequests.FirstOrDefault(r => r.Id == id);
+            _requests = _serializer.FromCSV(FilePath);
+            return _requests.Find(request => request.Id == id);
         }
 
-        public List<TourRequest> GetByTouristId(int touristId)
+        public List<TourRequest> GetAllApprovable()
         {
-            _tourRequests = _serializer.FromCSV(FilePath);
-            return _tourRequests.Where(r => r.TouristId == touristId).ToList();
+            _requests = _serializer.FromCSV(FilePath);
+            return _requests.FindAll(request => request.Status == TourRequestStatus.OnHold);
         }
 
-        public List<TourRequest> GetByStatus(TourRequestStatus status)
+        public List<TourRequest> GetAllByLocation(string location)
         {
-            _tourRequests = _serializer.FromCSV(FilePath);
-            return _tourRequests.Where(r => r.Status == status).ToList();
+            _requests = _serializer.FromCSV(FilePath);
+            return _requests.FindAll(request => request.Location.ToString().Contains(location));
         }
 
-        public void Add(TourRequest request)
+        public List<TourRequest> GetAllByLanguage(int language)
         {
-            request.Id = 0;
-            if (_tourRequests.Count > 0)
-                request.Id = _tourRequests.Last().Id + 1;
-            _tourRequests.Add(request);
-            _serializer.ToCSV(FilePath, _tourRequests);
+            _requests = _serializer.FromCSV(FilePath);
+            return _requests.FindAll(request => request.Language.Equals(language));
+        }
+        public List<TourRequest> GetAllByNumberOfTourists(int numberofTourists)
+        {
+            _requests = _serializer.FromCSV(FilePath);
+            return _requests.FindAll(request => request.Tourists.Count() < numberofTourists);
         }
 
-        public void Update(TourRequest request)
+        public List<TourRequest> GetAllByDate(DateTime first, DateTime last)
         {
-            var existing = GetById(request.Id);
-            if (existing != null)
+            _requests = _serializer.FromCSV(FilePath);
+            return _requests.FindAll(request => request.EarliestDate < last || request.LatestDate > first);
+        }
+
+        public List<TourRequest> GetAllByUserId(int userId)
+        {
+            _requests = _serializer.FromCSV(FilePath);
+            return _requests.FindAll(request => request.UserId == userId);
+        }
+        public List<TourRequest> GetAllByYear(int year)
+        {
+            _requests = _serializer.FromCSV(FilePath);
+            return _requests.FindAll(request => request.EarliestDate.Year == year || request.LatestDate.Year == year);
+        }
+
+        public void Approve(int id)
+        {
+            _requests.Find(request => request.Id == id).Status = TourRequestStatus.Approved;
+            _serializer.ToCSV(FilePath, _requests);
+
+        }
+
+        public void PutOnHold(int id)
+        {
+            _requests.Find(request => request.Id == id).Status = TourRequestStatus.OnHold;
+            _serializer.ToCSV(FilePath, _requests);
+        }
+
+        public void Invalidate(int id)
+        {
+            _requests.Find(request => request.Id == id).Status = TourRequestStatus.Invalid;
+            _serializer.ToCSV(FilePath, _requests);
+        }
+
+        public TourRequest Save(TourRequest request)
+        {
+            request.Id = NextId();
+            _requests = _serializer.FromCSV(FilePath);
+            _requests.Add(request);
+            _serializer.ToCSV(FilePath, _requests);
+            return request;
+        }
+
+        public int NextId()
+        {
+            _requests = _serializer.FromCSV(FilePath);
+            if (_requests.Count < 1)
             {
-                _tourRequests.Remove(existing);
-                _tourRequests.Add(request);
-                _serializer.ToCSV(FilePath, _tourRequests);
+                return 1;
             }
+            return _requests.Max(r => r.Id) + 1;
         }
 
-        public void Delete(TourRequest request)
+        public List<DateTime> GetAllApprovedDates()
         {
-            if (request != null)
-            {
-                _tourRequests.Remove(request);
-                _serializer.ToCSV(FilePath, _tourRequests);
-            }
+            _requests = _serializer.FromCSV(FilePath);
+            return _requests.FindAll(x => x.Status == TourRequestStatus.Approved).Select(x => x.ChosenDate).ToList();
         }
+
+    }
 }

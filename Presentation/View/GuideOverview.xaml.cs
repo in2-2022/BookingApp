@@ -131,6 +131,14 @@ namespace BookingApp.View
             CloseDrawer();
         }
 
+        private void TourRequestApproval_Click(object sender, RoutedEventArgs e)
+        {
+            MainContent.Navigate(new TourRequestsApproval());
+            UpdateCurrentPageIndicator("Tour Request Approval");
+            UpdateActiveButton(sender as Button);
+            CloseDrawer();
+        }
+
         private void SignOut_Click(object sender, RoutedEventArgs e)
         {
             var result = MessageBox.Show(
@@ -180,6 +188,7 @@ namespace BookingApp.View
             if (TourReviewButton != null) TourReviewButton.Background = System.Windows.Media.Brushes.Transparent;
             if (TourStatisticsButton != null) TourStatisticsButton.Background = System.Windows.Media.Brushes.Transparent;
             if (TourCancellationButton != null) TourCancellationButton.Background = System.Windows.Media.Brushes.Transparent;
+            if (TourRequestApprovalButton != null) TourRequestApprovalButton.Background = System.Windows.Media.Brushes.Transparent;
         }
 
         protected override void OnKeyDown(System.Windows.Input.KeyEventArgs e)

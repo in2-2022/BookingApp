@@ -231,8 +231,6 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             
-                  
-                            
                             <Button Grid.Column="1"
                                     Content="✕" 
                                     Style="{StaticResource HeaderButtonStyle}"
@@ -293,12 +291,19 @@
                                     AutomationProperties.Name="Navigate to Tour Cancellations"
                                     AutomationProperties.HelpText="Manage tour cancellations and refunds"/>
                             
+                            <Button x:Name="TourRequestApprovalButton"
+                                    Content="Tour Request Approval" 
+                                    Style="{StaticResource NavigationButtonStyle}"
+                                    Click="TourRequestApproval_Click"
+                                    AutomationProperties.Name="Navigate to Tour Request Approval"
+                                    AutomationProperties.HelpText="Review and approve pending tour requests"/>
+                            
                             <!-- Separator -->
                             <Border Height="1" 
                                     Background="#34495E" 
                                     Margin="20,15"/>
                             
-                                                  </StackPanel>
+                        </StackPanel>
                     </ScrollViewer>
                     
                     <!-- Drawer Footer -->

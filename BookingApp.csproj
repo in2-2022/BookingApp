@@ -155,9 +155,6 @@
     <Page Update="Presentation\View\TouristHomePage.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Update="Presentation\View\TouristOverview.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
   </ItemGroup>
 
   <ItemGroup>
