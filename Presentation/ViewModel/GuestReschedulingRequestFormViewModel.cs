@@ -6,10 +6,11 @@ using BookingApp.Model;
 using BookingApp.Services;
 using BookingApp.Domain.Model;
 using BookingApp.Commands;
+using BookingApp.ViewModels;
 
 namespace BookingApp.Presentation.ViewModel
 {
-    public class GuestReschedulingRequestFormViewModel : BaseViewModel
+    public class GuestReschedulingRequestFormViewModel : ViewModelBase
     {
         private readonly User _guest;
         private readonly int _reservationId;
@@ -25,14 +26,20 @@ namespace BookingApp.Presentation.ViewModel
         public DateTime? NewStart
         {
             get => _newStart;
-            set { _newStart = value; OnPropertyChanged(); }
+            set { if (SetProperty(ref _newStart, value))
+            {
+                ValidateDates();
+            } }
         }
 
         private DateTime? _newEnd;
         public DateTime? NewEnd
         {
             get => _newEnd;
-            set { _newEnd = value; OnPropertyChanged(); }
+            set { if (SetProperty(ref _newEnd, value))
+            {
+                ValidateDates();
+            } }
         }
 
         public ICommand SendRequestCommand { get; }
@@ -63,7 +70,9 @@ namespace BookingApp.Presentation.ViewModel
 
         private void SendRequest(object obj)
         {
-            if (!ValidateDates()) return;
+            if (HasErrors) { System.Windows.MessageBox.Show("Please fix the validation errors before continuing(they are highlighted in red).", 
+                    "Invalid Input", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;}
             
             var reservation = _reservationService.GetReservationById(_reservationId);
             var accommodation = _accommodationService.GetById(reservation.AccommodationId);
@@ -75,34 +84,52 @@ namespace BookingApp.Presentation.ViewModel
             OnRequestSent?.Invoke();
         }
         
-        private bool ValidateDates()
+        
+        
+        private void ValidateDates()
         {
-            if (NewStart == null || NewEnd == null)
+            ClearErrors(nameof(NewEnd));
+            ClearErrors(nameof(NewStart));
+            if (NewStart == null)
             {
-                MessageBox.Show("Choose new start and end dates.");
-                return false;
+                AddError(nameof(NewStart), "Please choose a new start date.");
+                return;
+            }
+            if (NewEnd == null)
+            {
+                AddError(nameof(NewEnd), "Please choose a new end date.");
+                return;
+            }
+            if (NewStart.HasValue)
+            {
+                if (NewStart < DateTime.Today)
+                    AddError(nameof(NewStart), "Start date cannot be in the past.");
+            }
+
+            if (NewEnd.HasValue)
+            {
+                if (NewEnd < DateTime.Today)
+                    AddError(nameof(NewEnd), "End date cannot be in the past.");
+            }
+            if (NewStart != null && NewEnd < NewStart)
+            {
+                AddError(nameof(NewEnd), "End date must be after start date.");
+                return;
             }
 
             var newStart = NewStart.Value.Date;
             var newEnd = NewEnd.Value.Date;
 
-            if (newStart > newEnd)
-            {
-                MessageBox.Show("Start date must be before end date.");
-                return false;
-            }
-
             var reservation = _reservationService.GetReservationById(_reservationId);
             var accommodation = _accommodationService.GetById(reservation.AccommodationId);
-            var numberOfDays = (newEnd - newStart).Days + 1;
-
-            if (numberOfDays < accommodation.MinReservationDays)
+            if (NewStart != null && NewEnd != null)
             {
-                MessageBox.Show($"Minimum number of days for this accommodation is {accommodation.MinReservationDays}.");
-                return false;
+                var days = (NewEnd.Value - NewStart.Value).Days;
+                if (days < accommodation.MinReservationDays)
+                {
+                    AddError(nameof(NewEnd), $"Minimum stay is {accommodation.MinReservationDays} days.");
+                }
             }
-
-            return true;
         }
         
         private ReschedulingRequest BuildReschedulingRequest(Reservation reservation, Accommodation accommodation)

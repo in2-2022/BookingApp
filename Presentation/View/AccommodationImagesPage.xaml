@@ -5,16 +5,7 @@
     
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="20">
-            <Button Content="← Back"
-                    Width="100" Height="34"
-                    Background="#B5D5F2"
-                    Foreground="Black"
-                    FontWeight="Bold"
-                    BorderThickness="0"
-                    Cursor="Hand"
-                    Command="{Binding BackCommand}"
-                    HorizontalAlignment="Left"
-                    Margin="0,0,0,16"/>
+            
 
             <TextBlock Text="{Binding Name}" FontSize="22" FontWeight="Bold" Foreground="#2E4057"/>
             <TextBlock Text="{Binding Location}" FontSize="16" Margin="0,0,0,6" Foreground="#4B5D67"/>

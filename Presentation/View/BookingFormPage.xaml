@@ -56,17 +56,6 @@
     </Page.Resources>
 
     <StackPanel Margin="20" Orientation="Vertical">
-        <!-- Back i naslov -->
-        <Button Content="← Back"
-                Width="100" Height="34"
-                Background="#B5D5F2"
-                Foreground="Black"
-                FontWeight="Bold"
-                BorderThickness="0"
-                Cursor="Hand"
-                Command="{Binding BackCommand}"
-                HorizontalAlignment="Left"
-                Margin="0,0,0,20"/>
         <TextBlock Text="Confirm Your Reservation" 
                    FontSize="24" FontWeight="Bold" Foreground="#2E4057" 
                    Margin="0,0,0,20"/>
@@ -90,10 +79,10 @@
                      BorderBrush="Gray">
                 <TextBox.Text>
                     <Binding Path="NumberOfGuests" UpdateSourceTrigger="PropertyChanged" ValidatesOnDataErrors="True">
-                        <Binding.ValidationRules>
+                        <!--Binding.ValidationRules>
                             <validations:StringToIntValidationRule ValidationStep="RawProposedValue"/>
                             <validations:MinMaxValidationRule ValidationStep="ConvertedProposedValue" Min="1" Max="25"/>
-                        </Binding.ValidationRules>
+                        </Binding.ValidationRules> -->
                     </Binding>
                 </TextBox.Text>
             </TextBox>
@@ -106,15 +95,15 @@
 
         <!-- Confirm dugme -->
         <TextBlock Text="When ready, confirm your booking:" 
-                   Margin="0,20,0,8" HorizontalAlignment="Right"/>
-        <Button Content="Confirm Reservation"
+                   Margin="0,20,0,8" HorizontalAlignment="Left"/>
+        <Button Content="Confirm Reservation"  Margin="0,0,0,10"
                 Command="{Binding ConfirmReservationCommand}"
                 Width="280" Height="40"
-                Background="#D0E3F5"
-                Foreground="Black"
+                Background="#8EC3A7"
+                Foreground="White"
                 FontWeight="Bold"
                 BorderThickness="0"
                 Cursor="Hand"
-                HorizontalAlignment="Right"/>
+                HorizontalAlignment="Left"/>
     </StackPanel>
 </Page>

@@ -38,15 +38,14 @@
     </Window.Resources>
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="220"/>
-            <!-- Sidebar -->
-            <ColumnDefinition Width="*"/>
-            <!-- Main content -->
+            <ColumnDefinition Width="220"/> <!-- Sidebar -->
+            <ColumnDefinition Width="*"/>   <!-- Main area (baner + frame) -->
         </Grid.ColumnDefinitions>
 
         <!-- Sidebar -->
-        <StackPanel Background="#d1cfe2"   Orientation="Vertical">
-            <TextBlock  Text="Menu" FontWeight="Bold" FontSize="22"  Foreground="#2E4057" Margin="10 0 0 30"  TextAlignment="Left"/>
+        <StackPanel Background="#d1cfe2" Orientation="Vertical">
+            <TextBlock Text="Menu" FontWeight="Bold" FontSize="22" 
+                       Foreground="#2E4057" Margin="10 0 0 30"/>
             <!-- Travel Anywhere -->
             <Button Style="{StaticResource MenuButtonStyle}" Click="HomeClick">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -101,8 +100,44 @@
             </Button>
         </StackPanel>
 
-        <!-- Main content area -->
-        <Frame x:Name="MainContent" Grid.Column="1" NavigationUIVisibility="Hidden"/>
+        <!-- Desna strana: baner + sadržaj -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60"/>   <!-- Baner -->
+                <RowDefinition Height="*"/>    <!-- Content -->
+            </Grid.RowDefinitions>
+
+            <!-- BANER (samo iznad sadržaja, uklopljen s menijem) -->
+            <DockPanel Background="#c1bfd1" Grid.Row="0" LastChildFill="True">
+                <!-- Back dugme levo -->
+                <Button Content="← Back"
+                        Width="100" Height="34"
+                        Margin="10,0,0,0"
+                        VerticalAlignment="Center"
+                        Background="#E5E3ED"
+                        Foreground="#2E4057"
+                        FontWeight="Bold"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        DockPanel.Dock="Left"
+                        Click="BackClick"/>
+
+                <!-- Demo dugme desno -->
+                <Button Content="Demo"
+                        Width="100" Height="34"
+                        Margin="0,0,10,0"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Right"
+                        Background="#E5E3ED"
+                        Foreground="#2E4057"
+                        FontWeight="Bold"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        DockPanel.Dock="Right"/>
+            </DockPanel>
+
+            <!-- GLAVNI SADRŽAJ -->
+            <Frame x:Name="MainContent" Grid.Row="1" NavigationUIVisibility="Hidden"/>
+        </Grid>
     </Grid>
-    
 </Window>

@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Linq;
 using System.Windows.Input;
 using BookingApp.Domain.Model;
 using BookingApp.Services;
@@ -23,7 +24,7 @@ public class GuestNotificationsViewModel:BaseViewModel
         _guestId = guestId;
 
         Notifications = new ObservableCollection<GuestNotificationDto>(
-            _notificationService.GetGuestNotifications(_guestId)
+            _notificationService.GetGuestNotifications(_guestId).OrderByDescending(x => x.ReceivedAt)
         );
 
         //MarkAsReadCommand = new RelayCommand<GuestNotification>(MarkAsRead);

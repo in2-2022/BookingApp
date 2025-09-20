@@ -69,11 +69,11 @@
                      BorderBrush="Gray">
                 <TextBox.Text>
                     <Binding Path="NumberOfGuests" UpdateSourceTrigger="PropertyChanged" ValidatesOnDataErrors="True">
-                        <Binding.ValidationRules>
+                        <!--Binding.ValidationRules>
                             <validations:StringToIntValidationRule ValidationStep="RawProposedValue"/>
                             <validations:MinMaxValidationRule ValidationStep="ConvertedProposedValue" Min="1" Max="25"/>
                             <validations:AllFieldsValidationRule ValidationStep="RawProposedValue"/>
-                        </Binding.ValidationRules>
+                        </Binding.ValidationRules> -->
                     </Binding>
                 </TextBox.Text>
             </TextBox>
@@ -87,11 +87,11 @@
                      BorderBrush="Gray">
                 <TextBox.Text>
                     <Binding Path="NumberOfNights" UpdateSourceTrigger="PropertyChanged" ValidatesOnDataErrors="True">
-                    <Binding.ValidationRules>
-                        <validations:StringToIntValidationRule ValidationStep="RawProposedValue"/>
-                        <validations:MinMaxValidationRule ValidationStep="ConvertedProposedValue" Min="1" Max="60"/>
-                        <validations:AllFieldsValidationRule ValidationStep="RawProposedValue"/>
-                    </Binding.ValidationRules>
+                        <!--Binding.ValidationRules>
+                            <validations:StringToIntValidationRule ValidationStep="RawProposedValue"/>
+                            <validations:MinMaxValidationRule ValidationStep="ConvertedProposedValue" Min="1" Max="25"/>
+                            <validations:AllFieldsValidationRule ValidationStep="RawProposedValue"/>
+                        </Binding.ValidationRules> -->
                 </Binding>
             </TextBox.Text>
             </TextBox>
@@ -104,21 +104,21 @@
             <DatePicker Width="160" >
             <DatePicker.SelectedDate>
                 <Binding Path="FromDate" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" ValidatesOnDataErrors="True">
-                    <Binding.ValidationRules>
+                    <!--Binding.ValidationRules>
                         <validations:DateValidationRule ValidationStep="RawProposedValue"/>
-                    </Binding.ValidationRules>
+                    </Binding.ValidationRules> -->
                 </Binding>
             </DatePicker.SelectedDate>
                 </DatePicker>
         </StackPanel>
-        <StackPanel Orientation="Horizontal" Margin="0,0,0,50">
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,60">
             <TextBlock Text="End date:" Width="50" VerticalAlignment="Center" Margin="0,0,15,0"/>
             <DatePicker   Width="160">
             <DatePicker.SelectedDate>
                 <Binding Path="ToDate" Mode="TwoWay" UpdateSourceTrigger="PropertyChanged" ValidatesOnDataErrors="True">
-                    <Binding.ValidationRules>
+                    <!--Binding.ValidationRules>
                         <validations:DateValidationRule ValidationStep="RawProposedValue"/>
-                    </Binding.ValidationRules>
+                    </Binding.ValidationRules> -->
                 </Binding>
             </DatePicker.SelectedDate>
             </DatePicker>
@@ -132,6 +132,6 @@
                 BorderThickness="0"
                 FontWeight="Bold"
                 Cursor="Hand"
-                HorizontalAlignment="Right"/>
+                HorizontalAlignment="Left"/>
     </StackPanel>
 </Page>

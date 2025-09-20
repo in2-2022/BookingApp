@@ -67,7 +67,7 @@ namespace BookingApp.Presentation.ViewModel
                         ImagePaths = a.ImagePaths
                     })
             );
-            BackCommand = new RelayCommand(_ => OnRequestNavigation?.Invoke(null));
+            //BackCommand = new RelayCommand(_ => OnRequestNavigation?.Invoke(null));
 
 
             ShowImagesCommand = new RelayCommand(ShowImages);
@@ -76,7 +76,7 @@ namespace BookingApp.Presentation.ViewModel
 
         public ICommand ShowImagesCommand { get; }
         public ICommand BookCommand { get; }
-        public ICommand BackCommand { get; }
+        //public ICommand BackCommand { get; }
         public event Action<Page> OnRequestNavigation;
 
         private void ShowImages(object parameter)
@@ -88,14 +88,14 @@ namespace BookingApp.Presentation.ViewModel
                     DataContext = new AccommodationImagesPageViewModel(acc.Id)
                 };
 
-                if (page.DataContext is AccommodationImagesPageViewModel vm)
+               /* if (page.DataContext is AccommodationImagesPageViewModel vm)
                 {
                     vm.OnRequestNavigation += p =>
                     {
                         // Back navigacija: vrati na WW
                         GuestOverview.MainFrameInstance.GoBack();
                     };
-                }
+                } */
 
                 GuestOverview.MainFrameInstance.Navigate(page);
             }
@@ -106,14 +106,14 @@ namespace BookingApp.Presentation.ViewModel
             var page = new BookingFormPage(_accommodationService.GetById(dto.Id), _guest, _reservationService,
                                            _nights, _from ?? DateTime.Now, _to ?? DateTime.Now.AddMonths(4));
             NavigateAction?.Invoke(page);
-            if (page.DataContext is BookingFormViewModel vm)
+           /* if (page.DataContext is BookingFormViewModel vm)
             {
                 vm.OnRequestNavigation += p =>
                 {
                     // Back navigacija: vrati na WW
                     GuestOverview.MainFrameInstance.GoBack();
                 };
-            }
+            } */
         }
     }
 }

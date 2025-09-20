@@ -45,7 +45,7 @@ namespace BookingApp.Presentation.ViewModel
         }
 
         public ICommand ConfirmCommand { get; }
-        public ICommand AddImageCommand { get; }
+        //public ICommand AddImageCommand { get; }
 
         public event Action<Page> OnRequestNavigation;
 
@@ -61,7 +61,7 @@ namespace BookingApp.Presentation.ViewModel
             _reservationService = reservationService;
 
             ConfirmCommand = new RelayCommand(Confirm);
-            AddImageCommand = new RelayCommand(AddImage);
+            //AddImageCommand = new RelayCommand(AddImage);
         }
 
         private void Confirm(object obj)
@@ -113,7 +113,7 @@ namespace BookingApp.Presentation.ViewModel
             }
         }
 
-        private void AddImage(object obj)
+      /*  private void AddImage(object obj)
         {
             var dialog = new Microsoft.Win32.OpenFileDialog
             {
@@ -139,6 +139,6 @@ namespace BookingApp.Presentation.ViewModel
 
                 ImagePaths.Add(relativePath);
             }
-        }
+        } */
     }
 }

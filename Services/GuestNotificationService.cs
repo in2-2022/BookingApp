@@ -27,7 +27,7 @@ public class GuestNotificationService
             RequestId = requestId,
             Message = message,
             IsRead = false,
-            RecievedAt = DateTime.Now
+            ReceivedAt = DateTime.Now
         };
         _guestNotificationRepo.Save(notification);
     }
@@ -40,7 +40,7 @@ public class GuestNotificationService
                 Id = n.Id,
                 Message = n.Message ,
                 IsRead = n.IsRead,
-                RecievedAt = n.RecievedAt
+                ReceivedAt = n.ReceivedAt
             });
     }
 

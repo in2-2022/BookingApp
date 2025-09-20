@@ -22,8 +22,8 @@ public class SearchAccommodationViewModel: ViewModelBase
         public Accommodation.AccommodationType? Type { get; set; }
         
         public Array AccommodationTypes { get; } = Enum.GetValues(typeof(Accommodation.AccommodationType));
-       private int? _guests;
-       public int? Guests
+       private string? _guests;
+       public string? Guests
        {
            get => _guests;
            set
@@ -41,13 +41,21 @@ public class SearchAccommodationViewModel: ViewModelBase
 
            if (Guests == null) return; // prazno polje je dozvoljeno
 
-           if (Guests < 1 || Guests > 25 || !(Guests % 1 == 0))
+           if (!int.TryParse(Guests, out int guests))
            {
-               AddError(nameof(Guests), "Guests must be between 1 and 25.");
+               AddError(nameof(Guests), "Please enter a number.");
+           }
+           else if (guests < 1)
+           {
+               AddError(nameof(Guests), "Number of guests cannot be less than 1.");
+           }
+           else if (guests > 25)
+           {
+               AddError(nameof(Guests), $"Number of guests cannot be greater than 25.");
            }
        }
-       private int? _days;
-       public int? Days
+       private string? _days;
+       public string? Days
        {
            get => _days;
            set
@@ -65,9 +73,17 @@ public class SearchAccommodationViewModel: ViewModelBase
 
            if (Days == null) return; // prazno polje je dozvoljeno
 
-           if (Days < 1 || Days > 60 || !(Days % 1 == 0))
+           if (!int.TryParse(Days, out int days))
            {
-               AddError(nameof(Days), "Days must be between 1 and 60.");
+               AddError(nameof(Days), "Please enter a number.");
+           }
+           else if (days < 1)
+           {
+               AddError(nameof(Days), "Number of guests cannot be less than 1.");
+           }
+           else if (days > 60)
+           {
+               AddError(nameof(Days), $"Number of guests cannot be greater than 60.");
            }
        }
        private string? _name;
@@ -188,22 +204,49 @@ public class SearchAccommodationViewModel: ViewModelBase
             ShowAllImagesCommand = new RelayCommand(ShowAllImages);
             
             // Komande za + i -
-            IncreaseGuestsCommand = new RelayCommand(_ => Guests = (Guests ?? 0) + 1);
+           /* IncreaseGuestsCommand = new RelayCommand(_ => Guests = (Guests ?? 0) + 1);
             DecreaseGuestsCommand = new RelayCommand(_ => { if ((Guests ?? 0) > 1) Guests--; });
 
             IncreaseDaysCommand = new RelayCommand(_ => Days = (Days ?? 0) + 1);
-            DecreaseDaysCommand = new RelayCommand(_ => { if ((Days ?? 0) > 1) Days--; });
-        }
-        
+            DecreaseDaysCommand = new RelayCommand(_ => { if ((Days ?? 0) > 1) Days--; }); */
+           
+           IncreaseGuestsCommand = new RelayCommand(_ =>
+           {
+               if (!int.TryParse(Guests, out int guests))
+                   guests = 1; 
 
-     private bool IsValidName(string name)
-     {
-         return name.All(char.IsLetter);
-     }
-     private bool IsStrictlyNumber(int number)
-     {
-         return number > 0 && number % 1 == 0;
-     }
+               if (guests < 25) // maksimalno
+                   guests++;
+               Guests = guests.ToString();
+           });
+
+           DecreaseGuestsCommand = new RelayCommand(_ =>
+           {
+               if (!int.TryParse(Guests, out int guests))
+                   guests = 1;
+               if (guests > 1) // minimalno
+                   guests--;
+               Guests = guests.ToString();
+           });
+
+           IncreaseDaysCommand = new RelayCommand(_ =>
+           {
+               if (!int.TryParse(Days, out int days))
+                   days = 1; 
+
+               if (days < 60) // maksimalno
+                   days++;
+               Days = days.ToString();
+           });
+           DecreaseDaysCommand = new RelayCommand(_ =>
+           {
+               if (!int.TryParse(Days, out int days))
+                   days = 1;
+               if (days > 1) // minimalno
+                   days--;
+               Days = days.ToString();
+           });
+        }
         
         private void ShowAllImages(object parameter)
         {
@@ -213,15 +256,6 @@ public class SearchAccommodationViewModel: ViewModelBase
                 {
                     DataContext = new AccommodationImagesPageViewModel(acc.Id)
                 };
-
-                if (page.DataContext is AccommodationImagesPageViewModel vm)
-                {
-                    vm.OnRequestNavigation += p =>
-                    {
-                        // Back navigacija: vrati na SearchAccommodationPage 
-                        GuestOverview.MainFrameInstance.GoBack();
-                    };
-                }
 
                 GuestOverview.MainFrameInstance.Navigate(page);
             }
@@ -235,7 +269,20 @@ public class SearchAccommodationViewModel: ViewModelBase
                     "Invalid Input", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
-            var results = _accommodationService.SearchAccommodation(Name, Country, City, Type, Guests, Days)
+            int? guests = null;
+            if (!string.IsNullOrWhiteSpace(Guests))
+            {
+                if (int.TryParse(Guests, out int g))
+                    guests = g;
+            }
+
+            int? days = null;
+            if (!string.IsNullOrWhiteSpace(Days))
+            {
+                if (int.TryParse(Days, out int d))
+                    days = d;
+            }
+            var results = _accommodationService.SearchAccommodation(Name, Country, City, Type, guests,days)
                 .Select(a=>new AccommodationDto
                 {
                     Id = a.Id,
@@ -300,14 +347,6 @@ public class SearchAccommodationViewModel: ViewModelBase
             {
                 var bookingPage = new BookingPage(acc.Id, _loggedInUser, _reservationService);
                 GuestOverview.MainFrameInstance.Navigate(bookingPage);
-                if (bookingPage.DataContext is BookingPageViewModel vm)
-                {
-                    vm.OnRequestNavigation += p =>
-                    {
-                        // Back navigacija: vrati na SearchAccommodationPage 
-                        GuestOverview.MainFrameInstance.GoBack();
-                    };
-                }
             }
         }
     }

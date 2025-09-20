@@ -44,15 +44,11 @@ public partial class OwnerRatingForm:Page
         ownerRatingFormViewModel.OnRequestNavigation += NavigateToPage;
 
         DataContext = ownerRatingFormViewModel;
-        
-        //GenerateStars(CleanlinessInput, ownerRatingFormViewModel, isCleanliness:true);
-        //GenerateStars(CorrectnessInput, ownerRatingFormViewModel, isCleanliness:false);
+
         
         GenerateStars(CleanlinessInput, cleanlinessStars, true);
         GenerateStars(CorrectnessInput, ruleStars, false);
         
-        //GenerateStars(CleanlinessInput, cleanlinessStars, Cleanliness_Hover, Cleanliness_Leave, Cleanliness_Click);
-        //GenerateStars(CorrectnessInput, ruleStars, Correctness_Hover, Correctness_Leave, Correctness_Click);
     }
     
     private void NavigateToPage(Page page) =>
@@ -104,6 +100,61 @@ public partial class OwnerRatingForm:Page
             stars[i].Foreground = i < value ? Brushes.Gold : Brushes.Gray;
         }
     }
+    
+    // === IMAGES ===
+    private void AddImagePathClick(object sender, RoutedEventArgs e)
+    {
+        /*var dialog = new OpenFileDialog
+        {
+            Title = "Select an Image",
+            Filter = "Image Files (*.jpg;*.jpeg;*.png)|*.jpg;*.jpeg;*.png",
+            Multiselect = false,
+            InitialDirectory = System.IO.Path.GetFullPath("../../../Resources/Images")
+        };
 
+        bool? result = dialog.ShowDialog();
+        if (result == true)
+        {
+            string selectedPath = dialog.FileName;
+            ownerRatingFormViewModel.ImagePaths.Add(selectedPath);
+        } */
+        var dialog = new Microsoft.Win32.OpenFileDialog
+        {
+            Title = "Select an Image",
+            Filter = "Image Files (*.jpg;*.jpeg;*.png)|*.jpg;*.jpeg;*.png",
+            Multiselect = false,
+            InitialDirectory = System.IO.Path.GetFullPath("../../../Resources/Images")
+        };
+
+        bool? result = dialog.ShowDialog();
+        if (result == true)
+        {
+            string selectedPath = dialog.FileName;
+            // Resolve project root
+            string projectRoot = System.IO.Path.GetFullPath("../");
+
+            // Make relative path
+            Uri fullPathUri = new Uri(selectedPath);
+            Uri relativeUri = new Uri(projectRoot);
+            string relativePath = relativeUri.MakeRelativeUri(fullPathUri).ToString();
+
+            relativePath = relativePath.Replace('\\', '/');
+
+            ownerRatingFormViewModel.ImagePaths.Add(relativePath);
+        }
+    }
+
+    private void RemoveImageClick(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button btn && btn.Tag is string path)
+        {
+            if (ownerRatingFormViewModel.ImagePaths.Contains(path))
+            {
+                ownerRatingFormViewModel.ImagePaths.Remove(path);
+            }
+        }
+    }
 }
+
+
     

@@ -34,7 +34,7 @@
 
                             <StackPanel>
                                 <!-- Datum -->
-                                <TextBlock Text="{Binding ReceivedAt, StringFormat='Received at: {0:dd.MM.yyyy HH:mm}'}" 
+                                <TextBlock Text="{Binding ReceivedAt, StringFormat='yyyy-MM-dd'}" 
                                            FontSize="12" Foreground="Gray" Margin="0 0 0 8"/>
 
                                 <!-- Tekst poruke -->

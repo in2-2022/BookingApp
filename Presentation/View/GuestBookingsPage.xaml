@@ -1,53 +1,154 @@
 <Page x:Class="BookingApp.Presentation.View.GuestBookingsPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:converters="clr-namespace:BookingApp.Converter"
-      Title="Guest Bookings">
+      xmlns:conv="clr-namespace:BookingApp.Converter"
+      Title="My Bookings">
 
     <Page.Resources>
-        <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+        <conv:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+            <!-- Običan neutralan button -->
+            <Style x:Key="NeutralFilterButtonStyle" TargetType="Button">
+                <Setter Property="Background" Value="#E0E0E0"/>
+                <Setter Property="Foreground" Value="#2E4057"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Height" Value="35"/>
+                <Setter Property="Width" Value="100"/>
+                <Setter Property="Margin" Value="0,0,10,0"/>
+                <Style.Triggers>
+                    <Trigger Property="IsPressed" Value="True">
+                        <Setter Property="Background" Value="#C8C8C8"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- ToggleButton neutral style -->
+            <Style x:Key="NeutralFilterToggleButtonStyle" TargetType="ToggleButton">
+                <Setter Property="Background" Value="#E0E0E0"/>
+                <Setter Property="Foreground" Value="#2E4057"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Height" Value="35"/>
+                <Setter Property="Width" Value="120"/>
+                <Setter Property="Margin" Value="0,0,5,0"/>
+                <Style.Triggers>
+                    <Trigger Property="IsChecked" Value="True">
+                        <Setter Property="Background" Value="#C8C8C8"/>
+                    </Trigger>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="#D8D8D8"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+        
+
     </Page.Resources>
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel Margin="10">
-            <TextBlock Text="My Bookings" FontSize="20" FontWeight="Bold" Margin="0 0 0 10"/>
+    <StackPanel Margin="20">
 
+        <!-- NASLOV -->
+        <TextBlock Text="My Bookings" 
+                   FontSize="26" FontWeight="Bold" 
+                   Foreground="#2E4057"
+                   Margin="0 0 0 20"/>
+
+        <!-- FILTER TABOVI -->
+        <StackPanel Orientation="Horizontal" Margin="0 0 0 15">
+            <ToggleButton Content="All" Width="120"
+                          IsChecked="{Binding IsFilterAll, Mode=TwoWay}"
+                          Command="{Binding FilterAllCommand}"
+                          Style="{StaticResource NeutralFilterToggleButtonStyle}"/>
+            <ToggleButton Content="Upcoming" Width="120" Height="35" Margin="0,0,5,0"
+                          IsChecked="{Binding IsFilterUpcoming, Mode=TwoWay}"
+                          Command="{Binding FilterUpcomingCommand}"
+                          Style="{StaticResource NeutralFilterToggleButtonStyle}"/>
+            <ToggleButton Content="Past" Width="120" Margin="0,0,5,0"
+                          IsChecked="{Binding IsFilterPast, Mode=TwoWay}"
+                          Command="{Binding FilterPastCommand}"
+                          Style="{StaticResource NeutralFilterToggleButtonStyle}"/>
+        </StackPanel>
+
+        <StackPanel>
+            <TextBlock Text="Upcoming reservations can be rescheduled only for future bookings." FontStyle="Italic" Margin="0,0,0,5"/>
+            <TextBlock Text="You can cancel a reservation at most 24 hours before the check-in date, or less if the owner defined  restrictions." FontStyle="Italic" Margin="0,0,0,5"/>
+            <TextBlock Text="Past reservations can be rated along with the owner, but no later than 5 days after the stay." FontStyle="Italic" Margin="0,0,0,5"/>
+        </StackPanel>
+        
+
+        <!-- LISTA REZERVACIJA -->
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Height="500">
             <ItemsControl ItemsSource="{Binding Reservations}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border BorderBrush="Gray" BorderThickness="1" Padding="10" Margin="0 0 0 10">
+                        <Border BorderBrush="#D0D7DE" BorderThickness="1" CornerRadius="8" Padding="15" Margin="0 0 0 15" Background="White">
                             <StackPanel>
-                                <TextBlock FontWeight="Bold" Text="{Binding AccommodationName}" FontSize="16"/>
-                                <TextBlock>
-                                    <Run Text="Check-in: "/>
-                                    <Run Text="{Binding CheckInDate, StringFormat=d, Mode=OneWay}"/>
-                                </TextBlock>
-                                <TextBlock>
-                                    <Run Text="Check-out: "/>
-                                    <Run Text="{Binding CheckOutDate, StringFormat=d, Mode=OneWay}"/>
-                                </TextBlock>
+                                <!-- INFO -->
+                                <TextBlock FontWeight="Bold" Text="{Binding AccommodationName}" FontSize="16" Foreground="#2E4057"/>
+                                <StackPanel Orientation="Vertical">
+                                <StackPanel Orientation="Horizontal" Margin="0 5 0 10">
+                                    <TextBlock Text="Check-in:" FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding CheckInDate, StringFormat=d}" Margin="5,0,0,0"/>
+                                </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0 5 0 10">
+                                        <TextBlock Text="Check-out:" FontWeight="Bold" />
+                                        <TextBlock Text="{Binding CheckOutDate, StringFormat=d, Mode=OneWay}" Margin="5,0,0,0"/>
+                                    </StackPanel>
+                                </StackPanel>
 
-                                <Button Content="Rate Accommodation"
-                                        Command="{Binding DataContext.RateCommand, RelativeSource={RelativeSource AncestorType=Page}}"
-                                        CommandParameter="{Binding ReservationId}"
-                                        Visibility="{Binding CanBeRated, Converter={StaticResource BoolToVisibilityConverter}}"
-                                        Margin="0 10 0 0"/>
+                                <!-- DUGMAD -->
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0 5 0 0">
+                                    <Button 
+                                            Command="{Binding DataContext.RateCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                            CommandParameter="{Binding ReservationId}" 
+                                            Width="120" Height="40"
+                                            Cursor="Hand"
+                                            Background="#D0E3F5" Foreground="Black" FontWeight="Bold"
+                                            BorderThickness="0"
+                                            Visibility="{Binding CanBeRated, Converter={StaticResource BoolToVisibilityConverter}}"
+                                            ToolTip="Rate accommodation and owner within 5 days after stay.">
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                <Image Source="../../Resources/Images/star.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                                                <TextBlock Text="Rate"/>
+                                            </StackPanel>
+                                        </Button>
 
-                                <Button Content="Send request for rescheduling the booking date"
-                                        Command="{Binding DataContext.RescheduleCommand, RelativeSource={RelativeSource AncestorType=Page}}"
-                                        CommandParameter="{Binding ReservationId}"
-                                        Visibility="{Binding CanBeRescheduled, Converter={StaticResource BoolToVisibilityConverter}}"
-                                        Margin="0 10 0 0"/>
-                                <Button Content="Cancel Reservation"
-                                        Command="{Binding DataContext.CancelCommand, RelativeSource={RelativeSource AncestorType=Page}}"
-                                        CommandParameter="{Binding ReservationId}"
-                                        Visibility="{Binding CanBeCancelled, Converter={StaticResource BoolToVisibilityConverter}}"
-                                        Margin="0 10 0 0"/>
+                                    <Button Command="{Binding DataContext.RescheduleCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                            CommandParameter="{Binding ReservationId}"
+                                            Width="120" Height="40"
+                                            Cursor="Hand"
+                                            Background="#D0E3F5" Foreground="Black" FontWeight="Bold"
+                                            BorderThickness="0"
+                                            Visibility="{Binding CanBeRescheduled, Converter={StaticResource BoolToVisibilityConverter}}"
+                                            ToolTip="Rescheduling allowed only for upcoming reservations."
+                                            Margin="0,0,5,0">
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <Image Source="../../Resources/Images/rescheduling.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                                            <TextBlock Text="Reschedule"/>
+                                        </StackPanel>
+                                    </Button>
+
+                                    <!-- Cancel Button -->
+                                    <Button Command="{Binding DataContext.CancelCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                            CommandParameter="{Binding ReservationId}"
+                                            Width="120" Height="40"
+                                            Cursor="Hand"
+                                            Background="#C0392B" Foreground="White" FontWeight="Bold"
+                                            BorderThickness="0"
+                                            Visibility="{Binding CanBeCancelled, Converter={StaticResource BoolToVisibilityConverter}}"
+                                            ToolTip="Cancellation allowed only for upcoming reservations if 24h are left until the stay.">
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <Image Source="../../Resources/Images/forbidden.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                                            <TextBlock Text="Cancel"/>
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
                             </StackPanel>
                         </Border>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
-        </StackPanel>
-    </ScrollViewer>
+        </ScrollViewer>
+    </StackPanel>
 </Page>

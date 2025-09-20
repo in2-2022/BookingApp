@@ -10,18 +10,6 @@
             <RowDefinition Height="*"/>    <!-- Lista smeštaja -->
         </Grid.RowDefinitions>
 
-        <!-- Back dugme -->
-        <Button Grid.Row="0" Content="← Back"
-                Width="100" Height="34"
-                Background="#B5D5F2"
-                Foreground="Black"
-                FontWeight="Bold"
-                BorderThickness="0"
-                Cursor="Hand"
-                Command="{Binding BackCommand}"
-                HorizontalAlignment="Left"
-                Margin="0,0,0,16"/>
-
         <!-- Naslov -->
         <TextBlock Grid.Row="1" Text="Available Accommodations"
                    FontSize="26"

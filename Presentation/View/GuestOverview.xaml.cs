@@ -3,6 +3,7 @@ using System.ComponentModel;
 using BookingApp.Model;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Navigation;
 using BookingApp.Repository;
 using BookingApp.Services;
 using BookingApp.Presentation.View;
@@ -13,6 +14,7 @@ namespace BookingApp.Presentation.View
     public partial class GuestOverview : Window, INotifyPropertyChanged
     {
         public User LoggedInUser { get; set; }
+        public NavigationService _navigationService { get; set; }
         public GuestOverviewViewModel OverviewViewModel { get; set; }
         public static Frame MainFrameInstance;
         public static GuestOverviewViewModel OverviewVMInstance;  
@@ -22,6 +24,7 @@ namespace BookingApp.Presentation.View
             LoggedInUser = user;
             
             OverviewViewModel = new GuestOverviewViewModel(LoggedInUser.Id);
+            _navigationService = MainContent.NavigationService;
             DataContext = OverviewViewModel;
             MainFrameInstance = MainContent;
             OverviewVMInstance = OverviewViewModel;  
@@ -29,6 +32,14 @@ namespace BookingApp.Presentation.View
             // Load home page by default
             MainContent.Navigate(new GuestHomePage(LoggedInUser));
             this.Loaded += GuestOverviewLoaded;  //loadujemo guest overview i ako ima neprocitanih poruka, izadje pop up
+        }
+
+        private void BackClick(object sender, RoutedEventArgs e)
+        {
+            if (_navigationService.CanGoBack)
+            {
+                _navigationService.GoBack();
+            }
         }
         
         private void GuestOverviewLoaded(object sender, RoutedEventArgs e)

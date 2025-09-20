@@ -7,10 +7,11 @@ using BookingApp.Commands;
 using BookingApp.Model;
 using BookingApp.Services;
 using BookingApp.Presentation.View;
+using BookingApp.ViewModels;
 
 namespace BookingApp.Presentation.ViewModel
 {
-    public class BookingPageViewModel : BaseViewModel, IDataErrorInfo
+    public class BookingPageViewModel : ViewModelBase
     {
         private readonly Accommodation _accommodation;
         private readonly User _guest;
@@ -21,25 +22,38 @@ namespace BookingApp.Presentation.ViewModel
             _accommodation = accommodation;
             _guest = guest;
             _reservationService = reservationService;
-            NumberOfNights = _accommodation.MinReservationDays;
+            NumberOfNights = _accommodation.MinReservationDays.ToString();
             FindDatesCommand = new RelayCommand(_ => FindDates());
-            IncreaseNightsCommand = new RelayCommand(_ => NumberOfNights++);
+            IncreaseNightsCommand = new RelayCommand(_ =>
+            {
+                if (!int.TryParse(NumberOfNights, out int nights))
+                    nights = 1; 
+                if (nights < 60) // maksimalno
+                    nights++;
+                NumberOfNights = nights.ToString();
+            });
             DecreaseNightsCommand = new RelayCommand(_ =>
             {
-                if (CanDecreaseNights) NumberOfNights--;
+                if (!int.TryParse(NumberOfNights, out int nights))
+                    nights = 1;
+                if (CanDecreaseNights) 
+                    nights--;
+                NumberOfNights = nights.ToString();
             });
-            BackCommand = new RelayCommand(_ => OnRequestNavigation?.Invoke(null));
         }
         
-        private int _numberOfNights = 1;
-        public int NumberOfNights
+        private string _numberOfNights;
+        public string NumberOfNights
         {
             get => _numberOfNights;
-            set { _numberOfNights = value; OnPropertyChanged(nameof(NumberOfNights));
-                // promena broja dana moze uticati na validaciju date-rangea
-                OnPropertyChanged(nameof(FromDate));
-                OnPropertyChanged(nameof(ToDate)); OnPropertyChanged(nameof(CanDecreaseNights));}
-            
+            set { 
+                if (SetProperty(ref _numberOfNights, value))
+                {
+                     ValidateNights();
+                    ValidateDateRange();
+                    OnPropertyChanged(nameof(CanDecreaseNights));
+                }
+            }
         }
 
         private DateTime? _fromDate;
@@ -48,9 +62,10 @@ namespace BookingApp.Presentation.ViewModel
             get => _fromDate;
             set
             {
-                _fromDate = value; OnPropertyChanged(nameof(FromDate));
-                // promena startnog datuma moze uticati na validaciju date rangea
-                OnPropertyChanged(nameof(ToDate));
+                if (SetProperty(ref _fromDate, value))
+                {
+                    ValidateDateRange();
+                }
             }
         }
 
@@ -58,86 +73,66 @@ namespace BookingApp.Presentation.ViewModel
         public DateTime? ToDate
         {
             get => _toDate;
-            set { _toDate = value; OnPropertyChanged(nameof(ToDate));
-                // promena startnog datuma moze uticati na validaciju date rangea
-                OnPropertyChanged(nameof(FromDate)); }
+            set { if (SetProperty(ref _toDate, value))
+            {
+                ValidateDateRange();
+            } }
         }
 
         public ICommand FindDatesCommand { get; }
         
         public ICommand IncreaseNightsCommand { get; }
         public ICommand DecreaseNightsCommand { get; }
-        public ICommand BackCommand { get; }
-        public event Action<Page> OnRequestNavigation;
-        public bool CanDecreaseNights => NumberOfNights > _accommodation.MinReservationDays;
+        public bool CanDecreaseNights => (int.Parse(NumberOfNights) > _accommodation.MinReservationDays);
 
         public string MinDaysMessage => $"Minimum stay for this accommodation is {_accommodation.MinReservationDays} nights.";
-        public string Error => null;
-        
-        public string this[string columnName]
-        {
-            get
-            {
-                if (columnName == nameof(NumberOfNights) && NumberOfNights==0)
-                {
-                        return "This field is required.";
-                }
-                if (columnName == nameof(NumberOfNights) && !IsStrictlyNumber(NumberOfNights))
-                {
-                    return "Please enter a number.";
-                }
-                if (columnName == "ToDate" && ToDate < FromDate)
-                {
-                    return "End date cannot be before start date.";
-                }
-                else if (columnName == "FromDate" || columnName == "ToDate")
-                {
-                    if (ToDate - FromDate < TimeSpan.FromDays(NumberOfNights))
-                    {
-                        return "Period must be at least as long as num of days.";
-                    }
-                }
-                return null;
-            }
-        }
-        
-        //da li uopste moze da se pretrazi
-        public bool HasErrors()
-        {
-            if (!IsStrictlyNumber(NumberOfNights)) return true;
-            if (NumberOfNights <= 0 ||  NumberOfNights > 60 )
-            {
-                return true;
-            }
-            if (FromDate != DateTime.Today && ToDate != DateTime.Today)
-            {
-                if (FromDate < DateTime.Today)
-                {
-                    return true;
-                }
-                if (ToDate < DateTime.Today)
-                {
-                    return true;
-                }
-                if (ToDate < FromDate)
-                {
-                    return true;
-                }
-                if ((ToDate - FromDate) < TimeSpan.FromDays(NumberOfNights))
-                {
-                    return true;
-                }
-            }
-            return false;
-        }
         private bool IsStrictlyNumber(int number)
         {
             return number > 0 && number % 1 == 0;
         }
+        private void ValidateNights()
+        {
+            ClearErrors(nameof(NumberOfNights));
+
+            if (!int.TryParse(NumberOfNights, out int nights))
+            {
+                AddError(nameof(NumberOfNights), "Please enter a number.");
+                return;
+            }
+
+            if (nights < _accommodation.MinReservationDays || nights > 60)
+                AddError(nameof(NumberOfNights), $"Number of nights must be between {_accommodation.MinReservationDays} and 60.");
+        }
+
+        private void ValidateDateRange()
+        {
+            ClearErrors(nameof(FromDate));
+            ClearErrors(nameof(ToDate));
+
+            // Validacija FromDate
+            if (FromDate.HasValue && FromDate < DateTime.Today)
+                AddError(nameof(FromDate), "Start date cannot be in the past.");
+
+            // Validacija ToDate
+            if (ToDate.HasValue && ToDate < DateTime.Today)
+                AddError(nameof(ToDate), "End date cannot be in the past.");
+
+            if (FromDate.HasValue && ToDate.HasValue)
+            {
+                if (ToDate < FromDate)
+                    AddError(nameof(ToDate), "End date cannot be before start date.");
+
+                if (int.TryParse(NumberOfNights, out int nights))
+                {
+                    if ((ToDate - FromDate).Value.TotalDays < nights)
+                        AddError(nameof(ToDate), $"Period must be at least {nights} days.");
+                }
+            }
+        }
 
         private void FindDates()
         {
-            if (HasErrors())
+            if (HasErrors)
             {
                 System.Windows.MessageBox.Show("Please fix the validation errors before continuing (they are highlighted in red).", 
                     "Invalid Input", MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -151,16 +146,8 @@ namespace BookingApp.Presentation.ViewModel
             }
 
             // Otvaramo novi page sa rezultatima
-            var bookingStep2Page = new BookingFormPage(_accommodation, _guest, _reservationService, NumberOfNights, FromDate.Value, ToDate.Value);
+            var bookingStep2Page = new BookingFormPage(_accommodation, _guest, _reservationService, int.Parse(NumberOfNights), FromDate.Value, ToDate.Value);
             GuestOverview.MainFrameInstance.Navigate(bookingStep2Page);
-            if (bookingStep2Page.DataContext is BookingFormViewModel vm)
-            {
-                vm.OnRequestNavigation += p =>
-                {
-                    // Back navigacija: vrati na WW
-                    GuestOverview.MainFrameInstance.GoBack();
-                };
-            }
         }
     }
 }

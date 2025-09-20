@@ -11,10 +11,11 @@ using BookingApp.Commands;
 using BookingApp.Model;
 using BookingApp.Presentation.View;
 using BookingApp.Services;
+using BookingApp.ViewModels;
 
 namespace BookingApp.Presentation.ViewModel
 {
-    public class BookingFormViewModel : BaseViewModel, IDataErrorInfo
+    public class BookingFormViewModel : ViewModelBase
     {
         private readonly Accommodation _accommodation;
         private readonly User _guest;
@@ -38,18 +39,24 @@ namespace BookingApp.Presentation.ViewModel
             FindAvailableDates(from, to);
 
             ConfirmReservationCommand = new RelayCommand(_ => ConfirmReservation(), _ => CanConfirm());
-            
-            IncreaseGuestsCommand = new RelayCommand(_ => 
-            {
-                if (CanIncreaseGuests) NumberOfGuests++;
-            });
+            NumberOfGuests = "1";
 
-            DecreaseGuestsCommand = new RelayCommand(_ => 
-            {
-                if (NumberOfGuests > 1)
-                    NumberOfGuests--;
-            });
-            BackCommand = new RelayCommand(_ => OnRequestNavigation?.Invoke(null));
+           IncreaseGuestsCommand = new RelayCommand(_ =>
+           {
+               if (!int.TryParse(NumberOfGuests, out int guests))
+                   guests = 1; 
+               if (CanIncreaseGuests) 
+                   guests++;
+               NumberOfGuests = guests.ToString();
+           });
+           DecreaseGuestsCommand = new RelayCommand(_ =>
+           {
+               if (!int.TryParse(NumberOfGuests, out int guests))
+                   guests = 1;
+               if (guests>1) 
+                   guests--;
+               NumberOfGuests = guests.ToString();
+           });
         }
 
         public ObservableCollection<string> AvailableDates { get; }
@@ -58,48 +65,51 @@ namespace BookingApp.Presentation.ViewModel
         public string SelectedDate
         {
             get => _selectedDate;
-            set { _selectedDate = value; OnPropertyChanged(); }
+            set { if (SetProperty(ref _selectedDate, value))
+            {
+                OnPropertyChanged(nameof(CanConfirm));
+            } }
         }
-        
-        private int _numberOfGuests = 1; // podrazumevano 1
-        public int NumberOfGuests
+
+        private string _numberOfGuests; 
+        public string NumberOfGuests
         {
             get => _numberOfGuests;
             set
             {
-                if (value != _numberOfGuests)
+                if (SetProperty(ref _numberOfGuests, value))
                 {
-                    _numberOfGuests = value;
-                    OnPropertyChanged(); OnPropertyChanged(nameof(CanIncreaseGuests));
+                    ValidateGuests();
+                    OnPropertyChanged(nameof(CanIncreaseGuests));
+                    OnPropertyChanged(nameof(CanConfirm));
                 }
             }
+        }
+        private void ValidateGuests()
+        {
+            ClearErrors(nameof(NumberOfGuests));
+
+            if (!int.TryParse(NumberOfGuests, out int guests))
+            {
+                AddError(nameof(NumberOfGuests), "Please enter a number.");
+            }
+            else if (guests < 1)
+            {
+                AddError(nameof(NumberOfGuests), "Number of guests cannot be less than 1.");
+            }
+            else if (guests > _accommodation.MaxGuestsNumber)
+            {
+                AddError(nameof(NumberOfGuests), $"Number of guests cannot be greater than {_accommodation.MaxGuestsNumber}.");
+            }
+
         }
 
         public ICommand ConfirmReservationCommand { get; }
         
         public ICommand IncreaseGuestsCommand { get; }
         public ICommand DecreaseGuestsCommand { get; }
-        public ICommand BackCommand { get; }
-        public event Action<Page> OnRequestNavigation;
-        public string Error => null;
-        public bool CanIncreaseGuests => NumberOfGuests < _accommodation.MaxGuestsNumber;
         
-        public string this[string columnName]
-        {
-            get
-            {
-                if (columnName == nameof(NumberOfGuests) && NumberOfGuests==0)
-                {
-                    return "This field is required.";
-                }
-                return null;
-            }
-        }
-        
-        private bool IsStrictlyNumber(int number)
-        {
-            return number > 0 && number % 1 == 0;
-        }
+        public bool CanIncreaseGuests => (int.Parse(NumberOfGuests) < _accommodation.MaxGuestsNumber);
 
         private void FindAvailableDates(DateTime from, DateTime to)
         {
@@ -127,16 +137,18 @@ namespace BookingApp.Presentation.ViewModel
 
         private bool CanConfirm()
         {
-            return !string.IsNullOrEmpty(SelectedDate) && NumberOfGuests > 0 && NumberOfGuests <= _accommodation.MaxGuestsNumber && IsStrictlyNumber(NumberOfGuests);
-        }
+            return SelectedDate != null && !HasErrors;
+        } 
 
         private void ConfirmReservation()
         {
-            if (!CanConfirm())
-            {
-                MessageBox.Show($"Enter valid guests number (≤ {_accommodation.MaxGuestsNumber}) and select a date.");
-                return;
-            }
+
+           if (!CanConfirm())
+           {
+               System.Windows.MessageBox.Show("Please fix the validation errors before continuing (they are highlighted in red).", 
+                   "Invalid Input", MessageBoxButton.OK, MessageBoxImage.Warning);
+               return;
+           }
 
             int index = AvailableDates.IndexOf(SelectedDate);
             var start = _rawAvailableDates[index];
@@ -169,7 +181,7 @@ namespace BookingApp.Presentation.ViewModel
                 AccommodationId = _accommodation.Id,
                 CheckInDate = start,
                 NumberOfNights = _numberOfNights,
-                NumberOfGuests = NumberOfGuests
+                NumberOfGuests = int.Parse(NumberOfGuests)
             };
         }
     }

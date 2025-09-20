@@ -12,7 +12,7 @@ public class GuestNotification : ISerializable
     public int RequestId { get; set; }
     public string Message { get; set; }
     public bool IsRead { get; set; }
-    public DateTime RecievedAt { get; set; }
+    public DateTime ReceivedAt { get; set; }
     
     
     public GuestNotification(int id, int guestId, int requestId, string message, bool isRead, DateTime createdAt)
@@ -22,7 +22,7 @@ public class GuestNotification : ISerializable
         RequestId = requestId;
         Message = message;
         this.IsRead = isRead;
-        RecievedAt = createdAt;
+        ReceivedAt = createdAt;
     }
     
     public GuestNotification(){}
@@ -36,7 +36,7 @@ public class GuestNotification : ISerializable
             RequestId.ToString(),
             Message,
             IsRead.ToString(),
-            RecievedAt.ToString("yyyy-MM-dd")
+            ReceivedAt.ToString("yyyy-MM-dd")
         };
     }
 
@@ -52,6 +52,6 @@ public class GuestNotification : ISerializable
         RequestId = int.Parse(values[2]);
         Message = values[3];
         IsRead = bool.Parse(values[4]);
-        RecievedAt = DateTime.Parse(values[5]);
+        ReceivedAt = DateTime.Parse(values[5]);
     }
 }
