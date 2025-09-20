@@ -67,6 +67,7 @@ namespace BookingApp.Presentation.ViewModel
                         ImagePaths = a.ImagePaths
                     })
             );
+            BackCommand = new RelayCommand(_ => OnRequestNavigation?.Invoke(null));
 
 
             ShowImagesCommand = new RelayCommand(ShowImages);
@@ -75,22 +76,23 @@ namespace BookingApp.Presentation.ViewModel
 
         public ICommand ShowImagesCommand { get; }
         public ICommand BookCommand { get; }
+        public ICommand BackCommand { get; }
+        public event Action<Page> OnRequestNavigation;
 
         private void ShowImages(object parameter)
         {
-            //NavigateAction?.Invoke(new AccommodationImagesPage());
-            if (parameter is Accommodation acc)
+            if (parameter is AccommodationDto acc)
             {
                 var page = new AccommodationImagesPage
                 {
-                    DataContext = new AccommodationImagesPageViewModel(acc)
+                    DataContext = new AccommodationImagesPageViewModel(acc.Id)
                 };
 
                 if (page.DataContext is AccommodationImagesPageViewModel vm)
                 {
                     vm.OnRequestNavigation += p =>
                     {
-                        // Back navigacija: vrati na SearchAccommodationPage
+                        // Back navigacija: vrati na WW
                         GuestOverview.MainFrameInstance.GoBack();
                     };
                 }
@@ -104,6 +106,14 @@ namespace BookingApp.Presentation.ViewModel
             var page = new BookingFormPage(_accommodationService.GetById(dto.Id), _guest, _reservationService,
                                            _nights, _from ?? DateTime.Now, _to ?? DateTime.Now.AddMonths(4));
             NavigateAction?.Invoke(page);
+            if (page.DataContext is BookingFormViewModel vm)
+            {
+                vm.OnRequestNavigation += p =>
+                {
+                    // Back navigacija: vrati na WW
+                    GuestOverview.MainFrameInstance.GoBack();
+                };
+            }
         }
     }
 }

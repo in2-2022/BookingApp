@@ -7,39 +7,61 @@
         <conv:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
     </Page.Resources>
 
-    <StackPanel Margin="10">
-        <TextBlock Text="Your request notifications" FontSize="18" FontWeight="Bold" Margin="0 0 0 20"/>
-        
-        <ScrollViewer Height="300">
+    <StackPanel Margin="20">
+        <!-- NASLOV -->
+        <TextBlock Text="Your Notifications" 
+                   FontSize="24" FontWeight="Bold" 
+                   Foreground="#2E4057"
+                   Margin="0 0 0 25"/>
+
+        <!-- LISTA NOTIFIKACIJA -->
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Height="600">
             <ItemsControl ItemsSource="{Binding Notifications}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0 0 0 15" >
+                        <Border BorderBrush="#D0D7DE" BorderThickness="1" CornerRadius="8" Padding="15" Margin="0 0 0 20" >
                             <Border.Style>
                                 <Style TargetType="Border">
                                     <Setter Property="Background" Value="White"/>
                                     <Style.Triggers>
                                         <!-- Ako nije procitana, postavi svetlo plavu boju -->
                                         <DataTrigger Binding="{Binding IsRead}" Value="False">
-                                            <Setter Property="Background" Value="#B6FAFA"/>
+                                            <Setter Property="Background" Value="#E6F7FF"/>
                                         </DataTrigger>
                                     </Style.Triggers>
                                 </Style>
                             </Border.Style>
-                            <StackPanel Margin="0 0 0 15">
-                                <TextBlock Text="{Binding ReceivedAt, StringFormat='Received at: {0:dd.MM.yyyy HH:mm}'}" 
-                                       FontSize="12" Foreground="Gray" Margin="0 0 0 5"/>
-                                <TextBlock Text="{Binding Message}" TextWrapping="Wrap" />
 
-                            <!-- Dugme se prikazuje samo ako nije procitana poruka -->
+                            <StackPanel>
+                                <!-- Datum -->
+                                <TextBlock Text="{Binding ReceivedAt, StringFormat='Received at: {0:dd.MM.yyyy HH:mm}'}" 
+                                           FontSize="12" Foreground="Gray" Margin="0 0 0 8"/>
+
+                                <!-- Tekst poruke -->
+                                <TextBlock Text="{Binding Message}" 
+                                           FontSize="14"
+                                           TextWrapping="Wrap"
+                                           Margin="0 0 0 12"/>
+
+                                <!-- Dugme se prikazuje samo ako nije procitana poruka -->
                                 <StackPanel Visibility="{Binding IsRead, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Invert}">
-                                    <TextBlock Text="Click here to be navigated to 'My Requests' page (this way the notification will be saved as 'read'):" 
-                                           FontSize="12" Foreground="DarkSlateGray" TextWrapping="Wrap" Margin="0 0 0 5"/>
+                                    <TextBlock Text="Click below to be navigated to 'My Requests'. This will mark the notification as read:" 
+                                               FontSize="12" 
+                                               Foreground="DarkSlateGray" 
+                                               TextWrapping="Wrap" 
+                                               Margin="0 0 0 6"/>
                                     <Button Content="See My Requests"
-                                        Command="{Binding DataContext.MarkAsReadCommand, RelativeSource={RelativeSource AncestorType=Page}}"
-                                        CommandParameter="{Binding}" />
+                                            HorizontalAlignment="Left"
+                                            Padding="8,4"
+                                            Background="#4A90E2"
+                                            Foreground="White"
+                                            FontWeight="Bold"
+                                            Cursor="Hand"
+                                            BorderThickness="0"
+                                            Command="{Binding DataContext.MarkAsReadCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                            CommandParameter="{Binding}"/>
                                 </StackPanel>
-                             </StackPanel>
+                            </StackPanel>
                         </Border>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>

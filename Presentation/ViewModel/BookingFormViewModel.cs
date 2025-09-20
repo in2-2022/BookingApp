@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -13,7 +14,7 @@ using BookingApp.Services;
 
 namespace BookingApp.Presentation.ViewModel
 {
-    public class BookingFormViewModel : BaseViewModel
+    public class BookingFormViewModel : BaseViewModel, IDataErrorInfo
     {
         private readonly Accommodation _accommodation;
         private readonly User _guest;
@@ -23,6 +24,7 @@ namespace BookingApp.Presentation.ViewModel
         private List<DateTime> _rawAvailableDates;
         
         public Action<Page> NavigateAction { get; set; }
+        public string MaxGuestsInfo => $"Maximum allowed guests for this accommodation: {_accommodation.MaxGuestsNumber}";
 
         public BookingFormViewModel(Accommodation accommodation, User guest, ReservationService reservationService,
                                      int numberOfNights, DateTime from, DateTime to)
@@ -39,8 +41,7 @@ namespace BookingApp.Presentation.ViewModel
             
             IncreaseGuestsCommand = new RelayCommand(_ => 
             {
-                if (NumberOfGuests < _accommodation.MaxGuestsNumber)
-                    NumberOfGuests++;
+                if (CanIncreaseGuests) NumberOfGuests++;
             });
 
             DecreaseGuestsCommand = new RelayCommand(_ => 
@@ -48,6 +49,7 @@ namespace BookingApp.Presentation.ViewModel
                 if (NumberOfGuests > 1)
                     NumberOfGuests--;
             });
+            BackCommand = new RelayCommand(_ => OnRequestNavigation?.Invoke(null));
         }
 
         public ObservableCollection<string> AvailableDates { get; }
@@ -68,7 +70,7 @@ namespace BookingApp.Presentation.ViewModel
                 if (value != _numberOfGuests)
                 {
                     _numberOfGuests = value;
-                    OnPropertyChanged();
+                    OnPropertyChanged(); OnPropertyChanged(nameof(CanIncreaseGuests));
                 }
             }
         }
@@ -77,6 +79,27 @@ namespace BookingApp.Presentation.ViewModel
         
         public ICommand IncreaseGuestsCommand { get; }
         public ICommand DecreaseGuestsCommand { get; }
+        public ICommand BackCommand { get; }
+        public event Action<Page> OnRequestNavigation;
+        public string Error => null;
+        public bool CanIncreaseGuests => NumberOfGuests < _accommodation.MaxGuestsNumber;
+        
+        public string this[string columnName]
+        {
+            get
+            {
+                if (columnName == nameof(NumberOfGuests) && NumberOfGuests==0)
+                {
+                    return "This field is required.";
+                }
+                return null;
+            }
+        }
+        
+        private bool IsStrictlyNumber(int number)
+        {
+            return number > 0 && number % 1 == 0;
+        }
 
         private void FindAvailableDates(DateTime from, DateTime to)
         {
@@ -104,7 +127,7 @@ namespace BookingApp.Presentation.ViewModel
 
         private bool CanConfirm()
         {
-            return !string.IsNullOrEmpty(SelectedDate) && NumberOfGuests > 0 && NumberOfGuests <= _accommodation.MaxGuestsNumber;
+            return !string.IsNullOrEmpty(SelectedDate) && NumberOfGuests > 0 && NumberOfGuests <= _accommodation.MaxGuestsNumber && IsStrictlyNumber(NumberOfGuests);
         }
 
         private void ConfirmReservation()
@@ -124,7 +147,7 @@ namespace BookingApp.Presentation.ViewModel
 
             var result = MessageBox.Show("You can see all your bookings on the \"MyBookings\" page.\n Click \"Okay\" to be redirected\nthere",
                 "Reservation confirmed!",
-                MessageBoxButton.OKCancel);
+                MessageBoxButton.OKCancel, MessageBoxImage.Information);
 
             if (result == MessageBoxResult.OK)
             {

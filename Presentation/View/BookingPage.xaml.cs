@@ -11,17 +11,18 @@ namespace BookingApp.Presentation.View
     {
         private readonly Accommodation _accommodation;
         private readonly User _guest;
-        private readonly ReservationService _reservationService;
+        private readonly ReservationService _reservationService = new ReservationService();
+        private readonly AccommodationService _accommodationService = new AccommodationService();
         private List<DateTime> _availableDates;
 
-        public BookingPage(Accommodation accommodation, User guest,  ReservationService reservationService)
+        public BookingPage(int accommodationId, User guest,  ReservationService reservationService)
         {
             InitializeComponent();
-            _accommodation = accommodation;
+            _accommodation = _accommodationService.GetById(accommodationId);
             _guest = guest;
             _reservationService = reservationService;
             
-            DataContext = new BookingPageViewModel(accommodation, guest, reservationService);
+            DataContext = new BookingPageViewModel(_accommodation, guest, reservationService);
             
         }
 
