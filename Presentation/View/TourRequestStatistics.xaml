@@ -6,201 +6,198 @@
       Title="Tour Request Statistics" Height="700" Width="900"
       Background="#F8F9FA">
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-        <Grid Margin="10">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-            </Grid.RowDefinitions>
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
 
-            <!-- Title bar -->
-            <Border Grid.Row="0" Background="#2C3E50" Padding="16">
-                <TextBlock Text="📋 Tour Request Statistics"
-                           FontSize="24"
-                           FontWeight="Bold"
-                           Foreground="White"
-                           HorizontalAlignment="Center"/>
-            </Border>
+        <!-- Title bar -->
+        <Border Grid.Row="0" Background="#2C3E50" Padding="16">
+            <TextBlock Text="📋 Tour Request Statistics"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       Foreground="White"
+                       HorizontalAlignment="Center"/>
+        </Border>
 
-            <!-- Filter Controls -->
-            <GroupBox Grid.Row="1" Header="Filter Options" Margin="0,15,0,15" BorderBrush="#DEE2E6">
-                <Grid Margin="10">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                    </Grid.RowDefinitions>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="200"/>
-                        <ColumnDefinition Width="50"/>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="200"/>
-                    </Grid.ColumnDefinitions>
+        <!-- Filter Controls -->
+        <GroupBox Grid.Row="1" Header="Filter Options" Margin="0,15,0,15" BorderBrush="#DEE2E6">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="50"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="200"/>
+                </Grid.ColumnDefinitions>
 
-                    <!-- Filter Type Selection -->
-                    <TextBlock Grid.Row="0" Grid.Column="0" 
-                               Text="Filter by:" 
-                               VerticalAlignment="Center" 
-                               FontSize="14" 
-                               FontWeight="SemiBold" 
-                               Margin="0,0,10,10"
-                               Foreground="#2C3E50"/>
+                <!-- Filter Type Selection -->
+                <TextBlock Grid.Row="0" Grid.Column="0" 
+                           Text="Filter by:" 
+                           VerticalAlignment="Center" 
+                           FontSize="14" 
+                           FontWeight="SemiBold" 
+                           Margin="0,0,10,10"
+                           Foreground="#2C3E50"/>
 
-                    <StackPanel Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="4" 
-                                Orientation="Horizontal" 
-                                Margin="0,0,0,10">
-                        <RadioButton Name="LocationRadio" 
-                                     Content="Location" 
-                                     IsChecked="True"
-                                     Margin="0,0,20,0"
-                                     VerticalAlignment="Center"
-                                     Checked="FilterType_Changed"/>
-                        <RadioButton Name="LanguageRadio" 
-                                     Content="Language" 
-                                     VerticalAlignment="Center"
-                                     Checked="FilterType_Changed"/>
-                    </StackPanel>
-
-                    <!-- Location Filter -->
-                    <TextBlock Grid.Row="1" Grid.Column="0" 
-                               Text="Location:" 
-                               VerticalAlignment="Center" 
-                               FontSize="14" 
-                               FontWeight="SemiBold" 
-                               Margin="0,0,10,0"
-                               Foreground="#2C3E50"/>
-                    <ComboBox Name="LocationComboBox" 
-                              Grid.Row="1" Grid.Column="1"
-                              ItemsSource="{Binding LocationRequestCounts.Keys}"
-                              SelectedItem="{Binding SelectedLocation}"
-                              DisplayMemberPath="."
-                              VerticalAlignment="Center"
-                              SelectionChanged="LocationComboBox_SelectionChanged"/>
-
-                    <!-- Language Filter -->
-                    <TextBlock Grid.Row="1" Grid.Column="3" 
-                               Text="Language:" 
-                               VerticalAlignment="Center" 
-                               FontSize="14" 
-                               FontWeight="SemiBold" 
-                               Margin="0,0,10,0"
-                               Foreground="#2C3E50"/>
-                    <ComboBox Name="LanguageComboBox" 
-                              Grid.Row="1" Grid.Column="4"
-                              ItemsSource="{Binding LanguageRequestCounts.Keys}"
-                              SelectedItem="{Binding SelectedLanguage}"
-                              DisplayMemberPath="."
-                              VerticalAlignment="Center"
-                              IsEnabled="False"
-                              SelectionChanged="LanguageComboBox_SelectionChanged"/>
-                </Grid>
-            </GroupBox>
-
-            <!-- Year Selection -->
-            <GroupBox Grid.Row="2" Header="Time Period" Margin="0,0,0,15" BorderBrush="#DEE2E6">
-                <StackPanel Margin="10" Orientation="Horizontal">
-                    <TextBlock Text="Year:" 
-                               VerticalAlignment="Center" 
-                               FontSize="14" 
-                               FontWeight="SemiBold" 
-                               Margin="0,0,10,0"
-                               Foreground="#2C3E50"/>
-                    <ComboBox Name="YearComboBox" 
-                              Width="120" 
-                              ItemsSource="{Binding Years}"
-                              SelectedItem="{Binding SelectedYear}"
-                              DisplayMemberPath="."
-                              VerticalAlignment="Center"
-                              SelectionChanged="YearComboBox_SelectionChanged"/>
-                    
-                    <TextBlock Name="TimeDescription"
-                               Text="(Select 'All Years' to view yearly data, or specific year to view monthly data)"
-                               Margin="20,0,0,0"
-                               VerticalAlignment="Center"
-                               FontStyle="Italic"
-                               Foreground="#6C757D"/>
+                <StackPanel Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="4" 
+                            Orientation="Horizontal" 
+                            Margin="0,0,0,10">
+                    <RadioButton Name="LocationRadio" 
+                                 Content="Location" 
+                                 IsChecked="True"
+                                 Margin="0,0,20,0"
+                                 VerticalAlignment="Center"
+                                 Checked="FilterType_Changed"/>
+                    <RadioButton Name="LanguageRadio" 
+                                 Content="Language" 
+                                 VerticalAlignment="Center"
+                                 Checked="FilterType_Changed"/>
                 </StackPanel>
-            </GroupBox>
 
-            <!-- Statistics Display -->
-            <GroupBox Grid.Row="3" Header="Statistics" BorderBrush="#DEE2E6">
-                <Grid Margin="10">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                    </Grid.RowDefinitions>
+                <!-- Location Filter -->
+                <TextBlock Grid.Row="1" Grid.Column="0" 
+                           Text="Location:" 
+                           VerticalAlignment="Center" 
+                           FontSize="14" 
+                           FontWeight="SemiBold" 
+                           Margin="0,0,10,0"
+                           Foreground="#2C3E50"/>
+                <ComboBox Name="LocationComboBox" 
+                          Grid.Row="1" Grid.Column="1"
+                          ItemsSource="{Binding LocationRequestCounts.Keys}"
+                          SelectedItem="{Binding SelectedLocation}"
+                          DisplayMemberPath="."
+                          VerticalAlignment="Center"
+                          SelectionChanged="LocationComboBox_SelectionChanged"/>
 
-                    <!-- Current Filter Display -->
-                    <Border Grid.Row="0" Background="#E3F2FD" Padding="10" Margin="0,0,0,15" CornerRadius="5">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="Showing requests for: " FontWeight="SemiBold" Foreground="#1976D2"/>
-                            <TextBlock Name="FilterDisplay" FontWeight="Bold" Foreground="#1976D2"/>
-                            <TextBlock Text=" | Time period: " Margin="20,0,0,0" FontWeight="SemiBold" Foreground="#1976D2"/>
-                            <TextBlock Name="TimeDisplay" FontWeight="Bold" Foreground="#1976D2"/>
-                        </StackPanel>
-                    </Border>
+                <!-- Language Filter -->
+                <TextBlock Grid.Row="1" Grid.Column="3" 
+                           Text="Language:" 
+                           VerticalAlignment="Center" 
+                           FontSize="14" 
+                           FontWeight="SemiBold" 
+                           Margin="0,0,10,0"
+                           Foreground="#2C3E50"/>
+                <ComboBox Name="LanguageComboBox" 
+                          Grid.Row="1" Grid.Column="4"
+                          ItemsSource="{Binding LanguageRequestCounts.Keys}"
+                          SelectedItem="{Binding SelectedLanguage}"
+                          DisplayMemberPath="."
+                          VerticalAlignment="Center"
+                          IsEnabled="False"
+                          SelectionChanged="LanguageComboBox_SelectionChanged"/>
+            </Grid>
+        </GroupBox>
 
-                    <!-- Request Count Display -->
-                    <Border Grid.Row="1" Background="#4CAF50" CornerRadius="5" Padding="20,15" Margin="0,0,0,15">
-                        <StackPanel HorizontalAlignment="Center">
-                            <TextBlock Text="Total Requests" FontWeight="SemiBold" Foreground="White" HorizontalAlignment="Center" FontSize="16"/>
-                            <TextBlock Name="RequestCountDisplay" Text="0" 
-                                       FontSize="36" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
-                        </StackPanel>
-                    </Border>
+        <!-- Year Selection -->
+        <GroupBox Grid.Row="2" Header="Time Period" Margin="0,0,0,15" BorderBrush="#DEE2E6">
+            <StackPanel Margin="10" Orientation="Horizontal">
+                <TextBlock Text="Year:" 
+                           VerticalAlignment="Center" 
+                           FontSize="14" 
+                           FontWeight="SemiBold" 
+                           Margin="0,0,10,0"
+                           Foreground="#2C3E50"/>
+                <ComboBox Name="YearComboBox" 
+                          Width="120" 
+                          ItemsSource="{Binding Years}"
+                          SelectedItem="{Binding SelectedYear}"
+                          DisplayMemberPath="."
+                          VerticalAlignment="Center"
+                          SelectionChanged="YearComboBox_SelectionChanged"/>
+                
+                <TextBlock Name="TimeDescription"
+                           Text="(Select 'All Years' to view yearly data, or specific year to view monthly data)"
+                           Margin="20,0,0,0"
+                           VerticalAlignment="Center"
+                           FontStyle="Italic"
+                           Foreground="#6C757D"/>
+            </StackPanel>
+        </GroupBox>
 
-                    <!-- Statistics Table with proper size -->
-                    <Border Grid.Row="2" Background="White" BorderBrush="#DEE2E6" BorderThickness="1" CornerRadius="5" Padding="20">
-                        <Grid>
-                            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Height="400">
-                                <DataGrid Name="StatisticsDataGrid"
-                                          AutoGenerateColumns="False"
-                                          IsReadOnly="True"
-                                          GridLinesVisibility="Horizontal"
-                                          AlternatingRowBackground="#F8F9FA"
-                                          HeadersVisibility="Column"
-                                          BorderThickness="0"
-                                          Background="Transparent"
-                                          MinHeight="350">
-                                    <DataGrid.Columns>
-                                        <DataGridTextColumn Header="Period" Binding="{Binding Period}" Width="150" 
-                                                            HeaderStyle="{x:Null}"/>
-                                        <DataGridTextColumn Header="Request Count" Binding="{Binding Count}" Width="150"
-                                                            HeaderStyle="{x:Null}"/>
-                                    </DataGrid.Columns>
-                                    <DataGrid.ColumnHeaderStyle>
-                                        <Style TargetType="DataGridColumnHeader">
-                                            <Setter Property="Background" Value="#34495E"/>
-                                            <Setter Property="Foreground" Value="White"/>
-                                            <Setter Property="FontWeight" Value="Bold"/>
-                                            <Setter Property="Padding" Value="10,8"/>
-                                            <Setter Property="BorderThickness" Value="0"/>
-                                        </Style>
-                                    </DataGrid.ColumnHeaderStyle>
-                                    <DataGrid.RowStyle>
-                                        <Style TargetType="DataGridRow">
-                                            <Setter Property="Padding" Value="5"/>
-                                        </Style>
-                                    </DataGrid.RowStyle>
-                                </DataGrid>
-                            </ScrollViewer>
+        <!-- Statistics Display -->
+        <GroupBox Grid.Row="3" Header="Statistics" BorderBrush="#DEE2E6">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
 
-                            <!-- No Data Message -->
-                            <TextBlock Name="NoDataMessage"
-                                       Text="No data available for the selected filters"
-                                       FontSize="14"
-                                       Foreground="#6C757D"
-                                       HorizontalAlignment="Center"
-                                       VerticalAlignment="Center"
-                                       Margin="20"
-                                       Visibility="Collapsed"/>
-                        </Grid>
-                    </Border>
-                </Grid>
-            </GroupBox>
-        </Grid>
-    </ScrollViewer>
+                <!-- Current Filter Display -->
+                <Border Grid.Row="0" Background="#E3F2FD" Padding="10" Margin="0,0,0,15" CornerRadius="5">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Showing requests for: " FontWeight="SemiBold" Foreground="#1976D2"/>
+                        <TextBlock Name="FilterDisplay" FontWeight="Bold" Foreground="#1976D2"/>
+                        <TextBlock Text=" | Time period: " Margin="20,0,0,0" FontWeight="SemiBold" Foreground="#1976D2"/>
+                        <TextBlock Name="TimeDisplay" FontWeight="Bold" Foreground="#1976D2"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Request Count Display -->
+                <Border Grid.Row="1" Background="#4CAF50" CornerRadius="5" Padding="20,15" Margin="0,0,0,15">
+                    <StackPanel HorizontalAlignment="Center">
+                        <TextBlock Text="Total Requests" FontWeight="SemiBold" Foreground="White" HorizontalAlignment="Center" FontSize="16"/>
+                        <TextBlock Name="RequestCountDisplay" Text="0" 
+                                   FontSize="36" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Statistics Table with scroll only here -->
+                <Border Grid.Row="2" Background="White" BorderBrush="#DEE2E6" BorderThickness="1" CornerRadius="5" Padding="20">
+                    <Grid>
+                        <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                            <DataGrid Name="StatisticsDataGrid"
+                                      AutoGenerateColumns="False"
+                                      IsReadOnly="True"
+                                      GridLinesVisibility="Horizontal"
+                                      AlternatingRowBackground="#F8F9FA"
+                                      HeadersVisibility="Column"
+                                      BorderThickness="0"
+                                      Background="Transparent"
+                                      MinHeight="350">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Period" Binding="{Binding Period}" Width="150"/>
+                                    <DataGridTextColumn Header="Request Count" Binding="{Binding Count}" Width="150"/>
+                                    <DataGridTextColumn Header="Percentage (%)" Binding="{Binding Percentage, StringFormat={}{0:F2}%}" Width="150"/>
+                                </DataGrid.Columns>
+                                <DataGrid.ColumnHeaderStyle>
+                                    <Style TargetType="DataGridColumnHeader">
+                                        <Setter Property="Background" Value="#34495E"/>
+                                        <Setter Property="Foreground" Value="White"/>
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                        <Setter Property="Padding" Value="10,8"/>
+                                        <Setter Property="BorderThickness" Value="0"/>
+                                    </Style>
+                                </DataGrid.ColumnHeaderStyle>
+                                <DataGrid.RowStyle>
+                                    <Style TargetType="DataGridRow">
+                                        <Setter Property="Padding" Value="5"/>
+                                    </Style>
+                                </DataGrid.RowStyle>
+                            </DataGrid>
+                        </ScrollViewer>
+
+                        <!-- No Data Message -->
+                        <TextBlock Name="NoDataMessage"
+                                   Text="No data available for the selected filters"
+                                   FontSize="14"
+                                   Foreground="#6C757D"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   Margin="20"
+                                   Visibility="Collapsed"/>
+                    </Grid>
+                </Border>
+            </Grid>
+        </GroupBox>
+    </Grid>
 </Page>
