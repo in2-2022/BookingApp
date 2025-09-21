@@ -1,149 +1,93 @@
-/*using System;
-using System.Collections.Generic;
+using System;
 using System.Collections.ObjectModel;
-using System.Linq;
 using System.Windows.Input;
 using BookingApp.Commands;
-using BookingApp.Domain.Model;
-using BookingApp.Services;
 using BookingApp.ViewModels;
 using LiveCharts;
 using LiveCharts.Wpf;
 
 namespace BookingApp.Presentation.ViewModel
 {
-    public class TourStatisticsViewModel : ViewModelBase
+    public class TourStatisticsPageViewModel : ViewModelBase
     {
-        private readonly int _touristId;
-        private readonly TourRequestService _service;
-
+        // --- Komanda za dugme nazad ---
         public ICommand BackCommand { get; }
-        public Action? GoBackAction { get; set; }
 
+        public Action? BackAction { get; set; }
+
+        // --- Filter ---
         public ObservableCollection<int> AvailableYears { get; set; }
-        private int? _selectedYear;
-        public int? SelectedYear
+        private int _selectedYear;
+        public int SelectedYear
         {
             get => _selectedYear;
             set
             {
-                _selectedYear = value;
-                OnPropertyChanged(nameof(SelectedYear));
-                LoadStatistics();
+                SetProperty(ref _selectedYear, value);
+                LoadStatisticsForYear(value); // učitaj podatke za izabranu godinu
             }
         }
 
-        // Charts
+        // --- Podaci za prikaz ---
         public SeriesCollection AcceptanceSeries { get; set; }
         public SeriesCollection RequestsByLanguageSeries { get; set; }
         public SeriesCollection RequestsByLocationSeries { get; set; }
 
-        public List<Axis> LanguageAxisX { get; set; }
-        public List<Axis> LocationAxisX { get; set; }
-        public List<Axis> AxisY { get; set; }
+        public string[] LanguageAxisX { get; set; }
+        public string[] LocationAxisX { get; set; }
 
         public string AveragePeopleText { get; set; }
 
-        public TourStatisticsViewModel(int touristId)
+        public Func<double, string> AxisY { get; set; }
+
+        public TourStatisticsPageViewModel()
         {
-            _touristId = touristId;
-            _service = new TourRequestService();
+            BackCommand = new RelayCommand(_ => BackAction?.Invoke());
 
-            BackCommand = new RelayCommand(_ => GoBackAction?.Invoke());
+            // Primer podataka
+            AvailableYears = new ObservableCollection<int> { 2023, 2024, 2025 };
+            SelectedYear = 2025;
 
-            var allRequests = _service.GetByTouristId(_touristId)
-                                      .Where(r => !(r is TourRequest)) // samo obične ture
-                                      .ToList();
+            AxisY = value => value.ToString("N0");
 
-            AvailableYears = new ObservableCollection<int>(allRequests
-                .Select(r => r.Date.Year)
-                .Distinct()
-                .OrderBy(y => y));
+            AcceptanceSeries = new SeriesCollection();
+            RequestsByLanguageSeries = new SeriesCollection();
+            RequestsByLocationSeries = new SeriesCollection();
 
-            LoadStatistics();
+            LanguageAxisX = new[] { "English", "Spanish", "French" };
+            LocationAxisX = new[] { "Paris", "London", "Rome" };
+
+            AveragePeopleText = "3.5";
+
+            // Učitaj testne podatke
+            LoadStatisticsForYear(SelectedYear);
         }
 
-        private void LoadStatistics()
+        private void LoadStatisticsForYear(int year)
         {
-            var requests = _service.GetByTouristId(_touristId)
-                                   .Where(r => !(r is ComplexTourRequest))
-                                   .ToList();
+            // --- Pie chart acceptance ---
+            AcceptanceSeries.Clear();
+            AcceptanceSeries.Add(new PieSeries { Title = "Accepted", Values = new ChartValues<double> { 20 }, DataLabels = true });
+            AcceptanceSeries.Add(new PieSeries { Title = "Rejected", Values = new ChartValues<double> { 5 }, DataLabels = true });
 
-            if (SelectedYear.HasValue)
-                requests = requests.Where(r => r.Date.Year == SelectedYear.Value).ToList();
-
-            // Accepted vs Rejected
-            var accepted = requests.Count(r => r.Status == "Accepted");
-            var rejected = requests.Count(r => r.Status != "Accepted");
-
-            AcceptanceSeries = new SeriesCollection
+            // --- Bar chart by language ---
+            RequestsByLanguageSeries.Clear();
+            RequestsByLanguageSeries.Add(new ColumnSeries
             {
-                new PieSeries { Title = "Accepted", Values = new ChartValues<int> { accepted } },
-                new PieSeries { Title = "Rejected", Values = new ChartValues<int> { rejected } }
-            };
+                Title = "Requests",
+                Values = new ChartValues<double> { 10, 5, 8 }
+            });
 
-            // By language
-            var byLang = requests.GroupBy(r => r.Language)
-                                 .Select(g => new { Language = g.Key, Count = g.Count() })
-                                 .ToList();
+            // --- Bar chart by location ---
+            RequestsByLocationSeries.Clear();
+            RequestsByLocationSeries.Add(new ColumnSeries
+            {
+                Title = "Requests",
+                Values = new ChartValues<double> { 7, 10, 6 }
+            });
 
-            RequestsByLanguageSeries = new SeriesCollection
-            {
-                new ColumnSeries
-                {
-                    Title = "Requests",
-                    Values = new ChartValues<int>(byLang.Select(x => x.Count))
-                }
-            };
-            LanguageAxisX = new List<Axis>
-            {
-                new Axis { Labels = byLang.Select(x => x.Language).ToList() }
-            };
-
-            // By location
-            var byLoc = requests.GroupBy(r => r.Location.City + ", " + r.Location.Country)
-                                .Select(g => new { Loc = g.Key, Count = g.Count() })
-                                .ToList();
-
-            RequestsByLocationSeries = new SeriesCollection
-            {
-                new ColumnSeries
-                {
-                    Title = "Requests",
-                    Values = new ChartValues<int>(byLoc.Select(x => x.Count))
-                }
-            };
-            LocationAxisX = new List<Axis>
-            {
-                new Axis { Labels = byLoc.Select(x => x.Loc).ToList() }
-            };
-
-            // Common Y axis
-            AxisY = new List<Axis>
-            {
-                new Axis { Title = "Number of Requests" }
-            };
-
-            // Average people
-            var acceptedRequests = requests.Where(r => r.Status == "Accepted").ToList();
-            if (acceptedRequests.Any())
-            {
-                var avg = acceptedRequests.Average(r => r.NumberOfPeople);
-                AveragePeopleText = $"Average people per accepted request: {avg:F2}";
-            }
-            else
-            {
-                AveragePeopleText = "No accepted requests.";
-            }
-
-            OnPropertyChanged(nameof(AcceptanceSeries));
-            OnPropertyChanged(nameof(RequestsByLanguageSeries));
-            OnPropertyChanged(nameof(RequestsByLocationSeries));
-            OnPropertyChanged(nameof(LanguageAxisX));
-            OnPropertyChanged(nameof(LocationAxisX));
-            OnPropertyChanged(nameof(AxisY));
-            OnPropertyChanged(nameof(AveragePeopleText));
+            // --- Average people ---
+            AveragePeopleText = "3.5";
         }
     }
 }
-*/

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Input;
@@ -74,7 +75,23 @@ namespace BookingApp.Presentation.ViewModel;
         public ICommand ViewAllCommand { get; }
         public ICommand ReserveCommand { get; }
         public ICommand BackCommand { get; }
+        
+        // Navigacija bottom bar
+        public ICommand NavigateRequestsCommand { get; set; }
+        public ICommand NavigateFeedbackCommand { get; set; }
+        public ICommand NavigateReservationsCommand { get; set; }
+        public ICommand NotificationsCommand { get; set; }
+        
+        // Delegati za navigaciju
+        public Action? NavigateToAllToursAction { get; set; }
+        public Action<SearchParameters>? NavigateToSearchedToursAction { get; set; }
+        public Action? NavigateRequestsAction { get; set; }
+        public Action? NavigateFeedbackAction { get; set; }
+        public Action? NavigateReservationsAction { get; set; }
+        public Action? NavigateNotificationsAction { get; set; }
 
+
+        
         public SearchTourPageViewModel(User loggedInUser)
         {
             LoggedInUser = loggedInUser;
@@ -87,6 +104,13 @@ namespace BookingApp.Presentation.ViewModel;
             ViewAllCommand = new RelayCommand(_ => ViewAll());
             ReserveCommand = new RelayCommand(_ => Reserve());
             BackCommand = new RelayCommand(_ => GoBack());
+            
+            // Bottom navigation
+            NavigateRequestsCommand = new RelayCommand(_ => NavigateRequestsAction?.Invoke());
+            NavigateFeedbackCommand = new RelayCommand(_ => NavigateFeedbackAction?.Invoke());
+            NavigateReservationsCommand = new RelayCommand(_ => NavigateReservationsAction?.Invoke());
+            NotificationsCommand = new RelayCommand(_ => NavigateNotificationsAction?.Invoke());
+
         }
 
         private void Search()
@@ -151,5 +175,13 @@ namespace BookingApp.Presentation.ViewModel;
             Duration = null;
             SelectedLanguage = null;
             Guests = null;
+        }
+        public class SearchParameters
+        {
+            public string? Country { get; set; }
+            public string? City { get; set; }
+            public string? Language { get; set; }
+            public int? NumberOfPeople { get; set; }
+            public int? Duration { get; set; }
         }
     }

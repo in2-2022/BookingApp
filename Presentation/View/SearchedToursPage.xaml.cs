@@ -1,5 +1,6 @@
 using System.Windows.Controls;
 using BookingApp.Presentation.ViewModel;
+using BookingApp.Model; // ako ti treba trenutni korisnik
 
 namespace BookingApp.Presentation.View;
 
@@ -7,6 +8,8 @@ namespace BookingApp.Presentation.View;
 public partial class SearchedToursPage : Page
 {
     public SearchedToursPageViewModel ViewModel;
+    
+    private readonly User _currentUser;
     
     private readonly string _country;
     private readonly string _city;
@@ -50,6 +53,8 @@ public partial class SearchedToursPage : Page
             var notificationsPage = new TourNotificationPage();
             this.NavigationService?.Navigate(notificationsPage);
         };
+        
+        
 
         DataContext = ViewModel;
         

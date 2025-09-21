@@ -24,13 +24,19 @@ public class CreateTourRequestPageViewModel : BaseViewModel
 
         // Komande
         public ICommand CreateRequestCommand { get; }
+        
+        public ICommand GoBackCommand { get; }      // komanda za dugme ←
+        
+        public Action? GoBackAction { get; set; }  // delegat za navigaciju nazad
 
+        public Action? NavigateToMyRequestsPageAction { get; set; }
         public CreateTourRequestPageViewModel(int touristId)
         {
             _touristId = touristId;
             _service = new TourRequestService();
 
             CreateRequestCommand = new RelayCommand(CreateRequest);
+            GoBackCommand = new RelayCommand(_ => GoBackAction?.Invoke());
         }
 
         private void CreateRequest(object? _)
@@ -75,6 +81,9 @@ public class CreateTourRequestPageViewModel : BaseViewModel
                 EndDate = EndDate.Value,
                 Status = TourRequestStatus.OnHold
             };
+            
+            // Navigacija
+            //NavigateToMyRequestsPageAction?.Invoke();
 
             /*try
             {

@@ -69,8 +69,54 @@ public class AllReservationsPageViewModel : ViewModelBase
                     DurationInHours = 3,
                     Language = "French",
                     DateTime = DateTime.Now.AddDays(5)
+                },
+                new TourReservationDummy
+                {
+                    Name = "Historic Novi Sad Walk",
+                    City = "Novi Sad",
+                    Country = "Serbia",
+                    DurationInHours = 2,
+                    Language = "English",
+                    DateTime = DateTime.Now.AddDays(1)
+                },
+                new TourReservationDummy
+                {
+                    Name = "Danube River Cruise",
+                    City = "Belgrade",
+                    Country = "Serbia",
+                    DurationInHours = 5,
+                    Language = "German",
+                    DateTime = DateTime.Now.AddDays(3)
+                },
+                new TourReservationDummy
+                {
+                    Name = "Serbian Traditional Cuisine Tour",
+                    City = "Nis",
+                    Country = "Serbia",
+                    DurationInHours = 4,
+                    Language = "English",
+                    DateTime = DateTime.Now.AddDays(7)
+                },
+                new TourReservationDummy
+                {
+                    Name = "Belgrade Nightlife Experience",
+                    City = "Belgrade",
+                    Country = "Serbia",
+                    DurationInHours = 3,
+                    Language = "English",
+                    DateTime = DateTime.Now.AddDays(4)
+                },
+                new TourReservationDummy
+                {
+                    Name = "Fruska Gora Hiking Trip",
+                    City = "Sremski Karlovci",
+                    Country = "Serbia",
+                    DurationInHours = 6,
+                    Language = "Serbian",
+                    DateTime = DateTime.Now.AddDays(6)
                 }
             };
+
 
             // Komande
             NavigateBackCommand = new RelayCommand(_ => NavigateBackAction?.Invoke());

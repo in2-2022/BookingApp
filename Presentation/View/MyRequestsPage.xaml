@@ -3,89 +3,192 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:vm="clr-namespace:BookingApp.Presentation.ViewModel"
       Title="MyRequestsPage"
-      Background="White">
+      Background="#F9FFFB">
+
+    <Page.Resources>
+        <!-- Stil za okrugla dugmad sa ikonicom -->
+        <Style x:Key="IconButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#A5D6A7"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="FontSize" Value="24"/>
+            <Setter Property="Height" Value="55"/>
+            <Setter Property="Width" Value="55"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="BorderBrush" Value="#81C784"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}" 
+                                CornerRadius="12">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#81C784"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#66BB6A"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Stil za TabItem kako bi bili veći i klikabilniji -->
+        <Style TargetType="TabItem" x:Key="BigTabItem">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Background" Value="#E0F2F1"/>
+            <Setter Property="Margin" Value="2"/>
+            <Setter Property="BorderBrush" Value="#A5D6A7"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border Name="Border" Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}" 
+                                CornerRadius="10,10,0,0" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter ContentSource="Header" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Border" Property="Background" Value="#A5D6A7"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Border" Property="Background" Value="#81C784"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
 
     <Grid Margin="0">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/> <!-- Action bar -->
             <RowDefinition Height="*"/>    <!-- Content -->
-            <RowDefinition Height="Auto"/> <!-- Add Request -->
         </Grid.RowDefinitions>
 
         <!-- Action bar -->
-        <DockPanel Grid.Row="0" Background="#FF2C3E50" Height="50" VerticalAlignment="Top">
-            <Button DockPanel.Dock="Left" Width="40" Height="40" Margin="10,5" Content="←"
+        <DockPanel Grid.Row="0" Background="#A5D6A7" Height="60" VerticalAlignment="Top">
+            <!-- Back button -->
+            <Button DockPanel.Dock="Left" Width="45" Height="45" Style="{StaticResource IconButtonStyle}" Margin="10,5" Content="←"
                     Command="{Binding BackCommand}"/>
-            <TextBlock Text="Requested Tours" Foreground="White" FontSize="18" VerticalAlignment="Center" Margin="10,0,0,0"/>
-            
-            <!-- Dugme Info sa desne strane -->
-            <Button DockPanel.Dock="Right" Width="40" Height="40" Margin="10,5"
-                    Content="i" Foreground="White" Background="Transparent" BorderBrush="Transparent"
-                    FontWeight="Bold"
+
+            <!-- Title -->
+            <TextBlock Text="Requested Tours" Foreground="White" FontSize="22" FontWeight="Bold"
+                       VerticalAlignment="Center" Margin="15,0,0,0"/>
+
+            <!-- Info button -->
+            <Button DockPanel.Dock="Right" Width="45" Height="45" Style="{StaticResource IconButtonStyle}" Margin="0,5"
+                    Content="🛈" FontSize="20" FontWeight="Bold"
                     Command="{Binding NavigateToStatisticsCommand}"/>
         </DockPanel>
 
-        <TabControl Grid.Row="1" Margin="0,10">
-    <!-- Tab za obične zahteve -->
-    <TabItem Header="Ordinary Requests">
-        <ScrollViewer>
-            <StackPanel>
-                <ItemsControl ItemsSource="{Binding Requests}">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <Border BorderThickness="1" BorderBrush="LightGray" CornerRadius="6" Padding="12" Margin="10" Background="#FFF8F8F8">
-                                <StackPanel>
-                                    <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="16"/>
-                                    <TextBlock Text="{Binding Location.Country}" FontSize="14"/>
-                                    <TextBlock Text="{Binding Location.City}" FontSize="14"/>
-                                    <TextBlock Text="{Binding Duration}" FontSize="14"/>
-                                    <TextBlock Text="{Binding Language}" FontSize="14"/>
-                                    <TextBlock Text="{Binding AvailableSpots}" FontSize="14"/>
-                                    <TextBlock Text="{Binding Status}" FontWeight="SemiBold" FontSize="14" Foreground="DarkBlue"/>
-                                </StackPanel>
-                            </Border>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-
-                <!-- Dugme za dodavanje novog običnog zahteva -->
-                <StackPanel HorizontalAlignment="Center" Margin="0,12,0,12">
-                    <Button Width="60" Height="60" Content="+" 
-                            Command="{Binding CreateNewRequestCommand}"
-                            FontSize="28" FontWeight="Bold" Background="#FF2C3E50" Foreground="White"
-                            BorderBrush="Transparent" />
-                    <TextBlock Text="Add Request" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,8,0,0"/>
-                </StackPanel>
-            </StackPanel>
-        </ScrollViewer>
-    </TabItem>
-
-            <!-- Tab za kompleksne zahteve -->
-            <TabItem Header="Complex Requests">
+        <!-- TabControl -->
+        <TabControl Grid.Row="1" Margin="10">
+            <!-- Ordinary Requests -->
+            <TabItem Header="Ordinary Requests" Style="{StaticResource BigTabItem}">
                 <ScrollViewer>
-                    <ItemsControl ItemsSource="{Binding ComplexRequests}">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <Border BorderThickness="1" BorderBrush="DarkGray" CornerRadius="6" Padding="12" Margin="10" Background="#FFF0F0F0">
-                                    <StackPanel>
-                                        <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="16"/>
-                                        <TextBlock Text="{Binding Duration}" FontSize="14" Margin="0,2,0,2"/>
-                                        <TextBlock Text="{Binding Language}" FontSize="14" Margin="0,2,0,2"/>
-                                        <TextBlock Text="{Binding City}" FontSize="14" Margin="0,2,0,5"/>
-                                        
-                                        <!-- Dugme za prikaz svih delova kompleksnog zahteva -->
-                                        <Button Content="Show All Parts" Width="120" Margin="0,5,0,0"
-                                                Command="{Binding DataContext.ShowAllPartsCommand, RelativeSource={RelativeSource AncestorType=Page}}"
-                                                CommandParameter="{Binding}"/>
-                                    </StackPanel>
-                                </Border>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
+                    <StackPanel>
+                        <ItemsControl ItemsSource="{Binding Requests}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderThickness="1" BorderBrush="#A5D6A7" CornerRadius="12" Padding="12" Margin="10" Background="White">
+                                        <Border.Effect>
+                                            <DropShadowEffect BlurRadius="6" ShadowDepth="2" Opacity="0.2" Color="Black"/>
+                                        </Border.Effect>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Name}" 
+                                                       FontWeight="Bold" 
+                                                       FontSize="16"
+                                                       Foreground="#2E7D32"/>
+                                            <TextBlock Text="{Binding Country}" FontSize="14" Foreground="Black"/>
+                                            <TextBlock Text="{Binding City}" FontSize="14" Foreground="Black"/>
+                                            <TextBlock Text="{Binding Duration}" FontSize="14" Foreground="Black"/>
+                                            <TextBlock Text="{Binding Language}" FontSize="14" Foreground="Black"/>
+                                            <TextBlock Text="{Binding AvailableSpots}" FontSize="14" Foreground="Black"/>
+                                            <TextBlock Text="{Binding Status}" FontWeight="SemiBold" FontSize="14" Foreground="Black"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <!-- Add Request button -->
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,15">
+                            <Button Style="{StaticResource IconButtonStyle}" Content="+" Command="{Binding CreateNewRequestCommand}"/>
+                            <TextBlock Text="Add Request" FontSize="16" VerticalAlignment="Center" Margin="10,0,0,0" Foreground="Black"/>
+
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- Complex Requests -->
+            <TabItem Header="Complex Requests" Style="{StaticResource BigTabItem}">
+                <ScrollViewer>
+                    <StackPanel>
+                        <ItemsControl ItemsSource="{Binding ComplexRequests}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderThickness="1" BorderBrush="#81C784" CornerRadius="12" Padding="12" Margin="10" Background="White">
+                                        <Border.Effect>
+                                            <DropShadowEffect BlurRadius="6" ShadowDepth="2" Opacity="0.2" Color="Black"/>
+                                        </Border.Effect>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Name}" 
+                                                       FontWeight="Bold" 
+                                                       FontSize="16"
+                                                       Foreground="#2E7D32"/>
+                                            <TextBlock Text="{Binding Duration}" FontSize="14" Margin="0,2" Foreground="Black"/>
+                                            <TextBlock Text="{Binding Language}" FontSize="14" Margin="0,2" Foreground="Black"/>
+                                            <TextBlock Text="{Binding City}" FontSize="14" Margin="0,2,0,5" Foreground="Black"/>
+                                            
+                                            <!-- Prikaz delova kompleksne ture -->
+                                            <ItemsControl ItemsSource="{Binding Parts}">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Border BorderThickness="0.5" BorderBrush="#A5D6A7" CornerRadius="8" Padding="8" Margin="5" Background="White">
+                                                            <StackPanel>
+                                                                <TextBlock Text="{Binding Name}" 
+                                                                           FontWeight="Bold" 
+                                                                           FontSize="16"
+                                                                           Foreground="#2E7D32"/>
+                                                                <TextBlock Text="{Binding Country}" FontSize="12" Foreground="Black"/>
+                                                                <TextBlock Text="{Binding City}" FontSize="12" Foreground="Black"/>
+                                                                <TextBlock Text="{Binding Duration}" FontSize="12" Foreground="Black"/>
+                                                                <TextBlock Text="{Binding Language}" FontSize="12" Foreground="Black"/>
+                                                            </StackPanel>
+                                                        </Border>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+
+                                            <!-- Dugme za navigaciju ako želiš -->
+                                            <Button Width="200" Height="55" HorizontalAlignment="Center" Style="{StaticResource IconButtonStyle}" Content="Show All Parts" 
+                                                    Command="{Binding DataContext.ShowAllPartsCommand, RelativeSource={RelativeSource AncestorType=Page}}"
+                                                    CommandParameter="{Binding}" Margin="0,5"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
                 </ScrollViewer>
             </TabItem>
         </TabControl>
-
-        
     </Grid>
 </Page>

@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using BookingApp.Model;
+using BookingApp.Presentation.ViewModel;
 using BookingApp.ViewModels;
 
 namespace BookingApp.View

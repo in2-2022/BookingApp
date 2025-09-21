@@ -8,14 +8,25 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="64ae32ca-9d77-47df-a991-a05566282fd5" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Presentation/View/ComplexTourRequestPage.xaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Presentation/View/ComplexTourRequestPage.xaml.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Presentation/ViewModel/ComplexTourRequestPageViewModel.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/AllReservationsPage.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/AllReservationsPage.xaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/AllToursPage.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/AllToursPage.xaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/ComplexTourRequestPage.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/ComplexTourRequestPage.xaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/CreateTourRequestPage.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/CreateTourRequestPage.xaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/CreateTourRequestPage.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/CreateTourRequestPage.xaml.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Presentation/View/MyRequestsPage.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/MyRequestsPage.xaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/MyRequestsPage.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/MyRequestsPage.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/ViewModel/MyRequestsPageViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/ViewModel/MyRequestsPageViewModel.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/ViewModel/SearchedToursPageViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/ViewModel/SearchedToursPageViewModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/SearchedToursPage.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/SearchedToursPage.xaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/SearchedToursPage.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/SearchedToursPage.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/TourBooking.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TourBooking.xaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/TourNotificationPage.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TourNotificationPage.xaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/TourStatistics.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TourStatistics.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/TourStatisticsPage.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TourStatisticsPage.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/ViewModel/AllReservationsPageViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/ViewModel/AllReservationsPageViewModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/ViewModel/CreateTourRequestPageViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/ViewModel/CreateTourRequestPageViewModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/ViewModel/SearchTourPageViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/ViewModel/SearchTourPageViewModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/ViewModel/TourNotificationPageViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/ViewModel/TourNotificationPageViewModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/ViewModel/TourStatisticsPageViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/ViewModel/TourStatisticsPageViewModel.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -50,16 +61,13 @@
   </component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/Presentation/View/GuestOverview.xaml.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="mock://D:/sims projekat/sims-in-2025-group-1-team-c/Presentation/View/GuestRatingWindow.xaml" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://D:/sims projekat/sims-in-2025-group-1-team-c/Presentation/View/MyReservationsPage.xaml.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://D:/sims projekat/sims-in-2025-group-1-team-c/Presentation/View/MyReservationsPage.xaml.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Presentation/ViewModel/TourStatisitcsViewModel.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Repository/AccommodationRepository.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Repository/CommentRepository.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Repository/UserRepository.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Serializer/ISerializable.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Serializer/Serializer.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/obj/Debug/net8.0-windows/.NETCoreApp,Version=v8.0.AssemblyAttributes.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/obj/Debug/net8.0-windows/BookingApp_hlvjkfsk_wpftmp.AssemblyInfo.cs" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="ProblemsViewState">
@@ -163,7 +171,7 @@
       <workItem from="1757878827701" duration="2187000" />
       <workItem from="1758277919230" duration="35879000" />
       <workItem from="1758385647573" duration="4857000" />
-      <workItem from="1758457955411" duration="12070000" />
+      <workItem from="1758457955411" duration="28661000" />
     </task>
     <task id="LOCAL-00001" summary="napravljena klasa Tour">
       <option name="closed" value="true" />

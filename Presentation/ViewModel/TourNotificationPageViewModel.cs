@@ -44,13 +44,60 @@ namespace BookingApp.Presentation.ViewModel
                     Duration = "3 hours",
                     MaxPeople = 15,
                     Language = "French"
+                },
+                new TourNotificationDto
+                {
+                    Name = "Historic Novi Sad Walk",
+                    City = "Novi Sad",
+                    Country = "Serbia",
+                    Duration = "2 hours",
+                    MaxPeople = 12,
+                    Language = "English"
+                },
+                new TourNotificationDto
+                {
+                    Name = "Danube River Cruise",
+                    City = "Belgrade",
+                    Country = "Serbia",
+                    Duration = "5 hours",
+                    MaxPeople = 25,
+                    Language = "German"
+                },
+                new TourNotificationDto
+                {
+                    Name = "Serbian Traditional Cuisine Tour",
+                    City = "Nis",
+                    Country = "Serbia",
+                    Duration = "4 hours",
+                    MaxPeople = 10,
+                    Language = "English"
+                },
+                new TourNotificationDto
+                {
+                    Name = "Belgrade Nightlife Experience",
+                    City = "Belgrade",
+                    Country = "Serbia",
+                    Duration = "3 hours",
+                    MaxPeople = 15,
+                    Language = "English"
+                },
+                new TourNotificationDto
+                {
+                    Name = "Fruska Gora Hiking Trip",
+                    City = "Sremski Karlovci",
+                    Country = "Serbia",
+                    Duration = "6 hours",
+                    MaxPeople = 8,
+                    Language = "Serbian"
                 }
             };
 
             BackCommand = new RelayCommand(_ => NavigateBackAction?.Invoke());
+            
         }
     }
 
+  
     public class TourNotificationDto
     {
         public string Name { get; set; }

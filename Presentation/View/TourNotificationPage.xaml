@@ -6,7 +6,7 @@
       mc:Ignorable="d"
       Title="Tour Notifications">
 
-    <Grid Margin="10">
+    <Grid Background="White">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/> <!-- Action bar -->
             <RowDefinition Height="Auto"/> <!-- Icon -->
@@ -14,22 +14,30 @@
         </Grid.RowDefinitions>
 
         <!-- Action Bar -->
-        <DockPanel Grid.Row="0" LastChildFill="True" Margin="0,0,0,10">
-            <Button Content="← Back"
-                    Width="80"
+        <DockPanel Grid.Row="0" Background="#A5D6A7" Height="50">
+            <Button Content="←"
+                    Width="50" Height="40"
+                    Margin="10,0,0,0"
                     Command="{Binding BackCommand}"
-                    DockPanel.Dock="Left"/>
+                    DockPanel.Dock="Left"
+                    Background="White"
+                    Foreground="#2E7D32"
+                    FontSize="20"
+                    FontWeight="Bold"
+                    BorderThickness="0"
+                    Cursor="Hand"/>
             <TextBlock Text="Tour Notifications"
+                       Foreground="White"
                        FontSize="22"
                        FontWeight="Bold"
                        VerticalAlignment="Center"
                        HorizontalAlignment="Center"
-                       Margin="0,0,80,0"/>
+                       Margin="0,0,60,0"/>
         </DockPanel>
 
         <!-- Bell Icon -->
         <TextBlock Grid.Row="1"
-                   FontSize="48"
+                   FontSize="60"
                    Text="🔔"
                    HorizontalAlignment="Center"
                    VerticalAlignment="Center"
@@ -37,36 +45,46 @@
 
         <!-- Notifications List -->
         <ScrollViewer Grid.Row="2"
-                      VerticalScrollBarVisibility="Auto">
+                      VerticalScrollBarVisibility="Auto"
+                      Margin="20,0,20,20">
             <ItemsControl ItemsSource="{Binding Notifications}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border BorderBrush="Gray"
+                        <Border BorderBrush="#A5D6A7"
                                 BorderThickness="1"
-                                CornerRadius="8"
-                                Padding="10"
-                                Margin="0,0,0,10"
-                                Background="#F9F9F9">
+                                CornerRadius="10"
+                                Padding="12"
+                                Margin="0,0,0,12"
+                                Background="White">
+                            <Border.Effect>
+                                <DropShadowEffect BlurRadius="8"
+                                                  ShadowDepth="2"
+                                                  Opacity="0.3"
+                                                  Color="Black"/>
+                            </Border.Effect>
                             <StackPanel>
-                                <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="16"/>
+                                <TextBlock Text="{Binding Name}" 
+                                           FontWeight="Bold" 
+                                           FontSize="16"
+                                           Foreground="#2E7D32"/>
                                 <TextBlock>
-                                    <Run Text="City: "/>
+                                    <Run Text="City: " Foreground="Gray"/>
                                     <Run Text="{Binding City}"/>
                                 </TextBlock>
                                 <TextBlock>
-                                    <Run Text="Country: "/>
+                                    <Run Text="Country: " Foreground="Gray"/>
                                     <Run Text="{Binding Country}"/>
                                 </TextBlock>
                                 <TextBlock>
-                                    <Run Text="Duration: "/>
+                                    <Run Text="Duration: " Foreground="Gray"/>
                                     <Run Text="{Binding Duration}"/>
                                 </TextBlock>
                                 <TextBlock>
-                                    <Run Text="Max People: "/>
+                                    <Run Text="Max People: " Foreground="Gray"/>
                                     <Run Text="{Binding MaxPeople}"/>
                                 </TextBlock>
                                 <TextBlock>
-                                    <Run Text="Language: "/>
+                                    <Run Text="Language: " Foreground="Gray"/>
                                     <Run Text="{Binding Language}"/>
                                 </TextBlock>
                             </StackPanel>

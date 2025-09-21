@@ -1,24 +1,26 @@
 using System.Windows.Controls;
 using BookingApp.Presentation.ViewModel;
-using BookingApp.ViewModels;
-/*
+
 namespace BookingApp.Presentation.View
 {
     public partial class TourStatisticsPage : Page
     {
-        public TourStatisticsPage(int touristId)
+        private readonly TourStatisticsPageViewModel _viewModel;
+
+        public TourStatisticsPage()
         {
             InitializeComponent();
 
-            var vm = new TourStatisticsViewModel(touristId);
+            _viewModel = new TourStatisticsPageViewModel();
 
-            vm.GoBackAction = () =>
+            // Povezivanje dugmeta nazad
+            _viewModel.BackAction = () =>
             {
                 if (this.NavigationService?.CanGoBack == true)
                     this.NavigationService.GoBack();
             };
 
-            DataContext = vm;
+            DataContext = _viewModel;
         }
     }
-}*/
+}
