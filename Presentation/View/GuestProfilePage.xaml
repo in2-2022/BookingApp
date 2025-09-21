@@ -83,8 +83,7 @@
 
             <!-- Dugme za logout -->
             <Button Content="Log out" Width="120" Height="35"
-                    Background="#2E4057" Foreground="White" 
-                    FontWeight="Bold" BorderThickness="0" Cursor="Hand"
+                    Style="{StaticResource SecondaryButtonGuest}"
                     Command="{Binding LogoutCommand}" Margin="0,10,0,0"/>
         </StackPanel>
     </Border>
@@ -97,10 +96,8 @@
                        FontSize="12" Foreground="Gray" TextAlignment="Center" TextWrapping="Wrap" Margin="0,0,0,15"/>
 
             <!-- Dugme za PDF -->
-            <Button Content="Generate Report" Width="150" Height="35"
-                    Background="#2E4057" Foreground="White"
-                    FontWeight="Bold" BorderThickness="0"
-                    Cursor="Hand"
+            <Button Content="Generate Report" Width="150" Height="40"
+                    Style="{StaticResource PrimaryButtonGuest}" HorizontalAlignment="Center"
                     Command="{Binding GenerateReportCommand}"/>
         </StackPanel>
     </Border>

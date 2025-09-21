@@ -59,7 +59,7 @@
 
     <StackPanel Margin="20" Orientation="Vertical">
         
-        <TextBlock Text="Make a Reservation" FontSize="24" FontWeight="Bold" Foreground="#2E4057" Margin="0,0,0,10"/>
+        <TextBlock Text="Make a Reservation" FontSize="22" FontWeight="Bold" Foreground="#2E4057" Margin="0,0,0,10"/>
 
         <TextBlock Text="How many days do you wish to stay?" Margin="0,0,0,8" FontWeight="Bold"/>
         <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
@@ -119,14 +119,9 @@
         <DatePicker SelectedDate="{Binding ToDate}" Margin="0,0,0,10"/> -->
 
         <TextBlock Text="Click here to find all available dates for this accommodation: " Margin="0,0,0,10" HorizontalAlignment="Left"/>
-        <Button Content="Find available dates" 
-                Command="{Binding FindDatesCommand}" Width="280"
-                Background="#D0E3F5"
-                Foreground="Black"
-                Padding="10"
-                BorderThickness="0"
-                FontWeight="Bold"
-                Cursor="Hand"
+        <Button Content="Find available dates"  Margin="0,0,5,0"
+                Command="{Binding FindDatesCommand}" Width="280" Height="40"
+                Style="{StaticResource PrimaryButtonGuest}"
                 HorizontalAlignment="Left"/>
     </StackPanel>
 </Page>

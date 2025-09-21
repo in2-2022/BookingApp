@@ -57,7 +57,7 @@
 
     <StackPanel Margin="20" Orientation="Vertical">
         <TextBlock Text="Confirm Your Reservation" 
-                   FontSize="24" FontWeight="Bold" Foreground="#2E4057" 
+                   FontSize="22" FontWeight="Bold" Foreground="#2E4057" 
                    Margin="0,0,0,20"/>
 
         <!-- Available dates -->
@@ -99,11 +99,7 @@
         <Button Content="Confirm Reservation"  Margin="0,0,0,10"
                 Command="{Binding ConfirmReservationCommand}"
                 Width="280" Height="40"
-                Background="#8EC3A7"
-                Foreground="White"
-                FontWeight="Bold"
-                BorderThickness="0"
-                Cursor="Hand"
+                Style="{StaticResource PrimaryButtonGuest}"
                 HorizontalAlignment="Left"/>
     </StackPanel>
 </Page>

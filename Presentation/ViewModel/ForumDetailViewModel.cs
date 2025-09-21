@@ -7,10 +7,11 @@ using BookingApp.Domain.Model;
 using BookingApp.Services;
 using BookingApp.Services.Dtos;
 using BookingApp.Model;
+using BookingApp.ViewModels;
 
 namespace BookingApp.Presentation.ViewModel;
 
-public class ForumDetailViewModel : BaseViewModel
+public class ForumDetailViewModel : ViewModelBase
 {
     private readonly ForumService _forumService;
     private readonly ForumCommentService _commentService;
@@ -23,9 +24,25 @@ public class ForumDetailViewModel : BaseViewModel
     
     public string ForumStatus { get; set; }
     public bool IsForumOpen => _forum.Status == Forum.ForumStatus.Open;
+    public bool IsTooLong => !string.IsNullOrEmpty(NewCommentText) && NewCommentText.Length > 300;
     public bool IsUseful { get; set; }
     public ObservableCollection<ForumCommentDto> Comments { get; set; }
-    public string NewCommentText { get; set; }
+    private string _newCommentText;
+    public string NewCommentText
+    {
+        get => _newCommentText;
+        set
+        {
+            if (SetProperty(ref _newCommentText, value))
+            {
+                OnPropertyChanged(nameof(CanSubmitComment));
+                OnPropertyChanged(nameof(IsTooLong));
+            }
+        }
+    }
+
+    public bool CanSubmitComment => !string.IsNullOrWhiteSpace(NewCommentText) && !IsTooLong;
+
     
     public bool CanCloseForum => _forum.CreatorId == _loggedInUser.Id 
                                  && _forum.Status == Forum.ForumStatus.Open;
@@ -49,7 +66,7 @@ public class ForumDetailViewModel : BaseViewModel
         LoadComments();
         
         CloseForumCommand = new RelayCommand(_ => CloseForum());
-        SubmitCommentCommand = new RelayCommand(_ => SubmitComment(), _ => !string.IsNullOrWhiteSpace(NewCommentText));
+        SubmitCommentCommand = new RelayCommand(_ => SubmitComment(), _ => CanSubmitComment);
     }
     
     private void LoadComments()
@@ -62,7 +79,10 @@ public class ForumDetailViewModel : BaseViewModel
                 UserType = c.UserType.ToString(),
                 UserName = GetUserName(c.UserId),
                 CreationTime = c.CreationTime.ToString("yyyy-MM-dd"),
-                IsHighlighted = c.IsHighlighted
+                IsHighlighted = c.IsHighlighted,
+                UserIcon = c.UserType == "Owner"
+                    ? "../../Resources/Images/key.png"
+                    : (c.IsHighlighted ? "../../Resources/Images/placeholder.png" : null)
             });
         Comments = new ObservableCollection<ForumCommentDto>(comments);
         OnPropertyChanged(nameof(Comments));

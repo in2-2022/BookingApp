@@ -22,6 +22,7 @@ namespace BookingApp.Presentation.ViewModel
         private readonly int _reservationId;
 
         public ObservableCollection<string> ImagePaths { get; } = new();
+        public bool IsTooLong => !string.IsNullOrEmpty(Comment) && Comment.Length > 300;
         
         private int _cleanlinessRating;
         public int CleanlinessRating
@@ -41,8 +42,9 @@ namespace BookingApp.Presentation.ViewModel
         public string Comment
         {
             get => _comment;
-            set { _comment = value; OnPropertyChanged(); }
+            set { _comment = value; OnPropertyChanged(); OnPropertyChanged(nameof(IsTooLong)); }
         }
+        public bool CanConfirm => !IsTooLong;
 
         public ICommand ConfirmCommand { get; }
         //public ICommand AddImageCommand { get; }
@@ -60,11 +62,11 @@ namespace BookingApp.Presentation.ViewModel
             _accommodationService = accommodationService;
             _reservationService = reservationService;
 
-            ConfirmCommand = new RelayCommand(Confirm);
+            ConfirmCommand = new RelayCommand(_ => Confirm(), _ => CanConfirm);
             //AddImageCommand = new RelayCommand(AddImage);
         }
 
-        private void Confirm(object obj)
+        private void Confirm()
         {
             var reservation = _reservationService.GetReservationById(_reservationId);
             if (reservation == null)

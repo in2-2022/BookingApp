@@ -71,9 +71,9 @@
         </StackPanel>
 
         <StackPanel>
-            <TextBlock Text="Upcoming reservations can be rescheduled only for future bookings." FontStyle="Italic" Margin="0,0,0,5"/>
+            <TextBlock Text="You can send a rescheduling request only for upcoming bookings." FontStyle="Italic" Margin="0,0,0,5"/>
             <TextBlock Text="You can cancel a reservation at most 24 hours before the check-in date, or less if the owner defined  restrictions." FontStyle="Italic" Margin="0,0,0,5"/>
-            <TextBlock Text="Past reservations can be rated along with the owner, but no later than 5 days after the stay." FontStyle="Italic" Margin="0,0,0,5"/>
+            <TextBlock Text="You can rate accommodations and owners only for past bookings, but no later than 5 days after the stay." FontStyle="Italic" Margin="0,0,0,5"/>
         </StackPanel>
         
 
@@ -102,10 +102,8 @@
                                     <Button 
                                             Command="{Binding DataContext.RateCommand, RelativeSource={RelativeSource AncestorType=Page}}"
                                             CommandParameter="{Binding ReservationId}" 
-                                            Width="120" Height="40"
-                                            Cursor="Hand"
-                                            Background="#D0E3F5" Foreground="Black" FontWeight="Bold"
-                                            BorderThickness="0"
+                                            Width="120" Height="40" Margin="0,0,5,0"
+                                            Style="{StaticResource PrimaryButtonGuest}"
                                             Visibility="{Binding CanBeRated, Converter={StaticResource BoolToVisibilityConverter}}"
                                             ToolTip="Rate accommodation and owner within 5 days after stay.">
                                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
@@ -117,9 +115,7 @@
                                     <Button Command="{Binding DataContext.RescheduleCommand, RelativeSource={RelativeSource AncestorType=Page}}"
                                             CommandParameter="{Binding ReservationId}"
                                             Width="120" Height="40"
-                                            Cursor="Hand"
-                                            Background="#D0E3F5" Foreground="Black" FontWeight="Bold"
-                                            BorderThickness="0"
+                                            Style="{StaticResource SecondaryButtonGuest}"
                                             Visibility="{Binding CanBeRescheduled, Converter={StaticResource BoolToVisibilityConverter}}"
                                             ToolTip="Rescheduling allowed only for upcoming reservations."
                                             Margin="0,0,5,0">
@@ -133,9 +129,7 @@
                                     <Button Command="{Binding DataContext.CancelCommand, RelativeSource={RelativeSource AncestorType=Page}}"
                                             CommandParameter="{Binding ReservationId}"
                                             Width="120" Height="40"
-                                            Cursor="Hand"
-                                            Background="#C0392B" Foreground="White" FontWeight="Bold"
-                                            BorderThickness="0"
+                                            Style="{StaticResource DangerButtonGuest}"
                                             Visibility="{Binding CanBeCancelled, Converter={StaticResource BoolToVisibilityConverter}}"
                                             ToolTip="Cancellation allowed only for upcoming reservations if 24h are left until the stay.">
                                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">

@@ -54,8 +54,8 @@
 
 
     </Page.Resources>
-    <Grid Background="#F7F9FC" Margin="20">
-        <Border Background="White" Padding="25" CornerRadius="8" BorderBrush="#D0D7DE" BorderThickness="1">
+    <Grid  Margin="20">
+        
             <StackPanel Orientation="Vertical" HorizontalAlignment="Left" Width="450">
                 
                 <!-- Title -->
@@ -93,17 +93,11 @@
 
                 <!-- Button -->
                     <Button Content="Send Request"
-                            Padding="12,6"
-                            Width="280"
-                            Background="#D0E3F5"
-                            Foreground="Black"
-                            FontWeight="Bold"
-                            Command="{Binding SendRequestCommand}"
-                            BorderThickness="0"
-                            Cursor="Hand"
-                            HorizontalAlignment="Left"/>
+                            Width="280" Height="40"
+                            Style="{StaticResource PrimaryButtonGuest}"
+                            Command="{Binding SendRequestCommand}"/>
                 
             </StackPanel>
-        </Border>
+       
     </Grid>
 </Page>

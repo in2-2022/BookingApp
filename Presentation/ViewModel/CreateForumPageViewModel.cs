@@ -18,8 +18,42 @@ public class CreateForumPageViewModel:BaseViewModel
 
     public ObservableCollection<string> Locations { get; set; }
     public string SelectedLocation { get; set; }
-    public string ForumName { get; set; }
-    public string FirstComment { get; set; }
+    public string _forumName { get; set; }
+    public string ForumName
+    {
+        get => _forumName;
+        set
+        {
+            _forumName = value;
+            OnPropertyChanged(nameof(ForumName));
+            OnPropertyChanged(nameof(IsForumNameTooLong));
+            OnPropertyChanged(nameof(CanSubmit));
+        }
+    }
+    public string _firstComment{get;set;}
+
+    public string FirstComment
+    {
+        get => _firstComment;
+        set
+        {
+            _firstComment = value;
+            OnPropertyChanged(nameof(FirstComment));
+            OnPropertyChanged(nameof(IsCommentTooLong));
+            OnPropertyChanged(nameof(CanSubmit));
+        }
+    }
+
+// restrikcije
+    public bool IsForumNameTooLong => !string.IsNullOrEmpty(ForumName) && ForumName.Length > 40;
+    public bool IsCommentTooLong => !string.IsNullOrEmpty(FirstComment) && FirstComment.Length > 300;
+
+// dugme dostupno samo ako su sve validno
+    public bool CanSubmit => 
+        !string.IsNullOrWhiteSpace(ForumName) && 
+        !string.IsNullOrWhiteSpace(FirstComment) &&
+        !IsForumNameTooLong && 
+        !IsCommentTooLong;
 
     public ICommand SubmitCommand { get; }
 
@@ -35,10 +69,10 @@ public class CreateForumPageViewModel:BaseViewModel
                 .Distinct()
         );
 
-        SubmitCommand = new RelayCommand(CreateForum);
+        SubmitCommand = new RelayCommand(_ => CreateForum(), _ => CanSubmit);
     }
 
-    private void CreateForum(object? parameter)
+    private void CreateForum()
     {
         var guestId = _loggedInUser.Id; 
         var forum = _forumService.OpenForum(ForumName, SelectedLocation, guestId, FirstComment);

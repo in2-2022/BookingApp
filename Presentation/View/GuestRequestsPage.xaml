@@ -57,7 +57,7 @@
                    Foreground="#2E4057"/>
 
         <!-- Filter -->
-        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,20">
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,15">
             <ToggleButton Content="All"
                           IsChecked="{Binding IsAllSelected, Mode=TwoWay}"
                           Command="{Binding FilterByStatusCommand}" CommandParameter="All"
@@ -125,6 +125,7 @@
                                            Foreground="#2E4057" Margin="0,0,0,5"/>
 
                                 <!-- Traženi datumi -->
+                                <TextBlock Text="Requested dates:" Foreground="Gray" Margin="0,5,0,0"/>
                                 <TextBlock Text="{Binding RequestedDates}" 
                                            Foreground="Gray" Margin="0,0,0,8"/>
 
@@ -156,6 +157,7 @@
                                 <TextBlock Text="{Binding OwnersComment}" TextWrapping="Wrap" Margin="0,0,0,8"/>
 
                                 <!-- Datum -->
+                                <TextBlock Text="Request sent at:"  FontStyle="Italic" Foreground="Gray" Margin="0,5,0,0"/>
                                 <TextBlock Text="{Binding CreatedAt, StringFormat='Sent at: {0:yyyy-MM-dd HH:mm}'}" 
                                            FontStyle="Italic" Foreground="Gray"/>
                             </StackPanel>

@@ -107,7 +107,7 @@
                 <RowDefinition Height="*"/>    <!-- Content -->
             </Grid.RowDefinitions>
 
-            <!-- BANER (samo iznad sadržaja, uklopljen s menijem) -->
+            <!-- BANER  -->
             <DockPanel Background="#c1bfd1" Grid.Row="0" LastChildFill="True">
                 <!-- Back dugme levo -->
                 <Button Content="← Back"

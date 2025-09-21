@@ -9,6 +9,79 @@
         <conv:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
         <converters:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter"/>
         <converters:RatingToStarsConverter x:Key="RatingToStarsConverter"/>
+        
+        
+        <!--  Primary Button -->
+        <Style x:Key="PrimaryButtonGuest" TargetType="Button">
+            <Setter Property="Background" Value="#7d75ff"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" >
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#8d87f5"/>
+                </Trigger>
+            <!-- Disabled -->
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Background" Value="#C0C0C0"/> 
+                <Setter Property="Foreground" Value="#808080"/> 
+                <Setter Property="Cursor" Value="Arrow"/> 
+            </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Secondary Button -->
+        <Style x:Key="SecondaryButtonGuest" TargetType="Button" BasedOn="{StaticResource PrimaryButtonGuest}">
+            <Setter Property="Background" Value="#D0E3F5"/>
+            <Setter Property="Foreground" Value="#2E4057"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#b9d2f0"/> 
+                    <Setter Property="Foreground" Value="#1f2d3d"/> 
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#a7c8ec"/> 
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!--  Tertiary Button  
+        <Style x:Key="TertiaryButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#6C63FF"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="Padding" Value="0"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="TextDecorations" Value="Underline"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style> -->
+
+        <!-- Danger Button -->
+        <Style x:Key="DangerButtonGuest" TargetType="Button" BasedOn="{StaticResource PrimaryButtonGuest}">
+            <Setter Property="Background" Value="#E57373"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#C62828"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
        
     </Application.Resources>
 </Application>

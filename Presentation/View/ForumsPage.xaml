@@ -1,48 +1,93 @@
 <Page x:Class="BookingApp.Presentation.View.ForumsPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    
+    
 
-    <StackPanel Margin="20">
-        <TextBlock FontSize="22" Text="Welcome to Forums Page" Margin="0,0,0,10"/>
-        <TextBlock FontSize="14" Text="Have questions about certain locations? Check out these forums and look at other guest experiences." Margin="0,0,0,20"/>
 
-        <TextBlock FontSize="18" Text="All available forums:" Margin="0,0,0,10"/>
+    <Grid Margin="20">
+        <StackPanel Orientation="Vertical">
 
-        <ScrollViewer Height="300">
-            <ItemsControl ItemsSource="{Binding Forums}">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <Border BorderBrush="Gray" BorderThickness="1" Padding="10" Margin="5">
-                            <StackPanel Orientation="Vertical">
-                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                    <Image Source="../../Resources/Images/medal.png"
-                                           Width="40" Height="40" Margin="0,0,5,0"
-                                           Visibility="{Binding IsUseful, Converter={StaticResource BoolToVisibilityConverter}}">
-                                        <Image.ToolTip>
-                                            <ToolTip Content="This forum has been rated as useful because there are plenty of comments by users who were on this location and by owners who own accommodations on this location."/>
-                                        </Image.ToolTip>
-                                    </Image>
-                                    <StackPanel>
-                                        <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="Bold"/>
-                                        <TextBlock Text="{Binding Location}" FontSize="14"/>
-                                        <TextBlock Text="{Binding Status}" FontSize="12"/>
+            <!-- Naslov -->
+            <TextBlock FontSize="26" Text="Forums"
+                       FontWeight="Bold" Foreground="#2E4057"
+                       Margin="0,0,0,10"/>
+            <TextBlock FontSize="14" 
+                       Text="Browse guest experiences and discussions about locations. Use filters to quickly find what interests you."
+                       Margin="0,0,0,20" TextWrapping="Wrap"/>
+
+            <!-- Filter -->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                <TextBlock Text="Filter by location:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <ComboBox Width="200" Height="25"
+                          ItemsSource="{Binding Locations}"
+                          SelectedItem="{Binding SelectedLocation}"
+                          SelectedIndex="0"
+                          Margin="0,0,10,0"/>
+                <Button Content="View all forums"
+                        Command="{Binding ClearFilterCommand}"
+                        Style="{StaticResource SecondaryButtonGuest}"
+                        Width="140" Height="25"/>
+            </StackPanel>
+
+            <!-- Lista foruma -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Height="450">
+                <ItemsControl ItemsSource="{Binding FilteredForums}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="#D0D7DE" BorderThickness="1" CornerRadius="8"
+                                    Background="White" Margin="0,0,0,12" Padding="12">
+                                <StackPanel Orientation="Vertical">
+
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+
+                                        <!-- Useful forum- medal icon -->
+                                        <Image Source="../../Resources/Images/medal.png"
+                                               Width="35" Height="35" Margin="0,0,8,0"
+                                               Visibility="{Binding IsUseful, Converter={StaticResource BoolToVisibilityConverter}}">
+                                            <Image.ToolTip>
+                                                <ToolTip Content="This forum is rated as useful because it contains many comments from guests who visited the location and owners who have accommodations on the location."/>
+                                            </Image.ToolTip>
+                                        </Image>
+
+                                        <!-- Info -->
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="Bold"/>
+                                            <TextBlock Text="{Binding Location}" FontSize="14" Foreground="Gray"/>
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding Status}" FontSize="12"/>
+                                                <!-- Oznaka 'My forum' -->
+                                                <TextBlock Text="  ⭐ My forum" 
+                                                           FontSize="12" 
+                                                           Foreground="DarkOrange"
+                                                           Visibility="{Binding IsUserCreator, Converter={StaticResource BoolToVisibilityConverter}}">
+                                                    <TextBlock.ToolTip>
+                                                        <ToolTip Content="You created this forum."/>
+                                                    </TextBlock.ToolTip>
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </StackPanel>
                                     </StackPanel>
-                                </StackPanel>
-                                <Button Content="View Forum"
-                                        Command="{Binding DataContext.ViewForumCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                        CommandParameter="{Binding}" Width="100" Margin="0,5,0,0"/>
-                            </StackPanel>
-                        </Border>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-        </ScrollViewer>
 
-        <TextBlock FontSize="14" Text="Didn’t find what you were looking for?
-        Click here to create a new forum for a specific
-        location:"/>
-        <Button Content="Create new forum"
-                Command="{Binding CreateForumCommand}"
-                Width="200" Margin="0,5,0,0"/>
-    </StackPanel>
+                                    <!-- Dugme -->
+                                    <Button Content="View Forum"
+                                            Command="{Binding DataContext.ViewForumCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                            CommandParameter="{Binding}"
+                                            Style="{StaticResource SecondaryButtonGuest}"
+                                            Width="150"  Height="25" Margin="0,15,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <!-- Kreiranje novog foruma -->
+            <TextBlock FontSize="14" Text="Didn’t find what you were looking for? Create a new forum:" Margin="0,20,0,5"/>
+            <Button Content="➕ Create new forum"
+                    Command="{Binding CreateForumCommand}"
+                    Style="{StaticResource PrimaryButtonGuest}"
+                    Width="280" Height="40" Margin="0,5,0,0"/>
+        </StackPanel>
+    </Grid>
 </Page>
