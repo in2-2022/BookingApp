@@ -41,11 +41,11 @@ public class SearchedToursPageViewModel : ViewModelBase
             DurationInHours = 3,
             Language = 0,
             MaxNumberOfTourists = 10,
-            Location = new Location
+            /*Location = new Location
             {
                 City = "Belgrade",
                 Country = "Serbia"
-            }
+            }*/
         });
 
         var filteredTours = _tourService.GetAllTours().Where(t =>

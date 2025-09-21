@@ -39,6 +39,12 @@ public partial class MyRequestsPage : Page
             var statsPage = new TourStatisticsPage();       //touristId
             this.NavigationService?.Navigate(statsPage);
         };
+        
+        vm.NavigateToComplexTourPage = (complexRequest) =>
+        {
+            var page = new ComplexTourRequestPage(complexRequest, touristId);
+            this.NavigationService?.Navigate(page);
+        };
 
         DataContext = vm;
     }

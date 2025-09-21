@@ -8,31 +8,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="64ae32ca-9d77-47df-a991-a05566282fd5" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Presentation/View/AllReservationsPage.xaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Presentation/View/AllReservationsPage.xaml.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Presentation/View/TourNotificationPage.xaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Presentation/View/TourNotificationPage.xaml.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Presentation/View/TourStatisticsPage.xaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Presentation/View/TourStatisticsPage.xaml.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Presentation/ViewModel/AllReservationsPageViewModel.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Presentation/ViewModel/TourNotificationPageViewModel.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Presentation/ViewModel/TourStatisticsPageViewModel.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Presentation/View/ComplexTourRequestPage.xaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Presentation/View/ComplexTourRequestPage.xaml.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Presentation/ViewModel/ComplexTourRequestPageViewModel.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/ActiveToursPage.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/ActiveToursPage.xaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/ActiveToursPage.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/ActiveToursPage.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/CreateTourRequestPage.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/CreateTourRequestPage.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/MainWindow.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/MainWindow.xaml.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Presentation/View/MyRequestsPage.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/MyRequestsPage.xaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Presentation/View/MyRequestsPage.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/MyRequestsPage.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/SearchedToursPage.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/SearchedToursPage.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/SignInForm.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/SignInForm.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/ViewModel/ActiveToursViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/ViewModel/ActiveToursViewModel.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/ViewModel/CreateTourRequestPageViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/ViewModel/CreateTourRequestPageViewModel.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Presentation/ViewModel/MyRequestsPageViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/ViewModel/MyRequestsPageViewModel.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Presentation/ViewModel/SearchedToursPageViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/ViewModel/SearchedToursPageViewModel.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/ViewModel/TouristOverviewViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/ViewModel/TouristOverviewViewModel.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Resources/Data/tour-reviews.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/tour-reviews.csv" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -180,7 +163,7 @@
       <workItem from="1757878827701" duration="2187000" />
       <workItem from="1758277919230" duration="35879000" />
       <workItem from="1758385647573" duration="4857000" />
-      <workItem from="1758457955411" duration="7889000" />
+      <workItem from="1758457955411" duration="12070000" />
     </task>
     <task id="LOCAL-00001" summary="napravljena klasa Tour">
       <option name="closed" value="true" />
