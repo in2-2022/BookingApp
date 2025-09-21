@@ -18,32 +18,32 @@
         <!-- Animation for drawer sliding -->
         <Storyboard x:Key="OpenDrawer">
             <DoubleAnimation Storyboard.TargetName="DrawerTransform" 
-                           Storyboard.TargetProperty="X" 
-                           To="0" 
-                           Duration="0:0:0.3">
+                             Storyboard.TargetProperty="X" 
+                             To="0" 
+                             Duration="0:0:0.3">
                 <DoubleAnimation.EasingFunction>
-                    <QuadraticEase EasingMode="EaseOut"/>
+                    <QuadraticEase EasingMode="EaseOut" />
                 </DoubleAnimation.EasingFunction>
             </DoubleAnimation>
             <DoubleAnimation Storyboard.TargetName="OverlayBackground" 
-                           Storyboard.TargetProperty="Opacity" 
-                           To="0.5" 
-                           Duration="0:0:0.3"/>
+                             Storyboard.TargetProperty="Opacity" 
+                             To="0.5" 
+                             Duration="0:0:0.3" />
         </Storyboard>
         
         <Storyboard x:Key="CloseDrawer">
             <DoubleAnimation Storyboard.TargetName="DrawerTransform" 
-                           Storyboard.TargetProperty="X" 
-                           To="-280" 
-                           Duration="0:0:0.3">
+                             Storyboard.TargetProperty="X" 
+                             To="-280" 
+                             Duration="0:0:0.3">
                 <DoubleAnimation.EasingFunction>
-                    <QuadraticEase EasingMode="EaseIn"/>
+                    <QuadraticEase EasingMode="EaseIn" />
                 </DoubleAnimation.EasingFunction>
             </DoubleAnimation>
             <DoubleAnimation Storyboard.TargetName="OverlayBackground" 
-                           Storyboard.TargetProperty="Opacity" 
-                           To="0" 
-                           Duration="0:0:0.3"/>
+                             Storyboard.TargetProperty="Opacity" 
+                             To="0" 
+                             Duration="0:0:0.3" />
         </Storyboard>
         
         <!-- Navigation Button Style -->
@@ -67,7 +67,7 @@
                                 BorderThickness="{TemplateBinding BorderThickness}"
                                 Padding="{TemplateBinding Padding}">
                             <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" 
-                                            VerticalAlignment="Center"/>
+                                              VerticalAlignment="Center" />
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
@@ -122,17 +122,13 @@
     </Window.Resources>
     
     <Grid>
-        <!-- Main Application Header -->
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         
         <!-- Header Bar -->
-        <Border Grid.Row="0" 
-                Background="#2C3E50" 
-                Height="70"
-                AutomationProperties.Name="Application header bar">
+        <Border Grid.Row="0" Background="#2C3E50" Height="70" AutomationProperties.Name="Application header bar">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
@@ -150,10 +146,8 @@
                         AutomationProperties.Name="Open navigation menu"
                         AutomationProperties.HelpText="Click to open the main navigation drawer"/>
                 
-                <!-- Application Title and Current Location -->
-                <StackPanel Grid.Column="1" 
-                           VerticalAlignment="Center" 
-                           HorizontalAlignment="Center">
+                <!-- Application Title -->
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center">
                     <TextBlock x:Name="AppTitle"
                                Text="Tour Guide Dashboard" 
                                FontSize="24" 
@@ -174,19 +168,18 @@
         
         <!-- Main Content Area -->
         <Grid Grid.Row="1">
-            <!-- Main Frame for Page Content -->
             <Frame x:Name="MainContent" 
                    NavigationUIVisibility="Hidden"
                    Background="#F8F9FA"
                    AutomationProperties.Name="Main content area"
                    AutomationProperties.HelpText="Content area displaying the selected page or feature"/>
             
-            <!-- Overlay for drawer (when open) -->
+            <!-- Overlay -->
             <Rectangle x:Name="OverlayBackground"
-                      Fill="Black" 
-                      Opacity="0"
-                      IsHitTestVisible="False"
-                      MouseDown="CloseDrawer_Click">
+                       Fill="Black" 
+                       Opacity="0"
+                       IsHitTestVisible="False"
+                       MouseDown="CloseDrawer_Click">
                 <Rectangle.Style>
                     <Style TargetType="Rectangle">
                         <Style.Triggers>
@@ -211,7 +204,7 @@
                     AutomationProperties.HelpText="Main navigation menu with links to all guide functions">
                 
                 <Border.RenderTransform>
-                    <TranslateTransform x:Name="DrawerTransform" X="-280"/>
+                    <TranslateTransform x:Name="DrawerTransform" X="-280" />
                 </Border.RenderTransform>
                 
                 <Grid>
@@ -222,9 +215,7 @@
                     </Grid.RowDefinitions>
                     
                     <!-- Drawer Header -->
-                    <Border Grid.Row="0" 
-                            Background="#34495E" 
-                            Padding="20,15">
+                    <Border Grid.Row="0" Background="#34495E" Padding="20,15">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
@@ -244,77 +235,65 @@
                     </Border>
                     
                     <!-- Navigation Menu Items -->
-                    <ScrollViewer Grid.Row="1" 
-                                  VerticalScrollBarVisibility="Auto"
-                                  Padding="0,10">
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,10">
                         <StackPanel AutomationProperties.Name="Navigation menu items">
-                            
                             <Button x:Name="ProfilePageButton"
                                     Content="Guide Profile" 
                                     Style="{StaticResource NavigationButtonStyle}"
                                     Click="ProfilePage_Click"
                                     AutomationProperties.Name="Navigate to Guide Profile Page"
                                     AutomationProperties.HelpText="View and edit your guide profile"/>
-
                             <Button x:Name="AddTourButton"
                                     Content="Create New Tour" 
                                     Style="{StaticResource NavigationButtonStyle}"
                                     Click="AddTour_Click"
                                     AutomationProperties.Name="Navigate to Create New Tour"
                                     AutomationProperties.HelpText="Set up and schedule a new tour"/>
-                            
                             <Button x:Name="LiveTourButton"
                                     Content="Manage Live Tours" 
                                     Style="{StaticResource NavigationButtonStyle}"
                                     Click="LiveTour_Click"
                                     AutomationProperties.Name="Navigate to Live Tour Management"
                                     AutomationProperties.HelpText="Monitor and control tours currently in progress"/>
-                            
                             <Button x:Name="TourReviewButton"
                                     Content="Tour Reviews" 
                                     Style="{StaticResource NavigationButtonStyle}"
                                     Click="TourReviewReport_Click"
                                     AutomationProperties.Name="Navigate to Tour Reviews"
                                     AutomationProperties.HelpText="View and manage customer feedback and reviews"/>
-                            
                             <Button x:Name="TourStatisticsButton"
                                     Content="Tour Statistics" 
                                     Style="{StaticResource NavigationButtonStyle}"
                                     Click="TourStatistics_Click"
                                     AutomationProperties.Name="Navigate to Tour Statistics"
                                     AutomationProperties.HelpText="View detailed analytics and performance metrics"/>
-                            
+                            <Button x:Name="TourRequestStatisticsButton"
+                                    Content="Tour Request Statistics" 
+                                    Style="{StaticResource NavigationButtonStyle}"
+                                    Click="TourRequestStatistics_Click"
+                                    AutomationProperties.Name="Navigate to Tour Request Statistics"
+                                    AutomationProperties.HelpText="View detailed statistics and analytics for tour requests"/>
                             <Button x:Name="TourCancellationButton"
                                     Content="Tour Cancellations" 
                                     Style="{StaticResource NavigationButtonStyle}"
                                     Click="TourCancellation_Click"
                                     AutomationProperties.Name="Navigate to Tour Cancellations"
                                     AutomationProperties.HelpText="Manage tour cancellations and refunds"/>
-                            
                             <Button x:Name="TourRequestApprovalButton"
                                     Content="Tour Request Approval" 
                                     Style="{StaticResource NavigationButtonStyle}"
                                     Click="TourRequestApproval_Click"
                                     AutomationProperties.Name="Navigate to Tour Request Approval"
                                     AutomationProperties.HelpText="Review and approve pending tour requests"/>
-                            
                             <!-- Separator -->
-                            <Border Height="1" 
-                                    Background="#34495E" 
-                                    Margin="20,15"/>
-                            
+                            <Border Height="1" Background="#34495E" Margin="20,15" />
                         </StackPanel>
                     </ScrollViewer>
                     
                     <!-- Drawer Footer -->
-                    <Border Grid.Row="2" 
-                            Background="#34495E" 
-                            Padding="20,15">
+                    <Border Grid.Row="2" Background="#34495E" Padding="20,15">
                         <StackPanel>
-                            <TextBlock Text="Version 1.0.0" 
-                                      FontSize="10" 
-                                      Foreground="#95A5A6" 
-                                      HorizontalAlignment="Center"/>
+                            <TextBlock Text="Version 1.0.0" FontSize="10" Foreground="#95A5A6" HorizontalAlignment="Center"/>
                         </StackPanel>
                     </Border>
                 </Grid>
@@ -324,9 +303,9 @@
     
     <!-- Keyboard Shortcuts -->
     <Window.InputBindings>
-        <KeyBinding Key="F1" Command="{Binding ShowHelpCommand}"/>
-        <KeyBinding Key="Escape" Command="{Binding CloseDrawerCommand}"/>
-        <KeyBinding Key="M" Modifiers="Alt" Command="{Binding ToggleMenuCommand}"/>
-        <KeyBinding Key="H" Modifiers="Ctrl" Command="{Binding NavigateHomeCommand}"/>
+        <KeyBinding Key="F1" Command="{Binding ShowHelpCommand}" />
+        <KeyBinding Key="Escape" Command="{Binding CloseDrawerCommand}" />
+        <KeyBinding Key="M" Modifiers="Alt" Command="{Binding ToggleMenuCommand}" />
+        <KeyBinding Key="H" Modifiers="Ctrl" Command="{Binding NavigateHomeCommand}" />
     </Window.InputBindings>
 </Window>

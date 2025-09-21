@@ -131,6 +131,15 @@ namespace BookingApp.View
             CloseDrawer();
         }
 
+        private void TourRequestStatistics_Click(object sender, RoutedEventArgs e)
+        {
+            string csvPath = "C:\\Users\\Marko\\Desktop\\Projekat\\sims-in-2025-group-1-team-c\\Resources\\Data\\tour-requests.csv"; // Update this path
+            MainContent.Navigate(new TourRequestStatistics(LoggedInUser, true, csvPath));
+            UpdateCurrentPageIndicator("Tour Request Statistics");
+            UpdateActiveButton(sender as Button);
+            CloseDrawer();
+        }
+
         private void TourRequestApproval_Click(object sender, RoutedEventArgs e)
         {
             MainContent.Navigate(new TourRequestsApproval());
@@ -187,6 +196,7 @@ namespace BookingApp.View
             if (LiveTourButton != null) LiveTourButton.Background = System.Windows.Media.Brushes.Transparent;
             if (TourReviewButton != null) TourReviewButton.Background = System.Windows.Media.Brushes.Transparent;
             if (TourStatisticsButton != null) TourStatisticsButton.Background = System.Windows.Media.Brushes.Transparent;
+            if (TourRequestStatisticsButton != null) TourRequestStatisticsButton.Background = System.Windows.Media.Brushes.Transparent;
             if (TourCancellationButton != null) TourCancellationButton.Background = System.Windows.Media.Brushes.Transparent;
             if (TourRequestApprovalButton != null) TourRequestApprovalButton.Background = System.Windows.Media.Brushes.Transparent;
         }
