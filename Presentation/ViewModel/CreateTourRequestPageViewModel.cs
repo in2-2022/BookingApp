@@ -25,9 +25,9 @@ public class CreateTourRequestPageViewModel : BaseViewModel
         // Komande
         public ICommand CreateRequestCommand { get; }
 
-        public CreateTourRequestPageViewModel()
+        public CreateTourRequestPageViewModel(int touristId)
         {
-            //_touristId = touristId;
+            _touristId = touristId;
             _service = new TourRequestService();
 
             CreateRequestCommand = new RelayCommand(CreateRequest);

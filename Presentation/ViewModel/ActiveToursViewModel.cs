@@ -1,5 +1,8 @@
+using System;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Windows.Input;
+using BookingApp.Commands;
 using BookingApp.Services;
 using BookingApp.Model;
 
@@ -12,6 +15,10 @@ namespace BookingApp.ViewModels
         private readonly TourTrackingService _trackingService;
         private readonly TourService _tourService;
         private readonly VisitorService _visitorService;
+        
+        // --- Back navigacija ---
+        public ICommand BackCommand { get; }
+        public Action? BackAction { get; set; }
 
         public ObservableCollection<TourTrackingDto> ActiveTrackings
         {
@@ -23,13 +30,16 @@ namespace BookingApp.ViewModels
         { 
         }
 
-        public ActiveToursViewModel(User user)
+        public ActiveToursViewModel(int touristId)
         {
             _tourService = new TourService();
             _visitorService = new VisitorService();
             _trackingService = new TourTrackingService();
 
-            LoadActiveTrackings(user);
+            //LoadActiveTrackings(user);
+            
+            // Komanda za back
+            BackCommand = new RelayCommand(_ => BackAction?.Invoke());
         }
 
         private void LoadActiveTrackings(User user)

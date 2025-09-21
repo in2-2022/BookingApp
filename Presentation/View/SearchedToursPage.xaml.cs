@@ -43,6 +43,13 @@ public partial class SearchedToursPage : Page
             if (this.NavigationService != null)
                 this.NavigationService.Navigate(new TourBooking(tour));
         };
+        
+        // --- NAVIGACIJA NA TOURNOTIFICATIONSPAGE ---
+        ViewModel.NavigateNotificationsAction = () =>
+        {
+            var notificationsPage = new TourNotificationPage();
+            this.NavigationService?.Navigate(notificationsPage);
+        };
 
         DataContext = ViewModel;
         

@@ -16,7 +16,7 @@ namespace BookingApp.Presentation.View
             // Početna stranica nakon logina
             if (CurrentUser.Role == User.UserRole.Tourist)
             {
-                MainFrame.Navigate(new TouristOverview());
+                MainFrame.Navigate(new TouristOverview(CurrentUser));
             }
             
         }

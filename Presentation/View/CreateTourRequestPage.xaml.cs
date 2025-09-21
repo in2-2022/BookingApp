@@ -9,9 +9,9 @@ namespace BookingApp.Presentation.View;
 
 public partial class CreateTourRequestPage : Page
 {
-    public CreateTourRequestPage()
+    public CreateTourRequestPage(int touristId)
     {
         InitializeComponent();
-        DataContext = new CreateTourRequestPageViewModel();
+        DataContext = new CreateTourRequestPageViewModel(touristId);
     }
 }

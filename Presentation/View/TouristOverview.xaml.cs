@@ -9,11 +9,14 @@ namespace BookingApp.Presentation.View
     {
         private readonly TouristOverviewViewModel _viewModel;
         
+        private readonly User _currentUser;
        
 
-        public TouristOverview()
+        public TouristOverview(User currentUser)
         {
             InitializeComponent();
+            
+            _currentUser = currentUser;
 
             _viewModel = new TouristOverviewViewModel();
 
@@ -40,19 +43,34 @@ namespace BookingApp.Presentation.View
             };
             
             // --- NAVIGACIJA NA MYREQUESTSPAGE ---
-            _viewModel.NavigateRequestsCommand = new RelayCommand(_ =>
+            _viewModel.NavigateRequestsAction = () =>
             {
-                var mainWindow = Application.Current.MainWindow as MainWindow;
-                var currentUser = mainWindow?.CurrentUser;
+                    var requestsPage = new MyRequestsPage(_currentUser.Id);
+                    this.NavigationService?.Navigate(requestsPage);
+                
+            };
+    
+            // Navigacija na CompletedToursPage
+            _viewModel.NavigateFeedbackAction = () =>
+            {
+                var completedPage = new CompletedToursPage(_currentUser.Id);
+                this.NavigationService?.Navigate(completedPage);
+            };
 
-                if (currentUser != null)
-                {
-                    this.NavigationService?.Navigate(new MyRequestsPage());
-                }
-
-                var requestsPage = new MyRequestsPage(); // prosledimo turistId
-                this.NavigationService?.Navigate(requestsPage);
-            });
+            // --- NAVIGACIJA NA ALLRESERVATIONSPAGE ---
+            _viewModel.NavigateReservationsAction = () =>
+            {
+                var reservationsPage = new AllReservationsPage(_currentUser.Id);
+                this.NavigationService?.Navigate(reservationsPage);
+            };
+             
+            // --- NAVIGACIJA NA TOURNOTIFICATIONSPAGE ---
+            _viewModel.NavigateNotificationsAction = () =>
+            {
+                var notificationsPage = new TourNotificationPage();
+                this.NavigationService?.Navigate(notificationsPage);
+            };
+            
 
 
             DataContext = _viewModel;

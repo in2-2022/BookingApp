@@ -7,6 +7,7 @@ using BookingApp.Presentation.View;
 using BookingApp.Services;
 using BookingApp.ViewModels;
 using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace BookingApp.Presentation.ViewModel;
 public class SearchedToursPageViewModel : ViewModelBase
@@ -20,11 +21,14 @@ public class SearchedToursPageViewModel : ViewModelBase
     public Action GoBackAction { get; set; }
     
     public Action<Tour> BookTourAction { get; set; }
+    
+    public Action? NavigateNotificationsAction { get; set; }
 
     public RelayCommand GoBackCommand { get; }
     
     public RelayCommand BookTourCommand { get; }
-    public RelayCommand NotificationsCommand { get; }
+    
+    public ICommand NotificationsCommand { get; set; }
 
     public SearchedToursPageViewModel(string country, string city, string language, int? numberOfPeople, int? duration)
     {
@@ -71,9 +75,7 @@ public class SearchedToursPageViewModel : ViewModelBase
         });
         
         
-        NotificationsCommand = new RelayCommand(_ =>
-        {
-            // Logika za notifikacije
-        });
+        NotificationsCommand = new RelayCommand(_ => NavigateNotificationsAction?.Invoke());
+
     }
 }

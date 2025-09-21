@@ -26,6 +26,14 @@ public partial class AllToursPage : Page
             if (this.NavigationService != null)
                 this.NavigationService.Navigate(new TourBooking(tour));
         };
+        
+        // --- NAVIGACIJA NA TOURNOTIFICATIONSPAGE ---
+        _viewModel.NavigateNotificationsAction = () =>
+        {
+            var notificationsPage = new TourNotificationPage();
+            this.NavigationService?.Navigate(notificationsPage);
+        };
+
 
         DataContext = _viewModel;
     }

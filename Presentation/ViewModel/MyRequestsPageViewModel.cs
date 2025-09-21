@@ -19,20 +19,25 @@ public class MyRequestsPageViewModel : ViewModelBase
         // Commands
         public ICommand CreateNewRequestCommand { get; }
         public ICommand BackCommand { get; }
+        
+        public ICommand NavigateToStatisticsCommand { get; }
 
         // Delegati za navigaciju, postavljeni iz Page-a
         public Action? NavigateToCreateRequest { get; set; }
         public Action? GoBackAction { get; set; }
+        
+        public Action? NavigateToStatisticsAction { get; set; }
 
-        public MyRequestsPageViewModel()
+        public MyRequestsPageViewModel(int touristId)
         {
-            //_touristId = touristId;
+            _touristId = touristId;
             _service = new TourRequestService();
 
             Requests = new ObservableCollection<TourRequest>(_service.GetByTouristId(_touristId));
 
             CreateNewRequestCommand = new RelayCommand(_ => NavigateToCreateRequest?.Invoke());
             BackCommand = new RelayCommand(_ => GoBackAction?.Invoke());
+            NavigateToStatisticsCommand = new RelayCommand(_ => NavigateToStatisticsAction?.Invoke());
         }
 
         public void RefreshRequests()

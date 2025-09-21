@@ -23,11 +23,13 @@ public class AllToursPageViewModel : ViewModelBase
     // Navigacija kroz delegat
     public Action GoBackAction { get; set; }
     public Action<Tour> BookTourAction { get; set; }
+    
+    public Action? NavigateNotificationsAction { get; set; }
 
     // Komande
     public ICommand GoBackCommand { get; }
     
-    
+    public ICommand NotificationsCommand { get; set; }
     public ICommand BookTourCommand { get; }
 
     public AllToursPageViewModel()
@@ -42,6 +44,9 @@ public class AllToursPageViewModel : ViewModelBase
                 BookTourAction?.Invoke(tour);
         });
 
+        NotificationsCommand = new RelayCommand(_ => NavigateNotificationsAction?.Invoke());
+
+        
         LoadTours();
     }
 

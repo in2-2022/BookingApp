@@ -9,6 +9,7 @@ using BookingApp.Presentation.ViewModel;
 using BookingApp.Repository;
 using BookingApp.Services;
 using BookingApp.Services.Dtos;
+using BookingApp.ViewModels;
 using DTO = BookingApp.Services.Dtos;
 
 
@@ -16,12 +17,21 @@ namespace BookingApp.Presentation.View;
 
 public partial class ActiveToursPage : Page
 {
+    private readonly ActiveToursViewModel _viewModel;
     public ActiveToursPage(int touristId)
     {
         InitializeComponent();
+        
+        _viewModel = new ActiveToursViewModel(touristId);
 
-        // Povezujemo ViewModel sa DataContext-om
-        DataContext = new ActiveToursPageViewModel(touristId, this.NavigationService);
+        // Back dugme 
+        _viewModel.BackAction = () =>
+        {
+            if (this.NavigationService?.CanGoBack == true)
+                this.NavigationService.GoBack();
+        };
+
+        DataContext = _viewModel;
 
     }
 }

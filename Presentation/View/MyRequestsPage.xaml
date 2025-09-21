@@ -17,6 +17,12 @@
             <Button DockPanel.Dock="Left" Width="40" Height="40" Margin="10,5" Content="←"
                     Command="{Binding BackCommand}"/>
             <TextBlock Text="Requested Tours" Foreground="White" FontSize="18" VerticalAlignment="Center" Margin="10,0,0,0"/>
+            
+            <!-- Dugme Info sa desne strane -->
+            <Button DockPanel.Dock="Right" Width="40" Height="40" Margin="10,5"
+                    Content="i" Foreground="White" Background="Transparent" BorderBrush="Transparent"
+                    FontWeight="Bold"
+                    Command="{Binding NavigateToStatisticsCommand}"/>
         </DockPanel>
 
         <!-- List of requests -->

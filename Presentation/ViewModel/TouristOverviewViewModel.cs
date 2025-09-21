@@ -57,6 +57,12 @@ namespace BookingApp.Presentation.ViewModel
         public ICommand ViewAllToursCommand { get; }
         
         public ICommand NavigateRequestsCommand { get; set; }
+        
+        public ICommand NavigateFeedbackCommand { get; set; }
+        
+        public ICommand NavigateReservationsCommand { get; set; }
+        
+        public ICommand NotificationsCommand { get; set; }
 
         // Navigacija
         public Action NavigateToAllToursAction { get; set; }
@@ -64,12 +70,22 @@ namespace BookingApp.Presentation.ViewModel
         public Action<SearchParameters>? NavigateToSearchedToursAction { get; set; }
         
         public Action? NavigateRequestsAction { get; set; }
+        
+        public Action? NavigateFeedbackAction { get; set; }
+        
+        public Action? NavigateReservationsAction { get; set; }
+        
+        public Action? NavigateNotificationsAction { get; set; }
 
         public TouristOverviewViewModel()
         {
             SearchCommand = new RelayCommand(_ => SearchTours());
             ViewAllToursCommand = new RelayCommand(_ => NavigateToAllToursAction?.Invoke());
             NavigateRequestsCommand = new RelayCommand(_ => NavigateRequestsAction?.Invoke());
+            NavigateFeedbackCommand = new RelayCommand(_ => NavigateFeedbackAction?.Invoke());
+            NavigateReservationsCommand = new RelayCommand(_ => NavigateReservationsAction?.Invoke());
+            NotificationsCommand = new RelayCommand(_ => NavigateNotificationsAction?.Invoke());
+
         }
 
         private void SearchTours()
@@ -132,59 +148,5 @@ namespace BookingApp.Presentation.ViewModel
 }
 
 
-
-
-
-
-
-/*private readonly User _user;
-
-public TouristOverviewViewModel(User user)
-{
-    _user = user;
-
-    // Navigacija
-    SearchCommand = new RelayCommand(_ => SearchAction?.Invoke());
-    ViewAllToursCommand = new RelayCommand(_ => NavigateToAllToursAction?.Invoke());
-    NotificationsCommand = new RelayCommand(_ => NotificationsAction?.Invoke());
-
-    NavigateSearchCommand = new RelayCommand(_ => SearchAction?.Invoke());
-    NavigateReservationsCommand = new RelayCommand(_ => ReservationsAction?.Invoke());
-    NavigateFeedbackCommand = new RelayCommand(_ => FeedbackAction?.Invoke());
-    NavigateRequestsCommand = new RelayCommand(_ => NavigateToRequestsAction?.Invoke());
-}
-
-// Polja sa vezom za TextBox
-public string Country { get; set; }
-public string City { get; set; }
-public string Language { get; set; }
-public string NumberOfPeople { get; set; }
-public string Duration { get; set; }
-
-// Komande
-public ICommand SearchCommand { get; }
-public ICommand ViewAllToursCommand { get; }
-public ICommand NotificationsCommand { get; }
-
-public ICommand NavigateSearchCommand { get; }
-public ICommand NavigateReservationsCommand { get; }
-public ICommand NavigateFeedbackCommand { get; }
-public ICommand NavigateRequestsCommand { get; }
-
-// Voice input komande (za mikrofone)
-public ICommand VoiceInputCountryCommand => new RelayCommand(_ => Country = "Spoken Country");
-public ICommand VoiceInputCityCommand => new RelayCommand(_ => City = "Spoken City");
-public ICommand VoiceInputLanguageCommand => new RelayCommand(_ => Language = "Spoken Language");
-public ICommand VoiceInputPeopleCommand => new RelayCommand(_ => NumberOfPeople = "1");
-public ICommand VoiceInputDurationCommand => new RelayCommand(_ => Duration = "1 day");
-
-// Delegati za navigaciju
-public Action SearchAction { get; set; }
-
-public Action NavigateToAllToursAction  { get; set; }
-public Action NotificationsAction { get; set; }
-public Action ReservationsAction { get; set; }
-public Action FeedbackAction { get; set; }
-public Action NavigateToRequestsAction { get; set; }*/
 
 

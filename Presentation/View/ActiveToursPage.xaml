@@ -1,21 +1,36 @@
 <Page x:Class="BookingApp.Presentation.View.ActiveToursPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-      xmlns:local="clr-namespace:BookingApp.Presentation.View"
-      mc:Ignorable="d"
-      Title="ActiveToursPage" Height="450" Width="800">
+      Title="ActiveToursPage">
 
     <Grid Margin="10">
-        <StackPanel>
-            <TextBlock Text="My Active Tours"
-                       FontSize="22"
-                       FontWeight="Bold"
-                       Margin="0,0,0,20"/>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>   <!-- Action bar -->
+            <RowDefinition Height="*"/>      <!-- Content -->
+        </Grid.RowDefinitions>
 
-            <ListView ItemsSource="{Binding ActiveTours}"
-                      SelectedItem="{Binding SelectedTour}"
+        <!-- Action bar -->
+        <DockPanel Grid.Row="0" Background="#FF2C3E50" Height="60" VerticalAlignment="Top">
+            <!-- Back button -->
+            <Button DockPanel.Dock="Left"
+                    Width="40" Height="40"
+                    Margin="10,0,0,0"
+                    VerticalAlignment="Center"
+                    Content="⬅"
+                    Command="{Binding BackCommand}"/>
+
+            <!-- Title -->
+            <TextBlock Text="My Active Tours"
+                       Foreground="White"
+                       FontSize="22"
+                       VerticalAlignment="Center"
+                       Margin="20,0,0,0"/>
+        </DockPanel>
+
+        <!-- Main content -->
+        <StackPanel Grid.Row="1" Margin="0,20,0,0">
+            <ListView ItemsSource="{Binding ActiveTrackings}"
+                      SelectedItem="{Binding SelectedTracking}"
                       Height="300"
                       Margin="0,0,0,20">
                 <ListView.View>
@@ -46,11 +61,6 @@
                     </GridView>
                 </ListView.View>
             </ListView>
-
-            <Button Content="Back"
-                    Width="100"
-                    HorizontalAlignment="Left"
-                    Command="{Binding BackCommand}"/>
         </StackPanel>
     </Grid>
 </Page>

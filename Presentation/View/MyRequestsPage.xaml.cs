@@ -10,19 +10,19 @@ using BookingApp.Services;
 namespace BookingApp.Presentation.View;
 public partial class MyRequestsPage : Page
 {
-    public MyRequestsPage()
+    public MyRequestsPage(int touristId)
     {
         InitializeComponent();
         
         /*var mainWindow = Application.Current.MainWindow as MainWindow;
         touristId = mainWindow?.CurrentUser?.Id ?? 0;
 */
-        var vm = new MyRequestsPageViewModel();
+        var vm = new MyRequestsPageViewModel(touristId);
 
         // Delegat za navigaciju na CreateTourRequestPage
         vm.NavigateToCreateRequest = () =>
         {
-            var createPage = new CreateTourRequestPage();
+            var createPage = new CreateTourRequestPage(touristId);
             this.NavigationService?.Navigate(createPage);
         };
 
@@ -31,6 +31,13 @@ public partial class MyRequestsPage : Page
         {
             if (this.NavigationService?.CanGoBack == true)
                 this.NavigationService.GoBack();
+        };
+        
+        // Delegat za navigaciju na TourStatisticsPage
+        vm.NavigateToStatisticsAction = () =>
+        {
+            var statsPage = new TourStatisticsPage();       //touristId
+            this.NavigationService?.Navigate(statsPage);
         };
 
         DataContext = vm;

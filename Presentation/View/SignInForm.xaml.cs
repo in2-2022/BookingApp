@@ -93,7 +93,7 @@ namespace BookingApp.Presentation.View
                 // Otvori MainWindow i prikaži TouristOverviewPage u Frame-u
                 MainWindow mainWindow = new MainWindow(user);
                 mainWindow.Show();
-                mainWindow.MainFrame.Navigate(new TouristOverview());
+                mainWindow.MainFrame.Navigate(new TouristOverview(user));
             }    
 
         }

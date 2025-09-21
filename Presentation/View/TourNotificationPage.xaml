@@ -1,0 +1,79 @@
+<Page x:Class="BookingApp.Presentation.View.TourNotificationPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d"
+      Title="Tour Notifications">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/> <!-- Action bar -->
+            <RowDefinition Height="Auto"/> <!-- Icon -->
+            <RowDefinition Height="*"/>    <!-- Content -->
+        </Grid.RowDefinitions>
+
+        <!-- Action Bar -->
+        <DockPanel Grid.Row="0" LastChildFill="True" Margin="0,0,0,10">
+            <Button Content="← Back"
+                    Width="80"
+                    Command="{Binding BackCommand}"
+                    DockPanel.Dock="Left"/>
+            <TextBlock Text="Tour Notifications"
+                       FontSize="22"
+                       FontWeight="Bold"
+                       VerticalAlignment="Center"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,80,0"/>
+        </DockPanel>
+
+        <!-- Bell Icon -->
+        <TextBlock Grid.Row="1"
+                   FontSize="48"
+                   Text="🔔"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   Margin="0,20,0,20"/>
+
+        <!-- Notifications List -->
+        <ScrollViewer Grid.Row="2"
+                      VerticalScrollBarVisibility="Auto">
+            <ItemsControl ItemsSource="{Binding Notifications}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="Gray"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Padding="10"
+                                Margin="0,0,0,10"
+                                Background="#F9F9F9">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="16"/>
+                                <TextBlock>
+                                    <Run Text="City: "/>
+                                    <Run Text="{Binding City}"/>
+                                </TextBlock>
+                                <TextBlock>
+                                    <Run Text="Country: "/>
+                                    <Run Text="{Binding Country}"/>
+                                </TextBlock>
+                                <TextBlock>
+                                    <Run Text="Duration: "/>
+                                    <Run Text="{Binding Duration}"/>
+                                </TextBlock>
+                                <TextBlock>
+                                    <Run Text="Max People: "/>
+                                    <Run Text="{Binding MaxPeople}"/>
+                                </TextBlock>
+                                <TextBlock>
+                                    <Run Text="Language: "/>
+                                    <Run Text="{Binding Language}"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</Page>
