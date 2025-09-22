@@ -8,13 +8,13 @@
     <Page.Resources>
         <!-- Stil za okrugla dugmad sa ikonicom -->
         <Style x:Key="IconButtonStyle" TargetType="Button">
-            <Setter Property="Background" Value="#A5D6A7"/>
+            <Setter Property="Background" Value="#81C784"/>
             <Setter Property="Foreground" Value="Black"/>
             <Setter Property="FontSize" Value="24"/>
             <Setter Property="Height" Value="55"/>
             <Setter Property="Width" Value="55"/>
             <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="BorderBrush" Value="#81C784"/>
+            <Setter Property="BorderBrush" Value="#4CAF50"/>
             <Setter Property="BorderThickness" Value="2"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
@@ -23,7 +23,7 @@
                         <Border Background="{TemplateBinding Background}" 
                                 BorderBrush="{TemplateBinding BorderBrush}" 
                                 BorderThickness="{TemplateBinding BorderThickness}" 
-                                CornerRadius="12">
+                                >
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -73,7 +73,7 @@
                             <TextBlock Text="{Binding PartHeader}" FontWeight="Bold" FontSize="16" Margin="0,0,0,5"/>
                             
                             <!-- Part info box -->
-                            <Border BorderThickness="1" BorderBrush="#A5D6A7" CornerRadius="12" Padding="12" Background="White">
+                            <Border BorderThickness="1" BorderBrush="#A5D6A7" Padding="12" Background="White">
                                 <Border.Effect>
                                     <DropShadowEffect BlurRadius="6" ShadowDepth="2" Opacity="0.2" Color="Black"/>
                                 </Border.Effect>

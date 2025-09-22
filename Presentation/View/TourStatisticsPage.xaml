@@ -3,31 +3,89 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:vm="clr-namespace:BookingApp.Presentation.ViewModel"
       xmlns:oxy="http://oxyplot.org/wpf"
-      xmlns:global="clr-namespace:"
       Title="TourStatisticsPage"
-      Background="White">
+      Background="#F9FFFB">
 
     <Page.DataContext>
         <vm:TourStatisticsPageViewModel/>
     </Page.DataContext>
 
-    <ScrollViewer>
-        <StackPanel Margin="20">
+    <Grid Background="#F9FFFB">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/> <!-- Action bar -->
+            <RowDefinition Height="*"/>  <!-- Main content -->
+            <RowDefinition Height="80"/> <!-- Bottom navigation -->
+        </Grid.RowDefinitions>
 
-            <TextBlock Text="Tour Statistics" FontSize="24" FontWeight="Bold" Margin="0,0,0,20"/>
+        <!-- Action bar -->
+        <DockPanel Grid.Row="0" Background="#A5D6A7" LastChildFill="True">
+            <!-- Back button -->
+            <Button DockPanel.Dock="Left"
+                    Width="45" Height="45"
+                    Margin="10,0,0,0"
+                    Background="Transparent"
+                    BorderBrush="Transparent"
+                    FontSize="18"
+                    Content="←"
+                    Click="BackButton_Click"/>
+            <!-- Title -->
+            <TextBlock Text="Tour Statistics"
+                       Foreground="White"
+                       FontSize="22"
+                       FontWeight="Bold"
+                       VerticalAlignment="Center"
+                       Margin="15,0,0,0"/>
+        </DockPanel>
 
-            <TextBlock Text="Accepted vs Rejected" FontSize="18" FontWeight="SemiBold" Margin="0,10,0,5"/>
-            <oxy:PlotView Model="{Binding PieChartModel}" Height="250"/>
+        <!-- Main content -->
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Margin="20">
+                <TextBlock Text="Accepted vs Rejected" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <oxy:PlotView Model="{Binding PieChartModel}" Height="250"/>
 
-            <TextBlock Text="Requests by Language" FontSize="18" FontWeight="SemiBold" Margin="0,20,0,5"/>
-            <oxy:PlotView Model="{Binding LanguageChartModel}" Height="250"/>
+                <TextBlock Text="Requests by Language" FontSize="18" FontWeight="SemiBold" Margin="0,20,0,5"/>
+                <oxy:PlotView Model="{Binding LanguageChartModel}" Height="250"/>
 
-            <TextBlock Text="Requests by Location" FontSize="18" FontWeight="SemiBold" Margin="0,20,0,5"/>
-            <oxy:PlotView Model="{Binding LocationChartModel}" Height="250"/>
+                <TextBlock Text="Requests by Location" FontSize="18" FontWeight="SemiBold" Margin="0,20,0,5"/>
+                <oxy:PlotView Model="{Binding LocationChartModel}" Height="250"/>
 
-            <TextBlock Text="Average People per Language" FontSize="18" FontWeight="SemiBold" Margin="0,20,0,5"/>
-            <oxy:PlotView Model="{Binding AvgPeopleChartModel}" Height="250"/>
+                <TextBlock Text="Average People per Language" FontSize="18" FontWeight="SemiBold" Margin="0,20,0,5"/>
+                <oxy:PlotView Model="{Binding AvgPeopleChartModel}" Height="250"/>
+            </StackPanel>
+        </ScrollViewer>
 
-        </StackPanel>
-    </ScrollViewer>
+        <!-- Bottom navigation -->
+        <Grid Grid.Row="2" Background="#A5D6A7">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Search -->
+            <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                <Button Content="🔍" Command="{Binding NavigateSearchCommand}" Width="50" Height="50"/>
+                <TextBlock Text="Search" HorizontalAlignment="Center" FontSize="14"/>
+            </StackPanel>
+
+            <!-- Reservations -->
+            <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                <Button Content="📒" Command="{Binding NavigateReservationsCommand}" Width="50" Height="50"/>
+                <TextBlock Text="Reservations" HorizontalAlignment="Center" FontSize="14"/>
+            </StackPanel>
+
+            <!-- Feedback -->
+            <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                <Button Content="⭐" Command="{Binding NavigateFeedbackCommand}" Width="50" Height="50"/>
+                <TextBlock Text="Feedback" HorizontalAlignment="Center" FontSize="14"/>
+            </StackPanel>
+
+            <!-- Requests -->
+            <StackPanel Grid.Column="3" HorizontalAlignment="Center">
+                <Button Content="✏️" Command="{Binding NavigateRequestsCommand}" Width="50" Height="50"/>
+                <TextBlock Text="Requests" HorizontalAlignment="Center" FontSize="14"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
 </Page>

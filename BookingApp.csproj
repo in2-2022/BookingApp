@@ -170,6 +170,7 @@
     </PackageReference>
     <PackageReference Include="Microsoft.Win32.SystemEvents" Version="10.0.0-preview.7.25380.108" />
     <PackageReference Include="OxyPlot.Wpf" Version="2.1.0" />
+    <PackageReference Include="PDFsharp" Version="6.2.1" />
     <PackageReference Include="SkiaSharp" Version="3.119.1-preview.1" />
     <PackageReference Include="SkiaSharp.Views.WPF" Version="3.119.1-preview.1" />
     <PackageReference Include="Syncfusion.Pdf.Wpf" Version="30.2.5" />

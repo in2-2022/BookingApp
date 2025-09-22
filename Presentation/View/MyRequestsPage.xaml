@@ -8,13 +8,13 @@
     <Page.Resources>
         <!-- Stil za okrugla dugmad sa ikonicom -->
         <Style x:Key="IconButtonStyle" TargetType="Button">
-            <Setter Property="Background" Value="#A5D6A7"/>
+            <Setter Property="Background" Value="#81C784"/>
             <Setter Property="Foreground" Value="Black"/>
             <Setter Property="FontSize" Value="24"/>
             <Setter Property="Height" Value="55"/>
             <Setter Property="Width" Value="55"/>
             <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="BorderBrush" Value="#81C784"/>
+            <Setter Property="BorderBrush" Value="#4CAF50"/>
             <Setter Property="BorderThickness" Value="2"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
@@ -23,7 +23,7 @@
                         <Border Background="{TemplateBinding Background}" 
                                 BorderBrush="{TemplateBinding BorderBrush}" 
                                 BorderThickness="{TemplateBinding BorderThickness}" 
-                                CornerRadius="12">
+                                >
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -48,15 +48,15 @@
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Background" Value="#E0F2F1"/>
             <Setter Property="Margin" Value="2"/>
-            <Setter Property="BorderBrush" Value="#A5D6A7"/>
-            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="BorderBrush" Value="#4CAF50"/>
+            <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="TabItem">
                         <Border Name="Border" Background="{TemplateBinding Background}" 
                                 BorderBrush="{TemplateBinding BorderBrush}" 
                                 BorderThickness="{TemplateBinding BorderThickness}" 
-                                CornerRadius="10,10,0,0" Padding="{TemplateBinding Padding}">
+                                Padding="{TemplateBinding Padding}">
                             <ContentPresenter ContentSource="Header" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -106,7 +106,7 @@
                         <ItemsControl ItemsSource="{Binding Requests}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <Border BorderThickness="1" BorderBrush="#A5D6A7" CornerRadius="12" Padding="12" Margin="10" Background="White">
+                                    <Border BorderThickness="1" BorderBrush="#A5D6A7" Padding="12" Margin="10" Background="White">
                                         <Border.Effect>
                                             <DropShadowEffect BlurRadius="6" ShadowDepth="2" Opacity="0.2" Color="Black"/>
                                         </Border.Effect>
@@ -144,7 +144,7 @@
                         <ItemsControl ItemsSource="{Binding ComplexRequests}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <Border BorderThickness="1" BorderBrush="#81C784" CornerRadius="12" Padding="12" Margin="10" Background="White">
+                                    <Border BorderThickness="1" BorderBrush="#81C784" Padding="12" Margin="10" Background="White">
                                         <Border.Effect>
                                             <DropShadowEffect BlurRadius="6" ShadowDepth="2" Opacity="0.2" Color="Black"/>
                                         </Border.Effect>
@@ -161,7 +161,7 @@
                                             <ItemsControl ItemsSource="{Binding Parts}">
                                                 <ItemsControl.ItemTemplate>
                                                     <DataTemplate>
-                                                        <Border BorderThickness="0.5" BorderBrush="#A5D6A7" CornerRadius="8" Padding="8" Margin="5" Background="White">
+                                                        <Border BorderThickness="0.5" BorderBrush="#A5D6A7" Padding="8" Margin="5" Background="White">
                                                             <StackPanel>
                                                                 <TextBlock Text="{Binding Name}" 
                                                                            FontWeight="Bold" 
@@ -178,7 +178,7 @@
                                             </ItemsControl>
 
                                             <!-- Dugme za navigaciju ako želiš -->
-                                            <Button Width="200" Height="55" HorizontalAlignment="Center" Style="{StaticResource IconButtonStyle}" Content="Show All Parts" 
+                                            <Button Width="200" Height="45" HorizontalAlignment="Center" Style="{StaticResource IconButtonStyle}" Content="Show All Parts" 
                                                     Command="{Binding DataContext.ShowAllPartsCommand, RelativeSource={RelativeSource AncestorType=Page}}"
                                                     CommandParameter="{Binding}" Margin="0,5"/>
                                         </StackPanel>

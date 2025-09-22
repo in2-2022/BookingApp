@@ -26,39 +26,43 @@ namespace BookingApp.Presentation.ViewModel
             pieSeries.Slices.Add(new PieSlice("Rejected", 30) { IsExploded = false });
             PieChartModel.Series.Add(pieSeries);
 
-            // Column chart: Requests by Language
+            // Line chart: Requests by Language
             LanguageChartModel = new PlotModel { Title = "Requests by Language" };
-            LanguageChartModel.Axes.Add(new CategoryAxis
+            var languageAxis = new CategoryAxis
             {
                 Position = AxisPosition.Bottom,
                 Key = "LanguageAxis",
                 Labels = { "English", "French", "Spanish", "German" }
-            });
+            };
+            LanguageChartModel.Axes.Add(languageAxis);
             LanguageChartModel.Axes.Add(new LinearAxis { Position = AxisPosition.Left, Minimum = 0 });
-            var langSeries = new ColumnSeries<>();
-            langSeries.Items.Add(new ColumnItem(15));
-            langSeries.Items.Add(new ColumnItem(8));
-            langSeries.Items.Add(new ColumnItem(12));
-            langSeries.Items.Add(new ColumnItem(5));
-            LanguageChartModel.Series.Add(langSeries);
 
-            // Column chart: Requests by Location
+            var languageSeries = new LineSeries { Title = "Requests" };
+            languageSeries.Points.Add(new DataPoint(0, 15)); // English
+            languageSeries.Points.Add(new DataPoint(1, 8));  // French
+            languageSeries.Points.Add(new DataPoint(2, 12)); // Spanish
+            languageSeries.Points.Add(new DataPoint(3, 5));  // German
+            LanguageChartModel.Series.Add(languageSeries);
+
+            // Line chart: Requests by Location
             LocationChartModel = new PlotModel { Title = "Requests by Location" };
-            LocationChartModel.Axes.Add(new CategoryAxis
+            var locationAxis = new CategoryAxis
             {
                 Position = AxisPosition.Bottom,
                 Key = "LocationAxis",
                 Labels = { "Paris", "Rome", "Barcelona", "Berlin" }
-            });
+            };
+            LocationChartModel.Axes.Add(locationAxis);
             LocationChartModel.Axes.Add(new LinearAxis { Position = AxisPosition.Left, Minimum = 0 });
-            /*var locSeries = new ColumnSeries();
-            locSeries.Items.Add(new ColumnItem(10));
-            locSeries.Items.Add(new ColumnItem(12));
-            locSeries.Items.Add(new ColumnItem(9));
-            locSeries.Items.Add(new ColumnItem(7));
-            LocationChartModel.Series.Add(locSeries);*/
 
-            // Column chart: Average People per Language
+            var locationSeries = new LineSeries { Title = "Requests" };
+            locationSeries.Points.Add(new DataPoint(0, 10)); // Paris
+            locationSeries.Points.Add(new DataPoint(1, 12)); // Rome
+            locationSeries.Points.Add(new DataPoint(2, 9));  // Barcelona
+            locationSeries.Points.Add(new DataPoint(3, 7));  // Berlin
+            LocationChartModel.Series.Add(locationSeries);
+
+            // Column chart: Average People per Language (ostavimo kao Pie ili Line po želji)
             AvgPeopleChartModel = new PlotModel { Title = "Average People per Language" };
             AvgPeopleChartModel.Axes.Add(new CategoryAxis
             {
@@ -67,12 +71,12 @@ namespace BookingApp.Presentation.ViewModel
                 Labels = { "English", "French", "Spanish", "German" }
             });
             AvgPeopleChartModel.Axes.Add(new LinearAxis { Position = AxisPosition.Left, Minimum = 0 });
-            /*var avgSeries = new ColumnSeries();
-            avgSeries.Items.Add(new ColumnItem(3.5));
-            avgSeries.Items.Add(new ColumnItem(2.8));
-            avgSeries.Items.Add(new ColumnItem(4.0));
-            avgSeries.Items.Add(new ColumnItem(2.5));
-            AvgPeopleChartModel.Series.Add(avgSeries);*/
+            var avgSeries = new LineSeries { Title = "Average People" };
+            avgSeries.Points.Add(new DataPoint(0, 3.5));
+            avgSeries.Points.Add(new DataPoint(1, 2.8));
+            avgSeries.Points.Add(new DataPoint(2, 4.0));
+            avgSeries.Points.Add(new DataPoint(3, 2.5));
+            AvgPeopleChartModel.Series.Add(avgSeries);
         }
     }
 }

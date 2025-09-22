@@ -1,62 +1,144 @@
 <Page x:Class="BookingApp.Presentation.View.CompletedToursPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-      mc:Ignorable="d"
-      Title="CompletedToursPage" Height="450" Width="800">
+      Title="CompletedToursPage"
+      Background="#F9FFFB">
 
-    <Grid Margin="10">
-        <StackPanel>
+    <Grid Background="#F9FFFB">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>   <!-- Action bar -->
+            <RowDefinition Height="*"/>      <!-- Main content -->
+            <RowDefinition Height="Auto"/>     <!-- Bottom navigation -->
+        </Grid.RowDefinitions>
+
+        <!-- Action bar -->
+        <DockPanel Grid.Row="0" Height="60" Background="#A5D6A7" VerticalAlignment="Top">
+            <!-- Back button -->
+            <Button DockPanel.Dock="Left"
+                    Width="45" Height="45"
+                    Margin="10,0,0,0"
+                    Background="#81C784"
+                    BorderBrush="#4CAF50"
+                    FontSize="18"
+                    Content="←"
+                    Command="{Binding BackCommand}"/>
+
+            <!-- Title -->
             <TextBlock Text="Completed Tours"
+                       Foreground="White"
                        FontSize="22"
                        FontWeight="Bold"
-                       Margin="0,0,0,20"/>
+                       VerticalAlignment="Center"
+                       Margin="15,0,0,0"/>
+            <Button DockPanel.Dock="Right"
+                    Width="45" Height="45"
+                    Margin="0,0,-110,0"
+                    VerticalAlignment="Center"
+                    Content="🔔"
+                    Background="#81C784"
+                    BorderBrush="#4CAF50"
+                    FontSize="20"
+                    Command="{Binding NotificationsCommand}"/>
+        </DockPanel>
 
-            <ListView ItemsSource="{Binding CompletedTours}"
-                      Height="300"
-                      Margin="0,0,0,20">
-                <ListView.View>
-                    <GridView>
-                        <GridViewColumn Header="Tour Name" DisplayMemberBinding="{Binding Name}" Width="200"/>
+        <!-- Main content -->
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Margin="20,20" VerticalAlignment="Top">
 
-                        <GridViewColumn Header="Location" Width="200">
-                            <GridViewColumn.CellTemplate>
-                                <DataTemplate>
-                                    <TextBlock>
+                <!-- Completed Tours list -->
+                <ItemsControl ItemsSource="{Binding CompletedTours}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="#4CAF50"
+                                    BorderThickness="1"
+                                    
+                                    Margin="0,0,0,15"
+                                    Padding="15"
+                                    Background="White">
+                                <Border.Effect>
+                                    <DropShadowEffect BlurRadius="8" ShadowDepth="2" Opacity="0.2" Color="Black"/>
+                                </Border.Effect>
+
+                                <StackPanel>
+                                    <!-- Tour Name -->
+                                    <TextBlock Text="{Binding Name}" 
+                                               FontWeight="Bold" 
+                                               FontSize="16"
+                                               Foreground="#2E7D32"
+                                               Margin="0,0,0,5"/>
+
+                                    <!-- Location -->
+                                    <TextBlock FontSize="14">
                                         <Run Text="{Binding Location.City}" />
                                         <Run Text=", " />
                                         <Run Text="{Binding Location.Country}" />
                                     </TextBlock>
-                                </DataTemplate>
-                            </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
 
-                        <GridViewColumn Header="Description" Width="250">
-                            <GridViewColumn.CellTemplate>
-                                <DataTemplate>
-                                    <TextBlock Text="{Binding Description}" TextWrapping="Wrap"/>
-                                </DataTemplate>
-                            </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
+                                    <!-- Description -->
+                                    <TextBlock Text="{Binding Description}" 
+                                               TextWrapping="Wrap" 
+                                               FontSize="14"
+                                               Foreground="Gray"
+                                               Margin="0,5,0,5"/>
 
-                        <GridViewColumn Header="Actions" Width="150">
-                            <GridViewColumn.CellTemplate>
-                                <DataTemplate>
-                                    <Button Content="Rate this tour"
+                                    <!-- Rate Button -->
+                                    <Button Content="⭐ Rate this tour"
                                             Command="{Binding DataContext.RateTourCommand, RelativeSource={RelativeSource AncestorType=Page}}"
-                                            CommandParameter="{Binding}" />
-                                </DataTemplate>
-                            </GridViewColumn.CellTemplate>
-                        </GridViewColumn>
-                    </GridView>
-                </ListView.View>
-            </ListView>
+                                            CommandParameter="{Binding}"
+                                            Background="#81C784"
+                                            Foreground="Black"
+                                            FontSize="14"
+                                            FontWeight="SemiBold"
+                                            Padding="6,3"
+                                            BorderBrush="#81C784"
+                                            BorderThickness="2"
+                                            Cursor="Hand"
+                                            HorizontalAlignment="Left"
+                                            Margin="0,5,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
 
-            <Button Content="Back"
-                    Width="100"
-                    HorizontalAlignment="Left"
-                    Command="{Binding BackCommand}" />
-        </StackPanel>
+        <!-- Bottom navigation (isti kao u AllReservationsPage) -->
+        <Grid Grid.Row="2" Background="#A5D6A7">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Search -->
+            <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                <Button Content="🔍" Command="{Binding NavigateSearchCommand}" Width="50" Height="50"  Background="#81C784"
+                        BorderBrush="#4CAF50"/>
+                <TextBlock Text="Search" HorizontalAlignment="Center" FontSize="14"/>
+            </StackPanel>
+
+            <!-- Reservations -->
+            <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                <Button Content="📒" Command="{Binding NavigateReservationsCommand}" Width="50" Height="50"  Background="#81C784"
+                        BorderBrush="#4CAF50"/>
+                <TextBlock Text="Reservations" HorizontalAlignment="Center" FontSize="14"/>
+            </StackPanel>
+
+            <!-- Feedback -->
+            <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                <Button Content="⭐" Command="{Binding NavigateFeedbackCommand}" Width="50" Height="50"  Background="#81C784"
+                        BorderBrush="#4CAF50"/>
+                <TextBlock Text="Feedback" HorizontalAlignment="Center" FontSize="14"/>
+            </StackPanel>
+
+            <!-- Requests -->
+            <StackPanel Grid.Column="3" HorizontalAlignment="Center">
+                <Button Content="✏️" Command="{Binding NavigateRequestsCommand}" Width="50" Height="50"  Background="#81C784"
+                        BorderBrush="#4CAF50"/>
+                <TextBlock Text="Requests" HorizontalAlignment="Center" FontSize="14"/>
+            </StackPanel>
+        </Grid>
     </Grid>
 </Page>

@@ -8,13 +8,13 @@
     <Page.Resources>
         <!-- Stil za uokvirena dugmad -->
         <Style x:Key="IconButtonStyle" TargetType="Button">
-            <Setter Property="Background" Value="#A5D6A7"/>
+            <Setter Property="Background" Value="#81C784"/>
             <Setter Property="Foreground" Value="Black"/>
             <Setter Property="FontSize" Value="24"/>
             <Setter Property="Height" Value="55"/>
             <Setter Property="Width" Value="55"/>
             <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="BorderBrush" Value="#81C784"/>
+            <Setter Property="BorderBrush" Value="#4CAF50"/>
             <Setter Property="BorderThickness" Value="2"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
@@ -23,7 +23,7 @@
                         <Border Background="{TemplateBinding Background}" 
                                 BorderBrush="{TemplateBinding BorderBrush}" 
                                 BorderThickness="{TemplateBinding BorderThickness}" 
-                                CornerRadius="12">
+                                >
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -43,14 +43,14 @@
 
         <!-- Stil za dugme unutar kartice ture -->
         <Style x:Key="BookTourButton" TargetType="Button">
-            <Setter Property="Background" Value="#A5D6A7"/>
+            <Setter Property="Background" Value="#81C784"/>
             <Setter Property="Foreground" Value="Black"/>
             <Setter Property="FontSize" Value="16"/>
             <Setter Property="Height" Value="40"/>
             <Setter Property="Width" Value="140"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="BorderBrush" Value="#81C784"/>
+            <Setter Property="BorderBrush" Value="#4CAF50"/>
             <Setter Property="BorderThickness" Value="2"/>
             <Setter Property="Template">
                 <Setter.Value>
@@ -58,7 +58,7 @@
                         <Border Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="12">
+                            >
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -94,7 +94,7 @@
                        FontWeight="Bold"
                        VerticalAlignment="Center"
                        Margin="15,0,0,0"/>
-            <Button DockPanel.Dock="Right" Width="45" Height="45" Style="{StaticResource IconButtonStyle}" Content="🔔" Margin="0,5,10,5"
+            <Button DockPanel.Dock="Right" Width="45" Height="45" Style="{StaticResource IconButtonStyle}" Content="🔔" Margin="0,5,0,5"
                     Command="{Binding NotificationsCommand}"/>
         </DockPanel>
 
@@ -106,7 +106,7 @@
                         <DataTemplate>
                             <Border BorderThickness="1"
                                     BorderBrush="#A5D6A7"
-                                    CornerRadius="12"
+                                   
                                     Padding="15"
                                     Margin="10"
                                     Background="White">

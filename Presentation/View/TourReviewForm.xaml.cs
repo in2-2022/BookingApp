@@ -107,4 +107,17 @@ public partial class TourReviewForm : Page
                 }
             }
         }
+        
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (this.NavigationService?.CanGoBack == true)
+                this.NavigationService.GoBack();
+        }
+
+        private void CancelButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (this.NavigationService?.CanGoBack == true)
+                this.NavigationService.GoBack();
+        }
+
 }

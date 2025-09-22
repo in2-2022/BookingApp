@@ -17,18 +17,50 @@ namespace BookingApp.Presentation.View;
 
 public partial class ActiveToursPage : Page
 {
-    private readonly ActiveToursViewModel _viewModel;
-    public ActiveToursPage(int touristId)
+    private readonly ActiveToursPageViewModel _viewModel;
+    private readonly User _currentUser;
+    public ActiveToursPage(User currentUser)
     {
         InitializeComponent();
         
-        _viewModel = new ActiveToursViewModel(touristId);
+        _currentUser = currentUser;
+        
+        _viewModel = new ActiveToursPageViewModel();
 
         // Back dugme 
         _viewModel.BackAction = () =>
         {
             if (this.NavigationService?.CanGoBack == true)
                 this.NavigationService.GoBack();
+        };
+        
+         
+        // Search dugme
+        _viewModel.NavigateSearchAction = () =>
+        {
+            if (this.NavigationService != null)
+                this.NavigationService.Navigate(new TouristOverview(_currentUser));
+        };
+
+        // Reservations dugme
+        _viewModel.NavigateReservationsAction = () =>
+        {
+            if (this.NavigationService != null)
+                this.NavigationService.Navigate(new AllReservationsPage(_currentUser.Id));
+        };
+
+        // Feedback dugme
+        _viewModel.NavigateFeedbackAction = () =>
+        {
+            if (this.NavigationService != null)
+                this.NavigationService.Navigate(new CompletedToursPage(_currentUser));
+        };
+
+        // Requests dugme
+        _viewModel.NavigateRequestsAction = () =>
+        {
+            if (this.NavigationService != null)
+                this.NavigationService.Navigate(new MyRequestsPage(_currentUser.Id));
         };
 
         DataContext = _viewModel;

@@ -1,6 +1,8 @@
 using System.Windows;
 using System.Windows.Controls;
+using BookingApp.Domain.Model;
 using BookingApp.Model;
+using PdfSharp.Fonts;
 
 namespace BookingApp.Presentation.View
 {
@@ -18,6 +20,8 @@ namespace BookingApp.Presentation.View
             {
                 MainFrame.Navigate(new TouristOverview(CurrentUser));
             }
+            
+            GlobalFontSettings.FontResolver = new MyFontTourist();
         }
     }
 }

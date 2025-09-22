@@ -3,14 +3,13 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:vm="clr-namespace:BookingApp.Presentation.ViewModel"
       xmlns:controls="clr-namespace:BookingApp.Presentation.Controls"
-
       Title="TouristOverviewPage"
       Background="White">
 
     <Page.Resources>
         <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
 
-        <!-- Watermark stil -->
+        <!-- Watermark stil za TextBox, obične ivice -->
         <Style TargetType="TextBox" x:Key="WatermarkTextBox">
             <Setter Property="Foreground" Value="Black"/>
             <Setter Property="FontSize" Value="18"/>
@@ -23,12 +22,12 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="TextBox">
                         <Grid>
-                            <Border CornerRadius="10" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}">
+                            <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}">
                                 <ScrollViewer x:Name="PART_ContentHost" Margin="5,0"/>
                             </Border>
                             <TextBlock Text="{TemplateBinding Tag}" 
                                        Foreground="Gray" 
-                                       Margin="15,0,0,0"
+                                       Margin="10,0,0,0"
                                        VerticalAlignment="Center"
                                        IsHitTestVisible="False"
                                        Visibility="{Binding Text.IsEmpty, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BooleanToVisibilityConverter}}"/>
@@ -38,9 +37,9 @@
             </Setter>
         </Style>
 
-        <!-- Moderno dugme -->
-        <Style TargetType="Button" x:Key="MintyButton">
-            <Setter Property="Background" Value="#A5D6A7"/>
+        <!-- Dugmad sa običnim ivicama -->
+        <Style TargetType="Button" x:Key="SharpButton">
+            <Setter Property="Background" Value="#81C784"/>
             <Setter Property="Foreground" Value="Black"/>
             <Setter Property="FontSize" Value="18"/>
             <Setter Property="Height" Value="50"/>
@@ -48,10 +47,12 @@
             <Setter Property="Margin" Value="5"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderBrush" Value="#4CAF50"/>
+            <Setter Property="BorderThickness" Value="2"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border CornerRadius="15" Background="{TemplateBinding Background}" BorderBrush="#7CB342" BorderThickness="2">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -75,7 +76,7 @@
             <RowDefinition Height="Auto"/> <!-- Action bar -->
             <RowDefinition Height="*"/>    <!-- Main content -->
             <RowDefinition Height="Auto"/> <!-- Bottom navigation -->
-            <RowDefinition Height="Auto"/> <!-- Tastatura -->
+            <RowDefinition Height="Auto"/> <!-- Virtual keyboard -->
         </Grid.RowDefinitions>
 
         <!-- Action bar -->
@@ -91,8 +92,8 @@
                     Margin="0,0,-190,0"
                     VerticalAlignment="Center"
                     Content="🔔"
-                    Background="Transparent"
-                    BorderBrush="Transparent"
+                    Background="#81C784"
+                    BorderBrush="#4CAF50"
                     FontSize="20"
                     Command="{Binding NotificationsCommand}"/>
         </DockPanel>
@@ -108,7 +109,7 @@
                              Style="{StaticResource WatermarkTextBox}"
                              Tag="Country"/>
                     <Button Content="🎤" Width="55" Height="50" Margin="20,0,0,0"
-                            Style="{StaticResource MintyButton}"
+                            Style="{StaticResource SharpButton}"
                             Command="{Binding VoiceInputCountryCommand}"/>
                 </StackPanel>
 
@@ -119,7 +120,7 @@
                              Style="{StaticResource WatermarkTextBox}"
                              Tag="City"/>
                     <Button Content="🎤" Width="55" Height="50" Margin="20,0,0,0"
-                            Style="{StaticResource MintyButton}"
+                            Style="{StaticResource SharpButton}"
                             Command="{Binding VoiceInputCityCommand}"/>
                 </StackPanel>
 
@@ -130,7 +131,7 @@
                              Style="{StaticResource WatermarkTextBox}"
                              Tag="Language"/>
                     <Button Content="🎤" Width="55" Height="50" Margin="20,0,0,0"
-                            Style="{StaticResource MintyButton}"
+                            Style="{StaticResource SharpButton}"
                             Command="{Binding VoiceInputLanguageCommand}"/>
                 </StackPanel>
 
@@ -141,7 +142,7 @@
                              Style="{StaticResource WatermarkTextBox}"
                              Tag="Number of People"/>
                     <Button Content="🎤" Width="55" Height="50" Margin="20,0,0,0"
-                            Style="{StaticResource MintyButton}"
+                            Style="{StaticResource SharpButton}"
                             Command="{Binding VoiceInputPeopleCommand}"/>
                 </StackPanel>
 
@@ -152,14 +153,14 @@
                              Style="{StaticResource WatermarkTextBox}"
                              Tag="Duration"/>
                     <Button Content="🎤" Width="55" Height="50" Margin="20,0,0,0"
-                            Style="{StaticResource MintyButton}"
+                            Style="{StaticResource SharpButton}"
                             Command="{Binding VoiceInputDurationCommand}"/>
                 </StackPanel>
 
                 <!-- Action buttons -->
                 <StackPanel Margin="0,20" HorizontalAlignment="Center" >
-                    <Button Content="🔍 Search" Command="{Binding SearchCommand}" Style="{StaticResource MintyButton}"/>
-                    <Button Content="View All Tours" Command="{Binding ViewAllToursCommand}" Style="{StaticResource MintyButton}"/>
+                    <Button Content="🔍 Search" Command="{Binding SearchCommand}" Style="{StaticResource SharpButton}"/>
+                    <Button Content="View All Tours" Command="{Binding ViewAllToursCommand}" Style="{StaticResource SharpButton}"/>
                 </StackPanel>
             </StackPanel>
         </ScrollViewer>
@@ -172,37 +173,32 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
-            
-            
 
             <!-- Search -->
             <StackPanel Grid.Column="0" HorizontalAlignment="Center">
-                <Button Content="🔍" Command="{Binding NavigateSearchCommand}" Width="50" Height="50" Style="{StaticResource MintyButton}"/>
+                <Button Content="🔍" Command="{Binding NavigateSearchCommand}" Width="50" Height="50" BorderBrush="#4CAF50" BorderThickness="2" Style="{StaticResource SharpButton}"/>
                 <TextBlock Text="Search" HorizontalAlignment="Center" FontSize="14"/>
             </StackPanel>
 
             <!-- Reservations -->
             <StackPanel Grid.Column="1" HorizontalAlignment="Center">
-                <Button Content="📒" Command="{Binding NavigateReservationsCommand}" Width="50" Height="50" Style="{StaticResource MintyButton}"/>
+                <Button Content="📒" Command="{Binding NavigateReservationsCommand}" Width="50" Height="50" BorderBrush="#4CAF50" BorderThickness="2" Style="{StaticResource SharpButton}"/>
                 <TextBlock Text="Reservations" HorizontalAlignment="Center" FontSize="14"/>
             </StackPanel>
 
             <!-- Feedback -->
             <StackPanel Grid.Column="2" HorizontalAlignment="Center">
-                <Button Content="⭐" Command="{Binding NavigateFeedbackCommand}" Width="50" Height="50" Style="{StaticResource MintyButton}"/>
+                <Button Content="⭐" Command="{Binding NavigateFeedbackCommand}" Width="50" Height="50" BorderBrush="#4CAF50" BorderThickness="2" Style="{StaticResource SharpButton}"/>
                 <TextBlock Text="Feedback" HorizontalAlignment="Center" FontSize="14"/>
             </StackPanel>
 
             <!-- Requests -->
             <StackPanel Grid.Column="3" HorizontalAlignment="Center">
-                <Button Content="✏️" Command="{Binding NavigateRequestsCommand}" Width="50" Height="50" Style="{StaticResource MintyButton}"/>
+                <Button Content="✏️" Command="{Binding NavigateRequestsCommand}" Width="50" Height="50" BorderBrush="#4CAF50" BorderThickness="2" Style="{StaticResource SharpButton}"/>
                 <TextBlock Text="Requests" HorizontalAlignment="Center" FontSize="14"/>
             </StackPanel>
-            
-           
-            
         </Grid>
-        
+
         <!-- Virtual Keyboard -->
         <controls:VirtualKeyboardControl 
             x:Name="VirtualKeyboard" 
@@ -212,6 +208,5 @@
             VerticalAlignment="Bottom"
             Focusable="True"
             IsHitTestVisible="True"/>
-        
     </Grid>
 </Page>

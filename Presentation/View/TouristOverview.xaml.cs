@@ -44,7 +44,7 @@ namespace BookingApp.Presentation.View
             _viewModel.NavigateToAllToursAction = () =>
             {
                 // Navigacija unutar Frame-a
-                var allToursPage = new AllToursPage();
+                var allToursPage = new AllToursPage(_currentUser);
                 this.NavigationService?.Navigate(allToursPage);
 
             };
@@ -73,7 +73,7 @@ namespace BookingApp.Presentation.View
             // Navigacija na CompletedToursPage
             _viewModel.NavigateFeedbackAction = () =>
             {
-                var completedPage = new CompletedToursPage(_currentUser.Id);
+                var completedPage = new CompletedToursPage(_currentUser);
                 this.NavigationService?.Navigate(completedPage);
             };
 
