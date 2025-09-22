@@ -102,7 +102,7 @@ namespace BookingApp.Presentation.ViewModel
         {
             var today = DateTime.Today;
             Reservations = new ObservableCollection<ReservationDto>(
-                _allReservations.Where(r => r.CheckOutDate >= today));
+                _allReservations.Where(r => r.CheckOutDate > today));
             OnPropertyChanged(nameof(Reservations));
 
             IsFilterUpcoming = true;
@@ -114,7 +114,7 @@ namespace BookingApp.Presentation.ViewModel
         {
             var today = DateTime.Today;
             Reservations = new ObservableCollection<ReservationDto>(
-                _allReservations.Where(r => r.CheckOutDate < today));
+                _allReservations.Where(r => today >= r.CheckInDate));
             OnPropertyChanged(nameof(Reservations));
 
             IsFilterUpcoming = false;

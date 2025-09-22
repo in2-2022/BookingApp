@@ -10,7 +10,7 @@
     <StackPanel Margin="20">
         <!-- NASLOV -->
         <TextBlock Text="Your Notifications" 
-                   FontSize="26" FontWeight="Bold" 
+                   FontSize="28" FontWeight="Bold" 
                    Foreground="#2E4057"
                    Margin="0 0 0 25"/>
 
@@ -52,7 +52,7 @@
                                                Margin="0 0 0 6"/>
                                     <Button Content="See My Requests"
                                             HorizontalAlignment="Left"
-                                            Style="{StaticResource SecondaryButtonGuest}"
+                                             Width="150" Background="DarkBlue" Foreground="White"
                                             Command="{Binding DataContext.MarkAsReadCommand, RelativeSource={RelativeSource AncestorType=Page}}"
                                             CommandParameter="{Binding}"/>
                                 </StackPanel>

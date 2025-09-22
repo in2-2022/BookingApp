@@ -57,11 +57,11 @@
 
     <StackPanel Margin="20" Orientation="Vertical">
         <TextBlock Text="Confirm Your Reservation" 
-                   FontSize="22" FontWeight="Bold" Foreground="#2E4057" 
+                   FontSize="28" FontWeight="Bold" Foreground="#2E4057" 
                    Margin="0,0,0,20"/>
 
         <!-- Available dates -->
-        <TextBlock Text="Select one of the available date ranges:" 
+        <TextBlock Text="Select one of the available date ranges:"  Margin="0,0,0,5"
                    FontWeight="Bold"/>
         <TextBlock Text="(If none are found, we will suggest alternatives)" 
                    FontSize="12" Foreground="Gray" Margin="0,0,0,8"/>
@@ -73,20 +73,16 @@
         <!-- Guests -->
         <TextBlock Text="Enter number of guests:" FontWeight="Bold" Margin="0,0,0,5"/>
         <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
-            <Button Content="−" Width="30" Command="{Binding DecreaseGuestsCommand}" 
+            <Button Content="−" Width="35" Command="{Binding DecreaseGuestsCommand}" 
                     Style="{StaticResource SmallButtonStyle}"/>
             <TextBox Width="60" HorizontalContentAlignment="Center" Margin="5,0"
                      BorderBrush="Gray">
                 <TextBox.Text>
                     <Binding Path="NumberOfGuests" UpdateSourceTrigger="PropertyChanged" ValidatesOnDataErrors="True">
-                        <!--Binding.ValidationRules>
-                            <validations:StringToIntValidationRule ValidationStep="RawProposedValue"/>
-                            <validations:MinMaxValidationRule ValidationStep="ConvertedProposedValue" Min="1" Max="25"/>
-                        </Binding.ValidationRules> -->
                     </Binding>
                 </TextBox.Text>
             </TextBox>
-            <Button Content="+" Width="30" Command="{Binding IncreaseGuestsCommand}" 
+            <Button Content="+" Width="35" Command="{Binding IncreaseGuestsCommand}" 
                     ToolTip="Maximum number of guests is set by the accommodation"
                     IsEnabled="{Binding CanIncreaseGuests}"
                     Style="{StaticResource SmallButtonStyle}"/>
@@ -94,11 +90,11 @@
         <TextBlock Text="{Binding MaxGuestsInfo}" FontSize="12" Foreground="Gray"/>
 
         <!-- Confirm dugme -->
-        <TextBlock Text="When ready, confirm your booking:" 
-                   Margin="0,20,0,8" HorizontalAlignment="Left"/>
+        <TextBlock Text="When ready, confirm your reservation:" 
+                   Margin="0,70,0,8" HorizontalAlignment="Left" FontWeight="Bold"/>
         <Button Content="Confirm Reservation"  Margin="0,0,0,10"
                 Command="{Binding ConfirmReservationCommand}"
-                Width="280" Height="40"
+                Width="300" Height="45"
                 Style="{StaticResource PrimaryButtonGuest}"
                 HorizontalAlignment="Left"/>
     </StackPanel>

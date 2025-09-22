@@ -86,7 +86,7 @@
         <!--Small button (+/-) -->
         <Style x:Key="SmallButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="#E6F0F8"/>
-            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="BorderThickness" Value="0.4"/>
             <Setter Property="Padding" Value="2"/>
             <Setter Property="Margin" Value="0"/>
             <Setter Property="Cursor" Value="Hand"/>

@@ -37,72 +37,72 @@
 
         <!-- NASLOV -->
         <TextBlock Grid.Row="0" Text="Search Accommodations"
-                   FontSize="26" FontWeight="Bold" 
+                   FontSize="28" FontWeight="Bold" 
                    Foreground="#2E4057" Margin="0,0,0,20"/>
 
         <!-- FORMA ZA PRETRAGU -->
         <Border Grid.Row="1" BorderBrush="Gray" BorderThickness="1" Padding="15" Background="#F7F9FB" Margin="0,0,0,20">
             <StackPanel Orientation="Vertical" >
-                <TextBlock Text="Search" FontSize="18" FontWeight="Bold" Foreground="#2E4057" Margin="0,0,0,15"/>
+                <TextBlock Text="Search" FontSize="20" FontWeight="Bold" Foreground="#2E4057" Margin="0,0,0,15"/>
                 
-                <WrapPanel Margin="0,0,0,10">
+                <WrapPanel Margin="0,0,0,20">
                     <Label Content="Name:" Width="60"/>
-                    <TextBox Width="120"
+                    <TextBox Width="140"
                              Text="{Binding Name, UpdateSourceTrigger=PropertyChanged, 
                         ValidatesOnDataErrors=True, NotifyOnValidationError=True}" />
                     
                     <Label Content="Country:" Width="70" Margin="10,0,0,0"/>
-                    <TextBox x:Name="CountryBox" Width="120"
+                    <TextBox x:Name="CountryBox" Width="140"
                              Text="{Binding Country, UpdateSourceTrigger=PropertyChanged, 
                         ValidatesOnDataErrors=True, NotifyOnValidationError=True}" />
                     
                     <Label Content="City:" Width="50" Margin="10,0,0,0"/>
-                    <TextBox x:Name="CityBox" Width="120"
+                    <TextBox x:Name="CityBox" Width="140"
                              Text="{Binding City, UpdateSourceTrigger=PropertyChanged, 
                         ValidatesOnDataErrors=True, NotifyOnValidationError=True}" />
                 </WrapPanel>
 
                 <WrapPanel>
                     <Label Content="Type:" Width="60"/>
-                    <ComboBox  x:Name="TypeBox" Width="120"
+                    <ComboBox  x:Name="TypeBox" Width="140"
                                ItemsSource="{Binding AccommodationTypes}"
                                SelectedItem="{Binding Type, Mode=TwoWay}" />
                     
                     <Label Content="Guests:" Width="70" Margin="10,0,0,0"/>
                     <StackPanel Orientation="Horizontal">
-                        <Button Content="-" Width="25" Command="{Binding DecreaseGuestsCommand}" Style="{StaticResource SmallButtonStyle}"/>
+                        <Button Content="-" Width="35" Command="{Binding DecreaseGuestsCommand}" Style="{StaticResource SmallButtonStyle}"/>
                         <TextBox Width="60" HorizontalContentAlignment="Center" Margin="5,0"
                                  Text="{Binding Guests, UpdateSourceTrigger=PropertyChanged}" />
 
-                        <Button Content="+" Width="25" Command="{Binding IncreaseGuestsCommand}" Style="{StaticResource SmallButtonStyle}"/>
+                        <Button Content="+" Width="35" Command="{Binding IncreaseGuestsCommand}" Style="{StaticResource SmallButtonStyle}"/>
                     </StackPanel>
 
                     <Label Content="Days:" Width="50" Margin="10,0,0,0"/>
                     <StackPanel Orientation="Horizontal">
-                        <Button Content="-" Width="25" Command="{Binding DecreaseDaysCommand}" Style="{StaticResource SmallButtonStyle}"/>
+                        <Button Content="-" Width="35" Command="{Binding DecreaseDaysCommand}" Style="{StaticResource SmallButtonStyle}"/>
                         <TextBox Width="60" HorizontalContentAlignment="Center" Margin="5,0"
                                  Text="{Binding Days, UpdateSourceTrigger=PropertyChanged}" />
 
-                        <Button Content="+" Width="25" Command="{Binding IncreaseDaysCommand}" Style="{StaticResource SmallButtonStyle}"/>
+                        <Button Content="+" Width="35" Command="{Binding IncreaseDaysCommand}" Style="{StaticResource SmallButtonStyle}"/>
                     </StackPanel>
                 </WrapPanel>
 
                     
                      <StackPanel Orientation="Horizontal">
                     <Button Content="Search"
-                            Margin="5,20,0,0"
+                            Margin="5,30,0,0"
                             Command="{Binding SearchCommand}"
                             Width="200"  Height="30"
                             HorizontalAlignment="Left" Style="{StaticResource HighlightButtonStyleSecondary}"/>
                     
                     <Button Content="View All Accommodations"
-                            Margin="10,20,0,0"
+                            Margin="10,30,0,0"
                             Command="{Binding ViewAllCommand}"
                             Width="200" Height="30"
                             HorizontalAlignment="Left" Style="{StaticResource SecondaryButtonGuest}"/>
                     
                     <!-- Demo poruka -->
-                    <StackPanel Orientation="Horizontal" Margin="30,20,0,0">
+                    <StackPanel Orientation="Horizontal" Margin="30,30,0,0">
                         <Button Content="Stop Demo" Command="{Binding StopDemoCommand}" Width="120" Height="30" Style="{StaticResource DangerButtonGuest}"
                                 Visibility="{Binding IsDemoRunning, Converter={StaticResource BoolToVisibilityConverter}}"/>
                     </StackPanel>
@@ -114,7 +114,7 @@
 
         <!-- PODNASLOV LISTE -->
         <TextBlock Grid.Row="2" Text="Accommodations" 
-                   FontSize="18" FontWeight="Bold" 
+                   FontSize="20" FontWeight="Bold" 
                    Foreground="#2E4057" Margin="0,0,0,10"/>
 
         <ListView Grid.Row="3" ItemsSource="{Binding Results}" HorizontalAlignment="Stretch"
@@ -145,17 +145,12 @@
                         <TextBlock Text="{Binding Location}" FontSize="14" Margin="0,0,0,3"/>
                         <TextBlock Text="{Binding Type}" FontSize="14" Margin="0,0,0,10"/>
 
-                        <!-- Dugmad -->
-                        <!--Background="#B5D5F2"
-                                    Foreground="Black" FontWeight="Bold"-->
-                        <!--Background="#8EC3A7"
-                                    Foreground="White" FontWeight="Bold"-->
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" >
-                            <Button Content="View More" Width="120" Height="40"
+                            <Button Content="View More" Width="200" Height="40"
                                     Command="{Binding DataContext.ShowAllImagesCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
                                     CommandParameter="{Binding}"  BorderThickness="0"
                                     Cursor="Hand" Margin="0,0,10,0" Style="{StaticResource SecondaryButtonGuest}"/>
-                            <Button Content="Book" Width="120" Height="40"
+                            <Button Content="Reserve" Width="200" Height="40"
                                     Command="{Binding DataContext.BookCommand, RelativeSource={RelativeSource AncestorType=ListView}}"
                                     CommandParameter="{Binding}"  BorderThickness="0" Style="{StaticResource PrimaryButtonGuest}"
                                     Cursor="Hand"/>

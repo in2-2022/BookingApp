@@ -60,7 +60,7 @@
                 
                 <!-- Title -->
                 <TextBlock Text="Request a Reservation Date Change" 
-                           FontSize="20" FontWeight="Bold" 
+                           FontSize="28" FontWeight="Bold" 
                            Foreground="#2E4057"
                            Margin="0 0 0 20"/>
 
@@ -88,12 +88,12 @@
                 <!-- New End Date -->
                 <TextBlock Text="New End Date:" FontWeight="SemiBold"/>
                 <DatePicker SelectedDate="{Binding NewEnd, ValidatesOnNotifyDataErrors=True, UpdateSourceTrigger=PropertyChanged}" 
-                            Margin="0 5 0 20" HorizontalAlignment="Left" Width="160"/>
+                            Margin="0 5 0 70" HorizontalAlignment="Left" Width="160"/>
                 
 
                 <!-- Button -->
                     <Button Content="Send Request"
-                            Width="280" Height="40"
+                            Width="300" Height="45"
                             Style="{StaticResource PrimaryButtonGuest}"
                             Command="{Binding SendRequestCommand}"/>
                 

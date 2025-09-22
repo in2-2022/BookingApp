@@ -60,11 +60,11 @@
 
     <StackPanel Margin="20" Orientation="Vertical">
         
-        <TextBlock Text="Make a Reservation" FontSize="22" FontWeight="Bold" Foreground="#2E4057" Margin="0,0,0,10"/>
+        <TextBlock Text="Make a Reservation" FontSize="28" FontWeight="Bold" Foreground="#2E4057" Margin="0,0,0,20"/>
 
         <TextBlock Text="How many days do you wish to stay?" Margin="0,0,0,8" FontWeight="Bold"/>
-        <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
-            <Button Content="-" Width="30" Command="{Binding DecreaseNightsCommand}" 
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,30">
+            <Button Content="-" Width="35" Command="{Binding DecreaseNightsCommand}" 
                     ToolTip="Minimum stay is set by the accommodation"
                     IsEnabled="{Binding CanDecreaseNights}"
                     Style="{StaticResource SmallButtonStyle}"/>
@@ -83,14 +83,14 @@
                 </TextBox.Style>
             </TextBox>
 
-            <Button Content="+" Width="30" Command="{Binding IncreaseNightsCommand}" Style="{StaticResource SmallButtonStyle}"/>
+            <Button Content="+" Width="35" Command="{Binding IncreaseNightsCommand}" Style="{StaticResource SmallButtonStyle}"/>
             <TextBlock Text="{Binding MinDaysMessage}" 
                        Foreground="DarkGray" FontStyle="Italic"
                        FontSize="12" Margin="0,4,0,0"/>
         </StackPanel>
         
         <TextBlock Text="Enter a wanted date range (start and end date) :" FontWeight="Bold" Margin="0,0,0,8"/>
-        <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
             <TextBlock Text="Start date:" Width="55" VerticalAlignment="Center" Margin="0,0,10,0"/>
             <DatePicker x:Name="FromDatePicker"
                         SelectedDate="{Binding FromDate}" Width="160">
@@ -107,7 +107,7 @@
             </DatePicker>
 
         </StackPanel>
-        <StackPanel Orientation="Horizontal" Margin="0,0,0,50">
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,70">
             <TextBlock Text="End date:" Width="50" VerticalAlignment="Center" Margin="0,0,15,0"/>
             <DatePicker x:Name="ToDatePicker"
                         SelectedDate="{Binding ToDate}" Width="160">
@@ -141,9 +141,9 @@
         <TextBlock Text="End date:"/>
         <DatePicker SelectedDate="{Binding ToDate}" Margin="0,0,0,10"/> -->
 
-        <TextBlock Text="Click here to find all available dates for this accommodation: " Margin="0,0,0,10" HorizontalAlignment="Left"/>
+        <TextBlock Text="Click here to find all available dates for this accommodation: "  FontWeight="Bold" Margin="0,0,0,10" HorizontalAlignment="Left"/>
         <Button Content="Find available dates"  Margin="0,0,5,0"
-                Command="{Binding FindDatesCommand}" Width="280" Height="40"
+                Command="{Binding FindDatesCommand}" Width="300" Height="45"
                 Style="{StaticResource  HighlightButtonStylePrimary}"
                 HorizontalAlignment="Left"/>
     </StackPanel>
