@@ -1,93 +1,78 @@
-using System;
-using System.Collections.ObjectModel;
-using System.Windows.Input;
-using BookingApp.Commands;
-using BookingApp.ViewModels;
-using LiveCharts;
-using LiveCharts.Wpf;
+using OxyPlot;
+using OxyPlot.Series;
+using OxyPlot.Axes;
 
 namespace BookingApp.Presentation.ViewModel
 {
-    public class TourStatisticsPageViewModel : ViewModelBase
+    public class TourStatisticsPageViewModel
     {
-        // --- Komanda za dugme nazad ---
-        public ICommand BackCommand { get; }
-
-        public Action? BackAction { get; set; }
-
-        // --- Filter ---
-        public ObservableCollection<int> AvailableYears { get; set; }
-        private int _selectedYear;
-        public int SelectedYear
-        {
-            get => _selectedYear;
-            set
-            {
-                SetProperty(ref _selectedYear, value);
-                LoadStatisticsForYear(value); // učitaj podatke za izabranu godinu
-            }
-        }
-
-        // --- Podaci za prikaz ---
-        public SeriesCollection AcceptanceSeries { get; set; }
-        public SeriesCollection RequestsByLanguageSeries { get; set; }
-        public SeriesCollection RequestsByLocationSeries { get; set; }
-
-        public string[] LanguageAxisX { get; set; }
-        public string[] LocationAxisX { get; set; }
-
-        public string AveragePeopleText { get; set; }
-
-        public Func<double, string> AxisY { get; set; }
+        public PlotModel PieChartModel { get; set; }
+        public PlotModel LanguageChartModel { get; set; }
+        public PlotModel LocationChartModel { get; set; }
+        public PlotModel AvgPeopleChartModel { get; set; }
 
         public TourStatisticsPageViewModel()
         {
-            BackCommand = new RelayCommand(_ => BackAction?.Invoke());
-
-            // Primer podataka
-            AvailableYears = new ObservableCollection<int> { 2023, 2024, 2025 };
-            SelectedYear = 2025;
-
-            AxisY = value => value.ToString("N0");
-
-            AcceptanceSeries = new SeriesCollection();
-            RequestsByLanguageSeries = new SeriesCollection();
-            RequestsByLocationSeries = new SeriesCollection();
-
-            LanguageAxisX = new[] { "English", "Spanish", "French" };
-            LocationAxisX = new[] { "Paris", "London", "Rome" };
-
-            AveragePeopleText = "3.5";
-
-            // Učitaj testne podatke
-            LoadStatisticsForYear(SelectedYear);
-        }
-
-        private void LoadStatisticsForYear(int year)
-        {
-            // --- Pie chart acceptance ---
-            AcceptanceSeries.Clear();
-            AcceptanceSeries.Add(new PieSeries { Title = "Accepted", Values = new ChartValues<double> { 20 }, DataLabels = true });
-            AcceptanceSeries.Add(new PieSeries { Title = "Rejected", Values = new ChartValues<double> { 5 }, DataLabels = true });
-
-            // --- Bar chart by language ---
-            RequestsByLanguageSeries.Clear();
-            RequestsByLanguageSeries.Add(new ColumnSeries
+            // Pie chart: Accepted vs Rejected
+            PieChartModel = new PlotModel { Title = "Accepted vs Rejected" };
+            var pieSeries = new PieSeries
             {
-                Title = "Requests",
-                Values = new ChartValues<double> { 10, 5, 8 }
-            });
+                StrokeThickness = 0.25,
+                InsideLabelPosition = 0.5,
+                AngleSpan = 360,
+                StartAngle = 0
+            };
+            pieSeries.Slices.Add(new PieSlice("Accepted", 70) { IsExploded = false });
+            pieSeries.Slices.Add(new PieSlice("Rejected", 30) { IsExploded = false });
+            PieChartModel.Series.Add(pieSeries);
 
-            // --- Bar chart by location ---
-            RequestsByLocationSeries.Clear();
-            RequestsByLocationSeries.Add(new ColumnSeries
+            // Column chart: Requests by Language
+            LanguageChartModel = new PlotModel { Title = "Requests by Language" };
+            LanguageChartModel.Axes.Add(new CategoryAxis
             {
-                Title = "Requests",
-                Values = new ChartValues<double> { 7, 10, 6 }
+                Position = AxisPosition.Bottom,
+                Key = "LanguageAxis",
+                Labels = { "English", "French", "Spanish", "German" }
             });
+            LanguageChartModel.Axes.Add(new LinearAxis { Position = AxisPosition.Left, Minimum = 0 });
+            var langSeries = new ColumnSeries<>();
+            langSeries.Items.Add(new ColumnItem(15));
+            langSeries.Items.Add(new ColumnItem(8));
+            langSeries.Items.Add(new ColumnItem(12));
+            langSeries.Items.Add(new ColumnItem(5));
+            LanguageChartModel.Series.Add(langSeries);
 
-            // --- Average people ---
-            AveragePeopleText = "3.5";
+            // Column chart: Requests by Location
+            LocationChartModel = new PlotModel { Title = "Requests by Location" };
+            LocationChartModel.Axes.Add(new CategoryAxis
+            {
+                Position = AxisPosition.Bottom,
+                Key = "LocationAxis",
+                Labels = { "Paris", "Rome", "Barcelona", "Berlin" }
+            });
+            LocationChartModel.Axes.Add(new LinearAxis { Position = AxisPosition.Left, Minimum = 0 });
+            /*var locSeries = new ColumnSeries();
+            locSeries.Items.Add(new ColumnItem(10));
+            locSeries.Items.Add(new ColumnItem(12));
+            locSeries.Items.Add(new ColumnItem(9));
+            locSeries.Items.Add(new ColumnItem(7));
+            LocationChartModel.Series.Add(locSeries);*/
+
+            // Column chart: Average People per Language
+            AvgPeopleChartModel = new PlotModel { Title = "Average People per Language" };
+            AvgPeopleChartModel.Axes.Add(new CategoryAxis
+            {
+                Position = AxisPosition.Bottom,
+                Key = "AvgPeopleAxis",
+                Labels = { "English", "French", "Spanish", "German" }
+            });
+            AvgPeopleChartModel.Axes.Add(new LinearAxis { Position = AxisPosition.Left, Minimum = 0 });
+            /*var avgSeries = new ColumnSeries();
+            avgSeries.Items.Add(new ColumnItem(3.5));
+            avgSeries.Items.Add(new ColumnItem(2.8));
+            avgSeries.Items.Add(new ColumnItem(4.0));
+            avgSeries.Items.Add(new ColumnItem(2.5));
+            AvgPeopleChartModel.Series.Add(avgSeries);*/
         }
     }
 }

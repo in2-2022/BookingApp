@@ -11,15 +11,8 @@ namespace BookingApp.Presentation.View
         {
             InitializeComponent();
 
+            // Inicijalizacija ViewModel-a
             _viewModel = new TourStatisticsPageViewModel();
-
-            // Povezivanje dugmeta nazad
-            _viewModel.BackAction = () =>
-            {
-                if (this.NavigationService?.CanGoBack == true)
-                    this.NavigationService.GoBack();
-            };
-
             DataContext = _viewModel;
         }
     }

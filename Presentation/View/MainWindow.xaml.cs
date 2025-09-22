@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Controls;
 using BookingApp.Model;
 
 namespace BookingApp.Presentation.View
@@ -10,7 +11,6 @@ namespace BookingApp.Presentation.View
         public MainWindow(User user)
         {
             InitializeComponent();
-
             CurrentUser = user;
 
             // Početna stranica nakon logina
@@ -18,7 +18,6 @@ namespace BookingApp.Presentation.View
             {
                 MainFrame.Navigate(new TouristOverview(CurrentUser));
             }
-            
         }
     }
 }

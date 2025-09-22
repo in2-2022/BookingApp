@@ -5,6 +5,8 @@ using System.Data;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
+using BookingApp.Commands;
+using VirtualKeyboard.Wpf.Core;
 
 namespace BookingApp
 {
@@ -13,5 +15,6 @@ namespace BookingApp
     /// </summary>
     public partial class App : Application
     {
+        
     }
 }
