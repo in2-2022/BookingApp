@@ -9,4 +9,6 @@ public class ForumCommentDto
     public string UserName { get; set; }
     public bool IsHighlighted { get; set; }
     public string UserIcon { get; set; }
+    public bool IsReported { get; set; }
+    public int ReportCount { get; set; }
 }

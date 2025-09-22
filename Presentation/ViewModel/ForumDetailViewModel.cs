@@ -82,7 +82,9 @@ public class ForumDetailViewModel : ViewModelBase
                 IsHighlighted = c.IsHighlighted,
                 UserIcon = c.UserType == "Owner"
                     ? "../../Resources/Images/key.png"
-                    : (c.IsHighlighted ? "../../Resources/Images/placeholder.png" : null)
+                    : (c.IsHighlighted ? "../../Resources/Images/placeholder.png" : null),
+                IsReported = c.IsReported,
+                ReportCount = c.ReportCount
             });
         Comments = new ObservableCollection<ForumCommentDto>(comments);
         OnPropertyChanged(nameof(Comments));
@@ -96,7 +98,7 @@ public class ForumDetailViewModel : ViewModelBase
 
         if (newComment != null)
         {
-            MessageBox.Show("Comment added successfully!", "Success");
+            MessageBox.Show("Comment added successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
             NewCommentText = string.Empty;
             OnPropertyChanged(nameof(NewCommentText));
             
@@ -107,7 +109,7 @@ public class ForumDetailViewModel : ViewModelBase
         }
         else
         {
-            MessageBox.Show("Forum is closed. You cannot comment.", "Error");
+            MessageBox.Show("Forum is closed. You cannot comment.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
     
@@ -116,7 +118,7 @@ public class ForumDetailViewModel : ViewModelBase
     private void CloseForum()
     {
         _forumService.CloseForum(_forum.Id, _loggedInUser.Id);
-        MessageBox.Show("Forum closed successfully!", "Success");
+        MessageBox.Show("Forum closed successfully!", "Success",  MessageBoxButtons.OK, MessageBoxIcon.Information);
         OnPropertyChanged(nameof(CanCloseForum)); //  vidljivost forum dugmeta
         OnPropertyChanged(nameof(IsForumOpen));
         OnPropertyChanged(nameof(ForumStatus));

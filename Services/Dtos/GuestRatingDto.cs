@@ -10,4 +10,6 @@ public class GuestRatingDto
     public int AdherenceToRules { get; set; } // /5
     public string Comment { get; set; }
     public DateTime CreationTime { get; set; }
+    public DateTime CheckInDate { get; set; }
+    public DateTime CheckOutDate { get; set; }
 }

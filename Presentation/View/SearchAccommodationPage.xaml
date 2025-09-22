@@ -6,21 +6,6 @@
       Title="Search Accommodations">
     
     <Page.Resources>
-        <Style x:Key="SmallButtonStyle" TargetType="Button">
-            <Setter Property="Background" Value="#E6F0F8"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Padding" Value="2"/>
-            <Setter Property="Margin" Value="0"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="Foreground" Value="#2E4057"/>
-            <Style.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="#B5D5F2"/>
-                </Trigger>
-            </Style.Triggers>
-        </Style>
-        
         <Style TargetType="TextBox">
             <Setter Property="Validation.ErrorTemplate">
                 <Setter.Value>
@@ -38,7 +23,8 @@
             </Setter>
         </Style>
         
-
+         
+        
     </Page.Resources>
 
     <Grid Margin="20">
@@ -66,21 +52,21 @@
                         ValidatesOnDataErrors=True, NotifyOnValidationError=True}" />
                     
                     <Label Content="Country:" Width="70" Margin="10,0,0,0"/>
-                    <TextBox Width="120"
+                    <TextBox x:Name="CountryBox" Width="120"
                              Text="{Binding Country, UpdateSourceTrigger=PropertyChanged, 
                         ValidatesOnDataErrors=True, NotifyOnValidationError=True}" />
                     
                     <Label Content="City:" Width="50" Margin="10,0,0,0"/>
-                    <TextBox Width="120"
+                    <TextBox x:Name="CityBox" Width="120"
                              Text="{Binding City, UpdateSourceTrigger=PropertyChanged, 
                         ValidatesOnDataErrors=True, NotifyOnValidationError=True}" />
                 </WrapPanel>
 
                 <WrapPanel>
                     <Label Content="Type:" Width="60"/>
-                    <ComboBox Width="120"
-                              ItemsSource="{Binding AccommodationTypes}"
-                              SelectedItem="{Binding Type, Mode=TwoWay}" />
+                    <ComboBox  x:Name="TypeBox" Width="120"
+                               ItemsSource="{Binding AccommodationTypes}"
+                               SelectedItem="{Binding Type, Mode=TwoWay}" />
                     
                     <Label Content="Guests:" Width="70" Margin="10,0,0,0"/>
                     <StackPanel Orientation="Horizontal">
@@ -107,13 +93,21 @@
                             Margin="5,20,0,0"
                             Command="{Binding SearchCommand}"
                             Width="200"  Height="30"
-                            HorizontalAlignment="Left" Style="{StaticResource SecondaryButtonGuest}"/>
+                            HorizontalAlignment="Left" Style="{StaticResource HighlightButtonStyleSecondary}"/>
                     
                     <Button Content="View All Accommodations"
                             Margin="10,20,0,0"
                             Command="{Binding ViewAllCommand}"
                             Width="200" Height="30"
                             HorizontalAlignment="Left" Style="{StaticResource SecondaryButtonGuest}"/>
+                    
+                    <!-- Demo poruka -->
+                    <StackPanel Orientation="Horizontal" Margin="30,20,0,0">
+                        <Button Content="Stop Demo" Command="{Binding StopDemoCommand}" Width="120" Height="30" Style="{StaticResource DangerButtonGuest}"
+                                Visibility="{Binding IsDemoRunning, Converter={StaticResource BoolToVisibilityConverter}}"/>
+                    </StackPanel>
+
+                    <TextBlock Text="{Binding DemoMessage}" Foreground="DarkOrange" FontStyle="Italic" Margin="0,0,0,15" FontSize="16"/>
                      </StackPanel>
             </StackPanel>
         </Border>

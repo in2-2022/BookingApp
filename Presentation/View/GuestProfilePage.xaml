@@ -58,7 +58,15 @@
                                         <Run Text="Owner's comment: " />
                                         <Run Text="{Binding Comment}"/>
                                     </TextBlock>
-                                    <TextBlock Text="{Binding CreationTime, StringFormat='{}{0:dd.MM.yyyy}'}" 
+                                    <TextBlock >
+                                        <Run Text="Check-in: " />
+                                        <Run Text="{Binding CheckInDate , StringFormat='{}{0:MM.dd.yyyy}'}"/>
+                                    </TextBlock>
+                                    <TextBlock >
+                                        <Run Text="Check-out: " />
+                                        <Run Text="{Binding CheckOutDate, StringFormat='{}{0:MM.dd.yyyy}'}"/>
+                                    </TextBlock>
+                                    <TextBlock Text="{Binding CreationTime, StringFormat='{}{0:MM.dd.yyyy}'}" 
                                                Foreground="DarkGray" FontSize="10"/>
                                 </StackPanel>
                             </Border>

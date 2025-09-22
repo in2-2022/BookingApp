@@ -6,7 +6,6 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="20">
             
-
             <TextBlock Text="{Binding Name}" FontSize="22" FontWeight="Bold" Foreground="#2E4057"/>
             <TextBlock Text="{Binding Location}" FontSize="16" Margin="0,0,0,6" Foreground="#4B5D67"/>
             <TextBlock Text="Type: " FontWeight="Bold" Foreground="#2E4057" 
@@ -22,7 +21,7 @@
                 <Run Text="{Binding MinNumOfDays, Mode=OneWay}"/>
             </TextBlock>
 
-            <ItemsControl ItemsSource="{Binding ImagePaths}">
+            <ItemsControl ItemsSource="{Binding ImagePaths}" Margin="0,0,5,0">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
                         <WrapPanel Orientation="Horizontal" />
@@ -40,22 +39,4 @@
             </ItemsControl>
         </StackPanel>
     </ScrollViewer>
-    <!--Grid Margin="12">
-        <StackPanel>
-            <Button Content="Back" Width="80" Command="{Binding BackCommand}" HorizontalAlignment="Left" Margin="0,0,0,10"/>
-            
-            <TextBlock Text="{Binding Name}" FontSize="18" FontWeight="Bold"/>
-            <TextBlock Text="{Binding Location}" FontSize="14" Margin="0,0,0,10"/>
-            
-            <ItemsControl ItemsSource="{Binding ImagePaths}">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <Border BorderThickness="1" BorderBrush="Gray" Margin="0,5">
-                            <Image Source="{Binding}" Height="150" Stretch="Uniform"/>
-                        </Border>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-        </StackPanel>
-    </Grid>  -->
 </Page>

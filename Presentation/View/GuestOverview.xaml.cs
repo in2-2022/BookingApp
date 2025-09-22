@@ -4,10 +4,12 @@ using BookingApp.Model;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Navigation;
+using BookingApp.Domain.Model;
 using BookingApp.Repository;
 using BookingApp.Services;
 using BookingApp.Presentation.View;
 using BookingApp.Presentation.ViewModel;
+using PdfSharp.Fonts;
 
 namespace BookingApp.Presentation.View
 {
@@ -28,6 +30,8 @@ namespace BookingApp.Presentation.View
             DataContext = OverviewViewModel;
             MainFrameInstance = MainContent;
             OverviewVMInstance = OverviewViewModel;  
+            GlobalFontSettings.FontResolver = new MyFontGuest();
+
 
             // Load home page by default
             MainContent.Navigate(new GuestHomePage(LoggedInUser));
@@ -40,6 +44,25 @@ namespace BookingApp.Presentation.View
             {
                 _navigationService.GoBack();
             }
+        }
+        
+        private void DemoClick(object sender, RoutedEventArgs e)
+        {
+            if (MainContent.Content is BookingPage bookingPage)
+            {
+                bookingPage.StartDemoFromOverview();
+            } else if (MainContent.Content is SearchAccommodationPage searchAccommodationPage)
+            {
+                searchAccommodationPage.StartDemoFromOverview();
+            }else if (MainContent.Content is CreateForumPage createForumPage)
+            {
+                createForumPage.StartDemoFromOverview();
+            }
+            else
+            {
+                MessageBox.Show("There is no demo for this page, sorry.", "Demo", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            
         }
         
         private void GuestOverviewLoaded(object sender, RoutedEventArgs e)

@@ -98,7 +98,7 @@
             <Button Content="+" Width="30" Command="{Binding IncreaseDaysCommand}"  Style="{StaticResource SmallButtonStyle}"/>
         </StackPanel>
 
-        <TextBlock Text="Enter a travel period :" FontWeight="Bold" Margin="0,0,0,8"/>
+        <TextBlock Text="Enter a travel period (optional) :" FontWeight="Bold" Margin="0,0,0,8"/>
         <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
             <TextBlock Text="Start date:" Width="55" VerticalAlignment="Center" Margin="0,0,10,0"/>
             <DatePicker Width="160" >

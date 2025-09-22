@@ -11,7 +11,7 @@
                        Width="40" Height="40" Margin="0,0,8,0"
                        Visibility="{Binding IsUseful, Converter={StaticResource BoolToVisibilityConverter}}">
                     <Image.ToolTip>
-                        <ToolTip Content="This forum has been rated as useful because it has plenty of relevant comments."/>
+                        <ToolTip Content="This forum is rated as useful because it contains many comments from guests who visited the location and owners who have accommodations on the location."/>
                     </Image.ToolTip>
                 </Image>
                 <StackPanel>
@@ -54,15 +54,17 @@
                                         
                                         <!-- Comment text -->
                                         <TextBlock Text="{Binding Text}" FontSize="14" TextWrapping="Wrap" Margin="0,4,0,0"/>
-
-                                        <!-- Highlight star -->
-                                        <!--TextBlock Text="★" Foreground="Orange" FontSize="16"
-                                                   Visibility="{Binding IsHighlighted, Converter={StaticResource BoolToVisibilityConverter}}"
-                                                   HorizontalAlignment="Left" Margin="0,4,0,0">
+                                        <!-- Report count -->
+                                        <TextBlock Text="{Binding ReportCount, StringFormat='Number of reports: {0}'}"
+                                                   Foreground="Red"
+                                                   FontSize="12"
+                                                   FontWeight="Bold"
+                                                   Margin="0,2,0,0"
+                                                   Visibility="{Binding IsReported, Converter={StaticResource BoolToVisibilityConverter}}">
                                             <TextBlock.ToolTip>
-                                                <ToolTip Content="This guest has visited this location"/>
+                                                <ToolTip Content="This comment has been reported by owners for invalid opinions ."/>
                                             </TextBlock.ToolTip>
-                                        </TextBlock> -->
+                                        </TextBlock>
                                     </StackPanel>
                                 </Border>
                             </DataTemplate>
@@ -76,7 +78,7 @@
                 <Image Source="../../Resources/Images/placeholder.png" Width="20" Height="20" Margin="0,0,5,0"/>
                 <TextBlock Text="Guest who has visited this location" Margin="0,0,15,0"/>
                 <Image Source="../../Resources/Images/key.png" Width="20" Height="20" Margin="0,0,5,0"/>
-                <TextBlock Text="Owner who has accommodation here"/>
+                <TextBlock Text="Owner who has accommodation on this location"/>
             </StackPanel>
 
             <!-- Add Comment Section -->
@@ -101,6 +103,12 @@
                         Width="280" Height="40" Margin="0,10,5,0"
                         IsEnabled="{Binding CanSubmitComment}"/>
             </StackPanel>
+            <!-- Forum closed message -->
+            <TextBlock Text="This forum is closed. You cannot add comments."
+                       Foreground="DarkRed"
+                       FontWeight="Bold"
+                       Margin="0,20,0,0"
+                       Visibility="{Binding IsForumOpen, Converter={StaticResource InverseBoolToVisibilityConverter}}"/>
 
         </StackPanel>
         </ScrollViewer>

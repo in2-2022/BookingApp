@@ -82,6 +82,43 @@
                 </Trigger>
             </Style.Triggers>
         </Style>
+        
+        <!--Small button (+/-) -->
+        <Style x:Key="SmallButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#E6F0F8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="2"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#2E4057"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#B5D5F2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        
+        <!-- Highlight for demo -->
+        <Style x:Key="HighlightButtonStyleSecondary" TargetType="Button" BasedOn="{StaticResource SecondaryButtonGuest}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsButtonHighlighted}" Value="True">
+                    <Setter Property="Background" Value="Orange"/>
+                    <Setter Property="Foreground" Value="Black"/>
+                    <!--Setter Property="BorderThickness" Value="3"/> -->
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        
+        <Style x:Key="HighlightButtonStylePrimary" TargetType="Button" BasedOn="{StaticResource PrimaryButtonGuest}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsButtonHighlighted}" Value="True">
+                    <Setter Property="Background" Value="Orange"/>
+                    <Setter Property="Foreground" Value="Black"/>
+                    <!--Setter Property="BorderThickness" Value="3"/> -->
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
        
     </Application.Resources>
 </Application>
