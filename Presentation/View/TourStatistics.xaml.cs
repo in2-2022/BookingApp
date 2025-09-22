@@ -21,7 +21,22 @@ namespace BookingApp.View
             _viewModel = new TourStatisticsViewModel();
             DataContext = _viewModel;
         }
-
+        private void OpenTutorials(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+                {
+                    FileName = "https://youtube.com/playlist?list=PL0Oq4BTV501mAYskOnWsx9zDx84lyrrcH&si=RuDtkXF6OgsRp051",
+                    UseShellExecute = true
+                });
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Unable to open tutorials: {ex.Message}",
+                    "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
         private void ShowAllTimeButton_Click(object sender, RoutedEventArgs e)
         {
             // Clear year selection to show all-time statistics

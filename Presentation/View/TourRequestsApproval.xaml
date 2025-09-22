@@ -12,6 +12,23 @@
         MaxHeight="768">
     
     <Page.Resources>
+        <!-- Tutorials Button Style -->
+        <Style x:Key="TutorialsButtonStyle" TargetType="Button">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="20,12"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background" Value="#3498DB"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="MinHeight" Value="44"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#2980B9"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
         <Style x:Key="DataGridCellTextBlockStyle" TargetType="TextBlock">
             <Setter Property="VerticalAlignment" Value="Center"/>
             <Setter Property="HorizontalAlignment" Value="Left"/>
@@ -34,15 +51,29 @@
             <RowDefinition Height="50"/>
         </Grid.RowDefinitions>
         
-        <!-- Header -->
+        <!-- Header with Tutorials Button -->
         <Border Grid.Row="0" Background="#2C3E50" Padding="15,10">
-            <TextBlock Text="Tour Request Management" 
-                       FontSize="24" 
-                       FontWeight="Bold" 
-                       Foreground="White" 
-                       HorizontalAlignment="Center"
-                       VerticalAlignment="Center"
-                       AutomationProperties.Name="Tour Request Management - Filter and approve tour requests"/>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                
+                <!-- Tutorials Button -->
+                <Button Grid.Column="0"
+                        Content="Tutorials"
+                        Style="{StaticResource TutorialsButtonStyle}"
+                        Click="OpenTutorials"/>
+                
+                <TextBlock Grid.Column="1"
+                           Text="Tour Request Management" 
+                           FontSize="24" 
+                           FontWeight="Bold" 
+                           Foreground="White" 
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           AutomationProperties.Name="Tour Request Management - Filter and approve tour requests"/>
+            </Grid>
         </Border>
         
         <!-- Main Content with Scrolling -->

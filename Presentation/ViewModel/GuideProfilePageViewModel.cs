@@ -60,19 +60,20 @@ namespace BookingApp.ViewModels
             set => SetProperty(ref _activeTours, value);
         }
 
-        public string ActiveToursHeader => ActiveTours.Count > 0 
-            ? $"Active Tours ({ActiveTours.Count})" 
+        public string ActiveToursHeader => ActiveTours.Count > 0
+            ? $"Active Tours ({ActiveTours.Count})"
             : "Active Tours";
 
-        public Visibility HasActiveToursVisibility => ActiveTours.Count > 0 
-            ? Visibility.Visible 
+        public Visibility HasActiveToursVisibility => ActiveTours.Count > 0
+            ? Visibility.Visible
             : Visibility.Collapsed;
-            
-        public Visibility NoActiveToursVisibility => ActiveTours.Count == 0 
-            ? Visibility.Visible 
+
+        public Visibility NoActiveToursVisibility => ActiveTours.Count == 0
+            ? Visibility.Visible
             : Visibility.Collapsed;
 
         public ICommand LogoutCommand { get; }
+        public ICommand TutorialsCommand { get; }
         public ICommand ManageTourCommand { get; }
         public ICommand EndTourCommand { get; }
         public ICommand StartNewTourCommand { get; }
@@ -86,6 +87,7 @@ namespace BookingApp.ViewModels
             _currentUser = currentUser;
 
             LogoutCommand = new RelayCommand(_ => Logout());
+            TutorialsCommand = new RelayCommand(_ => OpenTutorials());
             ManageTourCommand = new RelayCommand(ManageTour);
             EndTourCommand = new RelayCommand(EndTour);
             StartNewTourCommand = new RelayCommand(_ => StartNewTour());
@@ -108,7 +110,7 @@ namespace BookingApp.ViewModels
         private string GenerateInitials(string username)
         {
             if (string.IsNullOrEmpty(username)) return "?";
-            
+
             var parts = username.Split(' ', StringSplitOptions.RemoveEmptyEntries);
             if (parts.Length >= 2)
             {
@@ -159,9 +161,8 @@ namespace BookingApp.ViewModels
                 OnPropertyChanged(nameof(HasActiveToursVisibility));
                 OnPropertyChanged(nameof(NoActiveToursVisibility));
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                // Handle error silently or show user-friendly message
                 ActiveTours.Clear();
                 OnPropertyChanged(nameof(ActiveToursHeader));
                 OnPropertyChanged(nameof(HasActiveToursVisibility));
@@ -169,18 +170,34 @@ namespace BookingApp.ViewModels
             }
         }
 
+        private void OpenTutorials()
+        {
+            try
+            {
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+                {
+                    FileName = "https://youtube.com/playlist?list=PL0Oq4BTV501mAYskOnWsx9zDx84lyrrcH&si=RuDtkXF6OgsRp051",
+                    UseShellExecute = true
+                });
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Unable to open tutorials: {ex.Message}",
+                    "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
         private void ManageTour(object parameter)
         {
             if (parameter is ActiveTourViewModel tourViewModel)
             {
-                // Use navigation callback if available, otherwise show placeholder
                 if (NavigateToManageTour != null)
                 {
                     NavigateToManageTour(tourViewModel);
                 }
                 else
                 {
-                    MessageBox.Show($"Navigate to manage tour: {tourViewModel.TourName}", 
+                    MessageBox.Show($"Navigate to manage tour: {tourViewModel.TourName}",
                         "Manage Tour", MessageBoxButton.OK, MessageBoxImage.Information);
                 }
             }
@@ -190,7 +207,7 @@ namespace BookingApp.ViewModels
         {
             if (parameter is ActiveTourViewModel tourViewModel)
             {
-                var result = MessageBox.Show($"Are you sure you want to end the tour '{tourViewModel.TourName}'?", 
+                var result = MessageBox.Show($"Are you sure you want to end the tour '{tourViewModel.TourName}'?",
                     "End Tour", MessageBoxButton.YesNo, MessageBoxImage.Question);
 
                 if (result == MessageBoxResult.Yes)
@@ -198,24 +215,23 @@ namespace BookingApp.ViewModels
                     try
                     {
                         var endedTour = _trackingService.EndTour(tourViewModel.TrackingId);
-                        
+
                         if (endedTour != null)
                         {
-                            MessageBox.Show("Tour ended successfully!", 
+                            MessageBox.Show("Tour ended successfully!",
                                 "Tour Ended", MessageBoxButton.OK, MessageBoxImage.Information);
-                            
-                            // Refresh the active tours list
+
                             LoadActiveTours();
                         }
                         else
                         {
-                            MessageBox.Show("Could not end the tour. Please try again.", 
+                            MessageBox.Show("Could not end the tour. Please try again.",
                                 "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
                         }
                     }
                     catch (Exception ex)
                     {
-                        MessageBox.Show($"Error ending tour: {ex.Message}", 
+                        MessageBox.Show($"Error ending tour: {ex.Message}",
                             "Error", MessageBoxButton.OK, MessageBoxImage.Error);
                     }
                 }
@@ -224,28 +240,42 @@ namespace BookingApp.ViewModels
 
         private void StartNewTour()
         {
-            // Use navigation callback if available, otherwise show placeholder
             if (NavigateToLiveTour != null)
             {
                 NavigateToLiveTour();
             }
             else
             {
-                MessageBox.Show("Navigate to Live Tour Management page would be implemented here.", 
+                MessageBox.Show("Navigate to Live Tour Management page would be implemented here.",
                     "Start New Tour", MessageBoxButton.OK, MessageBoxImage.Information);
             }
         }
 
         private void Logout()
         {
-            var result = MessageBox.Show("Are you sure you want to logout?", 
+            var result = MessageBox.Show("Are you sure you want to logout?",
                 "Confirm Logout", MessageBoxButton.YesNo, MessageBoxImage.Question);
-                
+
             if (result == MessageBoxResult.Yes)
             {
-                // Implement logout logic here
-                MessageBox.Show("Logout functionality would be implemented here.", 
-                    "Logout", MessageBoxButton.OK, MessageBoxImage.Information);
+                try
+                {
+                    // Pronađi trenutni prozor i zatvori ga
+                    var currentWindow = Application.Current.Windows
+                        .OfType<Window>()
+                        .SingleOrDefault(w => w.DataContext == this);
+
+                    currentWindow?.Close();
+
+                    // Nakon zatvaranja otvori login formu
+                    var signInForm = new BookingApp.Presentation.View.SignInForm();
+                    signInForm.Show();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Error while logging out: {ex.Message}",
+                        "Logout Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
             }
         }
     }
