@@ -20,6 +20,16 @@ namespace BookingApp.View.GuideView
             this.DataContext = _viewModel;
         }
         
+        private void SuggestLocation(object sender, RoutedEventArgs e)
+        {
+            _viewModel.SuggestMostRequestedLocation();
+        }
+
+        private void SuggestLanguage(object sender, RoutedEventArgs e)
+        {
+            _viewModel.SuggestMostRequestedLanguage();
+        }
+        
         private void AddKeyPoint(object sender, RoutedEventArgs e)
         {
             if (!string.IsNullOrWhiteSpace(keyPointTextBox.Text))

@@ -8,12 +8,14 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Forms;
 using MessageBox = System.Windows.MessageBox;
+
 namespace BookingApp.ViewModels
 {
     public class TourAdderViewModel : ViewModelBase, INotifyPropertyChanged
     {
         private readonly TourService _tourService;
         private readonly TourTrackingService _tourTrackingService;
+        private readonly TourRequestService _tourRequestService;
 
         public ObservableCollection<DateTime> StartDates { get; set; } = new ObservableCollection<DateTime>();
         public ObservableCollection<string> ImagePaths { get; set; } = new ObservableCollection<string>();
@@ -74,9 +76,40 @@ namespace BookingApp.ViewModels
         {
             _tourService = new TourService();
             _tourTrackingService = new TourTrackingService();
+            _tourRequestService = new TourRequestService();
         }
 
+        public void SuggestMostRequestedLocation()
+        {
+            try
+            {
+                string mostRequestedLocation = _tourRequestService.GetMostWantedLocation();
+                Location = mostRequestedLocation;
+                MessageBox.Show($"Location set to: {mostRequestedLocation}", "Suggestion Applied", 
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("No location suggestions available based on recent requests.", 
+                    "No Suggestions", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+        }
 
+        public void SuggestMostRequestedLanguage()
+        {
+            try
+            {
+                int mostRequestedLanguageId = _tourRequestService.GetMostWantedLanguage();
+                Language = (Language)mostRequestedLanguageId;
+                MessageBox.Show($"Language set to: {Language}", "Suggestion Applied", 
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("No language suggestions available based on recent requests.", 
+                    "No Suggestions", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+        }
 
         public void AddKeyPoint(string keyPoint)
         {
