@@ -80,9 +80,9 @@
         </Style>
         
         <Style x:Key="SuggestionButtonStyle" TargetType="Button">
-            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontSize" Value="15"/>
             <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="Padding" Value="12,9"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Background" Value="#FFC107"/>
             <Setter Property="Foreground" Value="#212529"/>
