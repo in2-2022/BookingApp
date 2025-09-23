@@ -187,8 +187,7 @@ namespace BookingApp.View.GuideView
                 keyPointTextBox.Clear();
                 startTimePicker.Clear();
                 startDatePicker.SelectedDate = null;
-                MessageBox.Show("Tour saved successfully! Form has been cleared for the next tour.", 
-                    "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+
             }
         }
     }
