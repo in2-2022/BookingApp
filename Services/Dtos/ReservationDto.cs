@@ -15,5 +15,9 @@ public class ReservationDto
     public bool CanBeCancelled { get; set; }  //true ako je ostalo bar 24h do boravka ili neki drugi broj dana ako je tako vlasnik odredio
     public bool IsCanceled { get; set; }
     public string FirstImagePath { get; set; }
+    public DateTime? CancelUntil { get; set; }
+    public DateTime? RescheduleUntil { get; set; }
+    public DateTime? RateUntil { get; set; }
+
     
 }

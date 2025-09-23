@@ -61,16 +61,21 @@
                           Command="{Binding FilterAllCommand}"
                           Style="{StaticResource NeutralFilterToggleButtonStyle}"
                           ToolTip="Click here to see all of your reservations"/>
-            <ToggleButton Content="Upcoming" Width="120" Height="35" Margin="0,0,5,0"
-                          IsChecked="{Binding IsFilterUpcoming, Mode=TwoWay}"
-                          Command="{Binding FilterUpcomingCommand}"
-                          Style="{StaticResource NeutralFilterToggleButtonStyle}"
-                          ToolTip="Click here to see your upcoming reservations"/>
             <ToggleButton Content="Past" Width="120" Margin="0,0,5,0"
                           IsChecked="{Binding IsFilterPast, Mode=TwoWay}"
                           Command="{Binding FilterPastCommand}"
                           Style="{StaticResource NeutralFilterToggleButtonStyle}"
                           ToolTip="Click here to see your past reservations"/>
+            <ToggleButton Content="Active" Width="120" Margin="0,0,5,0"
+                          IsChecked="{Binding IsFilterActive, Mode=TwoWay}"
+                          Command="{Binding FilterActiveCommand}"
+                          Style="{StaticResource NeutralFilterToggleButtonStyle}"
+                          ToolTip="Click here to see your active reservations"/>
+            <ToggleButton Content="Upcoming" Width="120" Height="35" Margin="0,0,5,0"
+                          IsChecked="{Binding IsFilterUpcoming, Mode=TwoWay}"
+                          Command="{Binding FilterUpcomingCommand}"
+                          Style="{StaticResource NeutralFilterToggleButtonStyle}"
+                          ToolTip="Click here to see your upcoming reservations"/>
             <ToggleButton Content="Canceled" Width="120" Margin="0,0,5,0"
                           IsChecked="{Binding IsFilterCanceled, Mode=TwoWay}"
                           Command="{Binding FilterCanceledCommand}"
@@ -118,6 +123,29 @@
                     <TextBlock Text="Check-out:" FontWeight="Bold"/>
                     <TextBlock Text="{Binding CheckOutDate, StringFormat=d}" Margin="5,0,0,0"/>
                 </StackPanel>
+                
+                <StackPanel Margin="0,5,0,5" Orientation="Vertical" >
+
+                    <!-- Poruka za ocenjivanje -->
+                    <TextBlock Text="{Binding RateUntil, StringFormat='You can rate until {0:MM.dd.yyyy}'}"
+                               Foreground="Orange" FontSize="12"
+                               Visibility="{Binding CanBeRated, Converter={StaticResource BoolToVisibilityConverter}}"/>
+
+
+                    <!-- Poruka za otkazivanje -->
+                    <TextBlock Text="{Binding CancelUntil, StringFormat='You can cancel until {0:MM.dd.yyyy}'}"
+                               Foreground="Orange" FontSize="12"
+                               Visibility="{Binding CanBeCancelled, Converter={StaticResource BoolToVisibilityConverter}}"/>
+
+
+                    <!-- Poruka za slanje zahteva -->
+                    <TextBlock Text="{Binding RescheduleUntil, StringFormat='You can send a rescheduling request until {0:MM.dd.yyyy}'}"
+                               Foreground="Orange" FontSize="12"
+                               Visibility="{Binding CanBeRescheduled, Converter={StaticResource BoolToVisibilityConverter}}"/>
+
+
+                </StackPanel>
+
 
                 <!-- DUGMAD -->
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,5,0,0">

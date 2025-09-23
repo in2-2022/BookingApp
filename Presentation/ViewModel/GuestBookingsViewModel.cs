@@ -84,6 +84,21 @@ namespace BookingApp.Presentation.ViewModel
                 }
             }
         }
+        
+        private bool _isFilterActive;
+
+        public bool IsFilterActive
+        {
+            get => _isFilterActive;
+            set
+            {
+                if (_isFilterActive != value)
+                {
+                    _isFilterActive = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
 
         public ICommand RateCommand { get; }
         public ICommand RescheduleCommand { get; }
@@ -93,6 +108,7 @@ namespace BookingApp.Presentation.ViewModel
         public ICommand FilterPastCommand { get; }
         public ICommand FilterAllCommand { get; }
         public ICommand FilterCanceledCommand { get; }
+        public ICommand FilterActiveCommand { get; }
 
         public GuestBookingsViewModel(User guest)
         {
@@ -109,6 +125,7 @@ namespace BookingApp.Presentation.ViewModel
             FilterUpcomingCommand = new RelayCommand(_ => FilterUpcoming());
             FilterPastCommand = new RelayCommand(_ => FilterPast());
             FilterAllCommand = new RelayCommand(_ => FilterAll());
+            FilterActiveCommand = new RelayCommand(_ => FilterActive());
             FilterCanceledCommand = new RelayCommand(_ => FilterCanceled());
 
             // Default tab
@@ -119,7 +136,7 @@ namespace BookingApp.Presentation.ViewModel
         {
             var today = DateTime.Today;
             Reservations = new ObservableCollection<ReservationDto>(
-                _allReservations.Where(r => r.CheckOutDate > today));
+                _allReservations.Where(r => r.CheckInDate > today && !r.IsCanceled).OrderBy(r => r.CheckInDate));
             OnPropertyChanged(nameof(Reservations));
 
             IsFilterUpcoming = true;
@@ -127,29 +144,45 @@ namespace BookingApp.Presentation.ViewModel
             IsFilterAll = false;
             IsFilterCanceled = false;
         }
+        
+        private void FilterActive()
+        {
+            var today = DateTime.Today;
+            Reservations = new ObservableCollection<ReservationDto>(
+                _allReservations.Where(r => r.CheckOutDate > today && today>= r.CheckInDate && !r.IsCanceled).OrderBy(r => r.CheckInDate));
+            OnPropertyChanged(nameof(Reservations));
+
+            IsFilterUpcoming = false;
+            IsFilterPast = false;
+            IsFilterAll = false;
+            IsFilterCanceled = false;
+            IsFilterActive = true;
+        }
 
         private void FilterPast()
         {
             var today = DateTime.Today;
             Reservations = new ObservableCollection<ReservationDto>(
-                _allReservations.Where(r => today >= r.CheckInDate));
+                _allReservations.Where(r => today >= r.CheckOutDate && !r.IsCanceled).OrderByDescending(r => r.CheckOutDate));
             OnPropertyChanged(nameof(Reservations));
 
             IsFilterUpcoming = false;
             IsFilterPast = true;
             IsFilterAll = false;
             IsFilterCanceled = false;
+            IsFilterActive = false;
         }
 
         private void FilterAll()
         {
-            Reservations = new ObservableCollection<ReservationDto>(_allReservations);
+            Reservations = new ObservableCollection<ReservationDto>(_allReservations.OrderByDescending(r => r.CheckInDate));
             OnPropertyChanged(nameof(Reservations));
 
             IsFilterUpcoming = false;
             IsFilterPast = false;
             IsFilterAll = true;
             IsFilterCanceled = false;
+            IsFilterActive = false;
         }
         
         private void FilterCanceled()
@@ -163,6 +196,7 @@ namespace BookingApp.Presentation.ViewModel
             IsFilterUpcoming = false;
             IsFilterPast = false;
             IsFilterAll = false;
+            IsFilterActive = false;
         }
 
         private void Cancel(object parameter)

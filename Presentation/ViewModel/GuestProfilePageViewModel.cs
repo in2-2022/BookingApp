@@ -30,7 +30,7 @@ namespace BookingApp.Presentation.ViewModel
 
             Username = _loggedInUser.Username;
 
-            Reviews = new ObservableCollection<GuestRatingDto>(_guestRatingService.GetRatingsForProfile(_loggedInUser.Id));
+            Reviews = new ObservableCollection<GuestRatingDto>(_guestRatingService.GetRatingsForProfile(_loggedInUser.Id).OrderByDescending(r => r.CreationTime));
 
             LogoutCommand = new RelayCommand(_ => OnLogout?.Invoke());
             GenerateReportCommand = new RelayCommand(GenerateReport);

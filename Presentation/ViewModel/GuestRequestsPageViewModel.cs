@@ -119,7 +119,7 @@ namespace BookingApp.Presentation.ViewModel
         private void LoadRequests()
         {
             Requests.Clear();
-            var requests = _reschedulingRequestService.GetAllRequestsForGuestView(_guest.Id);
+            var requests = _reschedulingRequestService.GetAllRequestsForGuestView(_guest.Id).OrderByDescending(r=> r.CreatedAt);
             foreach (var r in requests)
             {
                 //var accommodation = _accommodationService.GetById(r.AccommodationId);

@@ -4,10 +4,10 @@
         Title="Guest Overview" Height="800" Width="1200" Background="#FAF9F6">
     <!-- precice -->
     <Window.InputBindings>
-        <!-- CTRL+H za Home -->
         <KeyBinding Key="H" Modifiers="Control" Command="{Binding HomeCommand}"/>
         <KeyBinding Key="P" Modifiers="Control" Command="{Binding ProfileCommand}"/>
         <KeyBinding Key="N" Modifiers="Control" Command="{Binding OpenNotificationsCommand}"/>
+        <KeyBinding Key="D" Modifiers="Control" Command="{Binding DemoCommand}"/>
     </Window.InputBindings>
     <Window.Resources>
         <!-- Stil za meni dugmad -->
