@@ -53,7 +53,7 @@
                                         <TextBlock Text="{Binding UserType}" FontSize="12" Foreground="Gray"/>
                                         
                                         <!-- Comment text -->
-                                        <TextBlock Text="{Binding Text}" FontSize="14" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                        <TextBlock Text="{Binding Text}" TextWrapping="Wrap" MaxWidth="600" HorizontalAlignment="Left" FontSize="14"  Margin="0,4,0,0"/>
                                         <!-- Report count -->
                                         <TextBlock Text="{Binding ReportCount, StringFormat='Number of reports: {0}'}"
                                                    Foreground="Red"

@@ -144,7 +144,7 @@ namespace BookingApp.Presentation.ViewModel
 
             if (FromDate == null || ToDate == null)
             {
-                MessageBox.Show("Please select both start and end dates.");
+                MessageBox.Show("Please select both start and end dates.", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -280,7 +280,7 @@ namespace BookingApp.Presentation.ViewModel
                     _toDatePickerControl.IsDropDownOpen = false;
                     break;
                 case 3:
-                    DemoMessage = "When you click on the Find available dates you will be taken to the next page to confirm your booking";
+                    DemoMessage = "When you click on the Find available dates you will be taken to the next page to confirm your reservation";
                     // Highlight dugme
                     IsButtonHighlighted = true;
                     await Task.Delay(2000);

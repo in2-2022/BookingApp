@@ -94,7 +94,9 @@ public class ReservationService
                 CheckInDate = r.CheckInDate,
                 CanBeRated = canBeRated,
                 CanBeRescheduled = canBeRescheduled,
-                CanBeCancelled = canBeCancelled
+                CanBeCancelled = canBeCancelled,
+                IsCanceled = r.IsCanceled,
+                FirstImagePath = accommodation.ImagePaths.FirstOrDefault()
             };
         }).ToList();
     }

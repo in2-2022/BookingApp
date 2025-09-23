@@ -3,6 +3,7 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       Title="Guest Profile">
 
+
     <Grid Margin="20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>  <!-- Naslov -->
@@ -39,24 +40,24 @@
                         <DataTemplate>
                             <Border BorderThickness="1" BorderBrush="Gray" Padding="10" Margin="0,0,0,10" Background="#FAFAFA">
                                 <StackPanel>
-                                    <TextBlock Text="{Binding AccommodationName}" FontWeight="Bold" FontSize="14"/>
+                                    <TextBlock Text="{Binding AccommodationName}" FontWeight="Bold" FontSize="16"/>
                                     <TextBlock>
-                                        <Run Text="Owner's name: "/>
-                                        <Run Text="{Binding OwnerName}"/>
-                                    </TextBlock>
-                                    <TextBlock>
-                                        <Run Text="Cleanliness: "/>
+                                        <Run Text="Cleanliness: " FontWeight="Bold"/>
                                         <Run Text="{Binding Cleanliness}"/>
                                         <Run Text="/5"/>
                                     </TextBlock>
                                     <TextBlock>
-                                        <Run Text="Adherence to rules: "/>
+                                        <Run Text="Adherence to rules: " FontWeight="Bold"/>
                                         <Run Text="{Binding AdherenceToRules}"/>
                                         <Run Text="/5"/>
                                     </TextBlock>
-                                    <TextBlock TextWrapping="Wrap">
-                                        <Run Text="Owner's comment: " />
+                                    <TextBlock TextWrapping="Wrap" MaxWidth="600" HorizontalAlignment="Left">
+                                        <Run Text="Owner's comment: "  FontWeight="Bold"/>
                                         <Run Text="{Binding Comment}"/>
+                                    </TextBlock>
+                                    <TextBlock>
+                                        <Run Text="Owner's name: " />
+                                        <Run Text="{Binding OwnerName}" />
                                     </TextBlock>
                                     <TextBlock >
                                         <Run Text="Check-in: " />
@@ -67,7 +68,7 @@
                                         <Run Text="{Binding CheckOutDate, StringFormat='{}{0:MM.dd.yyyy}'}"/>
                                     </TextBlock>
                                     <TextBlock Text="{Binding CreationTime, StringFormat='{}{0:MM.dd.yyyy}'}" 
-                                               Foreground="DarkGray" FontSize="10"/>
+                                               Foreground="DarkGray" FontSize="11"/>
                                 </StackPanel>
                             </Border>
                         </DataTemplate>
@@ -90,23 +91,33 @@
             <TextBlock Text="Role: Guest" Foreground="Gray" FontSize="14" HorizontalAlignment="Center" Margin="0,0,0,10"/>
 
             <!-- Dugme za logout -->
-            <Button Content="Log out" Width="120" Height="35"
+            <Button  Width="170" Height="40"
                     Style="{StaticResource SecondaryButtonGuest}"
-                    Command="{Binding LogoutCommand}" Margin="0,10,0,0"/>
+                    Command="{Binding LogoutCommand}" Margin="0,10,0,0">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Image Source="../../Resources/Images/power.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                    <TextBlock Text="Log Out"/>
+                </StackPanel>
+            </Button>
         </StackPanel>
     </Border>
 
     <!-- PDF sekcija -->
     <Border BorderBrush="Gray" BorderThickness="1" Padding="15" Background="#F7F9FB"  Margin="0,20,0,0">
         <StackPanel HorizontalAlignment="Center" Width="Auto">
-            <TextBlock Text="Generate your report" FontWeight="Bold" FontSize="14" TextAlignment="Center" Margin="0,0,0,10"/>
+            <TextBlock Text="Download your report" FontWeight="Bold" FontSize="14" TextAlignment="Center" Margin="0,0,0,10"/>
             <TextBlock Text="Average rating from owners will be included in the PDF." 
                        FontSize="12" Foreground="Gray" TextAlignment="Center" TextWrapping="Wrap" Margin="0,0,0,15"/>
 
             <!-- Dugme za PDF -->
-            <Button Content="Generate Report" Width="150" Height="40"
+            <Button  Width="170" Height="40"
                     Style="{StaticResource PrimaryButtonGuest}" HorizontalAlignment="Center"
-                    Command="{Binding GenerateReportCommand}"/>
+                    Command="{Binding GenerateReportCommand}">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Image Source="../../Resources/Images/downloads.png" Width="16" Height="16" Margin="0,0,5,0"/>
+                    <TextBlock Text="Download Report"/>
+                </StackPanel>
+            </Button>
         </StackPanel>
     </Border>
 </StackPanel>

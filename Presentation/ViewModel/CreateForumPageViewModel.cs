@@ -187,7 +187,7 @@ public class CreateForumPageViewModel:ViewModelBase
 
                     ClearInputs();
                     DemoMessage = "Selecting location from the list...";
-                    await SimulateComboBoxSelection(LocationComboBox, "Madrid, Spain", 350);
+                    await SimulateComboBoxSelection(LocationComboBox, "Madrid, Spain", 500);
                     break;
                 case 1:
                     DemoMessage = "Entering forum name...";

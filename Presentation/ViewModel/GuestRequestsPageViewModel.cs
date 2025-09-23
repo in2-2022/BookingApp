@@ -14,6 +14,7 @@ namespace BookingApp.Presentation.ViewModel
     {
         private readonly User _guest;
         private readonly ReschedulingRequestService _reschedulingRequestService = new ReschedulingRequestService();
+        private readonly AccommodationService _accommodationService = new AccommodationService();
 
         public ObservableCollection<GuestReschedulingRequestDto> Requests { get; set; }
         public ObservableCollection<GuestReschedulingRequestDto> FilteredRequests { get; set; }
@@ -99,11 +100,6 @@ namespace BookingApp.Presentation.ViewModel
             LoadRequests();
 
             RefreshCommand = new RelayCommand(_ => LoadRequests());
-            //FilterByStatusCommand = new RelayCommand(param => ApplyFilter(param?.ToString() ?? "All"));
-            /*FilterByStatusCommand = new RelayCommand(param =>
-            {
-                SelectedStatusFilter = param?.ToString() ?? "All";
-            }); */
             FilterByStatusCommand = new RelayCommand(param =>
             {
                 SelectFilter(param?.ToString() ?? "All");
@@ -126,6 +122,8 @@ namespace BookingApp.Presentation.ViewModel
             var requests = _reschedulingRequestService.GetAllRequestsForGuestView(_guest.Id);
             foreach (var r in requests)
             {
+                //var accommodation = _accommodationService.GetById(r.AccommodationId);
+                //var firstImage = accommodation.ImagePaths.FirstOrDefault();
                 Requests.Add(r);
             }
             ApplyFilter("All");
@@ -148,14 +146,5 @@ namespace BookingApp.Presentation.ViewModel
             }
         }
     }
-
-    // DTO za prikaz u DataGrid-u (ako već nije)
-    public class ReschedulingRequestView
-    {
-        public string AccommodationName { get; set; }
-        public string RequestedDates { get; set; }
-        public string Status { get; set; }
-        public string OwnersComment { get; set; }
-        public DateTime CreatedAt { get; set; }
-    }
+    
 }

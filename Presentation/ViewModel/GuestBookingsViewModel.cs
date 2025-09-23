@@ -69,6 +69,21 @@ namespace BookingApp.Presentation.ViewModel
                 }
             }
         }
+        
+        private bool _isFilterCanceled;
+
+        public bool IsFilterCanceled
+        {
+            get => _isFilterCanceled;
+            set
+            {
+                if (_isFilterCanceled != value)
+                {
+                    _isFilterCanceled = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
 
         public ICommand RateCommand { get; }
         public ICommand RescheduleCommand { get; }
@@ -77,6 +92,7 @@ namespace BookingApp.Presentation.ViewModel
         public ICommand FilterUpcomingCommand { get; }
         public ICommand FilterPastCommand { get; }
         public ICommand FilterAllCommand { get; }
+        public ICommand FilterCanceledCommand { get; }
 
         public GuestBookingsViewModel(User guest)
         {
@@ -93,6 +109,7 @@ namespace BookingApp.Presentation.ViewModel
             FilterUpcomingCommand = new RelayCommand(_ => FilterUpcoming());
             FilterPastCommand = new RelayCommand(_ => FilterPast());
             FilterAllCommand = new RelayCommand(_ => FilterAll());
+            FilterCanceledCommand = new RelayCommand(_ => FilterCanceled());
 
             // Default tab
             FilterAll();
@@ -108,6 +125,7 @@ namespace BookingApp.Presentation.ViewModel
             IsFilterUpcoming = true;
             IsFilterPast = false;
             IsFilterAll = false;
+            IsFilterCanceled = false;
         }
 
         private void FilterPast()
@@ -120,6 +138,7 @@ namespace BookingApp.Presentation.ViewModel
             IsFilterUpcoming = false;
             IsFilterPast = true;
             IsFilterAll = false;
+            IsFilterCanceled = false;
         }
 
         private void FilterAll()
@@ -130,18 +149,46 @@ namespace BookingApp.Presentation.ViewModel
             IsFilterUpcoming = false;
             IsFilterPast = false;
             IsFilterAll = true;
+            IsFilterCanceled = false;
+        }
+        
+        private void FilterCanceled()
+        {
+            var today = DateTime.Today;
+            Reservations = new ObservableCollection<ReservationDto>(
+                _allReservations.Where(r => r.IsCanceled));
+            OnPropertyChanged(nameof(Reservations));
+
+            IsFilterCanceled = true;
+            IsFilterUpcoming = false;
+            IsFilterPast = false;
+            IsFilterAll = false;
         }
 
         private void Cancel(object parameter)
         {
             if (parameter is int reservationId)
             {
-                _reservationService.CancelReservation(reservationId);
-                System.Windows.MessageBox.Show("Booking successfully canceled.", "Booking Canceled",MessageBoxButton.OK,
-                    MessageBoxImage.Information);
-                _allReservations =
-                    new ObservableCollection<ReservationDto>(_reservationService.GetReservationsForGuest(_guest.Id));
-                FilterUpcoming();
+                var reservation = _reservationService.GetReservationById(reservationId);
+                var accommodationName = _accommodationService.GetAccommodationNameById(reservation.AccommodationId);
+                var result = MessageBox.Show(
+                    $"Are you sure you want to cancel reservation for {accommodationName} \n{reservation.CheckInDate.ToShortDateString()} - {reservation.CheckOutDate.ToShortDateString()}?",
+                    "Confirm cancellation",
+                    MessageBoxButton.YesNo,
+                    MessageBoxImage.Question);
+
+                if (result == MessageBoxResult.Yes)
+                {
+                    _reservationService.CancelReservation(reservationId);
+                    System.Windows.MessageBox.Show("Reservation successfully canceled.", "Reservation Canceled",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information);
+                    _allReservations =
+                        new ObservableCollection<ReservationDto>(
+                            _reservationService.GetReservationsForGuest(_guest.Id));
+                    FilterUpcoming();
+
+                }
             }
         }
 

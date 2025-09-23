@@ -42,11 +42,13 @@ public class ReschedulingRequestService
         
         return requests.Select(r =>  new GuestReschedulingRequestDto
         {
+            AccommodationId = r.AccommodationId,
             AccommodationName = (_accommodationRepo.GetById(r.AccommodationId)).Name,
             RequestedDates = $"{r.NewStartDate:yyyy-MM-dd} - {r.NewEndDate:yyyy-MM-dd}",
             Status = r.Status.ToString(),
             OwnersComment = r.OwnersComment,
-            CreatedAt = $"{r.SentAt: yyy-MM-dd}"
+            CreatedAt = $"{r.SentAt: yyy-MM-dd}",
+            FirstImagePath = (_accommodationRepo.GetById(r.AccommodationId)).ImagePaths.FirstOrDefault(),
             
         }).ToList();
     }

@@ -61,7 +61,7 @@
                    Margin="0,0,0,20"/>
 
         <!-- Available dates -->
-        <TextBlock Text="Select one of the available date ranges:"  Margin="0,0,0,5"
+        <TextBlock Text="Select one of the available dates within the given range:"  Margin="0,0,0,5"
                    FontWeight="Bold"/>
         <TextBlock Text="(If none are found, we will suggest alternatives)" 
                    FontSize="12" Foreground="Gray" Margin="0,0,0,8"/>
@@ -92,10 +92,30 @@
         <!-- Confirm dugme -->
         <TextBlock Text="When ready, confirm your reservation:" 
                    Margin="0,70,0,8" HorizontalAlignment="Left" FontWeight="Bold"/>
-        <Button Content="Confirm Reservation"  Margin="0,0,0,10"
+        <Button Content="Confirm Reservation"
                 Command="{Binding ConfirmReservationCommand}"
-                Width="300" Height="45"
+                Width="300" Height="45" Margin="0,0,5,0"
                 Style="{StaticResource PrimaryButtonGuest}"
-                HorizontalAlignment="Left"/>
+                HorizontalAlignment="Left"
+                IsEnabled="{Binding CanConfirm}"
+                ToolTipService.ShowOnDisabled="True">
+            <Button.ToolTip>
+                <ToolTip>
+                    <ToolTip.Style>
+                        <Style TargetType="ToolTip">
+                            <!-- Default tooltip za enabled dugme -->
+                            <Setter Property="Content" Value="Click here to confirm your reservation."/>
+                            <Style.Triggers>
+                                <!-- Tooltip za disabled dugme -->
+                                <DataTrigger Binding="{Binding CanConfirm}" Value="False">
+                                    <Setter Property="Content" Value="Please select a date and enter the number of guests."/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ToolTip.Style>
+                </ToolTip>
+            </Button.ToolTip>
+        </Button>
+
     </StackPanel>
 </Page>

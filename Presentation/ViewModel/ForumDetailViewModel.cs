@@ -117,11 +117,17 @@ public class ForumDetailViewModel : ViewModelBase
     
     private void CloseForum()
     {
-        _forumService.CloseForum(_forum.Id, _loggedInUser.Id);
-        MessageBox.Show("Forum closed successfully!", "Success",  MessageBoxButtons.OK, MessageBoxIcon.Information);
-        OnPropertyChanged(nameof(CanCloseForum)); //  vidljivost forum dugmeta
-        OnPropertyChanged(nameof(IsForumOpen));
-        OnPropertyChanged(nameof(ForumStatus));
+        var question =
+            MessageBox.Show("Are You sure You want to close this forum?\nComments will be disabled if You close it.",
+                "Forum Closing", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+        if (question == DialogResult.Yes)
+        {
+            _forumService.CloseForum(_forum.Id, _loggedInUser.Id);
+            MessageBox.Show("Forum closed successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            OnPropertyChanged(nameof(CanCloseForum)); //  vidljivost forum dugmeta
+            OnPropertyChanged(nameof(IsForumOpen));
+            OnPropertyChanged(nameof(ForumStatus));
+        }
     }
     
     private string GetUserName(int userId)

@@ -9,22 +9,22 @@
         <StackPanel Orientation="Vertical">
 
             <!-- Naslov -->
-            <TextBlock FontSize="26" Text="Forums"
+            <TextBlock FontSize="28" Text="Forums"
                        FontWeight="Bold" Foreground="#2E4057"
                        Margin="0,0,0,10"/>
             <TextBlock FontSize="14" 
-                       Text="Browse guest experiences and discussions about locations. Use filters to quickly find what interests you."
+                       Text="Browse guest experiences and discussions about locations."
                        Margin="0,0,0,20" TextWrapping="Wrap"/>
 
             <!-- Filter -->
             <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
-                <TextBlock Text="Filter by location:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <TextBlock Text="Search forums by location:" VerticalAlignment="Center" Margin="0,0,10,0"/>
                 <ComboBox Width="200" Height="25"
                           ItemsSource="{Binding Locations}"
                           SelectedItem="{Binding SelectedLocation}"
                           SelectedIndex="0"
                           Margin="0,0,10,0"/>
-                <Button Content="View all forums"
+                <Button Content="View All Forums"
                         Command="{Binding ClearFilterCommand}"
                         Style="{StaticResource SecondaryButtonGuest}"
                         Width="140" Height="25"/>
@@ -84,7 +84,7 @@
 
             <!-- Kreiranje novog foruma -->
             <TextBlock FontSize="14" Text="Didn’t find what you were looking for? Create a new forum:" Margin="0,20,0,5"/>
-            <Button Content="➕ Create new forum"
+            <Button Content="➕ Create New Forum"
                     Command="{Binding CreateForumCommand}"
                     Style="{StaticResource PrimaryButtonGuest}"
                     Width="300" Height="45" Margin="0,5,0,0"/>

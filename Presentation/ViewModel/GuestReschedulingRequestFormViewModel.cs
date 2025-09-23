@@ -90,12 +90,12 @@ namespace BookingApp.Presentation.ViewModel
         {
             ClearErrors(nameof(NewEnd));
             ClearErrors(nameof(NewStart));
-            if (NewStart == null)
+            if (NewStart == null || NewStart==OldStart)
             {
                 AddError(nameof(NewStart), "Please choose a new start date.");
                 return;
             }
-            if (NewEnd == null)
+            if (NewEnd == null  || NewEnd == OldEnd)
             {
                 AddError(nameof(NewEnd), "Please choose a new end date.");
                 return;

@@ -56,7 +56,7 @@
     </Page.Resources>
     <Grid  Margin="20">
         
-            <StackPanel Orientation="Vertical" HorizontalAlignment="Left" Width="450">
+            <StackPanel Orientation="Vertical" HorizontalAlignment="Left" Width="500">
                 
                 <!-- Title -->
                 <TextBlock Text="Request a Reservation Date Change" 
@@ -67,12 +67,12 @@
                 <!-- Accommodation Name -->
                 <TextBlock Text="{Binding AccommodationName}" 
                            FontWeight="Bold" 
-                           FontSize="14"
+                           FontSize="15"
                            Foreground="#34495E"
-                           Margin="0 0 0 10"/>
+                           Margin="0 0 0 15"/>
 
                 <!-- Old Dates -->
-                <TextBlock Text="Current dates:" FontWeight="SemiBold"/>
+                <TextBlock Text="Current reservation dates:" FontWeight="Bold"/>
                 <TextBlock Margin="0 0 0 15" Foreground="Gray">
                     <Run Text="{Binding OldStart, StringFormat=yyyy-MM-dd}"/>
                     <Run Text=" - "/>
@@ -80,22 +80,23 @@
                 </TextBlock>
 
                 <!-- New Start Date -->
-                <TextBlock Text="New Start Date:" FontWeight="SemiBold"/>
+                <TextBlock Text="New Start Date:" FontWeight="Bold"/>
                 <DatePicker SelectedDate="{Binding NewStart,  ValidatesOnNotifyDataErrors=True, UpdateSourceTrigger=PropertyChanged}" 
                             Margin="0 5 0 10" Width="160" HorizontalAlignment="Left"/>
                 
 
                 <!-- New End Date -->
-                <TextBlock Text="New End Date:" FontWeight="SemiBold"/>
+                <TextBlock Text="New End Date:" FontWeight="Bold"/>
                 <DatePicker SelectedDate="{Binding NewEnd, ValidatesOnNotifyDataErrors=True, UpdateSourceTrigger=PropertyChanged}" 
                             Margin="0 5 0 70" HorizontalAlignment="Left" Width="160"/>
                 
 
                 <!-- Button -->
-                    <Button Content="Send Request"
+                    <Button Content="Send Request" Margin="0,0,5,0"
                             Width="300" Height="45"
                             Style="{StaticResource PrimaryButtonGuest}"
-                            Command="{Binding SendRequestCommand}"/>
+                            Command="{Binding SendRequestCommand}"
+                            ToolTip="Click here to send this request to the owner"/>
                 
             </StackPanel>
        

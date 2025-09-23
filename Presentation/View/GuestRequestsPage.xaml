@@ -52,55 +52,36 @@
         <!-- Naslov -->
         <TextBlock Text="My Sent Date Change Requests"
                    FontWeight="Bold" FontSize="26" 
-                   Margin="0,0,0,15" 
+                   Margin="0,0,0,20" 
                    TextAlignment="Left"
                    Foreground="#2E4057"/>
 
         <!-- Filter -->
-        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,15">
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,5">
             <ToggleButton Content="All"
                           IsChecked="{Binding IsAllSelected, Mode=TwoWay}"
                           Command="{Binding FilterByStatusCommand}" CommandParameter="All"
-                          Style="{StaticResource NeutralFilterToggleButtonStyle}"/>
+                          Style="{StaticResource NeutralFilterToggleButtonStyle}"
+                          ToolTip="Click here to see all of your requests."/>
     
             <ToggleButton Content="On Hold"
                           IsChecked="{Binding IsOnHoldSelected, Mode=TwoWay}"
                           Command="{Binding FilterByStatusCommand}" CommandParameter="OnHold"
-                          Style="{StaticResource NeutralFilterToggleButtonStyle}"/>
+                          Style="{StaticResource NeutralFilterToggleButtonStyle}"
+                          ToolTip="Click here to see all of your requests that haven't been accepted or declined yet."/>
     
             <ToggleButton Content="Accepted"
                           IsChecked="{Binding IsAcceptedSelected, Mode=TwoWay}"
                           Command="{Binding FilterByStatusCommand}" CommandParameter="Accepted"
-                          Style="{StaticResource NeutralFilterToggleButtonStyle}"/>
+                          Style="{StaticResource NeutralFilterToggleButtonStyle}"
+                          ToolTip="Click here to see all of your requests that have been accepted."/>
     
             <ToggleButton Content="Declined"
                           IsChecked="{Binding IsDeclinedSelected, Mode=TwoWay}"
                           Command="{Binding FilterByStatusCommand}" CommandParameter="Declined"
-                          Style="{StaticResource NeutralFilterToggleButtonStyle}"/>
+                          Style="{StaticResource NeutralFilterToggleButtonStyle}"
+                          ToolTip="Click here to see all of your requests that have been declined."/>
         </StackPanel>
-
-
-        <!--StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,20" HorizontalAlignment="Left" >
-            <Button Content="All" Width="100" Height="35" Margin="0,0,10,0"
-                    Command="{Binding FilterByStatusCommand}" CommandParameter="All"
-                    Style="{StaticResource NeutralFilterButtonStyle}" />
-            <Button Content="On Hold" Width="100" Height="35" Margin="0,0,10,0"
-                    Command="{Binding FilterByStatusCommand}" CommandParameter="OnHold"
-                    Style="{StaticResource NeutralFilterButtonStyle}" />
-            <Button Content="Accepted" Width="100" Height="35" Margin="0,0,10,0"
-                    Command="{Binding FilterByStatusCommand}" CommandParameter="Accepted"
-                    Style="{StaticResource NeutralFilterButtonStyle}" />
-            <Button Content="Declined" Width="100" Height="35"
-                    Command="{Binding FilterByStatusCommand}" CommandParameter="Declined"
-                    Style="{StaticResource NeutralFilterButtonStyle}" />
-        </StackPanel> -->
-
-
-            <!--Button Content="Refresh" 
-                    Command="{Binding RefreshCommand}" 
-                    Width="100" Background="#D0E3F5"
-                    Foreground="Black"
-                    Padding="5"/> -->
         
 
         <!-- Lista sa scrollom -->
@@ -114,54 +95,66 @@
 
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border BorderBrush="#D0D7DE" BorderThickness="1" CornerRadius="8" 
-                                Background="White" Margin="0,0,0,15" Padding="15"
-                                HorizontalAlignment="Stretch">
-                            <StackPanel Orientation="Vertical">
+    <Border BorderBrush="#D0D7DE" BorderThickness="1" CornerRadius="8" 
+            Background="White" Margin="0,0,0,15" Padding="15"
+            HorizontalAlignment="Stretch">
+        <DockPanel LastChildFill="True">
 
-                                <!-- Naziv smeštaja -->
-                                <TextBlock Text="{Binding AccommodationName}" 
-                                           FontWeight="Bold" FontSize="16" 
-                                           Foreground="#2E4057" Margin="0,0,0,5"/>
+            <!-- Slika smestaja -->
+            <Image Source="{Binding FirstImagePath}" 
+                   Width="150" Height="100"
+                   Stretch="UniformToFill" 
+                   Margin="0,0,15,0"
+                   DockPanel.Dock="Left"/>
 
-                                <!-- Traženi datumi -->
-                                <TextBlock Text="Requested dates:" Foreground="Gray" Margin="0,5,0,0"/>
-                                <TextBlock Text="{Binding RequestedDates}" 
-                                           Foreground="Gray" Margin="0,0,0,8"/>
+            <!-- Tekstualni deo -->
+            <StackPanel Orientation="Vertical">
 
-                                <!-- Status -->
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="Status: " FontWeight="SemiBold"/>
-                                    <TextBlock Text="{Binding Status}" Margin="5,0,0,0">
-                                        <TextBlock.Style>
-                                            <Style TargetType="TextBlock">
-                                                <Setter Property="Foreground" Value="DarkBlue"/>
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding Status}" Value="OnHold">
-                                                        <Setter Property="Foreground" Value="SteelBlue"/>
-                                                    </DataTrigger>
-                                                    <DataTrigger Binding="{Binding Status}" Value="Accepted">
-                                                        <Setter Property="Foreground" Value="Green"/>
-                                                    </DataTrigger>
-                                                    <DataTrigger Binding="{Binding Status}" Value="Declined">
-                                                        <Setter Property="Foreground" Value="Red"/>
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </TextBlock.Style>
-                                    </TextBlock>
-                                </StackPanel>
+                <!-- Naziv smestaja -->
+                <TextBlock Text="{Binding AccommodationName}" 
+                           FontWeight="Bold" FontSize="16" 
+                           Foreground="#2E4057" Margin="0,0,0,5"/>
 
-                                <!-- Owner comment -->
-                                <TextBlock Text="Owner's Comment:" FontWeight="SemiBold" Margin="0,5,0,0"/>
-                                <TextBlock Text="{Binding OwnersComment}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                <!-- Trazeni datumi -->
+                <TextBlock Text="Requested dates:" Foreground="Gray" Margin="0,5,0,0"/>
+                <TextBlock Text="{Binding RequestedDates}" 
+                           Foreground="Gray" Margin="0,0,0,8"/>
 
-                                <!-- Datum -->
-                                <TextBlock Text="{Binding CreatedAt, StringFormat='Request sent at: {0:yyyy-MM-dd HH:mm}'}" 
-                                           FontStyle="Italic" Foreground="Gray"/>
-                            </StackPanel>
-                        </Border>
-                    </DataTemplate>
+                <!-- Status -->
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Status: " FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding Status}" Margin="5,0,0,0">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="DarkBlue"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Status}" Value="OnHold">
+                                        <Setter Property="Foreground" Value="SteelBlue"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Status}" Value="Accepted">
+                                        <Setter Property="Foreground" Value="Green"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Status}" Value="Declined">
+                                        <Setter Property="Foreground" Value="Red"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </StackPanel>
+
+                <!-- Owner comment -->
+                <TextBlock Text="Owner's Comment:" FontWeight="SemiBold" Margin="0,5,0,0"/>
+                <TextBlock Text="{Binding OwnersComment}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+
+                <!-- Datum -->
+                <TextBlock Text="{Binding CreatedAt, StringFormat='Request sent at: {0}'}" 
+                           FontStyle="Italic" Foreground="Gray"/>
+            </StackPanel>
+        </DockPanel>
+    </Border>
+</DataTemplate>
+
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
         </ScrollViewer>

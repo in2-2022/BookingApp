@@ -28,26 +28,36 @@ namespace BookingApp.Presentation.ViewModel
         public int CleanlinessRating
         {
             get => _cleanlinessRating;
-            set { _cleanlinessRating = value; OnPropertyChanged(); }
+            set { _cleanlinessRating = value; OnPropertyChanged();
+                OnPropertyChanged(nameof(CanConfirm));
+            }
         }
 
         private int _correctnessRating;
         public int CorrectnessRating
         {
             get => _correctnessRating;
-            set { _correctnessRating = value; OnPropertyChanged(); }
+            set { _correctnessRating = value; OnPropertyChanged();
+                OnPropertyChanged(nameof(CanConfirm));
+            }
         }
 
         private string _comment;
         public string Comment
         {
             get => _comment;
-            set { _comment = value; OnPropertyChanged(); OnPropertyChanged(nameof(IsTooLong)); }
+            set { _comment = value; OnPropertyChanged(); OnPropertyChanged(nameof(IsTooLong));
+                OnPropertyChanged(nameof(CanConfirm));
+            }
         }
-        public bool CanConfirm => !IsTooLong;
+        public bool CanConfirm =>
+            !IsTooLong &&
+            CleanlinessRating > 0 &&
+            CorrectnessRating > 0 &&
+            !string.IsNullOrWhiteSpace(Comment);
+
 
         public ICommand ConfirmCommand { get; }
-        //public ICommand AddImageCommand { get; }
 
         public event Action<Page> OnRequestNavigation;
 
@@ -63,7 +73,6 @@ namespace BookingApp.Presentation.ViewModel
             _reservationService = reservationService;
 
             ConfirmCommand = new RelayCommand(_ => Confirm(), _ => CanConfirm);
-            //AddImageCommand = new RelayCommand(AddImage);
         }
 
         private void Confirm()
@@ -103,44 +112,17 @@ namespace BookingApp.Presentation.ViewModel
         private void NotifyAndNavigate()
         {
             var result = MessageBox.Show(
-                "Your rating is confirmed.\nClick OK to be redirected to the Home page.",
-                "Rating Submitted",
+                "Your rating is confirmed.",
+                "Rating Confirmed",
                 MessageBoxButton.OK,
                 MessageBoxImage.Information
             );
 
-            if (result == MessageBoxResult.OK)
+           if (result == MessageBoxResult.OK)
             {
-                OnRequestNavigation?.Invoke(new GuestHomePage(_guest));
-            }
+                OnRequestNavigation?.Invoke(new GuestBookingsPage(_guest));
+            } 
         }
-
-      /*  private void AddImage(object obj)
-        {
-            var dialog = new Microsoft.Win32.OpenFileDialog
-            {
-                Title = "Select an Image",
-                Filter = "Image Files (*.jpg;*.jpeg;*.png)|*.jpg;*.jpeg;*.png",
-                Multiselect = false,
-                InitialDirectory = System.IO.Path.GetFullPath("../../../Resources/Images")
-            };
-
-            bool? result = dialog.ShowDialog();
-            if (result == true)
-            {
-                string selectedPath = dialog.FileName;
-                // Resolve project root
-                string projectRoot = System.IO.Path.GetFullPath("../");
-
-                // Make relative path
-                Uri fullPathUri = new Uri(selectedPath);
-                Uri relativeUri = new Uri(projectRoot);
-                string relativePath = relativeUri.MakeRelativeUri(fullPathUri).ToString();
-
-                relativePath = relativePath.Replace('\\', '/');
-
-                ImagePaths.Add(relativePath);
-            }
-        } */
+        
     }
 }

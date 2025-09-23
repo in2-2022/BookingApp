@@ -58,20 +58,6 @@
             </Style.Triggers>
         </Style>
 
-        <!--  Tertiary Button  
-        <Style x:Key="TertiaryButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="Foreground" Value="#6C63FF"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="FontWeight" Value="Normal"/>
-            <Setter Property="Padding" Value="0"/>
-            <Style.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="TextDecorations" Value="Underline"/>
-                </Trigger>
-            </Style.Triggers>
-        </Style> -->
-
         <!-- Danger Button -->
         <Style x:Key="DangerButtonGuest" TargetType="Button" BasedOn="{StaticResource PrimaryButtonGuest}">
             <Setter Property="Background" Value="#E57373"/>

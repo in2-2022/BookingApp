@@ -38,7 +38,7 @@ namespace BookingApp.Presentation.ViewModel
             AvailableDates = new ObservableCollection<string>();
             FindAvailableDates(from, to);
 
-            ConfirmReservationCommand = new RelayCommand(_ => ConfirmReservation(), _ => CanConfirm());
+            ConfirmReservationCommand = new RelayCommand(_ => ConfirmReservation(), _ => CanConfirm);
             NumberOfGuests = "1";
 
            IncreaseGuestsCommand = new RelayCommand(_ =>
@@ -135,15 +135,13 @@ namespace BookingApp.Presentation.ViewModel
             }
         }
 
-        private bool CanConfirm()
-        {
-            return SelectedDate != null && !HasErrors;
-        } 
+        public bool CanConfirm=> SelectedDate != null && !HasErrors;
+         
 
         private void ConfirmReservation()
         {
 
-           if (!CanConfirm())
+           if (!CanConfirm)
            {
                System.Windows.MessageBox.Show("Please fix the validation errors before continuing (they are highlighted in red).", 
                    "Invalid Input", MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -155,18 +153,22 @@ namespace BookingApp.Presentation.ViewModel
 
             var reservation = BuildReservation();
 
-            _reservationService.CreateReservation(reservation);
-
-            var result = MessageBox.Show("You can see all your bookings on the \"MyBookings\" page.\n Click \"Okay\" to be redirected\nthere",
-                "Reservation confirmed!",
-                MessageBoxButton.OKCancel, MessageBoxImage.Information);
-
-            if (result == MessageBoxResult.OK)
+            var question =MessageBox.Show("Are you sure You want to confirm this reservation?",
+                "Reservation confirmation",
+                MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (question == MessageBoxResult.Yes)
             {
-                NavigateAction?.Invoke(new GuestBookingsPage(_guest));
+                _reservationService.CreateReservation(reservation);
+                var result = MessageBox.Show("You can see all your bookings on the \"My Reservations\" page.\n Click \"Okay\" to be redirected\nthere",
+                    "Reservation confirmed!",
+                    MessageBoxButton.OKCancel, MessageBoxImage.Information);
+
+                if (result == MessageBoxResult.OK)
+                {
+                    NavigateAction?.Invoke(new GuestBookingsPage(_guest));
+                }
             }
-            
-            
+  
         }
 
         private Reservation BuildReservation()

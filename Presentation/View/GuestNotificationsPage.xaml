@@ -45,14 +45,14 @@
 
                                 <!-- Dugme se prikazuje samo ako nije procitana poruka -->
                                 <StackPanel Visibility="{Binding IsRead, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Invert}">
-                                    <TextBlock Text="Click below to be navigated to 'My Requests'. This will mark the notification as read:" 
-                                               FontSize="12" 
+                                    <TextBlock Text="Click below to be navigated to 'My Requests' page. This will mark the notification as 'read':" 
+                                               FontSize="13" 
                                                Foreground="DarkSlateGray" 
                                                TextWrapping="Wrap" 
                                                Margin="0 0 0 6"/>
                                     <Button Content="See My Requests"
-                                            HorizontalAlignment="Left"
-                                             Width="150" Background="DarkBlue" Foreground="White"
+                                            HorizontalAlignment="Left"  Margin="0 0 5 0"
+                                             Width="150"   Height="25" Style="{StaticResource PrimaryButtonGuest}"
                                             Command="{Binding DataContext.MarkAsReadCommand, RelativeSource={RelativeSource AncestorType=Page}}"
                                             CommandParameter="{Binding}"/>
                                 </StackPanel>
