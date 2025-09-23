@@ -159,7 +159,7 @@
                             Click="OpenTutorials"/>
                     
                     <TextBlock Grid.Column="1"
-                               Text="📝 Tourist Reviews" 
+                               Text="📝 Tour Reviews" 
                                FontSize="28"
                                FontWeight="Bold"
                                Foreground="White"
