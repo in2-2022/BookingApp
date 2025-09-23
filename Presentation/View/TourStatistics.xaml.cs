@@ -1,10 +1,13 @@
 using System;
 using System.Globalization;
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using BookingApp.Model;
 using BookingApp.ViewModels;
+using BookingApp.Services;
+using Microsoft.Win32;
 
 namespace BookingApp.View
 {
@@ -14,13 +17,17 @@ namespace BookingApp.View
     public partial class TourStatistics : Page
     {
         private TourStatisticsViewModel _viewModel;
+        private TourReportService _reportService;
+        private TourTracking _currentSelectedTour;
 
         public TourStatistics()
         {
             InitializeComponent();
             _viewModel = new TourStatisticsViewModel();
+            _reportService = new TourReportService();
             DataContext = _viewModel;
         }
+
         private void OpenTutorials(object sender, RoutedEventArgs e)
         {
             try
@@ -37,6 +44,7 @@ namespace BookingApp.View
                     "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
+
         private void ShowAllTimeButton_Click(object sender, RoutedEventArgs e)
         {
             // Clear year selection to show all-time statistics
@@ -53,13 +61,78 @@ namespace BookingApp.View
         {
             if (ToursDataGrid.SelectedItem is TourTracking selectedTour)
             {
+                _currentSelectedTour = selectedTour;
+                
                 // Calculate age group statistics for selected tour
                 _viewModel.ChooseTour(selectedTour);
                 UpdateStatisticsDisplay();
+                
+                // Enable PDF generation button
+                GeneratePdfButton.IsEnabled = true;
             }
             else
             {
+                _currentSelectedTour = null;
                 ClearStatistics();
+                
+                // Disable PDF generation button
+                GeneratePdfButton.IsEnabled = false;
+            }
+        }
+
+        private void GeneratePdfButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (_currentSelectedTour == null)
+            {
+                MessageBox.Show("Please select a tour first.", "No Tour Selected", 
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            try
+            {
+                // Show save dialog
+                var saveFileDialog = new SaveFileDialog
+                {
+                    Filter = "PDF Files (*.pdf)|*.pdf",
+                    DefaultExt = "pdf",
+                    FileName = $"Tour_Report_{_currentSelectedTour.TourId}_{_currentSelectedTour.StartDateTime:yyyy-MM-dd_HH-mm}.pdf"
+                };
+
+                if (saveFileDialog.ShowDialog() == true)
+                {
+                    // Generate PDF report
+                    _reportService.GenerateTourReport(_currentSelectedTour, saveFileDialog.FileName);
+                    
+                    // Show success message with option to open the file
+                    var result = MessageBox.Show(
+                        $"PDF report generated successfully!\n\nFile saved to: {saveFileDialog.FileName}\n\nWould you like to open the file now?",
+                        "PDF Generated", 
+                        MessageBoxButton.YesNo, 
+                        MessageBoxImage.Information);
+
+                    if (result == MessageBoxResult.Yes)
+                    {
+                        try
+                        {
+                            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+                            {
+                                FileName = saveFileDialog.FileName,
+                                UseShellExecute = true
+                            });
+                        }
+                        catch (Exception openEx)
+                        {
+                            MessageBox.Show($"Unable to open PDF file: {openEx.Message}",
+                                "Error Opening File", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error generating PDF report: {ex.Message}", 
+                    "PDF Generation Error", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
@@ -95,8 +168,14 @@ namespace BookingApp.View
             Under18Count.Text = "0";
             Adult18To50Count.Text = "0";
             Over50Count.Text = "0";
+            
+            // Reset current selected tour
+            _currentSelectedTour = null;
+            
+            // Disable PDF button
+            if (GeneratePdfButton != null)
+                GeneratePdfButton.IsEnabled = false;
         }
-        
     }
 
     /// <summary>

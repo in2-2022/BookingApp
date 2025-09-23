@@ -22,6 +22,27 @@
                 </Trigger>
             </Style.Triggers>
         </Style>
+        
+        <!-- PDF Button Style -->
+        <Style x:Key="PdfButtonStyle" TargetType="Button">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="20,12"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background" Value="#E74C3C"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="MinHeight" Value="44"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#C0392B"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="#BDC3C7"/>
+                    <Setter Property="Cursor" Value="Arrow"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
     </Page.Resources>
 
     <Grid Margin="10">
@@ -40,6 +61,7 @@
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 
                 <!-- Tutorials Button -->
@@ -54,6 +76,15 @@
                            FontWeight="Bold"
                            Foreground="White"
                            HorizontalAlignment="Center"/>
+                           
+                <!-- PDF Generation Button -->
+                <Button Grid.Column="2"
+                        Name="GeneratePdfButton"
+                        Content="📄 Generate PDF Report"
+                        Style="{StaticResource PdfButtonStyle}"
+                        Click="GeneratePdfButton_Click"
+                        IsEnabled="False"
+                        ToolTip="Select a tour to generate PDF report"/>
             </Grid>
         </Border>
 
@@ -120,7 +151,7 @@
                 </Grid.RowDefinitions>
 
                 <TextBlock Grid.Row="0" 
-                           Text="Choose a completed tour to view age group statistics:" 
+                           Text="Choose a completed tour to view age group statistics and generate PDF report:" 
                            Margin="0,0,0,10"
                            FontWeight="SemiBold"
                            Foreground="#2C3E50"/>

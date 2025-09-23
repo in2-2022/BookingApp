@@ -5,6 +5,7 @@ using System.Data;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
+using QuestPDF.Infrastructure;
 
 namespace BookingApp
 {
@@ -13,5 +14,9 @@ namespace BookingApp
     /// </summary>
     public partial class App : Application
     {
+        public App()
+        {
+            QuestPDF.Settings.License = LicenseType.Community;
+        }
     }
 }
