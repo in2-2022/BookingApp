@@ -3,6 +3,7 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:controls="clr-namespace:BookingApp.Presentation.Controls"
       mc:Ignorable="d"
       Title="TourReviewForm"
       Background="#F9FFFB">
@@ -11,6 +12,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="60"/> <!-- Action bar -->
             <RowDefinition Height="*"/>  <!-- Main content -->
+            <RowDefinition Height="Auto"/>  <!-- Virtual Keyboard -->
         </Grid.RowDefinitions>
 
         <!-- Action bar -->
@@ -96,6 +98,14 @@
                 </StackPanel>
 
             </StackPanel>
+           
         </ScrollViewer>
+        
+        <!-- Virtuelna tastatura -->
+        <controls:VirtualKeyboardControl x:Name="VirtualKeyboard" 
+                                         Grid.Row="2" 
+                                         Visibility="Collapsed"
+                                         Height="250"
+                                         Margin="10"/>
     </Grid>
 </Page>

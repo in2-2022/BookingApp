@@ -2,6 +2,8 @@
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:vm="clr-namespace:BookingApp.Presentation.ViewModel"
+      xmlns:view="clr-namespace:BookingApp.Presentation.View"
+      xmlns:controls="clr-namespace:BookingApp.Presentation.Controls"
       Title="CreateTourRequestPage"
       Background="#F9FFFB">
 
@@ -12,7 +14,10 @@
         <Style TargetType="TextBox" x:Key="WatermarkTextBox">
             <Setter Property="Foreground" Value="Black"/>
             <Setter Property="FontSize" Value="16"/>
-            <Setter Property="Height" Value="50"/> <!-- Povećano -->
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="BorderBrush" Value="#4CAF50"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="Margin" Value="0,5,5,5"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="TextBox">
@@ -46,8 +51,7 @@
                     <ControlTemplate TargetType="Button">
                         <Border Background="{TemplateBinding Background}" 
                                 BorderBrush="{TemplateBinding BorderBrush}" 
-                                BorderThickness="{TemplateBinding BorderThickness}" 
-                                >
+                                BorderThickness="{TemplateBinding BorderThickness}">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <ControlTemplate.Triggers>
@@ -70,11 +74,11 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/> <!-- Action bar -->
             <RowDefinition Height="*"/>    <!-- Content -->
+            <RowDefinition Height="Auto"/> <!-- Virtual Keyboard -->
         </Grid.RowDefinitions>
 
         <!-- Action bar -->
         <DockPanel Grid.Row="0" Background="#A5D6A7" Height="60">
-            
             <TextBlock Text="Create a Tour Request"
                        Foreground="White"
                        FontSize="22"
@@ -89,47 +93,52 @@
 
                 <!-- City -->
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBox Width="260" Margin="0,0,5,0" BorderBrush="#4CAF50"
+                    <TextBox x:Name="CityTextBox"
+                             Width="260"
                              Text="{Binding City, UpdateSourceTrigger=PropertyChanged}" 
                              Tag="City"
                              Style="{StaticResource WatermarkTextBox}"/>
-                    <Button Style="{StaticResource IconButtonStyle}" Content="🎤" Command="{Binding VoiceInputCityCommand}" Width="40" Height="40"/>
+                    <Button Style="{StaticResource IconButtonStyle}" Content="🎤" Command="{Binding VoiceInputCityCommand}"/>
                 </StackPanel>
 
                 <!-- Country -->
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBox Width="260" Margin="0,0,5,0"
+                    <TextBox x:Name="CountryTextBox"
+                             Width="260"
                              Text="{Binding Country, UpdateSourceTrigger=PropertyChanged}" 
                              Tag="Country"
                              Style="{StaticResource WatermarkTextBox}"/>
-                    <Button Style="{StaticResource IconButtonStyle}" Content="🎤" Command="{Binding VoiceInputCountryCommand}" Width="40" Height="40"/>
+                    <Button Style="{StaticResource IconButtonStyle}" Content="🎤" Command="{Binding VoiceInputCountryCommand}"/>
                 </StackPanel>
 
                 <!-- Language -->
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBox Width="260" Margin="0,0,5,0"
+                    <TextBox x:Name="LanguageTextBox"
+                             Width="260"
                              Text="{Binding Language, UpdateSourceTrigger=PropertyChanged}" 
                              Tag="Language"
                              Style="{StaticResource WatermarkTextBox}"/>
-                    <Button Style="{StaticResource IconButtonStyle}" Content="🎤" Command="{Binding VoiceInputLanguageCommand}" Width="40" Height="40"/>
+                    <Button Style="{StaticResource IconButtonStyle}" Content="🎤" Command="{Binding VoiceInputLanguageCommand}"/>
                 </StackPanel>
 
                 <!-- Number of People -->
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBox Width="260" Margin="0,0,5,0"
+                    <TextBox x:Name="PeopleTextBox"
+                             Width="260"
                              Text="{Binding PeopleCount, UpdateSourceTrigger=PropertyChanged}" 
                              Tag="Number of People"
                              Style="{StaticResource WatermarkTextBox}"/>
-                    <Button Style="{StaticResource IconButtonStyle}" Content="🎤" Command="{Binding VoiceInputPeopleCommand}" Width="40" Height="40"/>
+                    <Button Style="{StaticResource IconButtonStyle}" Content="🎤" Command="{Binding VoiceInputPeopleCommand}"/>
                 </StackPanel>
 
                 <!-- Description -->
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBox Width="260" TextWrapping="Wrap"
+                    <TextBox x:Name="DescriptionTextBox"
+                             Width="260" TextWrapping="Wrap"
                              Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}" 
                              Tag="Description"
-                             Style="{StaticResource WatermarkTextBox}" Margin="0,0,5,0"/>
-                    <Button Style="{StaticResource IconButtonStyle}" Content="🎤" Command="{Binding VoiceInputDescriptionCommand}" Width="40" Height="40"/>
+                             Style="{StaticResource WatermarkTextBox}"/>
+                    <Button Style="{StaticResource IconButtonStyle}" Content="🎤" Command="{Binding VoiceInputDescriptionCommand}"/>
                 </StackPanel>
 
                 <!-- Start Date -->
@@ -150,8 +159,13 @@
                             FontSize="16" FontWeight="SemiBold"
                             Command="{Binding CreateRequestCommand}"/>
                 </StackPanel>
-
             </StackPanel>
         </ScrollViewer>
+
+        <!-- Virtual Keyboard -->
+        <controls:VirtualKeyboardControl x:Name="VirtualKeyboard"
+                              Grid.Row="2"
+                              Height="250"
+                              Visibility="Collapsed"/>
     </Grid>
 </Page>

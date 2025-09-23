@@ -65,25 +65,25 @@
 
             <!-- Search -->
             <StackPanel Grid.Column="0" HorizontalAlignment="Center">
-                <Button Content="🔍" Command="{Binding NavigateSearchCommand}" Width="50" Height="50"/>
+                <Button Content="🔍" Command="{Binding NavigateSearchCommand}" Width="50" Height="50" Background="#81C784" BorderBrush="#4CAF50"/>
                 <TextBlock Text="Search" HorizontalAlignment="Center" FontSize="14"/>
             </StackPanel>
 
             <!-- Reservations -->
             <StackPanel Grid.Column="1" HorizontalAlignment="Center">
-                <Button Content="📒" Command="{Binding NavigateReservationsCommand}" Width="50" Height="50"/>
+                <Button Content="📒" Command="{Binding NavigateReservationsCommand}" Width="50" Height="50" Background="#81C784" BorderBrush="#4CAF50"/>
                 <TextBlock Text="Reservations" HorizontalAlignment="Center" FontSize="14"/>
             </StackPanel>
 
             <!-- Feedback -->
             <StackPanel Grid.Column="2" HorizontalAlignment="Center">
-                <Button Content="⭐" Command="{Binding NavigateFeedbackCommand}" Width="50" Height="50"/>
+                <Button Content="⭐" Command="{Binding NavigateFeedbackCommand}" Width="50" Height="50" Background="#81C784" BorderBrush="#4CAF50"/>
                 <TextBlock Text="Feedback" HorizontalAlignment="Center" FontSize="14"/>
             </StackPanel>
 
             <!-- Requests -->
             <StackPanel Grid.Column="3" HorizontalAlignment="Center">
-                <Button Content="✏️" Command="{Binding NavigateRequestsCommand}" Width="50" Height="50"/>
+                <Button Content="✏️" Command="{Binding NavigateRequestsCommand}" Width="50" Height="50" Background="#81C784" BorderBrush="#4CAF50"/>
                 <TextBlock Text="Requests" HorizontalAlignment="Center" FontSize="14"/>
             </StackPanel>
         </Grid>

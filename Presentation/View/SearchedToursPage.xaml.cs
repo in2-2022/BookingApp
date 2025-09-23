@@ -1,3 +1,4 @@
+using System.Windows;
 using System.Windows.Controls;
 using BookingApp.Presentation.ViewModel;
 using BookingApp.Model; // ako ti treba trenutni korisnik
@@ -10,6 +11,7 @@ public partial class SearchedToursPage : Page
     public SearchedToursPageViewModel ViewModel;
     
     private readonly User _currentUser;
+ 
     
     private readonly string _country;
     private readonly string _city;
@@ -20,6 +22,8 @@ public partial class SearchedToursPage : Page
     public SearchedToursPage(string country, string city, string language, int? numberOfPeople, int? duration)
     {
         InitializeComponent();
+
+        _currentUser = new User();
 
         /*_country = country;
         _city = city;
@@ -53,6 +57,35 @@ public partial class SearchedToursPage : Page
             var notificationsPage = new TourNotificationPage();
             this.NavigationService?.Navigate(notificationsPage);
         };
+        
+        // Search dugme
+        ViewModel.NavigateSearchAction = () =>
+        {
+            if (this.NavigationService != null)
+                this.NavigationService.Navigate(new TouristOverview(_currentUser));
+        };
+
+        // Reservations dugme
+        ViewModel.NavigateReservationsAction = () =>
+        {
+            if (this.NavigationService != null)
+                this.NavigationService.Navigate(new AllReservationsPage(_currentUser.Id));
+        };
+
+        // Feedback dugme
+        ViewModel.NavigateFeedbackAction = () =>
+        {
+            if (this.NavigationService != null)
+                this.NavigationService.Navigate(new CompletedToursPage(_currentUser));
+        };
+
+        // Requests dugme
+        ViewModel.NavigateRequestsAction = () =>
+        {
+            if (this.NavigationService != null)
+                this.NavigationService.Navigate(new MyRequestsPage(_currentUser));
+        };
+
         
         
 

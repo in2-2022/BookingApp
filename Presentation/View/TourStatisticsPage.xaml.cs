@@ -28,6 +28,8 @@ namespace BookingApp.Presentation.View
             if (this.NavigationService?.CanGoBack == true)
                 this.NavigationService.GoBack();
         }
+        
+        
     }
     
     

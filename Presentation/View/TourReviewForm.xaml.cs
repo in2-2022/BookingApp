@@ -18,6 +18,15 @@ public partial class TourReviewForm : Page
         public TourReviewForm(int tourId, int touristId)
         {
             InitializeComponent();
+            
+            // Registruj sve TextBox-ove koji koriste tastaturu
+            RegisterTextBox(CommentBox);
+            
+            VirtualKeyboard.EnterPressed += (s, e) =>
+            {
+                HideKeyboard();
+            };
+            
             _tourId = tourId;
             _touristId = touristId;
             _reviewService = new TourReviewService();
@@ -118,6 +127,25 @@ public partial class TourReviewForm : Page
         {
             if (this.NavigationService?.CanGoBack == true)
                 this.NavigationService.GoBack();
+        }
+        
+        private void RegisterTextBox(TextBox tb)
+        {
+            tb.GotFocus += (s, e) =>
+            {
+                ShowKeyboard(tb);
+            };
+        }
+        
+        private void ShowKeyboard(TextBox tb)
+        {
+            VirtualKeyboard.TargetTextBox = tb;
+            VirtualKeyboard.Visibility = Visibility.Visible;
+        }
+
+        private void HideKeyboard()
+        {
+            VirtualKeyboard.Visibility = Visibility.Collapsed;
         }
 
 }

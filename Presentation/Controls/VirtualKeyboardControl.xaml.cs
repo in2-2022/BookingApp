@@ -1,10 +1,13 @@
+using System;
 using System.Windows;
 using System.Windows.Controls;
+using BookingApp.Presentation.View;
 
 namespace BookingApp.Presentation.Controls
 {
     public partial class VirtualKeyboardControl : UserControl
     {
+        public event EventHandler EnterPressed;
         public VirtualKeyboardControl()
         {
             InitializeComponent();
@@ -39,5 +42,19 @@ namespace BookingApp.Presentation.Controls
                 TargetTextBox.CaretIndex = TargetTextBox.Text.Length;
             }
         }
+        
+        private void Enter_Click(object sender, RoutedEventArgs e)
+        {
+            if (TargetTextBox != null)
+            {
+                // Ako želiš da se doda novi red u TextBox
+                TargetTextBox.Text += Environment.NewLine;
+                TargetTextBox.CaretIndex = TargetTextBox.Text.Length;
+            }
+
+            // Obavesti sve pretplatnike da je kliknut Enter
+            EnterPressed?.Invoke(this, EventArgs.Empty);
+        }
+
     }
 }

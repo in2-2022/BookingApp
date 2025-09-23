@@ -18,6 +18,11 @@ namespace BookingApp.Presentation.View
         public TouristOverview(User currentUser)
         {
             InitializeComponent();
+            
+            VirtualKeyboard.EnterPressed += (s, e) =>
+            {
+                HideKeyboard(); // koristi tvoju metodu da sakrije tastaturu
+            };
 
             /*KeyboardHelper.AttachVirtualKeyboard(
                 this, 
@@ -65,7 +70,7 @@ namespace BookingApp.Presentation.View
             // --- NAVIGACIJA NA MYREQUESTSPAGE ---
             _viewModel.NavigateRequestsAction = () =>
             {
-                var requestsPage = new MyRequestsPage(_currentUser.Id);
+                var requestsPage = new MyRequestsPage(_currentUser);
                 this.NavigationService?.Navigate(requestsPage);
 
             };
@@ -141,7 +146,7 @@ namespace BookingApp.Presentation.View
             VirtualKeyboard.Focus();
         }
 
-        private void HideKeyboard()
+        public void HideKeyboard()
         {
             VirtualKeyboard.Visibility = Visibility.Collapsed;
             BottomNavigationBar.Visibility = Visibility.Visible; // vrati navigation bar

@@ -42,7 +42,7 @@ public partial class AllReservationsPage : Page
             // --- NAVIGACIJA: Make Reservation ---
             _viewModel.NavigateMakeReservationAction = () =>
             {
-                var makeReservationPage = new CreateTourRequestPage(_currentUser.Id);
+                var makeReservationPage = new CreateTourRequestPage(_currentUser);
                 this.NavigationService?.Navigate(makeReservationPage);
             };
 
@@ -84,7 +84,7 @@ public partial class AllReservationsPage : Page
 
             _viewModel.NavigateRequestsAction = () =>
             {
-                var requestsPage = new MyRequestsPage(_currentUser.Id);
+                var requestsPage = new MyRequestsPage(_currentUser);
                 this.NavigationService?.Navigate(requestsPage);
             };
 

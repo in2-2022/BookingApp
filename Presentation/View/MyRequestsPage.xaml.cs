@@ -10,19 +10,22 @@ using BookingApp.Services;
 namespace BookingApp.Presentation.View;
 public partial class MyRequestsPage : Page
 {
-    public MyRequestsPage(int touristId)
+    private readonly User _currentUser;
+    public MyRequestsPage(User currentUser)
     {
         InitializeComponent();
+        
+        _currentUser = currentUser;
         
         /*var mainWindow = Application.Current.MainWindow as MainWindow;
         touristId = mainWindow?.CurrentUser?.Id ?? 0;
 */
-        var vm = new MyRequestsPageViewModel(touristId);
+        var vm = new MyRequestsPageViewModel(_currentUser.Id);
 
         // Delegat za navigaciju na CreateTourRequestPage
         vm.NavigateToCreateRequest = () =>
         {
-            var createPage = new CreateTourRequestPage(touristId);
+            var createPage = new CreateTourRequestPage(_currentUser);
             this.NavigationService?.Navigate(createPage);
         };
 
@@ -42,8 +45,36 @@ public partial class MyRequestsPage : Page
         
         vm.NavigateToComplexTourPage = (complexRequest) =>
         {
-            var page = new ComplexTourRequestPage(complexRequest, touristId);
+            var page = new ComplexTourRequestPage(complexRequest, _currentUser.Id);
             this.NavigationService?.Navigate(page);
+        };
+        
+        // Search dugme
+        vm.NavigateSearchAction = () =>
+        {
+            if (this.NavigationService != null)
+                this.NavigationService.Navigate(new TouristOverview(_currentUser));
+        };
+
+        // Reservations dugme
+        vm.NavigateReservationsAction = () =>
+        {
+            if (this.NavigationService != null)
+                this.NavigationService.Navigate(new AllReservationsPage(_currentUser.Id));
+        };
+
+        // Feedback dugme
+        vm.NavigateFeedbackAction = () =>
+        {
+            if (this.NavigationService != null)
+                this.NavigationService.Navigate(new CompletedToursPage(_currentUser));
+        };
+
+        // Requests dugme
+        vm.NavigateRequestsAction = () =>
+        {
+            if (this.NavigationService != null)
+                this.NavigationService.Navigate(new MyRequestsPage(_currentUser));
         };
 
         DataContext = vm;

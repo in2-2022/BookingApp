@@ -58,7 +58,7 @@ public partial class CompletedToursPage : Page
         _viewModel.NavigateRequestsAction = () =>
         {
             if (this.NavigationService != null)
-                this.NavigationService.Navigate(new MyRequestsPage(_currentUser.Id));
+                this.NavigationService.Navigate(new MyRequestsPage(_currentUser));
         };
         
         // --- NAVIGACIJA NA TOURNOTIFICATIONSPAGE ---

@@ -39,15 +39,32 @@ namespace BookingApp.Presentation.ViewModel
         public ICommand BackCommand { get; }
         public ICommand NavigateToStatisticsCommand { get; }
         public ICommand ShowAllPartsCommand { get; }
+        
+        public ICommand NavigateSearchCommand { get; set; }
+        public ICommand NavigateReservationsCommand { get; set; }
+        public ICommand NavigateFeedbackCommand { get; set; }
+        public ICommand NavigateRequestsCommand { get; set; }
 
         // Delegati za navigaciju
         public Action? NavigateToCreateRequest { get; set; }
         public Action? GoBackAction { get; set; }
         public Action? NavigateToStatisticsAction { get; set; }
         public Action<ComplexTourRequestDummy>? NavigateToComplexTourPage { get; set; }
+        
+        public Action? NavigateSearchAction { get; set; }
+        public Action? NavigateReservationsAction { get; set; }
+        public Action? NavigateFeedbackAction { get; set; }
+        public Action? NavigateRequestsAction { get; set; }
 
         public MyRequestsPageViewModel(int touristId)
         {
+           // NotificationsCommand = new RelayCommand(_ => NavigateNotificationsAction?.Invoke());
+            NavigateSearchCommand = new RelayCommand(_ => NavigateSearchAction?.Invoke());
+            NavigateReservationsCommand = new RelayCommand(_ => NavigateReservationsAction?.Invoke());
+            NavigateFeedbackCommand = new RelayCommand(_ => NavigateFeedbackAction?.Invoke());
+            NavigateRequestsCommand = new RelayCommand(_ => NavigateRequestsAction?.Invoke());
+
+            
             // Dummy podaci za obične ture
             Requests.Add(new TourRequestDummy
             {

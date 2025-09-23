@@ -1,6 +1,7 @@
 <Page x:Class="BookingApp.Presentation.View.TourBooking"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:controls="clr-namespace:BookingApp.Presentation.Controls"
       Title="BookTour"
       Background="#F9FFFB">
 
@@ -70,6 +71,7 @@
             <RowDefinition Height="*"/> <!-- Tour Info -->
             <RowDefinition Height="*"/>    <!-- Tourist Info -->
             <RowDefinition Height="Auto"/> <!-- Reserve -->
+            <RowDefinition Height="Auto"/> <!-- Virtual Keyboard -->
         </Grid.RowDefinitions>
 
         <!-- Action Bar -->
@@ -87,6 +89,7 @@
 
         <!-- Selected Tour Info -->
         
+        
         <!-- Selected Tour Info -->
         <Border Grid.Row="1" BorderBrush="#4CAF50" BorderThickness="2" Margin="10,12,10,0" Padding="10" Background="White">
         <StackPanel Grid.Row="1" Background="White" Margin="0,12,0,12">
@@ -103,10 +106,11 @@
         <StackPanel Grid.Row="2" Margin="10,0,10,0" VerticalAlignment="Top">
             <TextBlock Text="Tourist Info:" FontSize="20" FontWeight="Bold" Margin="0,0,0,12"/>
             
+           
             <!-- Number of People -->
             <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
                 <TextBlock Text="Number of People:" FontSize="18" VerticalAlignment="Center"/>
-                <TextBox Text="{Binding PeopleCount, UpdateSourceTrigger=PropertyChanged}" 
+                <TextBox x:Name="PeopleTextBox" Text="{Binding PeopleCount, UpdateSourceTrigger=PropertyChanged}" 
                          Width="80" Height="50" FontSize="18" Margin="12,0,0,0"/>
                 <Button Content="Enter" Style="{StaticResource FramedButton}" Margin="12,0,0,0"
                         Command="{Binding AddParticipantsCommand}" Width="100"/>
@@ -117,14 +121,15 @@
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <StackPanel Orientation="Horizontal" Margin="0,6,0,6">
-                            <TextBox Text="{Binding FirstName}" Width="120" Height="50" FontSize="18" Margin="0,0,6,0" Tag="First Name" Style="{StaticResource WatermarkTextBox}"/>
-                            <TextBox Text="{Binding LastName}" Width="120" Height="50" FontSize="18" Margin="0,0,6,0" Tag="Last Name" Style="{StaticResource WatermarkTextBox}"/>
-                            <TextBox Text="{Binding Age}" Width="80" Height="50" FontSize="18" Tag="Age" Style="{StaticResource WatermarkTextBox}"/>
+                            <TextBox Text="{Binding FirstName}" Width="120" Height="50" FontSize="18" Margin="0,0,6,0" Tag="First Name" Style="{StaticResource WatermarkTextBox}" Loaded="ParticipantTextBox_Loaded"/>
+                            <TextBox Text="{Binding LastName}" Width="120" Height="50" FontSize="18" Margin="0,0,6,0" Tag="Last Name" Style="{StaticResource WatermarkTextBox}" Loaded="ParticipantTextBox_Loaded"/>
+                            <TextBox Text="{Binding Age}" Width="80" Height="50" FontSize="18" Tag="Age" Style="{StaticResource WatermarkTextBox}" Loaded="ParticipantTextBox_Loaded"/>
                         </StackPanel>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
         </StackPanel>
+    
 
         <!-- Reserve & Cancel Buttons -->
         
@@ -140,5 +145,13 @@
     
             
         </StackPanel>
+        
+        <!-- Virtuelna tastatura -->
+        <controls:VirtualKeyboardControl x:Name="VirtualKeyboard" 
+                                      Grid.Row="4" 
+                                      Visibility="Collapsed"
+                                      Height="250"
+                                      Margin="10"/>
+        
     </Grid>
 </Page>

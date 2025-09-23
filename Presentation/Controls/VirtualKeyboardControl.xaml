@@ -76,7 +76,7 @@
             <Grid Grid.Row="3">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" /><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /><ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="*" /><ColumnDefinition Width="2*" /><ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" /><ColumnDefinition Width="2*" /> <ColumnDefinition Width="*"/> <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
 
                 <Button Grid.Column="0" Content="Z" Click="Key_Click" Style="{StaticResource KeyButtonStyle}" />
@@ -85,7 +85,8 @@
                 <Button Grid.Column="3" Content="V" Click="Key_Click" Style="{StaticResource KeyButtonStyle}" />
                 <Button Grid.Column="4" Content="B" Click="Key_Click" Style="{StaticResource KeyButtonStyle}" />
                 <Button Grid.Column="5" Width="60" Content="Space" Click="Space_Click" Style="{StaticResource KeyButtonStyle}" />
-                <Button Grid.Column="6" Content="⌫" Click="Backspace_Click" Style="{StaticResource KeyButtonStyle}" />
+                <Button Grid.Column="6" Content="Enter" Click="Enter_Click" Style="{StaticResource KeyButtonStyle}" />
+                <Button Grid.Column="7" Content="⌫" Click="Backspace_Click" Style="{StaticResource KeyButtonStyle}" />
             </Grid>
 
         </Grid>

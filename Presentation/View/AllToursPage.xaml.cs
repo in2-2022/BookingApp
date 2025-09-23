@@ -63,7 +63,7 @@ public partial class AllToursPage : Page
         _viewModel.NavigateRequestsAction = () =>
         {
             if (this.NavigationService != null)
-                this.NavigationService.Navigate(new MyRequestsPage(_currentUser.Id));
+                this.NavigationService.Navigate(new MyRequestsPage(_currentUser));
         };
         
         DataContext = _viewModel;

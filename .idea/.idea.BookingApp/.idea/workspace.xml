@@ -7,23 +7,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="64ae32ca-9d77-47df-a991-a05566282fd5" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Helpers/KeyboardService.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Presentation/Controls/KeyboardHelper.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Presentation/Controls/VirtualKeyboardControl.xaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Presentation/Controls/VirtualKeyboardControl.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/App.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/App.xaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/App.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/App.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BookingApp.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/BookingApp.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/MainWindow.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/MainWindow.xaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/MainWindow.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/MainWindow.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/TourStatisticsPage.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TourStatisticsPage.xaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/TourStatisticsPage.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TourStatisticsPage.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/ViewModel/TourStatisticsPageViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/ViewModel/TourStatisticsPageViewModel.cs" afterDir="false" />
-    </list>
+    <list default="true" id="64ae32ca-9d77-47df-a991-a05566282fd5" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -171,6 +155,7 @@
       <workItem from="1758457955411" duration="28716000" />
       <workItem from="1758532613783" duration="14053000" />
       <workItem from="1758547098485" duration="1949000" />
+      <workItem from="1758549160222" duration="26476000" />
     </task>
     <task id="LOCAL-00001" summary="napravljena klasa Tour">
       <option name="closed" value="true" />

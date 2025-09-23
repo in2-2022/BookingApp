@@ -23,12 +23,22 @@ public class SearchedToursPageViewModel : ViewModelBase
     public Action<Tour> BookTourAction { get; set; }
     
     public Action? NavigateNotificationsAction { get; set; }
+    
+    public Action? NavigateSearchAction { get; set; }
+    public Action? NavigateReservationsAction { get; set; }
+    public Action? NavigateFeedbackAction { get; set; }
+    public Action? NavigateRequestsAction { get; set; }
 
     public RelayCommand GoBackCommand { get; }
     
     public RelayCommand BookTourCommand { get; }
     
     public ICommand NotificationsCommand { get; set; }
+    
+    public ICommand NavigateSearchCommand { get; set; }
+    public ICommand NavigateReservationsCommand { get; set; }
+    public ICommand NavigateFeedbackCommand { get; set; }
+    public ICommand NavigateRequestsCommand { get; set; }
 
     public SearchedToursPageViewModel(string country, string city, string language, int? numberOfPeople, int? duration)
     {
@@ -76,6 +86,12 @@ public class SearchedToursPageViewModel : ViewModelBase
         
         
         NotificationsCommand = new RelayCommand(_ => NavigateNotificationsAction?.Invoke());
+        
+        NotificationsCommand = new RelayCommand(_ => NavigateNotificationsAction?.Invoke());
+        NavigateSearchCommand = new RelayCommand(_ => NavigateSearchAction?.Invoke());
+        NavigateReservationsCommand = new RelayCommand(_ => NavigateReservationsAction?.Invoke());
+        NavigateFeedbackCommand = new RelayCommand(_ => NavigateFeedbackAction?.Invoke());
+        NavigateRequestsCommand = new RelayCommand(_ => NavigateRequestsAction?.Invoke());
 
     }
 }

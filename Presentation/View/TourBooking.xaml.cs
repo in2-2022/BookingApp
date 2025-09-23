@@ -19,6 +19,16 @@ public partial class TourBooking : Page
     {
         InitializeComponent();
         
+        VirtualKeyboard.EnterPressed += (s, e) =>
+        {
+            HideKeyboard();
+        };
+
+        
+        // Registruj sve TextBox-ove koji koriste tastaturu
+        RegisterTextBox(PeopleTextBox);
+        
+       
         // Prosledi parametar u ViewModel
         ViewModel = new TourBookingViewModel(selectedTour);
 
@@ -32,4 +42,34 @@ public partial class TourBooking : Page
 
         DataContext = ViewModel;
     }
+    
+    private void RegisterTextBox(TextBox tb)
+    {
+        tb.GotFocus += (s, e) =>
+        {
+            ShowKeyboard(tb);
+        };
+    }
+    
+    private void ShowKeyboard(TextBox tb)
+    {
+        VirtualKeyboard.TargetTextBox = tb;
+        VirtualKeyboard.Visibility = Visibility.Visible;
+    }
+
+    private void HideKeyboard()
+    {
+        VirtualKeyboard.Visibility = Visibility.Collapsed;
+    }
+    
+    private void ParticipantTextBox_Loaded(object sender, RoutedEventArgs e)
+    {
+        if (sender is TextBox tb)
+        {
+            RegisterTextBox(tb);
+        }
+    }
+    
+    
+
 }
