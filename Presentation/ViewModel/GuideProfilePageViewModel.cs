@@ -4,7 +4,6 @@ using BookingApp.Commands;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.Linq;
 using System.Windows;
 using System.Windows.Input;
 
@@ -35,6 +34,9 @@ namespace BookingApp.ViewModels
         // Navigation callbacks
         public Action NavigateToLiveTour { get; set; }
         public Action<ActiveTourViewModel> NavigateToManageTour { get; set; }
+
+        // Logout callback
+        public Action OnLogout { get; set; }
 
         public string Username
         {
@@ -86,7 +88,7 @@ namespace BookingApp.ViewModels
             _userService = new UserService();
             _currentUser = currentUser;
 
-            LogoutCommand = new RelayCommand(_ => Logout());
+            LogoutCommand = new RelayCommand(_ => OnLogout?.Invoke());
             TutorialsCommand = new RelayCommand(_ => OpenTutorials());
             ManageTourCommand = new RelayCommand(ManageTour);
             EndTourCommand = new RelayCommand(EndTour);
@@ -156,7 +158,6 @@ namespace BookingApp.ViewModels
                     ActiveTours.Add(tour);
                 }
 
-                // Notify UI about visibility changes
                 OnPropertyChanged(nameof(ActiveToursHeader));
                 OnPropertyChanged(nameof(HasActiveToursVisibility));
                 OnPropertyChanged(nameof(NoActiveToursVisibility));
@@ -191,15 +192,7 @@ namespace BookingApp.ViewModels
         {
             if (parameter is ActiveTourViewModel tourViewModel)
             {
-                if (NavigateToManageTour != null)
-                {
-                    NavigateToManageTour(tourViewModel);
-                }
-                else
-                {
-                    MessageBox.Show($"Navigate to manage tour: {tourViewModel.TourName}",
-                        "Manage Tour", MessageBoxButton.OK, MessageBoxImage.Information);
-                }
+                NavigateToManageTour?.Invoke(tourViewModel);
             }
         }
 
@@ -240,43 +233,7 @@ namespace BookingApp.ViewModels
 
         private void StartNewTour()
         {
-            if (NavigateToLiveTour != null)
-            {
-                NavigateToLiveTour();
-            }
-            else
-            {
-                MessageBox.Show("Navigate to Live Tour Management page would be implemented here.",
-                    "Start New Tour", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
-        }
-
-        private void Logout()
-        {
-            var result = MessageBox.Show("Are you sure you want to logout?",
-                "Confirm Logout", MessageBoxButton.YesNo, MessageBoxImage.Question);
-
-            if (result == MessageBoxResult.Yes)
-            {
-                try
-                {
-                    // Pronađi trenutni prozor i zatvori ga
-                    var currentWindow = Application.Current.Windows
-                        .OfType<Window>()
-                        .SingleOrDefault(w => w.DataContext == this);
-
-                    currentWindow?.Close();
-
-                    // Nakon zatvaranja otvori login formu
-                    var signInForm = new BookingApp.Presentation.View.SignInForm();
-                    signInForm.Show();
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show($"Error while logging out: {ex.Message}",
-                        "Logout Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
-            }
+            NavigateToLiveTour?.Invoke();
         }
     }
 }

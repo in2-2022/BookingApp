@@ -53,6 +53,7 @@
                            Foreground="White" 
                            HorizontalAlignment="Center"/>
                 
+                <!-- Logout Button -->
                 <Button Grid.Column="2"
                         Content="Logout"
                         Padding="20,12"
