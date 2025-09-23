@@ -185,9 +185,9 @@
 
                 <DataGrid.Columns>
                     <!-- Tour ID Column -->
-                    <DataGridTextColumn Header="Tour ID"
+                    <DataGridTextColumn Header="Tour Number"
                                         Binding="{Binding Id}"
-                                        Width="100"
+                                        Width="120"
                                         MinWidth="80"/>
 
                     <!-- Capacity Column -->
