@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -88,6 +89,8 @@ namespace BookingApp.View
         public TourRequestStatistics(User loggedInUser) : this(loggedInUser, false, null)
         {
         }
+
+        // EXISTING METHOD - OpenTutorials
         private void OpenTutorials(object sender, RoutedEventArgs e)
         {
             try
@@ -104,6 +107,93 @@ namespace BookingApp.View
                     "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
+
+        // NEW METHODS FOR CSV LOADING
+        
+        /// <summary>
+        /// Opens CSV statistics with your specific file path
+        /// </summary>
+        /// <param name="loggedInUser">The current logged in user</param>
+        public static void OpenCsvStatistics(User loggedInUser)
+        {
+            try
+            {
+                // Your absolute path to the CSV file
+                string csvFilePath = @"C:\Users\Marko\Desktop\Projekat\sims-in-2025-group-1-team-c\Resources\Data\tour-requests.csv";
+                
+                // Verify file exists before proceeding
+                if (!File.Exists(csvFilePath))
+                {
+                    MessageBox.Show($"CSV file not found at: {csvFilePath}\nPlease check if the file exists at the specified location.", 
+                                   "File Not Found", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+                
+                // Create the statistics page with CSV data
+                var statisticsPage = new TourRequestStatistics(loggedInUser, true, csvFilePath);
+                
+                // Option 2: Opening in a new window
+                var window = new Window
+                {
+                    Content = statisticsPage,
+                    Title = "Tour Request Statistics - CSV Data",
+                    Width = 1000,
+                    Height = 800,
+                    WindowStartupLocation = WindowStartupLocation.CenterScreen
+                };
+                window.Show();
+            }
+            catch (FileNotFoundException ex)
+            {
+                MessageBox.Show($"CSV file not found: {ex.Message}\nPlease check if the file exists at the specified location.", 
+                               "File Not Found", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error loading CSV statistics: {ex.Message}", "Error", 
+                               MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        /// <summary>
+        /// Alternative method that navigates instead of opening new window
+        /// </summary>
+        /// <param name="loggedInUser">The current logged in user</param>
+        /// <param name="navigationService">Navigation service for page navigation</param>
+        public static void NavigateToCsvStatistics(User loggedInUser, NavigationService navigationService)
+        {
+            try
+            {
+                string csvFilePath = @"C:\Users\Marko\Desktop\Projekat\sims-in-2025-group-1-team-c\Resources\Data\tour-requests.csv";
+                
+                if (!File.Exists(csvFilePath))
+                {
+                    MessageBox.Show($"CSV file not found at: {csvFilePath}", "File Missing", 
+                                   MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+                
+                var statisticsPage = new TourRequestStatistics(loggedInUser, true, csvFilePath);
+                navigationService.Navigate(statisticsPage);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Failed to load CSV statistics: {ex.Message}", "Error", 
+                               MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        /// <summary>
+        /// Button click handler example for CSV loading
+        /// Call this from a button click event
+        /// </summary>
+        public static void LoadCsvStatistics_Click(object sender, RoutedEventArgs e, User currentUser)
+        {
+            OpenCsvStatistics(currentUser);
+        }
+
+        // EXISTING METHODS (unchanged)
+
         private void InitializeYearSelection()
         {
             try
