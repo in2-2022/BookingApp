@@ -148,6 +148,14 @@ namespace BookingApp.View
             CloseDrawer();
         }
 
+        private void ComplexTourSegment_Click(object sender, RoutedEventArgs e)
+        {
+            MainContent.Navigate(new ComplexTourSegmentPage());
+            UpdateCurrentPageIndicator("Complex Tour Segments");
+            UpdateActiveButton(sender as Button);
+            CloseDrawer();
+        }
+
         private void SignOut_Click(object sender, RoutedEventArgs e)
         {
             var result = MessageBox.Show(
@@ -199,6 +207,7 @@ namespace BookingApp.View
             if (TourRequestStatisticsButton != null) TourRequestStatisticsButton.Background = System.Windows.Media.Brushes.Transparent;
             if (TourCancellationButton != null) TourCancellationButton.Background = System.Windows.Media.Brushes.Transparent;
             if (TourRequestApprovalButton != null) TourRequestApprovalButton.Background = System.Windows.Media.Brushes.Transparent;
+            if (ComplexTourSegmentButton != null) ComplexTourSegmentButton.Background = System.Windows.Media.Brushes.Transparent;
         }
 
         protected override void OnKeyDown(System.Windows.Input.KeyEventArgs e)
