@@ -1,10 +1,11 @@
 using System;
 using System.ComponentModel;
-using System.Runtime.CompilerServices;  // Add this line for CallerMemberName
+using System.Runtime.CompilerServices;
 using BookingApp.Commands;
 using System.Windows.Input;
 using BookingApp.ViewModels;
 using System.Linq;
+using System.Collections.Generic;
 
 namespace BookingApp.ViewModels
 {
@@ -23,17 +24,25 @@ namespace BookingApp.ViewModels
                 if (value != _name)
                 {
                     _name = value;
+                    var errors = new List<string>();
+                    
                     if (string.IsNullOrWhiteSpace(_name) || _name == null || _name.Equals("Name"))
                     {
-                        AddError(nameof(Name), "You must fill in the name.");
+                        errors.Add("You must fill in the name.");
                     }
                     else if (_name.Any(char.IsDigit))
                     {
-                        AddError(nameof(Name), "Name cannot start with a number.");
+                        errors.Add("Name cannot start with a number.");
                     }
+                    
+                    if (errors.Any())
+                    {
+                        SetErrors(nameof(Name), errors);
+                    }
+                    
+                    OnPropertyChanged();
                 }
             }
-
         }
 
         public string Surname
@@ -45,15 +54,23 @@ namespace BookingApp.ViewModels
                 if (value != _surname)
                 {
                     _surname = value;
+                    var errors = new List<string>();
 
                     if (string.IsNullOrWhiteSpace(_surname) || _surname == null || _surname.Equals("Surname"))
                     {
-                        AddError(nameof(Surname), "You must fill in the surname.");
+                        errors.Add("You must fill in the surname.");
                     }
                     else if (_surname.Any(char.IsDigit))
                     {
-                        AddError(nameof(Surname), "Surname cannot start with a number.");
+                        errors.Add("Surname cannot start with a number.");
                     }
+                    
+                    if (errors.Any())
+                    {
+                        SetErrors(nameof(Surname), errors);
+                    }
+                    
+                    OnPropertyChanged();
                 }
             }
         }
@@ -62,22 +79,6 @@ namespace BookingApp.ViewModels
         {
             get => _age;
             set => SetProperty(ref _age, value);
-        }
-
-        protected override void OnPropertyChanged(string propertyName)
-        {
-            base.OnPropertyChanged(propertyName);
-        }
-
-        protected override bool SetProperty<T>(ref T storage, T value, [CallerMemberName] string propertyName = null)
-        {
-            if (Equals(storage, value))
-            {
-                return false;
-            }
-            storage = value;
-            OnPropertyChanged(propertyName);
-            return true;
         }
 
         public ICommand IncreaseAgeCommand => new RelayCommand(_ => IncreaseAge());
