@@ -205,7 +205,7 @@
                         Click="OpenTutorials"/>
                 
                 <TextBlock Grid.Column="1"
-                           Text="Tour Creator" 
+                           Text="Create Tour" 
                            Style="{StaticResource HeaderTextStyle}"
                            HorizontalAlignment="Center"/>
             </Grid>
