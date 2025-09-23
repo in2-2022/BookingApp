@@ -66,7 +66,7 @@
                         Click="OpenTutorials"/>
                 
                 <TextBlock Grid.Column="1"
-                           Text="Tour Request Management" 
+                           Text="Accept Tour Request" 
                            FontSize="24" 
                            FontWeight="Bold" 
                            Foreground="White" 

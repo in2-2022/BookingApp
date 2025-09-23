@@ -47,7 +47,7 @@
                 </Button>
                 
                 <TextBlock Grid.Column="1"
-                           Text="Guide Dashboard" 
+                           Text="Guide Profile Page" 
                            FontSize="28" 
                            FontWeight="Bold" 
                            Foreground="White" 
