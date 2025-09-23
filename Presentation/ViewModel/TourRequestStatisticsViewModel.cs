@@ -107,7 +107,6 @@ namespace BookingApp.ViewModels
             set => SetProperty(ref _percentageOfOthers, value);
         }
 
-        // Constructor with option to use CSV data
         public TourRequestsStatisticsVM(User loggedInUser, bool useCsvData = false, string csvFilePath = null)
         {
             LoggedInUser = loggedInUser;
@@ -115,7 +114,6 @@ namespace BookingApp.ViewModels
 
             if (_useCsvData)
             {
-                // Use CSV service
                 if (!string.IsNullOrEmpty(csvFilePath))
                 {
                     _csvRequestService = new TourRequestCsvService(loggedInUser.Id, csvFilePath);
@@ -131,7 +129,6 @@ namespace BookingApp.ViewModels
             }
             else
             {
-                // Use regular service
                 _regularRequestService = new RequestStatisticsService(loggedInUser.Id);
                 LanguageRequestCounts = _regularRequestService.GetLanguageCounts();
                 LocationRequestCounts = _regularRequestService.GetLocationCounts();
@@ -218,7 +215,6 @@ namespace BookingApp.ViewModels
             LocationLabels = LocationRequestCounts.Keys.Select(k => k.ToString()).ToArray();
         }
 
-        // METHODS FOR FILTERED STATISTICS - Updated to use appropriate service
         public Dictionary<string, int> GetYearlyRequestCountsByLocation(string location)
         {
             return _useCsvData 

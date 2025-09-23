@@ -17,9 +17,7 @@ using System.Windows.Shapes;
 
 namespace BookingApp.View.GuideView
 {
-    /// <summary>
-    /// Interaction logic for TourRequestsApprove.xaml
-    /// </summary>
+
     public partial class TourRequestsApproval : Page
     {
         private readonly TourRequestsApprovalViewModel _viewModel;
@@ -34,20 +32,18 @@ namespace BookingApp.View.GuideView
 
         private void InitializeTimePickerComboBoxes()
         {
-            // Populate Hour ComboBox (00-23 for 24-hour format)
             for (int hour = 0; hour <= 23; hour++)
             {
                 HourComboBox.Items.Add(hour.ToString("D2"));
             }
-            HourComboBox.SelectedIndex = 9; // Default to 09:00 (9 AM)
+            HourComboBox.SelectedIndex = 9; 
 
-            // Populate Minute ComboBox (00, 15, 30, 45)
             string[] minutes = { "00", "15", "30", "45" };
             foreach (string minute in minutes)
             {
                 MinuteComboBox.Items.Add(minute);
             }
-            MinuteComboBox.SelectedIndex = 0; // Default to 00
+            MinuteComboBox.SelectedIndex = 0; 
         }
 
         public void SearchRequests(object sender, RoutedEventArgs e)
@@ -104,9 +100,8 @@ namespace BookingApp.View.GuideView
                 _viewModel.CheckAvailableDates(requestId);
                 SetBlackoutDates();
 
-                // Reset time picker to default values
-                HourComboBox.SelectedIndex = 9; // 09:00
-                MinuteComboBox.SelectedIndex = 0; // 00 minutes
+                HourComboBox.SelectedIndex = 9; 
+                MinuteComboBox.SelectedIndex = 0; 
 
                 DatePickerPopup.IsOpen = true;
             }
@@ -122,14 +117,11 @@ namespace BookingApp.View.GuideView
                 {
                     DateTime selectedDate = AvailableDatePicker.SelectedDate.Value.Date;
                     
-                    // Parse time components (24-hour format)
                     int hour = int.Parse(HourComboBox.SelectedItem.ToString());
                     int minute = int.Parse(MinuteComboBox.SelectedItem.ToString());
                     
-                    // Combine date and time
                     DateTime selectedDateTime = new DateTime(selectedDate.Year, selectedDate.Month, selectedDate.Day, hour, minute, 0);
                     
-                    // Validate that the selected time is in the future
                     if (selectedDateTime <= DateTime.Now)
                     {
                         MessageBox.Show("Please select a date and time in the future.", 
@@ -187,7 +179,6 @@ namespace BookingApp.View.GuideView
             }
         }
 
-        // Keep the old method for backward compatibility (renamed the new one)
         private void ChooseDate(object sender, RoutedEventArgs e)
         {
             ChooseDateTime(sender, e);

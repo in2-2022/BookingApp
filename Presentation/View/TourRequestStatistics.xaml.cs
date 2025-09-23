@@ -20,39 +20,31 @@ using System.Windows.Shapes;
 
 namespace BookingApp.View
 {
-    /// <summary>
-    /// Interaction logic for TourRequestStatistics.xaml
-    /// </summary>
+
     public partial class TourRequestStatistics : Page
     {
         private TourRequestsStatisticsVM _viewModel;
         private bool _isLocationFilter = true;
 
-        // Constructor with CSV option
         public TourRequestStatistics(User loggedInUser, bool useCsvData = false, string csvFilePath = null)
         {
             InitializeComponent();
 
             try
             {
-                // Initialize ViewModel with CSV option
                 _viewModel = new TourRequestsStatisticsVM(loggedInUser, useCsvData, csvFilePath);
                 DataContext = _viewModel;
 
-                // Debug: Check if data was loaded
                 System.Diagnostics.Debug.WriteLine($"Using CSV data: {useCsvData}");
                 System.Diagnostics.Debug.WriteLine($"CSV file path: {csvFilePath ?? "Using sample data"}");
                 System.Diagnostics.Debug.WriteLine($"Locations count: {_viewModel.LocationRequestCounts?.Count ?? 0}");
                 System.Diagnostics.Debug.WriteLine($"Languages count: {_viewModel.LanguageRequestCounts?.Count ?? 0}");
                 System.Diagnostics.Debug.WriteLine($"Years count: {_viewModel.Years?.Count ?? 0}");
 
-                // Initialize the years with "All Years" option
                 InitializeYearSelection();
 
-                // Set initial filter to location
                 UpdateFilterControls();
 
-                // Wait for UI to load, then initialize selections
                 this.Loaded += (s, e) =>
                 {
                     InitializeSelections();
@@ -64,7 +56,6 @@ namespace BookingApp.View
                 MessageBox.Show($"Error initializing statistics: {ex.Message}", "Error", MessageBoxButton.OK,
                     MessageBoxImage.Error);
 
-                // Fallback to regular constructor if CSV loading fails
                 try
                 {
                     _viewModel = new TourRequestsStatisticsVM(loggedInUser, false, null);
@@ -85,12 +76,10 @@ namespace BookingApp.View
             }
         }
 
-        // Original constructor for backward compatibility
         public TourRequestStatistics(User loggedInUser) : this(loggedInUser, false, null)
         {
         }
 
-        // EXISTING METHOD - OpenTutorials
         private void OpenTutorials(object sender, RoutedEventArgs e)
         {
             try
@@ -107,21 +96,13 @@ namespace BookingApp.View
                     "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
-
-        // NEW METHODS FOR CSV LOADING
         
-        /// <summary>
-        /// Opens CSV statistics with your specific file path
-        /// </summary>
-        /// <param name="loggedInUser">The current logged in user</param>
         public static void OpenCsvStatistics(User loggedInUser)
         {
             try
             {
-                // Your absolute path to the CSV file
                 string csvFilePath = @"C:\Users\Marko\Desktop\Projekat\sims-in-2025-group-1-team-c\Resources\Data\tour-requests.csv";
                 
-                // Verify file exists before proceeding
                 if (!File.Exists(csvFilePath))
                 {
                     MessageBox.Show($"CSV file not found at: {csvFilePath}\nPlease check if the file exists at the specified location.", 
@@ -129,10 +110,8 @@ namespace BookingApp.View
                     return;
                 }
                 
-                // Create the statistics page with CSV data
                 var statisticsPage = new TourRequestStatistics(loggedInUser, true, csvFilePath);
                 
-                // Option 2: Opening in a new window
                 var window = new Window
                 {
                     Content = statisticsPage,
@@ -155,11 +134,7 @@ namespace BookingApp.View
             }
         }
 
-        /// <summary>
-        /// Alternative method that navigates instead of opening new window
-        /// </summary>
-        /// <param name="loggedInUser">The current logged in user</param>
-        /// <param name="navigationService">Navigation service for page navigation</param>
+
         public static void NavigateToCsvStatistics(User loggedInUser, NavigationService navigationService)
         {
             try
@@ -183,16 +158,12 @@ namespace BookingApp.View
             }
         }
 
-        /// <summary>
-        /// Button click handler example for CSV loading
-        /// Call this from a button click event
-        /// </summary>
+
         public static void LoadCsvStatistics_Click(object sender, RoutedEventArgs e, User currentUser)
         {
             OpenCsvStatistics(currentUser);
         }
 
-        // EXISTING METHODS (unchanged)
 
         private void InitializeYearSelection()
         {
@@ -219,7 +190,6 @@ namespace BookingApp.View
         {
             try
             {
-                // Initialize with first location if available
                 if (LocationComboBox.Items.Count > 0)
                 {
                     LocationComboBox.SelectedIndex = 0;
@@ -230,7 +200,6 @@ namespace BookingApp.View
                     System.Diagnostics.Debug.WriteLine("No locations available");
                 }
 
-                // Initialize with first language if available  
                 if (LanguageComboBox.Items.Count > 0)
                 {
                     LanguageComboBox.SelectedIndex = 0;
@@ -257,7 +226,6 @@ namespace BookingApp.View
                     LocationComboBox.IsEnabled = true;
                     LanguageComboBox.IsEnabled = false;
 
-                    // Select first location if none selected
                     if (LocationComboBox.SelectedItem == null && LocationComboBox.Items.Count > 0)
                         LocationComboBox.SelectedIndex = 0;
                 }
@@ -267,7 +235,6 @@ namespace BookingApp.View
                     LocationComboBox.IsEnabled = false;
                     LanguageComboBox.IsEnabled = true;
 
-                    // Select first language if none selected
                     if (LanguageComboBox.SelectedItem == null && LanguageComboBox.Items.Count > 0)
                         LanguageComboBox.SelectedIndex = 0;
                 }
@@ -310,7 +277,6 @@ namespace BookingApp.View
 
         private void UpdateFilterControls()
         {
-            // Update UI based on filter type
             if (_isLocationFilter)
             {
                 LocationComboBox.IsEnabled = true;
@@ -368,7 +334,6 @@ namespace BookingApp.View
                 System.Diagnostics.Debug.WriteLine(
                     $"Statistics data count: {statisticsData.Count}, Total: {totalCount}");
 
-                // Update table
                 UpdateStatisticsTable(statisticsData);
             }
             catch (Exception ex)

@@ -307,12 +307,4 @@
             </Border>
         </Grid>
     </Grid>
-    
-    <!-- Keyboard Shortcuts -->
-    <Window.InputBindings>
-        <KeyBinding Key="F1" Command="{Binding ShowHelpCommand}" />
-        <KeyBinding Key="Escape" Command="{Binding CloseDrawerCommand}" />
-        <KeyBinding Key="M" Modifiers="Alt" Command="{Binding ToggleMenuCommand}" />
-        <KeyBinding Key="H" Modifiers="Ctrl" Command="{Binding NavigateHomeCommand}" />
-    </Window.InputBindings>
 </Window>

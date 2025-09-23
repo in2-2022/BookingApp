@@ -679,19 +679,4 @@
                 AutomationProperties.HelpText="Navigate between tour list on left and active tour controls on right using Tab key. Press F1 for keyboard shortcuts."/>
     </Grid>
     
-    <!-- Keyboard Navigation Instructions (Hidden but accessible to screen readers) -->
-    <UserControl.Resources>
-        <Style x:Key="AccessibilityInfoStyle" TargetType="TextBlock">
-            <Setter Property="Visibility" Value="Collapsed"/>
-            <Setter Property="AutomationProperties.Name" Value="Keyboard Navigation Help"/>
-            <Setter Property="AutomationProperties.HelpText" Value="Use Tab to navigate between controls. Use Arrow keys within lists. Press Enter or Space to activate buttons. Press Escape to return to tour list from active tour panel."/>
-        </Style>
-    </UserControl.Resources>
-    
-    <!-- Focus Management and Keyboard Shortcuts -->
-    <UserControl.InputBindings>
-        <KeyBinding Key="F1" Command="{Binding ShowKeyboardHelpCommand}"/>
-        <KeyBinding Key="Escape" Command="{Binding ReturnToTourListCommand}"/>
-        <KeyBinding Key="F5" Command="{Binding RefreshToursCommand}"/>
-    </UserControl.InputBindings>
 </UserControl>

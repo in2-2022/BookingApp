@@ -72,7 +72,6 @@ namespace BookingApp.ViewModels
                     _selectedYear = value;
                     OnPropertyChanged(nameof(SelectedYear));
                     
-                    // Only call GetMostVisitedTourByYear if a valid year is set
                     if (value > 0)
                     {
                         GetMostVisitedTourByYear();
@@ -119,20 +118,17 @@ namespace BookingApp.ViewModels
                 }
             }
             
-            // Sort years in descending order (most recent first)
             AllYears.Sort((x, y) => y.CompareTo(x));
         }
 
         public void GetMostVisitedTourByYear()
         {
-            // Only filter by year if a valid year is selected
             if (SelectedYear > 0)
             {
                 MostVisitedTour = _tourTrackingService.GetMostVisitedTourByYear(new DateTime(SelectedYear, 1, 1));
             }
             else
             {
-                // If no year selected or invalid year, show all-time most visited
                 GetMostVisitedTour();
             }
         }
@@ -145,9 +141,8 @@ namespace BookingApp.ViewModels
                 return;
             }
 
-            SelectedTourStatistics = new int[3]; // [under18, 18-50, over50]
+            SelectedTourStatistics = new int[3];
             
-            // Safety check for StartVisitorsIds
             if (tourTracking.StartVisitorsIds != null)
             {
                 foreach (var id in tourTracking.StartVisitorsIds)
@@ -157,7 +152,7 @@ namespace BookingApp.ViewModels
                     {
                         if (visitor.Age < 18)
                             SelectedTourStatistics[0] += 1;
-                        else if (visitor.Age <= 50) // Changed from < 50 to <= 50 for clarity
+                        else if (visitor.Age <= 50) 
                             SelectedTourStatistics[1] += 1;
                         else
                             SelectedTourStatistics[2] += 1;
@@ -168,12 +163,10 @@ namespace BookingApp.ViewModels
             OnPropertyChanged(nameof(SelectedTourStatistics)); 
         }
 
-        /// <summary>
-        /// Reset to show all-time statistics (called from UI)
-        /// </summary>
+      
         public void ResetToAllTime()
         {
-            _selectedYear = 0; // Set backing field directly to avoid triggering setter
+            _selectedYear = 0; 
             OnPropertyChanged(nameof(SelectedYear));
             GetMostVisitedTour();
         }

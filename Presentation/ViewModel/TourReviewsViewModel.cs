@@ -30,14 +30,12 @@ namespace BookingApp.ViewModels
         
         public void ShowReviews()
         {
-            TourReviews.Clear(); // da se lista resetuje pri svakom pozivu
+            TourReviews.Clear(); 
 
-            // Load data directly from CSV
             var reviews = _tourReviewRepository.GetAll();
             
             foreach (var review in reviews)
             {
-                // Look up tour name and tourist name only for display
                 var tour = _tourService.GetById(review.TourId);
                 var tourName = tour?.Name ?? "Nepoznata tura";
                 
@@ -54,14 +52,13 @@ namespace BookingApp.ViewModels
                     BonusComment = review.BonusComment ?? "",
                     ArrivalKeyPoint = review.ArrivalKeyPoint ?? "",
                     CreatedAt = review.CreatedAt,
-                    IsReported = review.IsReported // Load directly from CSV
+                    IsReported = review.IsReported 
                 });
             }
         }
 
         public void ReportReview(int reviewId)
         {
-            // Only change IsReported from False to True in CSV
             _tourReviewRepository.ReportReview(reviewId);
         }
     }

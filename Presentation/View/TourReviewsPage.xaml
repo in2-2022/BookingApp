@@ -12,7 +12,6 @@
       Background="#F8F9FA">
 
     <Page.Resources>
-        <!-- Konverter za zvezdice -->
         <local:RatingToStarsConverter x:Key="RatingToStarsConverter"/>
 
         <!-- Header -->
@@ -199,7 +198,6 @@
                                         <TextBlock Text="{Binding TouristName}" 
                                                    Style="{StaticResource TouristNameStyle}"/>
                                         
-                                        <!-- Dinamičke zvezdice -->
                                         <ItemsControl ItemsSource="{Binding AverageGrade, Converter={StaticResource RatingToStarsConverter}}">
                                             <ItemsControl.ItemsPanel>
                                                 <ItemsPanelTemplate>

@@ -31,11 +31,9 @@ namespace BookingApp.ViewModels
         private int _userId = 0;
         private ObservableCollection<ActiveTourViewModel> _activeTours = new ObservableCollection<ActiveTourViewModel>();
 
-        // Navigation callbacks
         public Action NavigateToLiveTour { get; set; }
         public Action<ActiveTourViewModel> NavigateToManageTour { get; set; }
 
-        // Logout callback
         public Action OnLogout { get; set; }
 
         public string Username

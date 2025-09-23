@@ -8,7 +8,6 @@
       Title="Complex Tour Segment Acceptance">
 
     <Page.Resources>
-        <!-- Styles matching LiveTour design -->
         <Style x:Key="HeaderTextStyle" TargetType="TextBlock">
             <Setter Property="FontSize" Value="28"/>
             <Setter Property="FontWeight" Value="Bold"/>
@@ -133,7 +132,6 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- Header matching LiveTour style -->
         <Border Grid.Row="0" Background="#2C3E50" Padding="20,15">
             <Grid>
                 <Grid.ColumnDefinitions>

@@ -20,10 +20,8 @@ namespace BookingApp.View.GuideView
             _viewModel = new TourAdderViewModel();
             this.DataContext = _viewModel;
             
-            // Subscribe to error changes to update UI
             _viewModel.ErrorsChanged += ViewModel_ErrorsChanged;
             
-            // Initial error state update
             UpdateErrorDisplays();
         }
 
@@ -34,7 +32,6 @@ namespace BookingApp.View.GuideView
 
         private void UpdateErrorDisplays()
         {
-            // Update individual field errors
             UpdateFieldError(NameErrors, "Name");
             UpdateFieldError(LocationErrors, "Location");
             UpdateFieldError(DescriptionErrors, "Description");
@@ -42,12 +39,10 @@ namespace BookingApp.View.GuideView
             UpdateFieldError(MaxTouristsErrors, "MaxTourists");
             UpdateFieldError(DurationErrors, "DurationInHours");
 
-            // Update collection errors
             UpdateCollectionError(KeyPointsErrorBorder, KeyPointsErrors, "KeyPoints");
             UpdateCollectionError(StartDatesErrorBorder, StartDatesErrors, "StartDates");
             UpdateCollectionError(ImagePathsErrorBorder, ImagePathsErrors, "ImagePaths");
 
-            // Update save button state
             SaveButton.IsEnabled = _viewModel.CanSave();
         }
 
@@ -149,8 +144,7 @@ namespace BookingApp.View.GuideView
         private void AddImagePath(object sender, RoutedEventArgs e)
         {
             _viewModel.AddImagePath();
-            // The AddImagePath method in ViewModel handles the file dialog
-            // No need to clear imagePathTextBox as it's read-only
+
         }
 
         private void RemoveImagePath(object sender, RoutedEventArgs e)

@@ -155,7 +155,6 @@ namespace BookingApp.Services
                 .Where(tr => tr.Location.FullLocation == location && 
                             tr.EarliestDate.Year.ToString() == year);
 
-            // Initialize all months with 0 count
             var monthlyData = new Dictionary<string, int>
             {
                 ["Jan"] = 0, ["Feb"] = 0, ["Mar"] = 0, ["Apr"] = 0,
@@ -163,7 +162,6 @@ namespace BookingApp.Services
                 ["Sep"] = 0, ["Oct"] = 0, ["Nov"] = 0, ["Dec"] = 0
             };
 
-            // Fill in actual counts
             var requestsByMonth = allRequests
                 .GroupBy(tr => tr.EarliestDate.Month)
                 .ToDictionary(group => group.Key, group => group.Count());
@@ -206,7 +204,6 @@ namespace BookingApp.Services
                 ["Sep"] = 0, ["Oct"] = 0, ["Nov"] = 0, ["Dec"] = 0
             };
 
-            // Fill in actual counts
             var requestsByMonth = allRequests
                 .GroupBy(tr => tr.EarliestDate.Month)
                 .ToDictionary(group => group.Key, group => group.Count());

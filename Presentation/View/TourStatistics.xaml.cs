@@ -11,9 +11,7 @@ using Microsoft.Win32;
 
 namespace BookingApp.View
 {
-    /// <summary>
-    /// Interaction logic for TourStatistics.xaml
-    /// </summary>
+
     public partial class TourStatistics : Page
     {
         private TourStatisticsViewModel _viewModel;
@@ -47,13 +45,10 @@ namespace BookingApp.View
 
         private void ShowAllTimeButton_Click(object sender, RoutedEventArgs e)
         {
-            // Clear year selection to show all-time statistics
             YearComboBox.SelectedItem = null;
             
-            // Use the ViewModel method to reset to all-time statistics
             _viewModel.ResetToAllTime();
             
-            // Clear any selected tour statistics
             ClearStatistics();
         }
 
@@ -63,11 +58,9 @@ namespace BookingApp.View
             {
                 _currentSelectedTour = selectedTour;
                 
-                // Calculate age group statistics for selected tour
                 _viewModel.ChooseTour(selectedTour);
                 UpdateStatisticsDisplay();
                 
-                // Enable PDF generation button
                 GeneratePdfButton.IsEnabled = true;
             }
             else
@@ -75,7 +68,6 @@ namespace BookingApp.View
                 _currentSelectedTour = null;
                 ClearStatistics();
                 
-                // Disable PDF generation button
                 GeneratePdfButton.IsEnabled = false;
             }
         }
@@ -91,7 +83,6 @@ namespace BookingApp.View
 
             try
             {
-                // Show save dialog
                 var saveFileDialog = new SaveFileDialog
                 {
                     Filter = "PDF Files (*.pdf)|*.pdf",
@@ -101,10 +92,8 @@ namespace BookingApp.View
 
                 if (saveFileDialog.ShowDialog() == true)
                 {
-                    // Generate PDF report
                     _reportService.GenerateTourReport(_currentSelectedTour, saveFileDialog.FileName);
                     
-                    // Show success message with option to open the file
                     var result = MessageBox.Show(
                         $"PDF report generated successfully!\n\nFile saved to: {saveFileDialog.FileName}\n\nWould you like to open the file now?",
                         "PDF Generated", 
@@ -140,12 +129,10 @@ namespace BookingApp.View
         {
             if (_viewModel.SelectedTourStatistics != null && _viewModel.SelectedTourStatistics.Length >= 3)
             {
-                // Update the display with age group counts
                 Under18Count.Text = _viewModel.SelectedTourStatistics[0].ToString();
                 Adult18To50Count.Text = _viewModel.SelectedTourStatistics[1].ToString();
                 Over50Count.Text = _viewModel.SelectedTourStatistics[2].ToString();
                 
-                // Show the statistics panel and hide the prompt
                 StatisticsPanel.Visibility = Visibility.Visible;
                 StatisticsPrompt.Visibility = Visibility.Collapsed;
             }
@@ -157,30 +144,23 @@ namespace BookingApp.View
 
         private void ClearStatistics()
         {
-            // Hide statistics panel and show prompt
             StatisticsPanel.Visibility = Visibility.Collapsed;
             StatisticsPrompt.Visibility = Visibility.Visible;
             
-            // Clear the data grid selection
             ToursDataGrid.SelectedItem = null;
             
-            // Reset statistics counts
             Under18Count.Text = "0";
             Adult18To50Count.Text = "0";
             Over50Count.Text = "0";
             
-            // Reset current selected tour
             _currentSelectedTour = null;
             
-            // Disable PDF button
             if (GeneratePdfButton != null)
                 GeneratePdfButton.IsEnabled = false;
         }
     }
 
-    /// <summary>
-    /// Converter to calculate tour utilization percentage
-    /// </summary>
+
     public class UtilizationConverter : IMultiValueConverter
     {
         public object Convert(object[] values, Type targetType, object parameter, CultureInfo culture)

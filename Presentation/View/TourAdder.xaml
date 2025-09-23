@@ -10,7 +10,6 @@
       MaxWidth="1024" MaxHeight="768">
 
     <Page.Resources>
-        <!-- LiveTour-inspired styles with consistent color palette -->
         <Style x:Key="HeaderTextStyle" TargetType="TextBlock">
             <Setter Property="FontSize" Value="24"/>
             <Setter Property="FontWeight" Value="Bold"/>
@@ -190,7 +189,6 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         
-        <!-- Header matching GuideProfilePage style with Tutorials button -->
         <Border Grid.Row="0" Background="#2C3E50" Padding="20">
             <Grid>
                 <Grid.ColumnDefinitions>

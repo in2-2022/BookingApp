@@ -56,14 +56,13 @@ namespace BookingApp.ViewModels
                        $"This tour starts in {remainingHours} hours.";
             }
 
-            return string.Empty; // No validation issues
+            return string.Empty; 
         }
 
         public bool CancelTour(TourTracking tracking)
         {
             try
             {
-                // Validate the cancellation
                 if (!CanCancelTour(tracking))
                 {
                     var validationMessage = GetCancellationValidationMessage(tracking);
@@ -72,7 +71,6 @@ namespace BookingApp.ViewModels
                     return false;
                 }
 
-                // Show confirmation dialog
                 var confirmationMessage = $"Are you sure you want to cancel this tour?\n\n";
 
                 var result = MessageBox.Show(confirmationMessage, "Confirm Tour Cancellation",
@@ -81,11 +79,9 @@ namespace BookingApp.ViewModels
                 if (result != MessageBoxResult.Yes)
                     return false;
 
-                // Perform the cancellation
                 _tourTrackingService.Delete(tracking);
                 TourTrackings.Remove(tracking);
 
-                // Show success message
                 MessageBox.Show($"Tour has been successfully cancelled.\n\n",
                     "Tour Cancelled", MessageBoxButton.OK, MessageBoxImage.Information);
 

@@ -34,13 +34,11 @@ namespace BookingApp.View
         {
             MainContent.Navigate(new GuideProfilePage(
                 LoggedInUser, 
-                // Callback for StartNewTour button - navigates to LiveTour
                 navigateToLiveTour: () => {
                     MainContent.Content = new LiveTour();
                     UpdateCurrentPageIndicator("Live Tour Management");
                     UpdateActiveButton(LiveTourButton);
                 },
-                // Callback for ManageTour buttons in tour cards - also navigates to LiveTour
                 navigateToManageTour: (tourViewModel) => {
                     MainContent.Content = new LiveTour();
                     UpdateCurrentPageIndicator("Live Tour Management");
@@ -81,7 +79,6 @@ namespace BookingApp.View
             var storyboard = (Storyboard)FindResource("CloseDrawer");
             storyboard.Begin();
 
-            // Return focus to menu button for accessibility
             MenuToggleButton.Focus();
         }
 
@@ -166,8 +163,7 @@ namespace BookingApp.View
 
             if (result == MessageBoxResult.Yes)
             {
-                // Navigate back to your login window
-                var loginWindow = new SignInForm(); // Replace with your actual login window class
+                var loginWindow = new SignInForm(); 
                 loginWindow.Show();
                 this.Close();
             }
@@ -179,21 +175,18 @@ namespace BookingApp.View
             {
                 CurrentPageIndicator.Text = pageTitle;
 
-                // Update window title for accessibility
                 this.Title = $"Guide Overview - {pageTitle}";
             }
         }
 
         private void UpdateActiveButton(Button activeButton)
         {
-            // Reset all navigation button backgrounds
             ResetButtonStyles();
 
-            // Highlight the active button
             if (activeButton != null)
             {
                 activeButton.Background = new System.Windows.Media.SolidColorBrush(
-                    System.Windows.Media.Color.FromRgb(52, 152, 219)); // #3498DB
+                    System.Windows.Media.Color.FromRgb(52, 152, 219)); 
             }
         }
 
@@ -210,22 +203,6 @@ namespace BookingApp.View
             if (ComplexTourSegmentButton != null) ComplexTourSegmentButton.Background = System.Windows.Media.Brushes.Transparent;
         }
 
-        protected override void OnKeyDown(System.Windows.Input.KeyEventArgs e)
-        {
-            // Handle keyboard shortcuts
-            if (e.Key == System.Windows.Input.Key.Escape && isDrawerOpen)
-            {
-                CloseDrawer();
-                e.Handled = true;
-            }
-            else if (e.Key == System.Windows.Input.Key.M &&
-                     (System.Windows.Input.Keyboard.Modifiers & System.Windows.Input.ModifierKeys.Alt) == System.Windows.Input.ModifierKeys.Alt)
-            {
-                ToggleMenu_Click(this, new RoutedEventArgs());
-                e.Handled = true;
-            }
-
-            base.OnKeyDown(e);
-        }
+       
     }
 }

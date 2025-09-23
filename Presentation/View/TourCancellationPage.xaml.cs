@@ -12,7 +12,7 @@ namespace BookingApp.View.GuideView
 
         public TourCancellation()
         {
-            InitializeComponent();  // <-- prvo ovo
+            InitializeComponent();  
             _viewModel = new TourCancellationViewModel();
             this.DataContext = _viewModel;
         }

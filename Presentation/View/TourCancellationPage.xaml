@@ -10,16 +10,15 @@
       Background="#F8F9FA">
 
     <Page.Resources>
-        <!-- Paleta boja iz LiveTour.xaml -->
-        <SolidColorBrush x:Key="PrimaryBrush" Color="#2C3E50"/>   <!-- Tamno plava -->
-        <SolidColorBrush x:Key="SecondaryBrush" Color="#34495E"/> <!-- Sekundarna tamno plava -->
-        <SolidColorBrush x:Key="AccentBrush" Color="#E74C3C"/>    <!-- Crvena -->
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#2C3E50"/>   
+        <SolidColorBrush x:Key="SecondaryBrush" Color="#34495E"/> 
+        <SolidColorBrush x:Key="AccentBrush" Color="#E74C3C"/>    
         <SolidColorBrush x:Key="AccentHoverBrush" Color="#C0392B"/>
-        <SolidColorBrush x:Key="SuccessBrush" Color="#27AE60"/>   <!-- Zelena -->
+        <SolidColorBrush x:Key="SuccessBrush" Color="#27AE60"/>   
         <SolidColorBrush x:Key="SuccessHoverBrush" Color="#218838"/>
-        <SolidColorBrush x:Key="InfoBrush" Color="#007BFF"/>      <!-- Plava -->
+        <SolidColorBrush x:Key="InfoBrush" Color="#007BFF"/>      
         <SolidColorBrush x:Key="InfoHoverBrush" Color="#0056B3"/>
-        <SolidColorBrush x:Key="BorderBrush" Color="#BDC3C7"/>    <!-- Siva -->
+        <SolidColorBrush x:Key="BorderBrush" Color="#BDC3C7"/>    
         <SolidColorBrush x:Key="TextSecondaryBrush" Color="#7F8C8D"/>
         <SolidColorBrush x:Key="BackgroundBrush" Color="#F8F9FA"/>
         <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF"/>
@@ -41,7 +40,7 @@
             </Style.Triggers>
         </Style>
 
-        <!-- Dugme stil -->
+        <!-- Button style -->
         <Style x:Key="ActionButtonStyle" TargetType="Button">
             <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
             <Setter Property="Foreground" Value="White"/>

@@ -23,7 +23,6 @@ namespace BookingApp.ViewModels
         public ObservableCollection<string> ImagePaths { get; set; } = new ObservableCollection<string>();
         public ObservableCollection<string> KeyPoints { get; set; } = new ObservableCollection<string>();
 
-        // Fields for properties
         private string _name = string.Empty;
         private string _location = string.Empty;
         private string _description = string.Empty;
@@ -31,7 +30,6 @@ namespace BookingApp.ViewModels
         private string _maxTourists = string.Empty;
         private string _durationInHours = string.Empty;
 
-        // Properties with validation
         public string Name
         {
             get => _name;
@@ -70,7 +68,6 @@ namespace BookingApp.ViewModels
             set => SetProperty(ref _durationInHours, value);
         }
 
-        // Computed properties for business logic
         public int MaxTouristsValue => int.TryParse(MaxTourists, out int value) ? value : 0;
         public double DurationInHoursValue => double.TryParse(DurationInHours, out double value) ? value : 0;
 
@@ -80,7 +77,6 @@ namespace BookingApp.ViewModels
             _tourTrackingService = new TourTrackingService();
             _tourRequestService = new TourRequestService();
             
-            // Initialize collections change notifications
             StartDates.CollectionChanged += (s, e) => ValidateCollections();
             ImagePaths.CollectionChanged += (s, e) => ValidateCollections();
             KeyPoints.CollectionChanged += (s, e) => ValidateCollections();
@@ -272,14 +268,12 @@ namespace BookingApp.ViewModels
         {
             var errors = new List<string>();
 
-            // Validate Key Points
             if (KeyPoints.Count < 2)
             {
                 errors.Add("At least 2 key points are required.");
             }
             SetErrors("KeyPoints", KeyPoints.Count < 2 ? new[] { "At least 2 key points are required." } : null);
 
-            // Validate Start Dates
             if (StartDates.Count == 0)
             {
                 errors.Add("At least one start date is required.");
@@ -291,7 +285,6 @@ namespace BookingApp.ViewModels
             SetErrors("StartDates", StartDates.Count == 0 ? new[] { "At least one start date is required." } : 
                      StartDates.Any(d => d < DateTime.Now) ? new[] { "Start dates cannot be in the past." } : null);
 
-            // Validate Image Paths
             if (ImagePaths.Count == 0)
             {
                 errors.Add("At least one image is required.");
@@ -456,7 +449,6 @@ namespace BookingApp.ViewModels
 
         public bool SaveTour()
         {
-            // Validate all properties first
             ValidateAllProperties();
             ValidateCollections();
 
