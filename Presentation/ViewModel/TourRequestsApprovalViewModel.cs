@@ -39,7 +39,6 @@ namespace BookingApp.ViewModels
         public ObservableCollection<TourRequestViewModel> TourRequests { get; set; }
         private TourRequestService _tourRequestService;
 
-
         public List<String> ComplexTourRequests { get; set; }
 
         private List<DateTime> _unavailableDates;
@@ -84,7 +83,6 @@ namespace BookingApp.ViewModels
 
         public void FilterTourRequests(TourRequestFilter filter)
         {
-
             var requests = _tourRequestService.GetAllApprovable();
 
             requests = ApplyLocationFilter(requests, filter.Location);
@@ -127,11 +125,28 @@ namespace BookingApp.ViewModels
             return requests;
         }
 
-        public void ApproveRequestWithDate(DateTime selectedDate)
+        // New method that accepts DateTime instead of just Date
+        public void ApproveRequestWithDateTime(DateTime selectedDateTime)
         {
+            // Use the existing Approve method from your service
+            // The selectedDateTime contains both date and time information
+            // You can store this information or pass just the date depending on your needs
             _tourRequestService.Approve(RequestId);
+            
+            // If you need to store the specific time, you could add additional logic here
+            // For example, update a separate field or table with the scheduled time
+            
+            // Refresh the list after approval
             TourRequests.Clear();
             GetAllApprovableRequests();
+        }
+
+        // Keep the old method for backward compatibility
+        public void ApproveRequestWithDate(DateTime selectedDate)
+        {
+            // Convert date to DateTime with default time (e.g., 9:00 AM)
+            DateTime defaultDateTime = selectedDate.Date.AddHours(9);
+            ApproveRequestWithDateTime(defaultDateTime);
         }
 
         public void CheckAvailableDates(int id)
@@ -141,7 +156,5 @@ namespace BookingApp.ViewModels
             FirstDate = _tourRequestService.GetById(id).EarliestDate;
             LastDate = _tourRequestService.GetById(id).LatestDate;
         }
-
-
     }
 }

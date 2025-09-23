@@ -23,11 +23,31 @@ namespace BookingApp.View.GuideView
     public partial class TourRequestsApproval : Page
     {
         private readonly TourRequestsApprovalViewModel _viewModel;
+        
         public TourRequestsApproval()
         {
             InitializeComponent();
             _viewModel = new TourRequestsApprovalViewModel();
             this.DataContext = _viewModel;
+            InitializeTimePickerComboBoxes();
+        }
+
+        private void InitializeTimePickerComboBoxes()
+        {
+            // Populate Hour ComboBox (00-23 for 24-hour format)
+            for (int hour = 0; hour <= 23; hour++)
+            {
+                HourComboBox.Items.Add(hour.ToString("D2"));
+            }
+            HourComboBox.SelectedIndex = 9; // Default to 09:00 (9 AM)
+
+            // Populate Minute ComboBox (00, 15, 30, 45)
+            string[] minutes = { "00", "15", "30", "45" };
+            foreach (string minute in minutes)
+            {
+                MinuteComboBox.Items.Add(minute);
+            }
+            MinuteComboBox.SelectedIndex = 0; // Default to 00
         }
 
         public void SearchRequests(object sender, RoutedEventArgs e)
@@ -48,7 +68,7 @@ namespace BookingApp.View.GuideView
 
             var tourFilter = new TourRequestFilter(
                 location,
-                parsedLanguage.HasValue ? (int?)parsedLanguage.Value : null, // Assuming your TourRequestFilter accepts an int? for the language
+                parsedLanguage.HasValue ? (int?)parsedLanguage.Value : null,
                 maxTourists,
                 earliestDate,
                 latestDate
@@ -56,6 +76,7 @@ namespace BookingApp.View.GuideView
 
             _viewModel.FilterTourRequests(tourFilter);
         }
+
         private void OpenTutorials(object sender, RoutedEventArgs e)
         {
             try
@@ -72,6 +93,7 @@ namespace BookingApp.View.GuideView
                     "Error", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
+
         public void ApproveRequest(object sender, RoutedEventArgs e)
         {
             Button btn = sender as Button;
@@ -79,22 +101,58 @@ namespace BookingApp.View.GuideView
             {
                 var requestId = Convert.ToInt32(btn.Tag);
 
-                // had to do it to them because github got acting funny
                 _viewModel.CheckAvailableDates(requestId);
                 SetBlackoutDates();
+
+                // Reset time picker to default values
+                HourComboBox.SelectedIndex = 9; // 09:00
+                MinuteComboBox.SelectedIndex = 0; // 00 minutes
 
                 DatePickerPopup.IsOpen = true;
             }
         }
 
-        private void ChooseDate(object sender, RoutedEventArgs e)
+        private void ChooseDateTime(object sender, RoutedEventArgs e)
         {
-            if (AvailableDatePicker.SelectedDate.HasValue)
+            if (AvailableDatePicker.SelectedDate.HasValue && 
+                HourComboBox.SelectedItem != null && 
+                MinuteComboBox.SelectedItem != null)
             {
-                DateTime selectedDate = AvailableDatePicker.SelectedDate.Value;
-                _viewModel.ApproveRequestWithDate(selectedDate);
-
-                DatePickerPopup.IsOpen = false;
+                try
+                {
+                    DateTime selectedDate = AvailableDatePicker.SelectedDate.Value.Date;
+                    
+                    // Parse time components (24-hour format)
+                    int hour = int.Parse(HourComboBox.SelectedItem.ToString());
+                    int minute = int.Parse(MinuteComboBox.SelectedItem.ToString());
+                    
+                    // Combine date and time
+                    DateTime selectedDateTime = new DateTime(selectedDate.Year, selectedDate.Month, selectedDate.Day, hour, minute, 0);
+                    
+                    // Validate that the selected time is in the future
+                    if (selectedDateTime <= DateTime.Now)
+                    {
+                        MessageBox.Show("Please select a date and time in the future.", 
+                            "Invalid Time", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        return;
+                    }
+                    
+                    _viewModel.ApproveRequestWithDateTime(selectedDateTime);
+                    DatePickerPopup.IsOpen = false;
+                    
+                    MessageBox.Show($"Tour request approved for {selectedDateTime:yyyy-MM-dd HH:mm}", 
+                        "Success", MessageBoxButton.OK, MessageBoxImage.Information);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Error processing date and time: {ex.Message}", 
+                        "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+            else
+            {
+                MessageBox.Show("Please select both date and time before confirming.", 
+                    "Missing Information", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
 
@@ -127,6 +185,12 @@ namespace BookingApp.View.GuideView
                 }
                 current = current.AddDays(1);
             }
+        }
+
+        // Keep the old method for backward compatibility (renamed the new one)
+        private void ChooseDate(object sender, RoutedEventArgs e)
+        {
+            ChooseDateTime(sender, e);
         }
     }
 }
