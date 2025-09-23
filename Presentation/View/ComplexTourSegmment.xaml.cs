@@ -98,6 +98,11 @@ namespace BookingApp.View.GuideView
                 }
 
                 var result = MessageBox.Show(
+                    $"Accept segment: {segment.Request.Location}\n" +
+                    $"Time: {segment.SelectedTimeSlot.DisplayText}\n" +
+                    $"Tourists: {segment.Request.NumberOfTourists}\n" +
+                    $"Language: {segment.Request.Language}\n\n" +
+                    $"Note: Accepting this segment will prevent you from accepting other segments in this complex tour.\n\n" +
                     $"Are you sure you want to accept this segment?",
                     "Confirm Segment Acceptance",
                     MessageBoxButton.YesNo,
@@ -326,17 +331,23 @@ namespace BookingApp.View.GuideView
                 new TourRequest { Id = 2, Location = "Lyon", EarliestDate = DateTime.Today.AddDays(7), LatestDate = DateTime.Today.AddDays(17), Language = "English", NumberOfTourists = 4, Description = "Culinary tour of Lyon", Status = TourRequestStatus.OnHold },
                 new TourRequest { Id = 3, Location = "Nice", EarliestDate = DateTime.Today.AddDays(10), LatestDate = DateTime.Today.AddDays(20), Language = "English", NumberOfTourists = 4, Description = "French Riviera experience", Status = TourRequestStatus.OnHold },
                 new TourRequest { Id = 4, Location = "Berlin", EarliestDate = DateTime.Today.AddDays(3), LatestDate = DateTime.Today.AddDays(13), Language = "German", NumberOfTourists = 6, Description = "Berlin history tour", Status = TourRequestStatus.OnHold },
-                new TourRequest { Id = 5, Location = "Munich", EarliestDate = DateTime.Today.AddDays(5), LatestDate = DateTime.Today.AddDays(15), Language = "German", NumberOfTourists = 6, Description = "Bavarian culture tour", Status = TourRequestStatus.Approved, ChosenDate = DateTime.Today.AddDays(8) },
+                new TourRequest { Id = 5, Location = "Munich", EarliestDate = DateTime.Today.AddDays(5), LatestDate = DateTime.Today.AddDays(15), Language = "German", NumberOfTourists = 6, Description = "Bavarian culture tour", Status = TourRequestStatus.OnHold },
                 new TourRequest { Id = 6, Location = "Rome", EarliestDate = DateTime.Today.AddDays(12), LatestDate = DateTime.Today.AddDays(22), Language = "Italian", NumberOfTourists = 8, Description = "Ancient Rome exploration", Status = TourRequestStatus.OnHold },
-                new TourRequest { Id = 7, Location = "Florence", EarliestDate = DateTime.Today.AddDays(14), LatestDate = DateTime.Today.AddDays(24), Language = "Italian", NumberOfTourists = 8, Description = "Renaissance art tour", Status = TourRequestStatus.OnHold }
-            };
+                new TourRequest { Id = 7, Location = "Florence", EarliestDate = DateTime.Today.AddDays(14), LatestDate = DateTime.Today.AddDays(24), Language = "Italian", NumberOfTourists = 8, Description = "Renaissance art tour", Status = TourRequestStatus.OnHold },
+                new TourRequest { Id = 8, Location = "Barcelona", EarliestDate = DateTime.Today.AddDays(6), LatestDate = DateTime.Today.AddDays(16), Language = "Spanish", NumberOfTourists = 5, Description = "Gaudí architecture tour", Status = TourRequestStatus.OnHold },
+                new TourRequest { Id = 9, Location = "Seville", EarliestDate = DateTime.Today.AddDays(8), LatestDate = DateTime.Today.AddDays(18), Language = "Spanish", NumberOfTourists = 5, Description = "Flamenco and history tour", Status = TourRequestStatus.OnHold },
+                new TourRequest { Id = 10, Location = "Madrid", EarliestDate = DateTime.Today.AddDays(11), LatestDate = DateTime.Today.AddDays(21), Language = "Spanish", NumberOfTourists = 5, Description = "Royal Madrid experience", Status = TourRequestStatus.OnHold },
+                new TourRequest { Id = 11, Location = "Amsterdam", EarliestDate = DateTime.Today.AddDays(9), LatestDate = DateTime.Today.AddDays(19), Language = "Dutch", NumberOfTourists = 3, Description = "Canal district walking tour", Status = TourRequestStatus.OnHold },
+                new TourRequest { Id = 12, Location = "Bruges", EarliestDate = DateTime.Today.AddDays(13), LatestDate = DateTime.Today.AddDays(23), Language = "Dutch", NumberOfTourists = 3, Description = "Medieval Bruges exploration", Status = TourRequestStatus.OnHold }            };
 
             // Initialize complex tour requests
             _complexTours = new List<ComplexTourRequest>
             {
                 new ComplexTourRequest { Id = 1, TouristId = 101, TouristName = "Smith Family", SingleRequests = new List<int> { 1, 2, 3 }, Status = TourRequestStatus.OnHold },
                 new ComplexTourRequest { Id = 2, TouristId = 102, TouristName = "Johnson Group", SingleRequests = new List<int> { 4, 5 }, Status = TourRequestStatus.OnHold },
-                new ComplexTourRequest { Id = 3, TouristId = 103, TouristName = "Williams Tour", SingleRequests = new List<int> { 6, 7 }, Status = TourRequestStatus.OnHold }
+                new ComplexTourRequest { Id = 3, TouristId = 103, TouristName = "Williams Tour", SingleRequests = new List<int> { 6, 7 }, Status = TourRequestStatus.OnHold },
+                new ComplexTourRequest { Id = 4, TouristId = 104, TouristName = "Garcia Explorer", SingleRequests = new List<int> { 8, 9, 10 }, Status = TourRequestStatus.OnHold },
+                new ComplexTourRequest { Id = 5, TouristId = 105, TouristName = "Van Der Berg Party", SingleRequests = new List<int> { 11, 12 }, Status = TourRequestStatus.OnHold }                
             };
 
             // Already approved dates (from other requests)
