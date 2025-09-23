@@ -44,24 +44,24 @@ namespace BookingApp.View.GuideView
             }
         }
 
-        private void TimeSlot_Checked(object sender, RoutedEventArgs e)
+        private void TimeSlot_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (sender is RadioButton radioButton && radioButton.Tag is TimeSlot timeSlot)
+            if (sender is ListBox listBox && listBox.SelectedItem is TimeSlot selectedTimeSlot)
             {
                 // Find the corresponding segment
-                var segment = FindSegmentForTimeSlot(radioButton);
+                var segment = FindSegmentForTimeSlot(listBox);
                 if (segment != null)
                 {
-                    segment.SelectedTimeSlot = timeSlot;
+                    segment.SelectedTimeSlot = selectedTimeSlot;
                     segment.IsSelected = true;
                 }
             }
         }
 
-        private SegmentViewModel FindSegmentForTimeSlot(RadioButton radioButton)
+        private SegmentViewModel FindSegmentForTimeSlot(ListBox listBox)
         {
             // Walk up the visual tree to find the parent Border that contains the segment data
-            var parent = radioButton.Parent;
+            var parent = listBox.Parent;
             while (parent != null)
             {
                 if (parent is FrameworkElement fe && fe.DataContext is SegmentViewModel segment)
@@ -87,12 +87,10 @@ namespace BookingApp.View.GuideView
                     string message = "Cannot accept this segment: ";
                     if (!segment.IsSelected || segment.SelectedTimeSlot == null)
                         message += "Please select a time slot first.";
-                    else if (!segment.IsGuideAvailable)
-                        message += "Guide is not available for this segment.";
-                    else if (segment.Request.Status != TourRequestStatus.OnHold)
-                        message += "This segment is not available for acceptance.";
-                    else if (segment.HasConflicts)
-                        message += "This segment has scheduling conflicts.";
+                    else if (!segment.CanGuideAccept)
+                        message += "You have already accepted one segment from this complex tour.";
+                    else if (segment.IsAcceptedByGuide)
+                        message += "This segment is already accepted by you.";
 
                     MessageBox.Show(message, "Cannot Accept Segment", 
                         MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -100,10 +98,6 @@ namespace BookingApp.View.GuideView
                 }
 
                 var result = MessageBox.Show(
-                    $"Accept segment: {segment.Request.Location}\n" +
-                    $"Time: {segment.SelectedTimeSlot.DisplayText}\n" +
-                    $"Tourists: {segment.Request.NumberOfTourists}\n" +
-                    $"Language: {segment.Request.Language}\n\n" +
                     $"Are you sure you want to accept this segment?",
                     "Confirm Segment Acceptance",
                     MessageBoxButton.YesNo,
@@ -119,7 +113,8 @@ namespace BookingApp.View.GuideView
                             $"Successfully accepted segment: {segment.Request.Location}\n" +
                             $"Date: {segment.SelectedTimeSlot.StartTime:dd/MM/yyyy}\n" +
                             $"Time: {segment.SelectedTimeSlot.StartTime:HH:mm} - {segment.SelectedTimeSlot.EndTime:HH:mm}\n" +
-                            $"You are now responsible for this part of the tour.",
+                            $"You are now responsible for this part of the tour.\n\n" +
+                            $"Other segments in this complex tour are no longer available for acceptance.",
                             "Segment Accepted",
                             MessageBoxButton.OK,
                             MessageBoxImage.Information);
@@ -201,11 +196,11 @@ namespace BookingApp.View.GuideView
     {
         private bool _isSelected;
         private TimeSlot _selectedTimeSlot;
+        private bool _isAcceptedByGuide;
+        private bool _canGuideAccept = true;
 
         public TourRequest Request { get; set; }
         public ObservableCollection<TimeSlot> AvailableTimeSlots { get; set; } = new ObservableCollection<TimeSlot>();
-        public bool IsGuideAvailable { get; set; }
-        public bool HasConflicts { get; set; }
 
         public bool IsSelected
         {
@@ -235,33 +230,44 @@ namespace BookingApp.View.GuideView
             }
         }
 
-        public bool CanAccept => IsSelected && 
-                                 SelectedTimeSlot != null && 
-                                 IsGuideAvailable && 
-                                 Request.Status == TourRequestStatus.OnHold &&
-                                 !HasConflicts;
+        public bool IsAcceptedByGuide
+        {
+            get => _isAcceptedByGuide;
+            set
+            {
+                if (_isAcceptedByGuide != value)
+                {
+                    _isAcceptedByGuide = value;
+                    OnPropertyChanged(nameof(IsAcceptedByGuide));
+                    OnPropertyChanged(nameof(CanAccept));
+                    OnPropertyChanged(nameof(StatusText));
+                }
+            }
+        }
+
+        public bool CanGuideAccept
+        {
+            get => _canGuideAccept;
+            set
+            {
+                if (_canGuideAccept != value)
+                {
+                    _canGuideAccept = value;
+                    OnPropertyChanged(nameof(CanGuideAccept));
+                    OnPropertyChanged(nameof(CanAccept));
+                }
+            }
+        }
+
+        public bool CanAccept => IsSelected && SelectedTimeSlot != null && CanGuideAccept && !IsAcceptedByGuide;
 
         public string StatusText
         {
             get
             {
-                if (!IsGuideAvailable) return "Unavailable";
-                if (Request.Status == TourRequestStatus.Approved) return "Already Taken";
-                if (HasConflicts) return "Time Conflicts";
-                if (!AvailableTimeSlots.Any()) return "No Time Slots";
+                if (IsAcceptedByGuide) return "Accepted by You";
+                if (!CanGuideAccept) return "One Segment Already Accepted";
                 return "Available";
-            }
-        }
-
-        public Brush StatusColor
-        {
-            get
-            {
-                if (!IsGuideAvailable || HasConflicts || !AvailableTimeSlots.Any()) 
-                    return new SolidColorBrush(Colors.Gray);
-                if (Request.Status == TourRequestStatus.Approved) 
-                    return new SolidColorBrush(Colors.Red);
-                return new SolidColorBrush(Colors.Green);
             }
         }
 
@@ -281,7 +287,6 @@ namespace BookingApp.View.GuideView
         // Hardcoded data repositories
         private List<TourRequest> _allRequests = new List<TourRequest>();
         private List<ComplexTourRequest> _complexTours = new List<ComplexTourRequest>();
-        private List<DateTime> _guideUnavailableDates = new List<DateTime>();
         private List<DateTime> _approvedDates = new List<DateTime>();
 
         public ObservableCollection<ComplexTourRequest> ComplexTours { get; set; } = new ObservableCollection<ComplexTourRequest>();
@@ -334,14 +339,6 @@ namespace BookingApp.View.GuideView
                 new ComplexTourRequest { Id = 3, TouristId = 103, TouristName = "Williams Tour", SingleRequests = new List<int> { 6, 7 }, Status = TourRequestStatus.OnHold }
             };
 
-            // Guide unavailable dates (simulate guide's existing commitments)
-            _guideUnavailableDates = new List<DateTime>
-            {
-                DateTime.Today.AddDays(6),
-                DateTime.Today.AddDays(11),
-                DateTime.Today.AddDays(16)
-            };
-
             // Already approved dates (from other requests)
             _approvedDates = new List<DateTime>
             {
@@ -362,6 +359,18 @@ namespace BookingApp.View.GuideView
 
             Segments.Clear();
 
+            // Check if guide has already accepted any segment in this complex tour
+            bool hasAcceptedSegment = false;
+            foreach (var requestId in complexTour.SingleRequests)
+            {
+                var request = _allRequests.FirstOrDefault(r => r.Id == requestId);
+                if (request?.Status == TourRequestStatus.Approved)
+                {
+                    hasAcceptedSegment = true;
+                    break;
+                }
+            }
+
             foreach (var requestId in complexTour.SingleRequests)
             {
                 var request = _allRequests.FirstOrDefault(r => r.Id == requestId);
@@ -370,15 +379,12 @@ namespace BookingApp.View.GuideView
                 var segment = new SegmentViewModel
                 {
                     Request = request,
-                    IsGuideAvailable = true, // Assume guide is available unless conflicts found
-                    HasConflicts = false
+                    IsAcceptedByGuide = request.Status == TourRequestStatus.Approved,
+                    CanGuideAccept = !hasAcceptedSegment || request.Status == TourRequestStatus.Approved
                 };
 
-                // Generate available time slots
-                GenerateTimeSlots(segment, complexTour);
-
-                // Check for conflicts with other segments in the same complex tour
-                CheckForConflicts(segment, complexTour);
+                // Generate all available time slots (no restrictions)
+                GenerateAllTimeSlots(segment);
 
                 Segments.Add(segment);
             }
@@ -386,33 +392,15 @@ namespace BookingApp.View.GuideView
             OnPropertyChanged(nameof(Segments));
         }
 
-        private void GenerateTimeSlots(SegmentViewModel segment, ComplexTourRequest complexTour)
+        private void GenerateAllTimeSlots(SegmentViewModel segment)
         {
             var request = segment.Request;
             var availableSlots = new List<TimeSlot>();
 
-            // Generate time slots for each available day
+            // Generate time slots for each day in the date range
             for (var date = request.EarliestDate; date <= request.LatestDate; date = date.AddDays(1))
             {
-                // Skip if guide is unavailable on this date
-                if (_guideUnavailableDates.Contains(date.Date))
-                {
-                    continue;
-                }
-
-                // Skip if this date conflicts with already approved segments in the same complex tour
-                if (HasDateConflictInComplexTour(date, complexTour, request.Id))
-                {
-                    continue;
-                }
-
-                // Skip if this date is already approved for other tours
-                if (_approvedDates.Contains(date.Date))
-                {
-                    continue;
-                }
-
-                // Generate morning and afternoon slots
+                // Generate morning slot
                 availableSlots.Add(new TimeSlot
                 {
                     StartTime = date.Date.AddHours(9),
@@ -421,6 +409,7 @@ namespace BookingApp.View.GuideView
                     IsAvailable = true
                 });
 
+                // Generate afternoon slot
                 availableSlots.Add(new TimeSlot
                 {
                     StartTime = date.Date.AddHours(14),
@@ -435,33 +424,6 @@ namespace BookingApp.View.GuideView
             {
                 segment.AvailableTimeSlots.Add(slot);
             }
-
-            // Update segment availability
-            segment.IsGuideAvailable = availableSlots.Any();
-        }
-
-        private bool HasDateConflictInComplexTour(DateTime date, ComplexTourRequest complexTour, int currentRequestId)
-        {
-            // Check if any other segment in the same complex tour is already approved for this date
-            foreach (var otherId in complexTour.SingleRequests)
-            {
-                if (otherId == currentRequestId) continue;
-
-                var otherRequest = _allRequests.FirstOrDefault(r => r.Id == otherId);
-                if (otherRequest?.Status == TourRequestStatus.Approved && 
-                    otherRequest.ChosenDate.Date == date.Date)
-                {
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        private void CheckForConflicts(SegmentViewModel segment, ComplexTourRequest complexTour)
-        {
-            // Additional conflict checking logic can be added here
-            // For now, conflicts are handled in the time slot generation
-            segment.HasConflicts = !segment.AvailableTimeSlots.Any();
         }
 
         public void AcceptSegment(SegmentViewModel segment)
