@@ -3,7 +3,7 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
       xmlns:local="clr-namespace:BookingApp.View"
-      Title="Tour Request Statistics" Height="700" Width="900"
+      Title="Tour Request Statistics" Height="768" Width="1024"
       Background="#F8F9FA">
 
     <Page.Resources>
