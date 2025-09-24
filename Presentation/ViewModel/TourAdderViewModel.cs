@@ -19,10 +19,8 @@ namespace BookingApp.ViewModels
         private readonly TourTrackingService _tourTrackingService;
         private readonly TourRequestService _tourRequestService;
 
-        // Events
         public event EventHandler<string> ImageAdded;
 
-        // Collections
         public ObservableCollection<DateTime> StartDates { get; set; } = new ObservableCollection<DateTime>();
         public ObservableCollection<string> ImagePaths { get; set; } = new ObservableCollection<string>();
         public ObservableCollection<string> KeyPoints { get; set; } = new ObservableCollection<string>();
@@ -303,6 +301,12 @@ namespace BookingApp.ViewModels
             return !string.IsNullOrEmpty(input) && input.All(char.IsDigit);
         }
 
+        private bool IsValidStartTime(TimeSpan time)
+        {
+            var allowedMinutes = new[] { 0, 15, 30, 45 };
+            return allowedMinutes.Contains(time.Minutes) && time.Seconds == 0 && time.Milliseconds == 0;
+        }
+
         public bool CanSave()
         {
             return !HasErrors &&
@@ -397,6 +401,13 @@ namespace BookingApp.ViewModels
 
         public bool AddStartDate(DateTime date, TimeSpan time)
         {
+            if (!IsValidStartTime(time))
+            {
+                MessageBox.Show("Start time minutes must be exactly 00, 15, 30, or 45.", "Invalid Time", 
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                return false;
+            }
+
             var combinedDateTime = date + time;
             
             if (combinedDateTime < DateTime.Now)
@@ -442,7 +453,6 @@ namespace BookingApp.ViewModels
                     return;
                 }
 
-                // Validate that the file is actually an image and can be loaded
                 if (!IsValidImageFile(filePath))
                 {
                     MessageBox.Show("The selected file is not a valid image or cannot be loaded.", "Invalid Image", 
@@ -452,7 +462,6 @@ namespace BookingApp.ViewModels
 
                 ImagePaths.Add(filePath);
                 
-                // Notify that an image was added (for UI updates)
                 ImageAdded?.Invoke(this, filePath);
             }
         }
@@ -461,18 +470,15 @@ namespace BookingApp.ViewModels
         {
             try
             {
-                // Check if file exists
                 if (!File.Exists(filePath))
                     return false;
 
-                // Try to create a BitmapImage from the file to validate it's a proper image
                 var bitmap = new System.Windows.Media.Imaging.BitmapImage();
                 bitmap.BeginInit();
                 bitmap.UriSource = new Uri(filePath, UriKind.Absolute);
                 bitmap.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
                 bitmap.EndInit();
                 
-                // If we got here without exception, the image is valid
                 return bitmap.PixelWidth > 0 && bitmap.PixelHeight > 0;
             }
             catch

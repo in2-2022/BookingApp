@@ -141,7 +141,6 @@ namespace BookingApp.ViewModels
 
             var registeredVisitors = _activeTracking.StartVisitorsIds;
             
-            // Get all visitors who have already been added to ANY checkpoint
             var allCheckedVisitorIds = new HashSet<int>();
             
             foreach (var keyPoint in _activeTracking.KeyPoints)
@@ -155,7 +154,6 @@ namespace BookingApp.ViewModels
                 }
             }
 
-            // Only show visitors who haven't been added to any checkpoint yet
             var availableIds = registeredVisitors.Except(allCheckedVisitorIds).ToList();
 
             foreach (var visitorId in availableIds)
