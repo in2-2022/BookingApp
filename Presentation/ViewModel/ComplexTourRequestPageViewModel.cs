@@ -39,9 +39,9 @@ namespace BookingApp.Presentation.ViewModel
             // Dummy podaci za delove
             Parts = new ObservableCollection<TourRequestPart>
             {
-                new TourRequestPart { PartHeader = "Part 1", Name = "Tour A", Location = new Location { City = "Paris", Country = "France" }, Duration = 3, Language = "English", MaxPeople = 10 },
-                new TourRequestPart { PartHeader = "Part 2", Name = "Tour B", Location = new Location { City = "Rome", Country = "Italy" }, Duration = 2, Language = "Italian", MaxPeople = 8 },
-                new TourRequestPart { PartHeader = "Part 3", Name = "Tour C", Location = new Location { City = "Berlin", Country = "Germany" }, Duration = 4, Language = "German", MaxPeople = 12 }
+                new TourRequestPart { PartHeader = "Part 1", Name = "Tour A", Location = new Location { City = "Paris", Country = "France" }, Duration = 3, Language = "English", Status = "Accepted" },
+                new TourRequestPart { PartHeader = "Part 2", Name = "Tour B", Location = new Location { City = "Rome", Country = "Italy" }, Duration = 2, Language = "Italian", Status = "OnHold" },
+                new TourRequestPart { PartHeader = "Part 3", Name = "Tour C", Location = new Location { City = "Berlin", Country = "Germany" }, Duration = 4, Language = "German", Status = "OnHold" }
             };
 
             // Komande
@@ -80,7 +80,8 @@ namespace BookingApp.Presentation.ViewModel
         public Location Location { get; set; } = new Location();
         public int Duration { get; set; }
         public string Language { get; set; } = "";
-        public int MaxPeople { get; set; }
+        
+        public string Status { get; set; }
     }
 
     // Lokacija

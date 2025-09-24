@@ -83,7 +83,7 @@
                                     <TextBlock Text="{Binding Location.City}" FontSize="14"/>
                                     <TextBlock Text="{Binding Duration}" FontSize="14"/>
                                     <TextBlock Text="{Binding Language}" FontSize="14"/>
-                                    <TextBlock Text="{Binding MaxPeople}" FontSize="14"/>
+                                    <TextBlock Text="{Binding Status}" FontSize="14"/>
                                     
                                     <!-- Edit/Delete buttons -->
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,5,10,0">

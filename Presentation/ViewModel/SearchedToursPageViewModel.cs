@@ -44,18 +44,54 @@ public class SearchedToursPageViewModel : ViewModelBase
     {
         _tourService = new TourService();
         
-        // Test dummy podataka
+        // Dummy podaci za testiranje
         Tours.Add(new Tour
         {
-            Name = "Test Tour",
+            Name = "Colosseum Guided Tour",
+            Location = new BookingApp.Model.Location("Rome", "Italy"),
+            Description = "Explore the Colosseum with a professional guide and learn about the history of Ancient Rome.",
+            Language = Language.English,
+            MaxNumberOfTourists = 25,
+            DurationInHours = 2.5
+        });
+        
+        Tours.Add(new Tour
+        {
+            Name = "Venice Gondola Experience",
+            Location = new BookingApp.Model.Location("Venice", "Italy"),
+            DurationInHours = 1,
+            Language = Language.Italian,
+            MaxNumberOfTourists = 6,
+        });
+        
+        Tours.Add(new Tour
+        {
+            Name = "Florence Art & History Walk",
+            Location = new BookingApp.Model.Location("Florence", "Italy"),
             DurationInHours = 3,
-            Language = 0,
-            MaxNumberOfTourists = 10,
-            /*Location = new Location
-            {
-                City = "Belgrade",
-                Country = "Serbia"
-            }*/
+            Language = Language.English,
+            MaxNumberOfTourists = 15,
+        });
+        
+        Tours.Add(new Tour
+        {
+            Name = "Naples Pizza Tasting Tour",
+            Location = new BookingApp.Model.Location("Naples", "Italy"),
+            DurationInHours = 2,
+            Language = Language.Spanish,
+            MaxNumberOfTourists = 12,
+          
+        });
+        
+
+        Tours.Add(new Tour
+        {
+            Name = "Milan Fashion District Tour",
+            Location = new BookingApp.Model.Location("Milan", "Italy"),
+            DurationInHours = 4,
+            Language = Language.French,
+            MaxNumberOfTourists = 20,
+            
         });
 
         var filteredTours = _tourService.GetAllTours().Where(t =>

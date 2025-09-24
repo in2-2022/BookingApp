@@ -114,7 +114,18 @@ public class AllReservationsPageViewModel : ViewModelBase
                     DurationInHours = 6,
                     Language = "Serbian",
                     DateTime = DateTime.Now.AddDays(6)
+                },
+                
+                new TourReservationDummy
+                {
+                Name = "Colosseum Guided Tour",
+                City = "Rome",
+                Country = "Italy",
+                Language = "English",
+                DurationInHours = 2,
+                DateTime = DateTime.Now.AddDays(6)
                 }
+                
             };
 
 

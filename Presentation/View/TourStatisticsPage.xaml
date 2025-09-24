@@ -23,8 +23,8 @@
             <Button DockPanel.Dock="Left"
                     Width="45" Height="45"
                     Margin="10,0,0,0"
-                    Background="Transparent"
-                    BorderBrush="Transparent"
+                    Background="#81C784"
+                    BorderBrush="#4CAF50"
                     FontSize="18"
                     Content="←"
                     Click="BackButton_Click"/>
@@ -40,16 +40,16 @@
         <!-- Main content -->
         <ScrollViewer Grid.Row="1">
             <StackPanel Margin="20">
-                <TextBlock Text="Accepted vs Rejected" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                <TextBlock Text="Accepted vs Rejected" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,5" Foreground="#4CAF50"/>
                 <oxy:PlotView Model="{Binding PieChartModel}" Height="250"/>
 
-                <TextBlock Text="Requests by Language" FontSize="18" FontWeight="SemiBold" Margin="0,20,0,5"/>
+                <TextBlock Text="Requests by Language" FontSize="18" FontWeight="SemiBold" Margin="0,20,0,5" Foreground="#4CAF50"/>
                 <oxy:PlotView Model="{Binding LanguageChartModel}" Height="250"/>
 
-                <TextBlock Text="Requests by Location" FontSize="18" FontWeight="SemiBold" Margin="0,20,0,5"/>
+                <TextBlock Text="Requests by Location" FontSize="18" FontWeight="SemiBold" Margin="0,20,0,5" Foreground="#4CAF50"/>
                 <oxy:PlotView Model="{Binding LocationChartModel}" Height="250"/>
 
-                <TextBlock Text="Average People per Language" FontSize="18" FontWeight="SemiBold" Margin="0,20,0,5"/>
+                <TextBlock Text="Average People per Language" FontSize="18" FontWeight="SemiBold" Margin="0,20,0,5" Foreground="#4CAF50"/>
                 <oxy:PlotView Model="{Binding AvgPeopleChartModel}" Height="250"/>
             </StackPanel>
         </ScrollViewer>

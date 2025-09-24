@@ -14,7 +14,7 @@ namespace BookingApp.Presentation.ViewModel
         public TourStatisticsPageViewModel()
         {
             // Pie chart: Accepted vs Rejected
-            PieChartModel = new PlotModel { Title = "Accepted vs Rejected" };
+            PieChartModel = new PlotModel{};
             var pieSeries = new PieSeries
             {
                 StrokeThickness = 0.25,
@@ -27,7 +27,7 @@ namespace BookingApp.Presentation.ViewModel
             PieChartModel.Series.Add(pieSeries);
 
             // Line chart: Requests by Language
-            LanguageChartModel = new PlotModel { Title = "Requests by Language" };
+            LanguageChartModel = new PlotModel { };
             var languageAxis = new CategoryAxis
             {
                 Position = AxisPosition.Bottom,
@@ -45,7 +45,7 @@ namespace BookingApp.Presentation.ViewModel
             LanguageChartModel.Series.Add(languageSeries);
 
             // Line chart: Requests by Location
-            LocationChartModel = new PlotModel { Title = "Requests by Location" };
+            LocationChartModel = new PlotModel { };
             var locationAxis = new CategoryAxis
             {
                 Position = AxisPosition.Bottom,
@@ -63,7 +63,7 @@ namespace BookingApp.Presentation.ViewModel
             LocationChartModel.Series.Add(locationSeries);
 
             // Column chart: Average People per Language (ostavimo kao Pie ili Line po želji)
-            AvgPeopleChartModel = new PlotModel { Title = "Average People per Language" };
+            AvgPeopleChartModel = new PlotModel { };
             AvgPeopleChartModel.Axes.Add(new CategoryAxis
             {
                 Position = AxisPosition.Bottom,
