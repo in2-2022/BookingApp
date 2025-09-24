@@ -256,10 +256,6 @@ namespace BookingApp.ViewModels
             {
                 errors.Add("Duration must be greater than 0 hours.");
             }
-            else if (value > 24)
-            {
-                errors.Add("Duration cannot exceed 24 hours.");
-            }
             else if (value % 0.5 != 0)
             {
                 errors.Add("Duration must be in 30-minute increments (e.g., 1, 1.5, 2, 2.5).");
