@@ -46,6 +46,14 @@
                              Duration="0:0:0.3" />
         </Storyboard>
         
+        <!-- Section Header Style -->
+        <Style x:Key="SectionHeaderStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#BDC3C7"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Margin" Value="20,20,20,10"/>
+        </Style>
+        
         <!-- Navigation Button Style -->
         <Style x:Key="NavigationButtonStyle" TargetType="Button">
             <Setter Property="Foreground" Value="White"/>
@@ -237,12 +245,18 @@
                     <!-- Navigation Menu Items -->
                     <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,10">
                         <StackPanel AutomationProperties.Name="Navigation menu items">
+                            
+                            <!-- 1. Profile Management -->
+                            <TextBlock Text="Profile Management" Style="{StaticResource SectionHeaderStyle}"/>
                             <Button x:Name="ProfilePageButton"
                                     Content="Guide Profile Page" 
                                     Style="{StaticResource NavigationButtonStyle}"
                                     Click="ProfilePage_Click"
                                     AutomationProperties.Name="Navigate to Guide Profile Page"
                                     AutomationProperties.HelpText="View and edit your guide profile"/>
+                            
+                            <!-- 2. Tour Management -->
+                            <TextBlock Text="Tour Management" Style="{StaticResource SectionHeaderStyle}"/>
                             <Button x:Name="AddTourButton"
                                     Content="Create Tour" 
                                     Style="{StaticResource NavigationButtonStyle}"
@@ -255,45 +269,50 @@
                                     Click="LiveTour_Click"
                                     AutomationProperties.Name="Navigate to Live Tour Management"
                                     AutomationProperties.HelpText="Monitor and control tours currently in progress"/>
-                            <Button x:Name="TourReviewButton"
-                                    Content="Tour Reviews" 
-                                    Style="{StaticResource NavigationButtonStyle}"
-                                    Click="TourReviewReport_Click"
-                                    AutomationProperties.Name="Navigate to Tour Reviews"
-                                    AutomationProperties.HelpText="View and manage customer feedback and reviews"/>
-                            <Button x:Name="TourStatisticsButton"
-                                    Content="Tour Statistics" 
-                                    Style="{StaticResource NavigationButtonStyle}"
-                                    Click="TourStatistics_Click"
-                                    AutomationProperties.Name="Navigate to Tour Statistics"
-                                    AutomationProperties.HelpText="View detailed analytics and performance metrics"/>
                             <Button x:Name="TourCancellationButton"
                                     Content="Cancel Tour" 
                                     Style="{StaticResource NavigationButtonStyle}"
                                     Click="TourCancellation_Click"
                                     AutomationProperties.Name="Navigate to Tour Cancellations"
                                     AutomationProperties.HelpText="Manage tour cancellations and refunds"/>
+
+                            
+                            <!-- 3. Request Management -->
+                            <TextBlock Text="Request Management" Style="{StaticResource SectionHeaderStyle}"/>
                             <Button x:Name="TourRequestApprovalButton"
                                     Content="Accept Tour Request" 
                                     Style="{StaticResource NavigationButtonStyle}"
                                     Click="TourRequestApproval_Click"
                                     AutomationProperties.Name="Navigate to Tour Request Approval"
                                     AutomationProperties.HelpText="Review and approve pending tour requests"/>
-
-                            <Button x:Name="TourRequestStatisticsButton"
-                                    Content="Tour Request Statistics" 
-                                    Style="{StaticResource NavigationButtonStyle}"
-                                    Click="TourRequestStatistics_Click"
-                                    AutomationProperties.Name="Navigate to Tour Request Statistics"
-                                    AutomationProperties.HelpText="View detailed statistics and analytics for tour requests"/>                                    
                             <Button x:Name="ComplexTourSegmentButton"
                                     Content="Accept Tour Part" 
                                     Style="{StaticResource NavigationButtonStyle}"
                                     Click="ComplexTourSegment_Click"
                                     AutomationProperties.Name="Navigate to Complex Tour Segment Acceptance"
-                                    AutomationProperties.HelpText="Accept individual segments from complex tour requests"/>                                    
-                            <!-- Separator -->
-                            <Border Height="1" Background="#34495E" Margin="20,15" />
+                                    AutomationProperties.HelpText="Accept individual segments from complex tour requests"/>
+                            
+                            <!-- 4. Statistics -->
+                            <TextBlock Text="Reviews and Statistics" Style="{StaticResource SectionHeaderStyle}"/>
+                            <Button x:Name="TourReviewButton"
+                                    Content="Tour Reviews" 
+                                    Style="{StaticResource NavigationButtonStyle}"
+                                    Click="TourReviewReport_Click"
+                                    AutomationProperties.Name="Navigate to Tour Reviews"
+                                    AutomationProperties.HelpText="View and manage customer feedback and reviews"/>                              
+                            <Button x:Name="TourStatisticsButton"
+                                    Content="Tour Statistics" 
+                                    Style="{StaticResource NavigationButtonStyle}"
+                                    Click="TourStatistics_Click"
+                                    AutomationProperties.Name="Navigate to Tour Statistics"
+                                    AutomationProperties.HelpText="View detailed analytics and performance metrics"/>
+                            <Button x:Name="TourRequestStatisticsButton"
+                                    Content="Tour Request Statistics" 
+                                    Style="{StaticResource NavigationButtonStyle}"
+                                    Click="TourRequestStatistics_Click"
+                                    AutomationProperties.Name="Navigate to Tour Request Statistics"
+                                    AutomationProperties.HelpText="View detailed statistics and analytics for tour requests"/>
+                            
                         </StackPanel>
                     </ScrollViewer>
                     
