@@ -2,7 +2,7 @@
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:local="clr-namespace:BookingApp.View"
-      Title="Tour Statistics" Height="768" Width="1024"
+      Title="Tour Statistics" Height="650" Width="1024"
       Background="#F8F9FA">
 
     <Page.Resources>
@@ -156,37 +156,56 @@
                            FontWeight="SemiBold"
                            Foreground="#2C3E50"/>
 
-                <DataGrid Grid.Row="1"
-                          Name="ToursDataGrid"
-                          ItemsSource="{Binding EndedTours}"
-                          AutoGenerateColumns="False"
-                          IsReadOnly="True"
-                          SelectionMode="Single"
-                          CanUserReorderColumns="False"
-                          CanUserResizeColumns="True"
-                          CanUserSortColumns="True"
-                          GridLinesVisibility="Horizontal"
-                          AlternatingRowBackground="#F2F2F2"
-                          SelectionChanged="ToursDataGrid_SelectionChanged">
-                    <DataGrid.Columns>
-                        <DataGridTextColumn Header="Tour ID" Binding="{Binding TourId}" Width="80"/>
-                        <DataGridTextColumn Header="Date" Binding="{Binding StartDateTime, StringFormat='{}{0:MMM dd, yyyy}'}" Width="120"/>
-                        <DataGridTextColumn Header="Start Time" Binding="{Binding StartDateTime, StringFormat='{}{0:HH:mm}'}" Width="100"/>
-                        <DataGridTextColumn Header="Visitors" Binding="{Binding StartVisitorsIds.Count}" Width="80"/>
-                        <DataGridTextColumn Header="Capacity" Binding="{Binding MaxVisitorCount}" Width="80"/>
-                        <DataGridTextColumn Header="Utilization %" Width="100">
-                            <DataGridTextColumn.Binding>
-                                <MultiBinding StringFormat="{}{0:F1}%">
-                                    <MultiBinding.Converter>
-                                        <local:UtilizationConverter/>
-                                    </MultiBinding.Converter>
-                                    <Binding Path="StartVisitorsIds.Count"/>
-                                    <Binding Path="MaxVisitorCount"/>
-                                </MultiBinding>
-                            </DataGridTextColumn.Binding>
-                        </DataGridTextColumn>
-                    </DataGrid.Columns>
-                </DataGrid>
+                <!-- Enhanced DataGrid with scrolling and styling like TourRequestStatistics -->
+                <Border Grid.Row="1" Background="White" BorderBrush="#DEE2E6" BorderThickness="1" CornerRadius="5" Padding="20">
+                    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                        <DataGrid Name="ToursDataGrid"
+                                  ItemsSource="{Binding EndedTours}"
+                                  AutoGenerateColumns="False"
+                                  IsReadOnly="True"
+                                  SelectionMode="Single"
+                                  GridLinesVisibility="Horizontal"
+                                  AlternatingRowBackground="#F8F9FA"
+                                  HeadersVisibility="Column"
+                                  BorderThickness="0"
+                                  Background="Transparent"
+                                  MinHeight="300"
+                                  SelectionChanged="ToursDataGrid_SelectionChanged">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Tour ID" Binding="{Binding TourId}" Width="80"/>
+                                <DataGridTextColumn Header="Date" Binding="{Binding StartDateTime, StringFormat='{}{0:MMM dd, yyyy}'}" Width="120"/>
+                                <DataGridTextColumn Header="Start Time" Binding="{Binding StartDateTime, StringFormat='{}{0:HH:mm}'}" Width="100"/>
+                                <DataGridTextColumn Header="Visitors" Binding="{Binding StartVisitorsIds.Count}" Width="80"/>
+                                <DataGridTextColumn Header="Capacity" Binding="{Binding MaxVisitorCount}" Width="80"/>
+                                <DataGridTextColumn Header="Utilization %" Width="100">
+                                    <DataGridTextColumn.Binding>
+                                        <MultiBinding StringFormat="{}{0:F1}%">
+                                            <MultiBinding.Converter>
+                                                <local:UtilizationConverter/>
+                                            </MultiBinding.Converter>
+                                            <Binding Path="StartVisitorsIds.Count"/>
+                                            <Binding Path="MaxVisitorCount"/>
+                                        </MultiBinding>
+                                    </DataGridTextColumn.Binding>
+                                </DataGridTextColumn>
+                            </DataGrid.Columns>
+                            <DataGrid.ColumnHeaderStyle>
+                                <Style TargetType="DataGridColumnHeader">
+                                    <Setter Property="Background" Value="#34495E"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                    <Setter Property="FontWeight" Value="Bold"/>
+                                    <Setter Property="Padding" Value="10,8"/>
+                                    <Setter Property="BorderThickness" Value="0"/>
+                                </Style>
+                            </DataGrid.ColumnHeaderStyle>
+                            <DataGrid.RowStyle>
+                                <Style TargetType="DataGridRow">
+                                    <Setter Property="Padding" Value="5"/>
+                                </Style>
+                            </DataGrid.RowStyle>
+                        </DataGrid>
+                    </ScrollViewer>
+                </Border>
             </Grid>
         </GroupBox>
 
