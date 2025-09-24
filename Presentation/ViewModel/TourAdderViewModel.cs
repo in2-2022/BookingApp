@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.IO;
 using System.Linq;
 using System.Windows;
 using System.Windows.Forms;
@@ -17,6 +18,9 @@ namespace BookingApp.ViewModels
         private readonly TourService _tourService;
         private readonly TourTrackingService _tourTrackingService;
         private readonly TourRequestService _tourRequestService;
+
+        // Events
+        public event EventHandler<string> ImageAdded;
 
         // Collections
         public ObservableCollection<DateTime> StartDates { get; set; } = new ObservableCollection<DateTime>();
@@ -420,16 +424,16 @@ namespace BookingApp.ViewModels
 
         public void AddImagePath()
         {
-            OpenFileDialog saveFileDialog = new OpenFileDialog
+            OpenFileDialog openFileDialog = new OpenFileDialog
             {
                 Filter = "Image files (*.png;*.jpg;*.jpeg;*.bmp;*.gif)|*.png;*.jpg;*.jpeg;*.bmp;*.gif",
                 Title = "Choose picture",
                 Multiselect = false
             };
 
-            if (saveFileDialog.ShowDialog() == DialogResult.OK)  
+            if (openFileDialog.ShowDialog() == DialogResult.OK)  
             {
-                var filePath = saveFileDialog.FileName;
+                var filePath = openFileDialog.FileName;
                 
                 if (ImagePaths.Contains(filePath))
                 {
@@ -438,7 +442,42 @@ namespace BookingApp.ViewModels
                     return;
                 }
 
+                // Validate that the file is actually an image and can be loaded
+                if (!IsValidImageFile(filePath))
+                {
+                    MessageBox.Show("The selected file is not a valid image or cannot be loaded.", "Invalid Image", 
+                        MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
                 ImagePaths.Add(filePath);
+                
+                // Notify that an image was added (for UI updates)
+                ImageAdded?.Invoke(this, filePath);
+            }
+        }
+
+        private bool IsValidImageFile(string filePath)
+        {
+            try
+            {
+                // Check if file exists
+                if (!File.Exists(filePath))
+                    return false;
+
+                // Try to create a BitmapImage from the file to validate it's a proper image
+                var bitmap = new System.Windows.Media.Imaging.BitmapImage();
+                bitmap.BeginInit();
+                bitmap.UriSource = new Uri(filePath, UriKind.Absolute);
+                bitmap.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad;
+                bitmap.EndInit();
+                
+                // If we got here without exception, the image is valid
+                return bitmap.PixelWidth > 0 && bitmap.PixelHeight > 0;
+            }
+            catch
+            {
+                return false;
             }
         }
 

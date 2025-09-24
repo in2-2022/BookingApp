@@ -4,9 +4,11 @@ using BookingApp.View.GuideView;
 using BookingApp.ViewModels;
 using System;
 using System.ComponentModel;
+using System.IO;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media.Imaging;
 
 namespace BookingApp.View.GuideView
 {
@@ -21,6 +23,7 @@ namespace BookingApp.View.GuideView
             this.DataContext = _viewModel;
             
             _viewModel.ErrorsChanged += ViewModel_ErrorsChanged;
+            _viewModel.ImageAdded += ViewModel_ImageAdded;
             
             UpdateErrorDisplays();
         }
@@ -28,6 +31,12 @@ namespace BookingApp.View.GuideView
         private void ViewModel_ErrorsChanged(object sender, DataErrorsChangedEventArgs e)
         {
             UpdateErrorDisplays();
+        }
+
+        private void ViewModel_ImageAdded(object sender, string imagePath)
+        {
+            // Update the readonly textbox to show the last added image path
+            imagePathTextBox.Text = Path.GetFileName(imagePath);
         }
 
         private void UpdateErrorDisplays()
@@ -144,7 +153,6 @@ namespace BookingApp.View.GuideView
         private void AddImagePath(object sender, RoutedEventArgs e)
         {
             _viewModel.AddImagePath();
-
         }
 
         private void RemoveImagePath(object sender, RoutedEventArgs e)
@@ -181,7 +189,7 @@ namespace BookingApp.View.GuideView
                 keyPointTextBox.Clear();
                 startTimePicker.Clear();
                 startDatePicker.SelectedDate = null;
-
+                imagePathTextBox.Clear();
             }
         }
     }
