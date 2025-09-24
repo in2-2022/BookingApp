@@ -36,16 +36,16 @@ namespace BookingApp.View
                 LoggedInUser, 
                 navigateToLiveTour: () => {
                     MainContent.Content = new LiveTour();
-                    UpdateCurrentPageIndicator("Live Tour Management");
+                    UpdateCurrentPageIndicator("Live Tour");
                     UpdateActiveButton(LiveTourButton);
                 },
                 navigateToManageTour: (tourViewModel) => {
                     MainContent.Content = new LiveTour();
-                    UpdateCurrentPageIndicator("Live Tour Management");
+                    UpdateCurrentPageIndicator("Live Tour");
                     UpdateActiveButton(LiveTourButton);
                 }
             ));
-            UpdateCurrentPageIndicator("Guide Profile");
+            UpdateCurrentPageIndicator("Guide Profile Page");
             UpdateActiveButton(ProfilePageButton);
         }
 
@@ -91,7 +91,7 @@ namespace BookingApp.View
         private void AddTour_Click(object sender, RoutedEventArgs e)
         {
             MainContent.Navigate(new TourAdder());
-            UpdateCurrentPageIndicator("Create New Tour");
+            UpdateCurrentPageIndicator("Create Tour");
             UpdateActiveButton(sender as Button);
             CloseDrawer();
         }
@@ -99,7 +99,7 @@ namespace BookingApp.View
         private void LiveTour_Click(object sender, RoutedEventArgs e)
         {
             MainContent.Content = new LiveTour();
-            UpdateCurrentPageIndicator("Live Tour Management");
+            UpdateCurrentPageIndicator("Live Tour");
             UpdateActiveButton(sender as Button);
             CloseDrawer();
         }
@@ -115,7 +115,7 @@ namespace BookingApp.View
         private void TourCancellation_Click(object sender, RoutedEventArgs e)
         {
             MainContent.Navigate(new TourCancellation());
-            UpdateCurrentPageIndicator("Tour Cancellations");
+            UpdateCurrentPageIndicator("Cancel Tour");
             UpdateActiveButton(sender as Button);
             CloseDrawer();
         }
@@ -140,7 +140,7 @@ namespace BookingApp.View
         private void TourRequestApproval_Click(object sender, RoutedEventArgs e)
         {
             MainContent.Navigate(new TourRequestsApproval());
-            UpdateCurrentPageIndicator("Tour Request Approval");
+            UpdateCurrentPageIndicator("Accept Tour Request");
             UpdateActiveButton(sender as Button);
             CloseDrawer();
         }
@@ -148,7 +148,7 @@ namespace BookingApp.View
         private void ComplexTourSegment_Click(object sender, RoutedEventArgs e)
         {
             MainContent.Navigate(new ComplexTourSegmentPage());
-            UpdateCurrentPageIndicator("Complex Tour Segments");
+            UpdateCurrentPageIndicator("Accept Tour Part");
             UpdateActiveButton(sender as Button);
             CloseDrawer();
         }

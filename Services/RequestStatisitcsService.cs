@@ -155,23 +155,25 @@ namespace BookingApp.Services
                 .Where(tr => tr.Location.FullLocation == location && 
                             tr.EarliestDate.Year.ToString() == year);
 
-            var monthlyData = new Dictionary<string, int>
+            string[] monthNames = { "Jan", "Feb", "Mar", "Apr", "May", "Jun", 
+                                   "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" };
+
+            var monthlyData = new Dictionary<string, int>();
+            foreach (var month in monthNames)
             {
-                ["Jan"] = 0, ["Feb"] = 0, ["Mar"] = 0, ["Apr"] = 0,
-                ["May"] = 0, ["Jun"] = 0, ["Jul"] = 0, ["Aug"] = 0,
-                ["Sep"] = 0, ["Oct"] = 0, ["Nov"] = 0, ["Dec"] = 0
-            };
+                monthlyData[month] = 0;
+            }
 
             var requestsByMonth = allRequests
                 .GroupBy(tr => tr.EarliestDate.Month)
                 .ToDictionary(group => group.Key, group => group.Count());
 
-            string[] monthNames = { "", "Jan", "Feb", "Mar", "Apr", "May", "Jun", 
-                                   "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" };
-
             foreach (var monthGroup in requestsByMonth)
             {
-                monthlyData[monthNames[monthGroup.Key]] = monthGroup.Value;
+                if (monthGroup.Key >= 1 && monthGroup.Key <= 12)
+                {
+                    monthlyData[monthNames[monthGroup.Key - 1]] = monthGroup.Value;
+                }
             }
 
             return monthlyData;
@@ -196,24 +198,25 @@ namespace BookingApp.Services
                 .Where(tr => tr.Language == language && 
                             tr.EarliestDate.Year.ToString() == year);
 
-            // Initialize all months with 0 count
-            var monthlyData = new Dictionary<string, int>
+            string[] monthNames = { "Jan", "Feb", "Mar", "Apr", "May", "Jun", 
+                                   "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" };
+
+            var monthlyData = new Dictionary<string, int>();
+            foreach (var month in monthNames)
             {
-                ["Jan"] = 0, ["Feb"] = 0, ["Mar"] = 0, ["Apr"] = 0,
-                ["May"] = 0, ["Jun"] = 0, ["Jul"] = 0, ["Aug"] = 0,
-                ["Sep"] = 0, ["Oct"] = 0, ["Nov"] = 0, ["Dec"] = 0
-            };
+                monthlyData[month] = 0;
+            }
 
             var requestsByMonth = allRequests
                 .GroupBy(tr => tr.EarliestDate.Month)
                 .ToDictionary(group => group.Key, group => group.Count());
 
-            string[] monthNames = { "", "Jan", "Feb", "Mar", "Apr", "May", "Jun", 
-                                   "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" };
-
             foreach (var monthGroup in requestsByMonth)
             {
-                monthlyData[monthNames[monthGroup.Key]] = monthGroup.Value;
+                if (monthGroup.Key >= 1 && monthGroup.Key <= 12)
+                {
+                    monthlyData[monthNames[monthGroup.Key - 1]] = monthGroup.Value;
+                }
             }
 
             return monthlyData;

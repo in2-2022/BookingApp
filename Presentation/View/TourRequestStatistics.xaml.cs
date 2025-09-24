@@ -176,7 +176,7 @@ namespace BookingApp.View
                 }
 
                 YearComboBox.ItemsSource = years;
-                YearComboBox.SelectedIndex = 0; // Select "All Years" by default
+                YearComboBox.SelectedIndex = 0; 
 
                 System.Diagnostics.Debug.WriteLine($"Years initialized: {string.Join(", ", years)}");
             }
@@ -303,7 +303,6 @@ namespace BookingApp.View
                 string selectedYear = YearComboBox.SelectedItem?.ToString();
                 bool isAllYears = selectedYear == "All Years";
 
-                // Update filter display
                 string filterValue = "";
                 if (_isLocationFilter && LocationComboBox.SelectedItem != null)
                 {
@@ -326,7 +325,6 @@ namespace BookingApp.View
                 FilterDisplay.Text = $"{(_isLocationFilter ? "Location" : "Language")}: {filterValue}";
                 TimeDisplay.Text = isAllYears ? "All Years (Yearly View)" : $"{selectedYear} (Monthly View)";
 
-                // Get and display statistics
                 var (statisticsData, totalCount) = GetStatisticsData(filterValue, selectedYear, isAllYears);
 
                 RequestCountDisplay.Text = totalCount.ToString();
@@ -356,19 +354,17 @@ namespace BookingApp.View
 
                 if (isAllYears)
                 {
-                    // Get yearly data for the selected location/language
                     rawData = GetYearlyDataForFilter(filterValue);
                 }
                 else
                 {
-                    // Get monthly data for the selected year and location/language
                     rawData = GetMonthlyDataForFilter(filterValue, selectedYear);
                 }
 
                 var totalRequests = rawData.Values.Sum();
                 var statisticsData = new ObservableCollection<StatisticItem>();
 
-                foreach (var item in rawData.OrderBy(kvp => kvp.Key))
+                foreach (var item in rawData)
                 {
                     var percentage = totalRequests > 0 ? (double)item.Value / totalRequests * 100 : 0;
                     statisticsData.Add(new StatisticItem
@@ -477,7 +473,6 @@ namespace BookingApp.View
         }
     }
 
-    // Helper class for statistics display
     public class StatisticItem
     {
         public string Period { get; set; }

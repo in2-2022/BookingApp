@@ -10,11 +10,11 @@
     <list default="true" id="64ae32ca-9d77-47df-a991-a05566282fd5" name="Changes" comment="">
       <change afterPath="$USER_HOME$/AppData/Local/JetBrains/Rider2025.1/projects/rar$dia16960.4594.4bdc69b0/cache-state.xml" afterDir="false" />
       <change afterPath="$APPLICATION_CONFIG_DIR$/workspace/31QD8sp5n5B6MjFoD55D8lgIVJY.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Presentation/ViewModel/SugggestTourViewModel.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/TourAdder.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TourAdder.xaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/TourAdder.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TourAdder.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/ViewModel/TourAdderViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/ViewModel/TourAdderViewModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/GuideOverview.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/GuideOverview.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/TourRequestStatistics.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TourRequestStatistics.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Services/RequestStatisitcsService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Services/RequestStatisitcsService.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Services/TourRequestCSVIntegrationService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Services/TourRequestCSVIntegrationService.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -168,6 +168,7 @@
       <workItem from="1758478989746" duration="5455000" />
       <workItem from="1758487637118" duration="139000" />
       <workItem from="1758525596464" duration="1716000" />
+      <workItem from="1758695725485" duration="1752000" />
     </task>
     <task id="LOCAL-00001" summary="napravljena klasa Tour">
       <option name="closed" value="true" />
