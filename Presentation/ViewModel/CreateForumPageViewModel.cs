@@ -15,6 +15,7 @@ using System.Windows.Controls;
 using System.Windows.Forms.VisualStyles;
 using System.Windows.Input;
 using BookingApp.ViewModels;
+using MessageBox = System.Windows.Forms.MessageBox;
 
 namespace BookingApp.Presentation.ViewModel;
 
@@ -87,11 +88,17 @@ public class CreateForumPageViewModel:ViewModelBase
 
     private void CreateForum()
     {
-        var guestId = _loggedInUser.Id; 
-        var forum = _forumService.OpenForum(ForumName, SelectedLocation, guestId, FirstComment);
+        var guestId = _loggedInUser.Id;
+        var question = MessageBox.Show("Are You sure You want to create this forum?", "Forum Creation",
+            MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+        if (question == DialogResult.Yes)
+        {
+            var forum = _forumService.OpenForum(ForumName, SelectedLocation, guestId, FirstComment);
 
-        System.Windows.MessageBox.Show("Forum created successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
-        GuestOverview.MainFrameInstance.Navigate(new ForumDetailPage(forum.Id, _loggedInUser));
+            System.Windows.MessageBox.Show("Forum created successfully!", "Success", MessageBoxButton.OK,
+                MessageBoxImage.Information);
+            GuestOverview.MainFrameInstance.Navigate(new ForumDetailPage(forum.Id, _loggedInUser));
+        }
     }
     
     

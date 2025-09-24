@@ -3,12 +3,14 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Forms;
 using System.Windows.Input;
 using BookingApp.Commands;
 using BookingApp.Domain.Model;
 using BookingApp.Model;
 using BookingApp.Presentation.View;
 using BookingApp.Services;
+using MessageBox = System.Windows.MessageBox;
 
 namespace BookingApp.Presentation.ViewModel
 {
@@ -84,8 +86,17 @@ namespace BookingApp.Presentation.ViewModel
                 return;
             }
             var rating = BuildOwnerRating(reservation);
-            _ownerRatingService.SubmitRating(rating);
-            NotifyAndNavigate();
+            var question = System.Windows.Forms.MessageBox.Show(
+                "Are You sure You want to confirm this rating.",
+                "Rating Confirmation",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+            if (question == DialogResult.Yes)
+            {
+                _ownerRatingService.SubmitRating(rating);
+                NotifyAndNavigate();
+            }
 
         }
 

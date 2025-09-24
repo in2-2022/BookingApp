@@ -43,7 +43,7 @@ public partial class GuestReschedulingRequestForm : Page
         
         private void NavigateToRequestsPage()
         {
-            MessageBox.Show("Your request is sent and is now pending.\nWhen it gets accepted, you will be informed.\nYou can see all of your requests on the \"My Requests\" page.", 
+            MessageBox.Show("Your request is sent and is now pending.\nWhen it gets accepted, you will be informed.\nYou can see all of your requests on the \"My Requests\" page Click OK to be redirected there.", 
                 "Request sent", MessageBoxButton.OK, MessageBoxImage.Information);
 
             NavigationService?.Navigate(new GuestRequestsPage(LoggedInUser));

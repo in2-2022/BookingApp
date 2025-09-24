@@ -2,6 +2,7 @@ using System;
 using System.Windows.Input;
 using System.Collections.ObjectModel;
 using System.Windows;
+using System.Windows.Forms;
 using BookingApp.Model;
 using BookingApp.Services;
 using BookingApp.Domain.Model;
@@ -78,10 +79,20 @@ namespace BookingApp.Presentation.ViewModel
             var accommodation = _accommodationService.GetById(reservation.AccommodationId);
 
             var request = BuildReschedulingRequest(reservation, accommodation);
+            var question = System.Windows.Forms.MessageBox.Show(
+                "Are You sure You want to send this request.",
+                "Request Confirmation",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+            if (question == DialogResult.Yes)
+            {
+                _reschedulingRequestService.SubmitRequest(request);
 
-            _reschedulingRequestService.SubmitRequest(request);
+                OnRequestSent?.Invoke();
+                
+            }
 
-            OnRequestSent?.Invoke();
         }
         
         
