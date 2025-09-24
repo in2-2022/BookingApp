@@ -140,17 +140,23 @@ namespace BookingApp.ViewModels
             AvailableVisitors.Clear();
 
             var registeredVisitors = _activeTracking.StartVisitorsIds;
-            var currentKeyPointVisitors = new List<int>();
-
-            var currentKeyPoint = _activeTracking.KeyPoints
-                .FirstOrDefault(kp => kp.KeyPointName == _activeTracking.CurrentKeyPointName);
-
-            if (currentKeyPoint != null)
+            
+            // Get all visitors who have already been added to ANY checkpoint
+            var allCheckedVisitorIds = new HashSet<int>();
+            
+            foreach (var keyPoint in _activeTracking.KeyPoints)
             {
-                currentKeyPointVisitors = currentKeyPoint.CheckedVisitorsIds ?? new List<int>();
+                if (keyPoint.CheckedVisitorsIds != null)
+                {
+                    foreach (var visitorId in keyPoint.CheckedVisitorsIds)
+                    {
+                        allCheckedVisitorIds.Add(visitorId);
+                    }
+                }
             }
 
-            var availableIds = registeredVisitors.Except(currentKeyPointVisitors).ToList();
+            // Only show visitors who haven't been added to any checkpoint yet
+            var availableIds = registeredVisitors.Except(allCheckedVisitorIds).ToList();
 
             foreach (var visitorId in availableIds)
             {
