@@ -16,10 +16,25 @@ public class ForumsViewModel : BaseViewModel
 {
     private readonly ForumService _forumService;
 
-    public ObservableCollection<ForumDto> Forums { get; set; }
     private readonly User _loggedInUser;
+    public ObservableCollection<ForumDto> Forums { get; set; }
+    public ObservableCollection<ForumDto> FilteredForums { get; set; }
+    public ObservableCollection<string> Locations { get; set; }
+    
+    private string _selectedLocation;
+    public string SelectedLocation
+    {
+        get => _selectedLocation;
+        set
+        {
+            _selectedLocation = value;
+            OnPropertyChanged();
+            ApplyFilter();
+        }
+    }
     public ICommand ViewForumCommand { get; }
     public ICommand CreateForumCommand { get; }
+    public ICommand ClearFilterCommand { get; }
 
     public ForumsViewModel(User user)
     {
@@ -33,12 +48,35 @@ public class ForumsViewModel : BaseViewModel
                     Name = f.Name,
                     Location = f.Location,
                     Status = f.Status.ToString(),
-                    IsUseful = f.IsUseful
+                    IsUseful = f.IsUseful,
+                    IsUserCreator = f.CreatorId == _loggedInUser.Id //da li je ulogovani korisnik kreator foruma
                 })
         );
+        
+        // Lokacije za filter
+        Locations = new ObservableCollection<string> { "All" };
+        foreach (var loc in Forums.Select(f => f.Location).Distinct())
+        {
+            Locations.Add(loc);
+        }
+
+        FilteredForums = new ObservableCollection<ForumDto>(Forums);
+        SelectedLocation = "All";
 
         ViewForumCommand = new RelayCommand(ViewForum);
         CreateForumCommand = new RelayCommand(OpenCreateForumPage);
+        ClearFilterCommand = new RelayCommand(_ => SelectedLocation = "All");
+    }
+    
+    private void ApplyFilter()
+    {
+        FilteredForums.Clear();
+        var filtered = SelectedLocation == "All"
+            ? Forums
+            : Forums.Where(f => f.Location == SelectedLocation);
+
+        foreach (var forum in filtered)
+            FilteredForums.Add(forum);
     }
 
     private void ViewForum(object? parameter)

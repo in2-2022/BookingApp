@@ -10,20 +10,21 @@ namespace BookingApp.Validations
         {
             if (value is string text)
             {
-                // da li sadrzi samo slova
-                if (string.IsNullOrWhiteSpace(text) || text.Any(char.IsDigit))
+                if (string.IsNullOrWhiteSpace(text))
+                {
+                    return ValidationResult.ValidResult; // prazno je OK
+                }
+
+                if (text.Any(char.IsDigit))
                 {
                     return new ValidationResult(false, "Please enter only letters.");
                 }
-                else
-                {
-                    return ValidationResult.ValidResult;
-                }
+
+                return ValidationResult.ValidResult;
             }
-            else
-            {
-                return new ValidationResult(false, "Please enter only letters.");
-            }
+
+            return new ValidationResult(false, "Please enter only letters.");
+
         }
     }
 }

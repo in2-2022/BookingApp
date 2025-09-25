@@ -3,32 +3,98 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       Title="Rate Owner">
 
-    <StackPanel Margin="20">
-        <TextBlock Text="Rate Your Stay" FontSize="20" FontWeight="Bold" Margin="0 0 0 10"/>
-        
-        <TextBlock Text="How did you like your stay?" FontSize="16" FontWeight="Bold" Margin="0 0 0 10"/>
-        
-        <TextBlock Text="Rate the accommodation cleanliness:"/>
-        <StackPanel x:Name="CleanlinessInput" Orientation="Horizontal" Margin="0,5,0,15"/>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="20" Orientation="Vertical">
 
-        <TextBlock Text="Rate the owner:"/>
-        <StackPanel x:Name="CorrectnessInput" Orientation="Horizontal" Margin="0,5,0,15"/>
+            <!-- Naslov -->
+            <TextBlock Text="Rate Your Stay"
+                       FontSize="28"
+                       FontWeight="Bold"
+                       Margin="0 0 0 20"
+                       Foreground="#2E4057"/>
 
-        <TextBlock Text="Add a comment:"/>
-        <TextBox Text="{Binding Comment, UpdateSourceTrigger=PropertyChanged}" Height="60"/>
-        
-        <TextBlock Text="Add image paths (optional):"/>
-        <StackPanel>
-    
-            <StackPanel>
-                <!--TextBox x:Name="SingleImagePathInput" Width="200" Margin="0,0,10,0"/> -->
-                <!--Button Content="Add Image" Click="AddImagePathClick"/>  -->
-                <Button Content="Add Image" Command="{Binding AddImageCommand}" Margin="0,5,0,5"/>
-                <TextBlock Text="List of images added:"></TextBlock>
-                <ListBox ItemsSource="{Binding ImagePaths}" Height="60" Margin="0,0,0,10"/>
+            <!-- Cleanliness -->
+            <TextBlock Text="Rate the accommodation cleanliness:" 
+                       FontWeight="Bold" 
+                       Margin="0 0 0 5"/>
+            <StackPanel x:Name="CleanlinessInput" Orientation="Horizontal" Margin="0,5,0,20"/>
+
+            <!-- Correctness -->
+            <TextBlock Text="Rate the owner:" 
+                       FontWeight="Bold"
+                       Margin="0 0 0 5"/>
+            <StackPanel x:Name="CorrectnessInput" Orientation="Horizontal" Margin="0,5,0,20"/>
+
+            <!-- Comment -->
+            <TextBlock Text="Add a comment:" FontWeight="Bold"/>
+            <TextBox Text="{Binding Comment, UpdateSourceTrigger=PropertyChanged}"
+                     Height="80"
+                     Margin="0 5 0 20"
+                     TextWrapping="Wrap"
+                     AcceptsReturn="True"/>
+            <!-- Warning message -->
+            <TextBlock Text="Comment must be under 300 characters."
+                       FontSize="11"
+                       Foreground="Red"
+                       Visibility="{Binding IsTooLong, Converter={StaticResource BoolToVisibilityConverter}}"
+                       Margin="0,0,0,5"/>
+
+            <!-- Images -->
+            <TextBlock Text="Add images (optional):" FontWeight="Bold"/>
+            <StackPanel Orientation="Horizontal" Margin="0,5,5,10">
+                <Button Content="Add Image" Click="AddImagePathClick" Height="25" Width="100"
+                        Style="{StaticResource SecondaryButtonGuest}"/>
             </StackPanel>
-        </StackPanel>
 
-        <Button Content="Confirm" Command="{Binding ConfirmCommand}" Margin="0 20 0 0"/>
-    </StackPanel>
+            <!-- Pregled slika -->
+            <ItemsControl ItemsSource="{Binding ImagePaths}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="#D0D7DE" BorderThickness="1" CornerRadius="5" Margin="0 0 0 10" Padding="8">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Image Source="{Binding}" Width="80" Height="60" Stretch="UniformToFill" Margin="0 0 10 0"/>
+                                <TextBlock Text="{Binding}" VerticalAlignment="Center" Width="250" TextTrimming="CharacterEllipsis"/>
+                                <Button Content="Remove"
+                                        Margin="10 0 0 0"
+                                        Padding="6,2"
+                                        Background="Tomato"
+                                        Foreground="White"
+                                        BorderThickness="0"
+                                        Cursor="Hand"
+                                        Tag="{Binding}"
+                                        Click="RemoveImageClick"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- Confirm -->
+            <Button Content="Confirm Your Rating"
+                    Command="{Binding ConfirmCommand}"
+                    Margin="0,0,0,20"
+                    Style="{StaticResource PrimaryButtonGuest}"
+                    Width="300" Height="45"
+                    IsEnabled="{Binding CanConfirm}"
+                    ToolTipService.ShowOnDisabled="True">
+                <Button.ToolTip>
+                    <ToolTip>
+                        <ToolTip.Style>
+                            <Style TargetType="ToolTip">
+                                <Setter Property="Content" Value="Click to confirm your rating."/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding CanConfirm}" Value="False">
+                                        <Setter Property="Content" Value="Please enter cleanliness rating, owner rating, and a comment (max 300 characters)."/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ToolTip.Style>
+                    </ToolTip>
+                </Button.ToolTip>
+            </Button>
+
+
+
+        </StackPanel>
+    </ScrollViewer>
 </Page>

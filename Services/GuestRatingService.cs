@@ -11,6 +11,7 @@ public class GuestRatingService
     private readonly IGuestRatingRepository _guestRatingRepo;
     private readonly IOwnerRatingRepository _ownerRatingRepo;
     private readonly IAccommodationRepository  _accommodationRepo;
+    private readonly IReservationRepository _reservationRepo;
     private readonly IUserRepository _userRepo;
     
     public GuestRatingService()
@@ -18,6 +19,7 @@ public class GuestRatingService
         _guestRatingRepo = Injector.CreateInstance<IGuestRatingRepository>();
         _ownerRatingRepo = Injector.CreateInstance<IOwnerRatingRepository>();
         _accommodationRepo = Injector.CreateInstance<IAccommodationRepository>();
+        _reservationRepo = Injector.CreateInstance<IReservationRepository>();
         _userRepo = Injector.CreateInstance<IUserRepository>();
     }
 
@@ -57,6 +59,7 @@ public class GuestRatingService
             {
                 var accommodation = _accommodationRepo.GetById(r.AccommodationId);
                 var owner = _userRepo.GetById(r.OwnerId);
+                var reservation = _reservationRepo.GetById(r.ReservationId);
 
                 return new GuestRatingDto
                 {
@@ -65,7 +68,9 @@ public class GuestRatingService
                     Cleanliness = r.Cleanliness,
                     AdherenceToRules = r.Rules,
                     Comment = r.Comment,
-                    CreationTime = r.CreationTime
+                    CreationTime = r.CreationTime,
+                    CheckInDate = reservation.CheckInDate,
+                    CheckOutDate = reservation.CheckOutDate,
                 };
             })
             .ToList();

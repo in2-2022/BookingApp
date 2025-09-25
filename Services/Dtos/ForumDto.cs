@@ -7,4 +7,5 @@ public class ForumDto
     public string Location { get; set; }
     public string Status { get; set; }
     public bool IsUseful { get; set; }
+    public bool IsUserCreator { get; set; } //da li je ulogovani korisnik kreator foruma
 }

@@ -1,33 +1,36 @@
 using System;
-using System.ComponentModel;
-using BookingApp.Model;
 using System.Windows;
 using System.Windows.Controls;
-using BookingApp.Repository;
-using BookingApp.Services;
-using BookingApp.Presentation.View;
+using BookingApp.Domain.Model;
+using BookingApp.Model;
 using BookingApp.Presentation.ViewModel;
+using PdfSharp.Fonts;
 
 namespace BookingApp.Presentation.View
 {
-    public partial class GuestOverview : Window, INotifyPropertyChanged
+    public partial class GuestOverview : Window
     {
-        public User LoggedInUser { get; set; }
-        public GuestOverviewViewModel OverviewViewModel { get; set; }
         public static Frame MainFrameInstance;
         public static GuestOverviewViewModel OverviewVMInstance;  
+        public GuestOverviewViewModel OverviewViewModel { get; set; }
+        public User LoggedInUser { get; set; }
         public GuestOverview(User user)
         {
             InitializeComponent();
             LoggedInUser = user;
-            
-            OverviewViewModel = new GuestOverviewViewModel(LoggedInUser.Id);
+
+            OverviewViewModel= new GuestOverviewViewModel(user)
+            {
+                MainFrame = MainContent
+            };
+            OverviewVMInstance = OverviewViewModel;  
             DataContext = OverviewViewModel;
             MainFrameInstance = MainContent;
-            OverviewVMInstance = OverviewViewModel;  
+            GlobalFontSettings.FontResolver = new MyFontGuest();
 
             // Load home page by default
-            MainContent.Navigate(new GuestHomePage(LoggedInUser));
+            MainContent.Navigate(new GuestHomePage(user));
+
             this.Loaded += GuestOverviewLoaded;  //loadujemo guest overview i ako ima neprocitanih poruka, izadje pop up
         }
         
@@ -54,44 +57,5 @@ namespace BookingApp.Presentation.View
                 }
             }));
         }
-
-        private void HomeClick(object sender, RoutedEventArgs e)
-        {
-            MainContent.Navigate(new GuestHomePage(LoggedInUser));
-        }
-
-        private void ProfilePageClick(object sender, RoutedEventArgs e)
-        {
-            var guestProfilePage = new GuestProfilePage(LoggedInUser);
-            MainContent.Navigate(guestProfilePage);
-        }
-
-        private void SearchClick(object sender, RoutedEventArgs e)
-        {
-            var searchPage = new SearchAccommodationPage(LoggedInUser);
-            searchPage.LoggedInUser = LoggedInUser;
-            MainContent.Navigate(searchPage);
-        }
-
-        private void MyBookingsClick(object sender, RoutedEventArgs e)
-        {
-            var bookingsPage = new GuestBookingsPage(LoggedInUser);
-            MainContent.Navigate(bookingsPage);
-        }
-
-        private void MyRequestsClick(object sender, RoutedEventArgs e)
-        {
-            var myRequestsPage = new GuestRequestsPage(LoggedInUser);
-            MainContent.Navigate(myRequestsPage);
-        }
-
-        private void ForumsClick(object sender, RoutedEventArgs e)
-        {
-            var forumsPage = new ForumsPage(LoggedInUser);
-            MainContent.Navigate(forumsPage);
-        }
-        public event PropertyChangedEventHandler PropertyChanged;
-        protected void OnPropertyChanged(string propertyName) =>
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
 }

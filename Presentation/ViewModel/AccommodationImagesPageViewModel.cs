@@ -5,6 +5,7 @@ using System.Windows.Input;
 using BookingApp.Commands;
 using BookingApp.Model;
 using BookingApp.Presentation.View;
+using BookingApp.Services;
 
 namespace BookingApp.Presentation.ViewModel
 {
@@ -14,15 +15,19 @@ namespace BookingApp.Presentation.ViewModel
 
         public string Name => _accommodation.Name;
         public string Location => $"{_accommodation.City}, {_accommodation.Country}";
+        public string AccommodationType => _accommodation.Type.ToString();
+        public int MaxNumOfGuests => _accommodation.MaxGuestsNumber;
+        public int MinNumOfDays => _accommodation.MinReservationDays;
         public ObservableCollection<string> ImagePaths { get; } = new();
 
         public ICommand BackCommand { get; }
 
         public event Action<Page> OnRequestNavigation;
 
-        public AccommodationImagesPageViewModel(Accommodation accommodation)
+        public AccommodationImagesPageViewModel(int accommodationId)
         {
-            _accommodation = accommodation;
+            AccommodationService _accommodationService = new AccommodationService();
+            _accommodation = _accommodationService.GetById(accommodationId);
 
             // Dodaj sve slike u ObservableCollection
             foreach (var img in _accommodation.ImagePaths)

@@ -11,5 +11,5 @@ public class GuestNotificationDto
     public string EndDate { get; set; }
     public string Status { get; set; } // Confirmed / Denied
     public bool IsRead { get; set; }   //da li je kliknuto na see my requests da bi se procitala poruka
-    public DateTime RecievedAt { get; set; }  //kada je vlasnik kliknuo approve/decline
+    public DateTime ReceivedAt { get; set; }  //kada je vlasnik kliknuo approve/decline
 }

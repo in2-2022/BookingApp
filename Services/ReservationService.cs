@@ -76,7 +76,7 @@ public class ReservationService
             bool canBeRated = DateTime.Now <= r.CheckOutDate.AddDays(5) && DateTime.Now >= r.CheckOutDate
                             && !ownerRatingService.HasGuestAlreadyRated(r.Id, r.GuestId);
 
-            bool canBeRescheduled = DateTime.Now <= r.CheckInDate && !r.IsCanceled;
+            bool canBeRescheduled = DateTime.Now < r.CheckInDate && !r.IsCanceled;
 
             bool canBeCancelled = !r.IsCanceled; // ne moze otkazati već otkazanu
             if (canBeCancelled)
@@ -84,6 +84,25 @@ public class ReservationService
                 // minimum 1 dan pre check-in  ili prema vlasnikovom podesavanju
                 int minDeadlineDays = Math.Max(1, accommodation.CancellationDaysNumber);
                 canBeCancelled = DateTime.Now <= r.CheckInDate.AddDays(-minDeadlineDays);
+            }
+            
+            DateTime? cancelUntil = null;
+            if (canBeCancelled)
+            {
+                int minDeadlineDays = Math.Max(1, accommodation.CancellationDaysNumber);
+                cancelUntil = r.CheckInDate.AddDays(-minDeadlineDays);
+            }
+
+            DateTime? rateUntil = null;
+            if (canBeRated)
+            {
+                rateUntil = r.CheckOutDate.AddDays(5);
+            }
+
+            DateTime? rescheduleUntil = null;
+            if (canBeRescheduled)
+            {
+                rescheduleUntil = r.CheckInDate;
             }
 
             return new ReservationDto
@@ -94,7 +113,12 @@ public class ReservationService
                 CheckInDate = r.CheckInDate,
                 CanBeRated = canBeRated,
                 CanBeRescheduled = canBeRescheduled,
-                CanBeCancelled = canBeCancelled
+                CanBeCancelled = canBeCancelled,
+                IsCanceled = r.IsCanceled,
+                FirstImagePath = accommodation.ImagePaths.FirstOrDefault(),
+                CancelUntil = cancelUntil,
+                RateUntil = rateUntil,
+                RescheduleUntil = rescheduleUntil
             };
         }).ToList();
     }

@@ -2,37 +2,103 @@
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       Title="Make a request for reservation date change">
-    <Grid Margin="12">
-        <StackPanel Width="400">
-            <!--
-            <TextBlock x:Name="AccommodationName" FontWeight="Bold" Margin="0,0,0,10"/>
-            <TextBlock>Old start - end:</TextBlock> -->
-            <TextBlock Text="Make a request for reservation date change" FontWeight="Bold" FontSize="18"></TextBlock>
-            <TextBlock Text="{Binding AccommodationName}" FontWeight="Bold" Margin="0,10,0,10"/>
-            <TextBlock>Old start - end:</TextBlock>
-            <TextBlock Margin="0,0,0,10">
-                <Run Text="{Binding OldStart, StringFormat=yyyy-MM-dd}"/>
-                <Run Text=" - "/>
-                <Run Text="{Binding OldEnd, StringFormat=yyyy-MM-dd}"/>
-            </TextBlock>
+    <Page.Resources>
+        <Style x:Key="SmallButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#E6F0F8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="2"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#2E4057"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#B5D5F2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        
+        <Style TargetType="TextBox">
+            <Setter Property="Validation.ErrorTemplate">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <Border BorderBrush="Red" BorderThickness="2">
+                                <AdornedElementPlaceholder />
+                            </Border>
+                            <TextBlock Foreground="Red" Margin="5,0,0,0"
+                                       VerticalAlignment="Center"
+                                       Text="{Binding [0].ErrorContent}" />
+                        </StackPanel>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
 
-            
-            <TextBlock>New Start Date:</TextBlock>
-            <DatePicker SelectedDate="{Binding NewStart}" Margin="0,0,0,10"/>
-            <TextBlock>New End Date:</TextBlock>
-            <DatePicker SelectedDate="{Binding NewEnd}" Margin="0,0,0,10"/>
+        <Style TargetType="DatePicker">
+            <Setter Property="Validation.ErrorTemplate">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <Border BorderBrush="Red" BorderThickness="2">
+                                <AdornedElementPlaceholder/>
+                            </Border>
+                            <TextBlock Foreground="Red" Margin="5,0,0,0"
+                                       VerticalAlignment="Center"
+                                       Text="{Binding [0].ErrorContent}" />
+                        </StackPanel>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
 
-            <TextBlock>Click here to send a date change request to the owner:</TextBlock>
-            <Button Content="Send request" Width="120" Command="{Binding SendRequestCommand}" Margin="0,20,0,0"/>
-            
-            
-            <!--TextBlock>New Start Date:</TextBlock>
-            <DatePicker x:Name="NewStart" Margin="0,0,0,10"/>
-            <TextBlock>New End Date:</TextBlock>
-            <DatePicker x:Name="NewEnd" Margin="0,0,0,10"/>
 
-            <TextBlock>Click here to send a date change request to the owner:</TextBlock>
-            <Button Content="Send request" Width="120" Click="SendRequestClick" Margin="0,10,0,0"/>  --> 
-        </StackPanel>
+    </Page.Resources>
+    <Grid  Margin="20">
+        
+            <StackPanel Orientation="Vertical" HorizontalAlignment="Left" Width="500">
+                
+                <!-- Title -->
+                <TextBlock Text="Request a Reservation Date Change" 
+                           FontSize="28" FontWeight="Bold" 
+                           Foreground="#2E4057"
+                           Margin="0 0 0 20"/>
+
+                <!-- Accommodation Name -->
+                <TextBlock Text="{Binding AccommodationName}" 
+                           FontWeight="Bold" 
+                           FontSize="15"
+                           Foreground="#34495E"
+                           Margin="0 0 0 15"/>
+
+                <!-- Old Dates -->
+                <TextBlock Text="Current reservation dates:" FontWeight="Bold"/>
+                <TextBlock Margin="0 0 0 15" Foreground="Gray">
+                    <Run Text="{Binding OldStart, StringFormat=yyyy-MM-dd}"/>
+                    <Run Text=" - "/>
+                    <Run Text="{Binding OldEnd, StringFormat=yyyy-MM-dd}"/>
+                </TextBlock>
+
+                <!-- New Start Date -->
+                <TextBlock Text="New Start Date:" FontWeight="Bold"/>
+                <DatePicker SelectedDate="{Binding NewStart,  ValidatesOnNotifyDataErrors=True, UpdateSourceTrigger=PropertyChanged}" 
+                            Margin="0 5 0 10" Width="160" HorizontalAlignment="Left"/>
+                
+
+                <!-- New End Date -->
+                <TextBlock Text="New End Date:" FontWeight="Bold"/>
+                <DatePicker SelectedDate="{Binding NewEnd, ValidatesOnNotifyDataErrors=True, UpdateSourceTrigger=PropertyChanged}" 
+                            Margin="0 5 0 70" HorizontalAlignment="Left" Width="160"/>
+                
+
+                <!-- Button -->
+                    <Button Content="Send Request" Margin="0,0,5,0"
+                            Width="300" Height="45"
+                            Style="{StaticResource PrimaryButtonGuest}"
+                            Command="{Binding SendRequestCommand}"
+                            ToolTip="Click here to send this request to the owner"/>
+                
+            </StackPanel>
+       
     </Grid>
 </Page>
