@@ -1,4 +1,5 @@
 using System;
+using System.Collections.ObjectModel;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -11,15 +12,23 @@ public class OwnerRatingDto
     public string GuestName { get; set; }
     public DateTime CheckInDate { get; set; }
     public DateTime CheckOutDate { get; set; }
-    public bool CanBeRated { get; set; }   // true ako nije proslo 5 dana od boravka i nije vec ocenjen
+    public bool CanBeRated { get; set; }
     public int ReservationId { get; set; }
 
-    // ako je već ocenjeno
     public int Cleanliness { get; set; }
     public int OwnerCorrectness { get; set; }
     public string Comment { get; set; }
     public List<string> ImagePaths { get; set; }
-    
-    public List<int> CleanlinessStars => Enumerable.Range(1, Cleanliness).ToList();
-    public List<int> OwnerCorrectnessStars => Enumerable.Range(1, OwnerCorrectness).ToList();
+
+    // ObservableCollection<string> sa 5 elemenata za stars
+    public ObservableCollection<string> CleanlinessStars => GenerateStars(Cleanliness);
+    public ObservableCollection<string> OwnerCorrectnessStars => GenerateStars(OwnerCorrectness);
+
+    private ObservableCollection<string> GenerateStars(int rating)
+    {
+        var stars = new ObservableCollection<string>();
+        for (int i = 1; i <= 5; i++)
+            stars.Add(i <= rating ? "Gold" : "LightGray");
+        return stars;
+    }
 }
