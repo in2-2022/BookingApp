@@ -11,4 +11,5 @@ public interface IOwnerRatingRepository
     List<OwnerRating> GetAllForOwner(int ownerId);
     List<OwnerRating> GetAllForGuest(int guestId);
     int GetNextId();
+    List<OwnerRating> GetByOwnerId(int ownerId);
 }

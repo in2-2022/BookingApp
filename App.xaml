@@ -5,106 +5,112 @@
              xmlns:conv="clr-namespace:BookingApp.Converter"
              xmlns:converters="clr-namespace:BookingApp.Converters"
              StartupUri="Presentation/View/SignInForm.xaml">
+    
     <Application.Resources>
-        <conv:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
-        <converters:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter"/>
-        <converters:RatingToStarsConverter x:Key="RatingToStarsConverter"/>
-        
-        
-        <!--  Primary Button -->
-        <Style x:Key="PrimaryButtonGuest" TargetType="Button">
-            <Setter Property="Background" Value="#7d75ff"/>
-            <Setter Property="Foreground" Value="White"/>
-            <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="Padding" Value="8,4"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Margin" Value="5"/>
-            <Setter Property="HorizontalAlignment" Value="Left"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}" >
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-            <Style.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="#8d87f5"/>
-                </Trigger>
-            <!-- Disabled -->
-            <Trigger Property="IsEnabled" Value="False">
-                <Setter Property="Background" Value="#C0C0C0"/> 
-                <Setter Property="Foreground" Value="#808080"/> 
-                <Setter Property="Cursor" Value="Arrow"/> 
-            </Trigger>
-            </Style.Triggers>
-        </Style>
+        <ResourceDictionary>
+            <!-- Merged dictionaries za teme -->
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Themes/LightTheme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
 
-        <!-- Secondary Button -->
-        <Style x:Key="SecondaryButtonGuest" TargetType="Button" BasedOn="{StaticResource PrimaryButtonGuest}">
-            <Setter Property="Background" Value="#D0E3F5"/>
-            <Setter Property="Foreground" Value="#2E4057"/>
-            <Style.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="#b9d2f0"/> 
-                    <Setter Property="Foreground" Value="#1f2d3d"/> 
-                </Trigger>
-                <Trigger Property="IsPressed" Value="True">
-                    <Setter Property="Background" Value="#a7c8ec"/> 
-                </Trigger>
-            </Style.Triggers>
-        </Style>
+            <!-- Converters -->
+            <conv:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+            <converters:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter"/>
+            <converters:RatingToStarsConverter x:Key="RatingToStarsConverter"/>
 
-        <!-- Danger Button -->
-        <Style x:Key="DangerButtonGuest" TargetType="Button" BasedOn="{StaticResource PrimaryButtonGuest}">
-            <Setter Property="Background" Value="#E57373"/>
-            <Setter Property="Foreground" Value="White"/>
-            <Style.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="#C62828"/>
-                </Trigger>
-            </Style.Triggers>
-        </Style>
-        
-        <!--Small button (+/-) -->
-        <Style x:Key="SmallButtonStyle" TargetType="Button">
-            <Setter Property="Background" Value="#E6F0F8"/>
-            <Setter Property="BorderThickness" Value="0.4"/>
-            <Setter Property="Padding" Value="2"/>
-            <Setter Property="Margin" Value="0"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="Foreground" Value="#2E4057"/>
-            <Style.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Background" Value="#B5D5F2"/>
-                </Trigger>
-            </Style.Triggers>
-        </Style>
-        
-        <!-- Highlight for demo -->
-        <Style x:Key="HighlightButtonStyleSecondary" TargetType="Button" BasedOn="{StaticResource SecondaryButtonGuest}">
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding IsButtonHighlighted}" Value="True">
-                    <Setter Property="Background" Value="Orange"/>
-                    <Setter Property="Foreground" Value="Black"/>
-                    <!--Setter Property="BorderThickness" Value="3"/> -->
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
-        
-        <Style x:Key="HighlightButtonStylePrimary" TargetType="Button" BasedOn="{StaticResource PrimaryButtonGuest}">
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding IsButtonHighlighted}" Value="True">
-                    <Setter Property="Background" Value="Orange"/>
-                    <Setter Property="Foreground" Value="Black"/>
-                    <!--Setter Property="BorderThickness" Value="3"/> -->
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
-       
+            <!-- Primary Button -->
+            <Style x:Key="PrimaryButtonGuest" TargetType="Button">
+                <Setter Property="Background" Value="#7d75ff"/>
+                <Setter Property="Foreground" Value="White"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="Padding" Value="8,4"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Margin" Value="5"/>
+                <Setter Property="HorizontalAlignment" Value="Left"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="#8d87f5"/>
+                    </Trigger>
+                    <Trigger Property="IsEnabled" Value="False">
+                        <Setter Property="Background" Value="#C0C0C0"/> 
+                        <Setter Property="Foreground" Value="#808080"/> 
+                        <Setter Property="Cursor" Value="Arrow"/> 
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- Secondary Button -->
+            <Style x:Key="SecondaryButtonGuest" TargetType="Button" BasedOn="{StaticResource PrimaryButtonGuest}">
+                <Setter Property="Background" Value="#D0E3F5"/>
+                <Setter Property="Foreground" Value="#2E4057"/>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="#b9d2f0"/> 
+                        <Setter Property="Foreground" Value="#1f2d3d"/> 
+                    </Trigger>
+                    <Trigger Property="IsPressed" Value="True">
+                        <Setter Property="Background" Value="#a7c8ec"/> 
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- Danger Button -->
+            <Style x:Key="DangerButtonGuest" TargetType="Button" BasedOn="{StaticResource PrimaryButtonGuest}">
+                <Setter Property="Background" Value="#E57373"/>
+                <Setter Property="Foreground" Value="White"/>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="#C62828"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- Small button (+/-) -->
+            <Style x:Key="SmallButtonStyle" TargetType="Button">
+                <Setter Property="Background" Value="#E6F0F8"/>
+                <Setter Property="BorderThickness" Value="0.4"/>
+                <Setter Property="Padding" Value="2"/>
+                <Setter Property="Margin" Value="0"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="Foreground" Value="#2E4057"/>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="#B5D5F2"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- Highlight for demo - Secondary -->
+            <Style x:Key="HighlightButtonStyleSecondary" TargetType="Button" BasedOn="{StaticResource SecondaryButtonGuest}">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsButtonHighlighted}" Value="True">
+                        <Setter Property="Background" Value="Orange"/>
+                        <Setter Property="Foreground" Value="Black"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- Highlight for demo - Primary -->
+            <Style x:Key="HighlightButtonStylePrimary" TargetType="Button" BasedOn="{StaticResource PrimaryButtonGuest}">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding IsButtonHighlighted}" Value="True">
+                        <Setter Property="Background" Value="Orange"/>
+                        <Setter Property="Foreground" Value="Black"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+        </ResourceDictionary>
     </Application.Resources>
 </Application>
