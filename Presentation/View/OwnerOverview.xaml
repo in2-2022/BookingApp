@@ -1,28 +1,217 @@
 <Window x:Class="BookingApp.Presentation.View.OwnerOverview"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Owner Overview" Height="600" Width="900"
-        WindowStartupLocation="CenterScreen">
-    <Grid>
+        xmlns:local="clr-namespace:BookingApp.Presentation.View"
+        Title="Owner Overview" Height="800" Width="1000"
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized" KeyDown="Window_KeyDown">  
+
+
+    <!-- Glavni Grid sa pozadinom -->
+    <Grid Background="{DynamicResource BackgroundBrush}">
+
+        <!-- Row i Column definicije -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/> <!-- Header -->
+            <RowDefinition Height="*"/> <!-- Content -->
+        </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="150"/>
-            <!-- Sidebar -->
-            <ColumnDefinition Width="*"/>
-            <!-- Main content -->
+            <ColumnDefinition Width="220"/> <!-- Sidebar -->
+            <ColumnDefinition Width="1"/>   <!-- Separator -->
+            <ColumnDefinition Width="*"/>   <!-- Main content -->
         </Grid.ColumnDefinitions>
 
-        <!-- Sidebar -->
-        <StackPanel Background="#EEE" >
-            <TextBlock Text="Owner Menu" FontWeight="Bold" FontSize="16" Margin="0 0 0 20" HorizontalAlignment="Center"/>
-            <Button Content="Home" Margin="10" Click="Home_Click"/>
-            <Button Content="Add New Accommodation" Margin="10" Click="AddAccommodation_Click"/>
-            <Button Content="All Accommodations" Margin="10" Click="AllAccommodations_Click"/>
-            <Button Content="My Reservations" Margin="10" Click="MyReservations_Click"/>
-            <Button Content="Ratings from Guests" Margin="10" Click="RatingsFromGuests_Click"/>
-            <Button Content="Rescheduling Requests" Margin="10" Click="ReschedulingRequests_Click"/>
-        </StackPanel>
+        <!-- Header -->
+        <Grid Grid.Row="0" Grid.ColumnSpan="3" Background="#563165" Height="60">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />   <!-- Naslov levo -->
+                <ColumnDefinition Width="Auto" /> <!-- Toggle i ikonice desno -->
+            </Grid.ColumnDefinitions>
 
-        <!-- Main content area -->
-        <Frame x:Name="MainContent" Grid.Column="1" NavigationUIVisibility="Hidden"/>
+            <!-- Naslov -->
+            <TextBlock Text="BooKing"
+                       FontSize="28"
+                       FontWeight="Bold"
+                       Foreground="White"
+                       VerticalAlignment="Center"
+                       Grid.Column="0"
+                       Margin="35,0,0,0"/>
+            
+            
+
+            <!-- Toggle i dugmad desno -->
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Grid.Column="1">
+                <Button Name="HelpButton" Content="❔" Width="30" Height="30" Margin="10,0,40,0" HorizontalAlignment="Center"
+                    Click="HelpButton_Click"
+                    ToolTip="Prikaži listu prečica (F1)" />
+                
+                <!-- Toggle sa ikonama (moon / sun) -->
+                <Grid Width="140" Height="40" Margin="0,0,25,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <Image Source="/Resources/Images/moon.png" Width="28" Height="28" Grid.Column="0" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                    
+                    <ToggleButton x:Name="ThemeToggle" Width="50" Height="30" Grid.Column="1" Checked="ThemeToggle_Checked" Unchecked="ThemeToggle_Unchecked">
+                        <ToggleButton.Template>
+                            <ControlTemplate TargetType="ToggleButton">
+                                <Grid Width="50" Height="30">
+                                    <Border x:Name="BackgroundBorder" Background="LightGray" CornerRadius="15"/>
+                                    <Ellipse x:Name="Thumb" Width="26" Height="26" Fill="White" Margin="2" HorizontalAlignment="Left"/>
+                                </Grid>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsChecked" Value="True">
+                                        <Setter TargetName="BackgroundBorder" Property="Background" Value="DarkGray"/>
+                                        <Setter TargetName="Thumb" Property="HorizontalAlignment" Value="Right"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </ToggleButton.Template>
+                    </ToggleButton>
+
+                    <Image Source="/Resources/Images/sun.png" Width="28" Height="28" Grid.Column="2" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                </Grid>
+
+                <!-- Bell dugme -->
+                <Button x:Name="NotificationButton"
+                        Width="42" Height="42"  
+                        Margin="10,0,35,0"
+                        Background="Transparent" 
+                        BorderThickness="0"
+                        Click="NotificationButton_Click"
+                        Focusable="False">
+                    <Grid>
+                        <Image x:Name="NotificationIcon" Source="{DynamicResource BellIcon}" 
+                               Width="32" Height="32" 
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <Ellipse x:Name="NotificationDot" Width="10" Height="10" Fill="Red" 
+                                 HorizontalAlignment="Right" VerticalAlignment="Top" 
+                                 Visibility="Collapsed"/>
+                    </Grid>
+                </Button>
+
+                
+                <!-- Logout dugme -->
+                <Button Width="43" Height="43" Background="Transparent" BorderThickness="0" Margin="0,0,25,0" Click="LogoutClick">
+                    <Image Source="/Resources/Images/logout.png" Stretch="Uniform"/>
+                </Button>
+
+            </StackPanel>
+        </Grid>
+        
+        <!-- Sidebar -->
+        <ScrollViewer Grid.Row="1" Grid.Column="0" Background="{DynamicResource BackgroundBrush}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Width="260" Margin="10,20,10,20">
+                <StackPanel.Resources>
+                    <Style TargetType="Button" x:Key="SidebarButtonModernStyle">
+                        <Setter Property="Background" Value="{DynamicResource BackgroundBrush}"/>
+                        <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
+                        <Setter Property="FontSize" Value="14"/>
+                        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                        <Setter Property="Padding" Value="10,8"/>
+                        <Setter Property="Margin" Value="5,5"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Grid>
+                                        <Border x:Name="SideLine"
+                                                Width="4"
+                                                Background="{DynamicResource AccentBrush}" 
+                                                HorizontalAlignment="Left"
+                                                CornerRadius="2"
+                                                Opacity="0"
+                                                Margin="0,2,0,2"/>
+                                        <Border x:Name="BackgroundBorder"
+                                                Background="{TemplateBinding Background}"
+                                                CornerRadius="5"
+                                                Margin="4,0,0,0"/>
+                                        <StackPanel Orientation="Horizontal" Margin="12,0,0,0" VerticalAlignment="Center">
+                                            <Image Source="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Width="20" Height="20" Margin="0,0,10,0"/>
+                                            <TextBlock Text="{TemplateBinding Content}" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Grid>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="SideLine" Property="Opacity" Value="1"/>
+                                            <Setter TargetName="BackgroundBorder" Property="Background" Value="{DynamicResource SidebarHoverBrush}"/>
+                                        </Trigger>
+                                        <Trigger Property="IsPressed" Value="True">
+                                            <Setter TargetName="BackgroundBorder" Property="Background" Value="{DynamicResource SidebarPressedBrush}"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </StackPanel.Resources>
+
+                <!-- Dugmad -->
+                <Button Content="My Accommodations" Style="{StaticResource SidebarButtonModernStyle}" Click="MyAccommodations_Click" Tag="/Resources/Images/img_home.png"/>
+                <!--Button Content="Forums" Style="{StaticResource SidebarButtonModernStyle}" Click="Forums_Click" Tag="/Resources/Images/img_forum.png"/-->
+                <Button Content="My Reservations" Style="{StaticResource SidebarButtonModernStyle}" Click="ReschedulingRequests_Click" Tag="/Resources/Images/img_customer.png"/>
+                <Button Content="Ratings From Guests" Style="{StaticResource SidebarButtonModernStyle}" Click="RatingsFromGuests_Click" Tag="/Resources/Images/img_forum.png/"/>
+                <Button Content="Reservations" Style="{StaticResource SidebarButtonModernStyle}" Click="MyReservations_Click" Tag="/Resources/Images/img_forum.png/"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Separator linija -->
+        <Border Grid.Row="1" Grid.Column="1" Width="1" Background="{DynamicResource SeparatorBrush}"/>
+
+        <!-- Main content -->
+        <Frame x:Name="MainContent" Grid.Row="1" Grid.Column="2" NavigationUIVisibility="Hidden"/>
+        
+        <!-- Help panel -->
+        <Border Name="HelpPanel" Grid.RowSpan="2" Grid.ColumnSpan="3"
+                Background="#AA000000" Visibility="Collapsed"
+                HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                Padding="20" CornerRadius="10">
+            <StackPanel Background="White" Width="400" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock Text="Prečice tastature:" FontWeight="Bold" FontSize="16" Margin="0,0,0,10"/>
+                <TextBlock Text="Ctrl + N: Dodaj novi smeštaj" Margin="0,0,0,5"/>
+                <TextBlock Text="Ctrl + R: Generiši PDF izveštaj" Margin="0,0,0,5"/>
+                <TextBlock Text="F1: Prikaz ovog help panela" Margin="0,0,0,5"/>
+                <TextBlock Text="Tab / Shift+Tab: Navigacija kroz kontrole" Margin="0,0,0,5"/>
+                <TextBlock Text="Enter: Potvrda akcije / dugmeta" Margin="0,0,0,5"/>
+                <TextBlock Text="Esc: Zatvori help panel" Margin="0,10,0,0"/>
+                <Button Content="Zatvori" Width="80" HorizontalAlignment="Right" Margin="0,10,0,0"
+                        Click="CloseHelpPanel_Click"/>
+            </StackPanel>
+        </Border>
+        
+        <!-- Panel za notifikacije -->
+        <Border x:Name="NotificationPanel"
+                Grid.RowSpan="2" Grid.ColumnSpan="3"
+                Background="White"
+                BorderBrush="Gray" BorderThickness="1" CornerRadius="5"
+                Width="260" Height="300"
+                Visibility="Collapsed"
+                HorizontalAlignment="Right" VerticalAlignment="Top"
+                Margin="0,60,50,0"
+                Canvas.ZIndex="1000">
+            <StackPanel>
+                <TextBlock Text="Notifications" FontWeight="Bold" FontSize="16" Margin="10" HorizontalAlignment="Center"/>
+                <ScrollViewer>
+                    <ItemsControl x:Name="NotificationList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="LightGray" BorderThickness="0,0,0,1" Padding="5">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Message}" TextWrapping="Wrap"/>
+                                        <Button Content="Go" Width="50" Margin="0,5,0,0" Click="NotificationAction_Click"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </StackPanel>
+        </Border>
+
+
+        
     </Grid>
 </Window>
