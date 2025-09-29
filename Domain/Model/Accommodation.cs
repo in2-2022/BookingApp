@@ -25,6 +25,8 @@ namespace BookingApp.Model
         public int MinReservationDays { get; set; }
         public int CancellationDaysNumber  { get; set; }
         public List<string> ImagePaths { get; set; }
+        
+        public string CityCountry => $"{City}, {Country}";
 
         public Accommodation()
         {}

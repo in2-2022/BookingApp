@@ -61,4 +61,9 @@ public class OwnerRatingRepository: IOwnerRatingRepository
         return _ownerRatings.Max(r => r.Id) + 1;
     }
     
+    public List<OwnerRating> GetByOwnerId(int ownerId)
+    {
+        return _ownerRatings.Where(r => r.OwnerId == ownerId).ToList();
+    }
+    
 }

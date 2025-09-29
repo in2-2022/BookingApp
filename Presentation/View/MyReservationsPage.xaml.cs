@@ -38,7 +38,7 @@ namespace BookingApp.Presentation.View
                 .ToList();
 
             ReservationsList.ItemsSource = reservations;
-            ShowUnratedReminder(reservations);
+            //ShowUnratedReminder(reservations);
         }
 
 
@@ -72,6 +72,36 @@ namespace BookingApp.Presentation.View
                 };
             }
         }
+        
+        public List<Notification> GetUnratedGuestNotifications()
+        {
+            var myAccommodations = _accommodationService.GetAll()
+                .Where(a => a.OwnerId == LoggedInUser.Id);
+
+            var notifications = new List<Notification>();
+
+            foreach (var acc in myAccommodations)
+            {
+                var reservations = GetReservationsForAccommodation(acc)
+                    .Where(r => r.CanRate);
+
+                foreach (var r in reservations)
+                {
+                    notifications.Add(new Notification
+                    {
+                        Message = $"You have {r.GuestName} to rate for {r.AccommodationName}",
+                        Action = () =>
+                        {
+                            // Možeš otvoriti MyReservationsPage i fokusirati taj reservation
+                            MessageBox.Show($"Open rating for {r.GuestName} at {r.AccommodationName}");
+                        }
+                    });
+                }
+            }
+
+            return notifications;
+        }
+
 
         private void ShowUnratedReminder(List<ReservationViewModel> reservations)
         {
