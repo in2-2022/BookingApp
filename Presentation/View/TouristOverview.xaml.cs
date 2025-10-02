@@ -71,6 +71,13 @@ public partial class TouristOverview : Window
             MyRequestsPage myRequestsPage = new MyRequestsPage(_loggedInUser.Id);
             MainContent.Navigate(myRequestsPage);
         }
+        
+        private void RequestStatistics_Click(object sender, RoutedEventArgs e)
+        {
+            var statisticsPage = new RequestStatisticsPage(_loggedInUser.Id);
+            MainContent.Navigate(statisticsPage);
+        }
+
 
         
 }

@@ -8,39 +8,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="64ae32ca-9d77-47df-a991-a05566282fd5" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Domain/Model/AccomodationStatistics.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Presentation/View/AccommodationDetailsWindow.xaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Presentation/View/AccommodationDetailsWindow.xaml.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Presentation/View/ReportWindow.xaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Presentation/View/ReportWindow.xaml.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Services/Dtos/NotificationDto.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Services/OwnerReportService.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Themes/DarkTheme.xaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Themes/LightTheme.xaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Presentation/View/RequestStatisticsPage.xaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Presentation/View/RequestStatisticsPage.xaml.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Services/Dtos/TourRequestStatisticsDto.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/App.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/App.xaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/BookingApp.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/BookingApp.csproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/Model/Accommodation.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Model/Accommodation.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Domain/RepositoryInterfaces/IOwnerRatingRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/RepositoryInterfaces/IOwnerRatingRepository.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/AddAccommodationPage.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/AddAccommodationPage.xaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/AddAccommodationPage.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/AddAccommodationPage.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/AllAccommodationsPage.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/AllAccommodationsPage.xaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/AllAccommodationsPage.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/AllAccommodationsPage.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/GuestRatingWindow.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/GuestRatingWindow.xaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/MyReservationsPage.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/MyReservationsPage.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/OwnerOverview.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/OwnerOverview.xaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/OwnerOverview.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/OwnerOverview.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/ReschedulingRequestsView.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/ReschedulingRequestsView.xaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/ReschedulingRequestsView.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/ReschedulingRequestsView.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/SignInForm.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/SignInForm.xaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Repository/OwnerRatingRepository.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Repository/OwnerRatingRepository.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Resources/Data/accommodation.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/accommodation.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Resources/Data/guestNotifications.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/guestNotifications.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Resources/Data/guestRating.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/guestRating.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Resources/Data/reschedulingRequests.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/reschedulingRequests.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Resources/Data/reservations.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/reservations.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Resources/Data/users.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/users.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Services/Dtos/OwnerRatingDto.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Services/Dtos/OwnerRatingDto.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Resources/Data/tour-requests.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/tour-requests.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Services/TourRequestService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Services/TourRequestService.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -105,7 +80,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "owner/diagrams",
+    "git-widget-placeholder": "SIMS-KT3",
     "ignore.virus.scanning.warn.message": "true",
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.eslint": "true",
