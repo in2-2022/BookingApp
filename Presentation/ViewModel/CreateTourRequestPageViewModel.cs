@@ -47,7 +47,7 @@ public class CreateTourRequestPageViewModel : BaseViewModel
                 string.IsNullOrWhiteSpace(Description) ||
                 string.IsNullOrWhiteSpace(Language) ||
                 string.IsNullOrWhiteSpace(PeopleCount) ||
-                string.IsNullOrWhiteSpace(PeopleInfo) ||
+                //string.IsNullOrWhiteSpace(PeopleInfo) ||
                 !StartDate.HasValue ||
                 !EndDate.HasValue)
             {
@@ -76,11 +76,15 @@ public class CreateTourRequestPageViewModel : BaseViewModel
                 Description = Description.Trim(),
                 Language = Language.Trim(),
                 PeopleCount = peopleCount,
-                PeopleInfo = PeopleInfo.Trim(),
+                //PeopleInfo = PeopleInfo.Trim(),
                 StartDate = StartDate.Value,
                 EndDate = EndDate.Value,
                 Status = TourRequestStatus.OnHold
+                
+                
             };
+            
+            MessageBox.Show("Tour request created successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
             
             // Navigacija
             //NavigateToMyRequestsPageAction?.Invoke();

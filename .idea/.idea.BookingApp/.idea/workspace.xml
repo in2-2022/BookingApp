@@ -9,13 +9,10 @@
   <component name="ChangeListManager">
     <list default="true" id="64ae32ca-9d77-47df-a991-a05566282fd5" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/ComplexTourRequestPage.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/ComplexTourRequestPage.xaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/SearchedToursPage.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/SearchedToursPage.xaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/TourStatisticsPage.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TourStatisticsPage.xaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/ViewModel/AllReservationsPageViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/ViewModel/AllReservationsPageViewModel.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/ViewModel/ComplexTourRequestPageViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/ViewModel/ComplexTourRequestPageViewModel.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/ViewModel/SearchedToursPageViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/ViewModel/SearchedToursPageViewModel.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/ViewModel/TourStatisticsPageViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/ViewModel/TourStatisticsPageViewModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/ViewModel/CreateTourRequestPageViewModel.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/ViewModel/CreateTourRequestPageViewModel.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Resources/Data/tour-reservations.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/tour-reservations.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Resources/Data/tour-reviews.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/tour-reviews.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Resources/Data/tours.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/tours.csv" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -166,7 +163,9 @@
       <workItem from="1758547098485" duration="1949000" />
       <workItem from="1758549160222" duration="26476000" />
       <workItem from="1758637524043" duration="7624000" />
-      <workItem from="1758698215919" duration="3610000" />
+      <workItem from="1758698215919" duration="5060000" />
+      <workItem from="1758709572620" duration="4405000" />
+      <workItem from="1758745036327" duration="1221000" />
     </task>
     <task id="LOCAL-00001" summary="napravljena klasa Tour">
       <option name="closed" value="true" />
