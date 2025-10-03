@@ -72,7 +72,6 @@ public class TourRequestService
         }
     }
 
-    // Statistics methods for guides
     
     public List<string> GetAllLocations()
     {
@@ -98,7 +97,6 @@ public class TourRequestService
     {
         var allRequests = _repository.GetAll();
         
-        // Filter by location if specified
         if (!string.IsNullOrEmpty(location))
         {
             allRequests = allRequests
@@ -106,7 +104,6 @@ public class TourRequestService
                 .ToList();
         }
         
-        // Filter by language if specified
         if (!string.IsNullOrEmpty(language))
         {
             allRequests = allRequests
@@ -124,7 +121,6 @@ public class TourRequestService
 
         if (year.HasValue)
         {
-            // Monthly statistics for specific year
             var yearRequests = allRequests
                 .Where(r => r.StartDate.Year == year.Value || r.EndDate.Year == year.Value)
                 .ToList();
@@ -145,7 +141,6 @@ public class TourRequestService
         }
         else
         {
-            // Yearly statistics
             var years = allRequests
                 .SelectMany(r => new[] { r.StartDate.Year, r.EndDate.Year })
                 .Distinct()
@@ -172,8 +167,6 @@ public class TourRequestService
             .OrderByDescending(y => y)
             .ToList();
     }
-
-    // NEW METHODS for most wanted location and language
     
     public string GetMostWantedLocation()
     {
