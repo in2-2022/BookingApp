@@ -1,17 +1,19 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using BookingApp.Domain.Model;
 using BookingApp.Domain.RepositoryInterfaces;
 using BookingApp.Repository;
+using BookingApp.Services.Dtos;
 
 namespace BookingApp.Services;
 
 public class TourRequestService
 {
-    //private readonly TourRequestRepository _repository;
     private readonly ITourRequestRepository _repository;
+    
     public TourRequestService()
     {
-        //_repository = new TourRequestRepository();
         _repository = Injector.CreateInstance<ITourRequestRepository>();
     }
 
@@ -68,5 +70,106 @@ public class TourRequestService
             request.Status = TourRequestStatus.Invalid;
             _repository.Update(request);
         }
+    }
+
+    // Statistics methods for guides
+    
+    public List<string> GetAllLocations()
+    {
+        var requests = _repository.GetAll();
+        return requests
+            .Select(r => $"{r.City}, {r.Country}")
+            .Distinct()
+            .OrderBy(loc => loc)
+            .ToList();
+    }
+
+    public List<string> GetAllLanguages()
+    {
+        var requests = _repository.GetAll();
+        return requests
+            .Select(r => r.Language)
+            .Distinct()
+            .OrderBy(lang => lang)
+            .ToList();
+    }
+
+    public TourRequestStatisticsDto GetStatistics(string location = null, string language = null, int? year = null)
+    {
+        var allRequests = _repository.GetAll();
+        
+        // Filter by location if specified
+        if (!string.IsNullOrEmpty(location))
+        {
+            allRequests = allRequests
+                .Where(r => $"{r.City}, {r.Country}" == location)
+                .ToList();
+        }
+        
+        // Filter by language if specified
+        if (!string.IsNullOrEmpty(language))
+        {
+            allRequests = allRequests
+                .Where(r => r.Language == language)
+                .ToList();
+        }
+
+        var stats = new TourRequestStatisticsDto
+        {
+            Location = location ?? "All Locations",
+            Language = language ?? "All Languages",
+            Year = year ?? 0,
+            TotalRequests = allRequests.Count
+        };
+
+        if (year.HasValue)
+        {
+            // Monthly statistics for specific year
+            var yearRequests = allRequests
+                .Where(r => r.StartDate.Year == year.Value || r.EndDate.Year == year.Value)
+                .ToList();
+
+            for (int month = 1; month <= 12; month++)
+            {
+                var count = yearRequests
+                    .Count(r => (r.StartDate.Year == year.Value && r.StartDate.Month == month) ||
+                               (r.EndDate.Year == year.Value && r.EndDate.Month == month) ||
+                               (r.StartDate.Year == year.Value && r.EndDate.Year == year.Value && 
+                                r.StartDate.Month <= month && r.EndDate.Month >= month));
+                
+                if (count > 0)
+                {
+                    stats.MonthlyStats[month] = count;
+                }
+            }
+        }
+        else
+        {
+            // Yearly statistics
+            var years = allRequests
+                .SelectMany(r => new[] { r.StartDate.Year, r.EndDate.Year })
+                .Distinct()
+                .OrderBy(y => y);
+
+            foreach (var y in years)
+            {
+                var count = allRequests
+                    .Count(r => r.StartDate.Year == y || r.EndDate.Year == y);
+                
+                stats.YearlyStats[y] = count;
+            }
+        }
+
+        return stats;
+    }
+
+    public List<int> GetAvailableYears()
+    {
+        var requests = _repository.GetAll();
+        return requests
+            .SelectMany(r => new[] { r.StartDate.Year, r.EndDate.Year })
+            .Distinct()
+            .OrderByDescending(y => y)
+            .ToList();
     }
 }

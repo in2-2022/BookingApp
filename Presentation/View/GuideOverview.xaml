@@ -293,12 +293,19 @@
                                     AutomationProperties.Name="Navigate to Tour Cancellations"
                                     AutomationProperties.HelpText="Manage tour cancellations and refunds"/>
                             
+                            <Button x:Name="TourRequestStatisticsButton"
+                                    Content="Tour Request Statistics" 
+                                    Style="{StaticResource NavigationButtonStyle}"
+                                    Click="TourRequestStatistics_Click"
+                                    AutomationProperties.Name="Navigate to Tour Request Statistics"
+                                    AutomationProperties.HelpText="View statistics about tour requests by location and language"/>
+                            
                             <!-- Separator -->
                             <Border Height="1" 
                                     Background="#34495E" 
                                     Margin="20,15"/>
                             
-                                                  </StackPanel>
+                        </StackPanel>
                     </ScrollViewer>
                     
                     <!-- Drawer Footer -->
