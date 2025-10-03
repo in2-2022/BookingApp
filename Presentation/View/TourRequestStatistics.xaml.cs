@@ -24,21 +24,18 @@ namespace BookingApp.View
 
         private void LoadFilters()
         {
-            // Load locations
             _locations = _tourRequestService.GetAllLocations();
             var locationItems = new List<string> { "All Locations" };
             locationItems.AddRange(_locations);
             LocationComboBox.ItemsSource = locationItems;
             LocationComboBox.SelectedIndex = 0;
 
-            // Load languages
             _languages = _tourRequestService.GetAllLanguages();
             var languageItems = new List<string> { "All Languages" };
             languageItems.AddRange(_languages);
             LanguageComboBox.ItemsSource = languageItems;
             LanguageComboBox.SelectedIndex = 0;
 
-            // Load years
             _years = _tourRequestService.GetAvailableYears();
             var yearItems = new List<string> { "All Years" };
             yearItems.AddRange(_years.Select(y => y.ToString()));
@@ -48,7 +45,6 @@ namespace BookingApp.View
 
         private void LoadStatistics()
         {
-            // Get selected filters
             string selectedLocation = LocationComboBox.SelectedIndex > 0 
                 ? LocationComboBox.SelectedItem.ToString() 
                 : null;
@@ -61,20 +57,16 @@ namespace BookingApp.View
                 ? int.Parse(YearComboBox.SelectedItem.ToString()) 
                 : (int?)null;
 
-            // Get statistics
-            var stats = _tourRequestService.GetStatistics(selectedLocation, selectedLanguage, selectedYear);
+            var stats = _tourRequestService.GetTourRequestStatistics(selectedLocation, selectedLanguage, selectedYear);
 
-            // Update summary
             SelectedLocationText.Text = stats.Location;
             SelectedLanguageText.Text = stats.Language;
             TotalRequestsText.Text = stats.TotalRequests.ToString();
 
-            // Update statistics list
             List<StatisticItem> statisticItems = new List<StatisticItem>();
 
             if (selectedYear.HasValue)
             {
-                // Monthly statistics
                 StatisticsTitle.Text = $"Monthly Statistics for {selectedYear.Value}";
                 
                 if (stats.MonthlyStats.Any())
@@ -97,7 +89,6 @@ namespace BookingApp.View
             }
             else
             {
-                // Yearly statistics
                 StatisticsTitle.Text = "Yearly Statistics";
                 
                 if (stats.YearlyStats.Any())
@@ -116,7 +107,6 @@ namespace BookingApp.View
                 }
             }
 
-            // Display results
             if (statisticItems.Any())
             {
                 StatisticsListView.ItemsSource = statisticItems;
