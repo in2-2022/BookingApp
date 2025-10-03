@@ -12,12 +12,49 @@ namespace BookingApp.View.GuideView
     {
         private readonly TourAdderViewModel _viewModel;
 
-        
         public TourAdder()
         {
             InitializeComponent();
             _viewModel = new TourAdderViewModel();
             this.DataContext = _viewModel;
+            
+            // Load suggestions when page loads
+            LoadSuggestions();
+        }
+
+        private void LoadSuggestions()
+        {
+            var (location, language) = _viewModel.GetMostWantedSuggestions();
+            
+            if (!string.IsNullOrEmpty(location))
+            {
+                SuggestedLocationButton.Content = $"Get Most Wanted Location";
+                SuggestedLocationButton.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                SuggestedLocationButton.Visibility = Visibility.Collapsed;
+            }
+            
+            if (!string.IsNullOrEmpty(language))
+            {
+                SuggestedLanguageButton.Content = $"Get Most Wanted Language";
+                SuggestedLanguageButton.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                SuggestedLanguageButton.Visibility = Visibility.Collapsed;
+            }
+        }
+
+        private void SelectMostWantedLocation(object sender, RoutedEventArgs e)
+        {
+            _viewModel.ApplyMostWantedLocationSuggestion();
+        }
+
+        private void SelectMostWantedLanguage(object sender, RoutedEventArgs e)
+        {
+            _viewModel.ApplyMostWantedLanguageSuggestion();
         }
         
         private void AddKeyPoint(object sender, RoutedEventArgs e)
@@ -67,8 +104,8 @@ namespace BookingApp.View.GuideView
 
         private void AddImagePath(object sender, RoutedEventArgs e)
         {
-                _viewModel.AddImagePath();
-                imagePathTextBox.Clear();
+            _viewModel.AddImagePath();
+            imagePathTextBox.Clear();
         }
 
         private void RemoveImagePath(object sender, RoutedEventArgs e)

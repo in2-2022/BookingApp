@@ -79,6 +79,22 @@
             </Style.Triggers>
         </Style>
         
+        <Style x:Key="SuggestionButtonStyle" TargetType="Button">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background" Value="#FFA500"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,5,0,0"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#FF8C00"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        
         <Style x:Key="RemoveButtonStyle" TargetType="Button">
             <Setter Property="FontSize" Value="12"/>
             <Setter Property="FontWeight" Value="Bold"/>
@@ -171,8 +187,13 @@
                                 <TextBlock Text="Location:" Style="{StaticResource FieldLabelStyle}"/>
                                 <TextBox Text="{Binding Location, UpdateSourceTrigger=PropertyChanged}" 
                                          Style="{StaticResource InputTextBoxStyle}"/>
+                                <Button x:Name="SuggestedLocationButton"
+                                        Style="{StaticResource SuggestionButtonStyle}"
+                                        Click="SelectMostWantedLocation"
+                                        Content="Use Most Wanted Location"
+                                        Visibility="Collapsed"/>
 
-                                <TextBlock Text="Description:" Style="{StaticResource FieldLabelStyle}"/>
+                                <TextBlock Text="Description:" Style="{StaticResource FieldLabelStyle}" Margin="0,10,0,5"/>
                                 <TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}" 
                                          Style="{StaticResource InputTextBoxStyle}"
                                          AcceptsReturn="True" Height="90" TextWrapping="Wrap"
@@ -198,6 +219,11 @@
                                 <ComboBox ItemsSource="{Binding Languages}"
                                           SelectedItem="{Binding Language, Mode=TwoWay}"
                                           Style="{StaticResource InputComboBoxStyle}"/>
+                                <Button x:Name="SuggestedLanguageButton"
+                                        Style="{StaticResource SuggestionButtonStyle}"
+                                        Click="SelectMostWantedLanguage"
+                                        Content="Use Most Wanted Language"
+                                        Visibility="Collapsed"/>
                                 
                                 <Grid Margin="0,10,0,0">
                                     <Grid.ColumnDefinitions>

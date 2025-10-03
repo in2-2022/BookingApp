@@ -8,12 +8,14 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Forms;
 using MessageBox = System.Windows.MessageBox;
+
 namespace BookingApp.ViewModels
 {
     public class TourAdderViewModel : ViewModelBase, INotifyPropertyChanged
     {
         private readonly TourService _tourService;
         private readonly TourTrackingService _tourTrackingService;
+        private readonly TourRequestService _tourRequestService;
 
         public ObservableCollection<DateTime> StartDates { get; set; } = new ObservableCollection<DateTime>();
         public ObservableCollection<string> ImagePaths { get; set; } = new ObservableCollection<string>();
@@ -74,9 +76,40 @@ namespace BookingApp.ViewModels
         {
             _tourService = new TourService();
             _tourTrackingService = new TourTrackingService();
+            _tourRequestService = new TourRequestService();
         }
 
+        // NEW METHOD: Apply most wanted location suggestion
+        public void ApplyMostWantedLocationSuggestion()
+        {
+            var mostWantedLocation = _tourRequestService.GetMostWantedLocation();
+            if (!string.IsNullOrEmpty(mostWantedLocation))
+            {
+                Location = mostWantedLocation;
+            }
+        }
 
+        // NEW METHOD: Apply most wanted language suggestion
+        public void ApplyMostWantedLanguageSuggestion()
+        {
+            var mostWantedLanguage = _tourRequestService.GetMostWantedLanguage();
+            if (!string.IsNullOrEmpty(mostWantedLanguage))
+            {
+                // Convert string to Language enum
+                if (Enum.TryParse<Language>(mostWantedLanguage, out Language parsedLanguage))
+                {
+                    Language = parsedLanguage;
+                }
+            }
+        }
+
+        // NEW METHOD: Get most wanted suggestions for display
+        public (string location, string language) GetMostWantedSuggestions()
+        {
+            var location = _tourRequestService.GetMostWantedLocation();
+            var language = _tourRequestService.GetMostWantedLanguage();
+            return (location, language);
+        }
 
         public void AddKeyPoint(string keyPoint)
         {
@@ -257,6 +290,7 @@ namespace BookingApp.ViewModels
 
             return true;
         }
+        
         private void SaveTourAndTrackings(Tour tour)
         {
             _tourService.AddTour(tour);

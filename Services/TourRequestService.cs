@@ -172,4 +172,44 @@ public class TourRequestService
             .OrderByDescending(y => y)
             .ToList();
     }
+
+    // NEW METHODS for most wanted location and language
+    
+    public string GetMostWantedLocation()
+    {
+        var oneYearAgo = DateTime.Now.AddYears(-1);
+        var recentRequests = _repository.GetAll()
+            .Where(r => r.StartDate >= oneYearAgo || r.EndDate >= oneYearAgo)
+            .ToList();
+
+        if (!recentRequests.Any())
+            return null;
+
+        var locationCounts = recentRequests
+            .GroupBy(r => $"{r.City}, {r.Country}")
+            .Select(g => new { Location = g.Key, Count = g.Count() })
+            .OrderByDescending(x => x.Count)
+            .FirstOrDefault();
+
+        return locationCounts?.Location;
+    }
+
+    public string GetMostWantedLanguage()
+    {
+        var oneYearAgo = DateTime.Now.AddYears(-1);
+        var recentRequests = _repository.GetAll()
+            .Where(r => r.StartDate >= oneYearAgo || r.EndDate >= oneYearAgo)
+            .ToList();
+
+        if (!recentRequests.Any())
+            return null;
+
+        var languageCounts = recentRequests
+            .GroupBy(r => r.Language)
+            .Select(g => new { Language = g.Key, Count = g.Count() })
+            .OrderByDescending(x => x.Count)
+            .FirstOrDefault();
+
+        return languageCounts?.Language;
+    }
 }
