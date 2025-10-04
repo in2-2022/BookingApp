@@ -6,6 +6,7 @@ using System.Windows.Input;
 using BookingApp.Domain.Model;
 using BookingApp.Services;
 using BookingApp.Commands;
+using BookingApp.Domain.RepositoryInterfaces;
 using BookingApp.Model;
 using KeyPoint = BookingApp.Model.KeyPoint;
 
@@ -17,6 +18,7 @@ namespace BookingApp.ViewModels
         private readonly TourService _tourService;
         private readonly TourTrackingService _tourTrackingService;
         private readonly TourNotificationService _tourNotificationService;
+        private readonly TourReservationService _tourReservationService;
 
         private string _selectedLocation;
         public string SelectedLocation
@@ -161,10 +163,13 @@ namespace BookingApp.ViewModels
             _tourService = new TourService();
             _tourTrackingService = new TourTrackingService();
             _tourNotificationService = new TourNotificationService();
+            
+            var tourRepo = Injector.CreateInstance<ITourRepository>();
+            var reservationRepo = Injector.CreateInstance<ITourReservationRepository>();
+            _tourReservationService = new TourReservationService(tourRepo, reservationRepo);
 
             AvailableLocations = new ObservableCollection<string>(_tourRequestService.GetAllLocations());
             
-            // Load all languages from enum except "Any"
             AvailableLanguages = new ObservableCollection<Language>(
                 Enum.GetValues(typeof(Language))
                     .Cast<Language>()
@@ -308,13 +313,21 @@ namespace BookingApp.ViewModels
                 {
                     CreateTourTracking(requestViewModel, createdTour, selectedDateTime);
                     
-                    // Send notification to the tourist
+                    var reservationCreated = CreateTourReservation(requestViewModel, createdTour);
+                    
                     _tourNotificationService.SendTourAcceptedNotification(
                         requestViewModel.TouristId, 
                         createdTour.Id, 
                         selectedDateTime);
                     
-                    ErrorMessage = $"Tour request approved! Tour '{createdTour.Name}' created successfully at {selectedDateTime:dd.MM.yyyy HH:mm}. Notification sent to tourist.";
+                    if (reservationCreated)
+                    {
+                        ErrorMessage = $"Tour request approved! Tour '{createdTour.Name}' created successfully at {selectedDateTime:dd.MM.yyyy HH:mm}. Reservation created and notification sent to tourist.";
+                    }
+                    else
+                    {
+                        ErrorMessage = $"Tour request approved! Tour '{createdTour.Name}' created successfully at {selectedDateTime:dd.MM.yyyy HH:mm}. Notification sent, but reservation creation failed.";
+                    }
                 }
                 else
                 {
@@ -365,7 +378,6 @@ namespace BookingApp.ViewModels
             {
                 var keyPoints = tour.KeyPoints.Select(kpName => new KeyPoint(kpName)).ToList();
                 
-                // Add the tourist who made the request to the starting visitors list
                 var startVisitorsIds = new List<int> { requestViewModel.TouristId };
                 
                 var tracking = new TourTracking(
@@ -383,6 +395,30 @@ namespace BookingApp.ViewModels
             catch (Exception ex)
             {
                 ErrorMessage = $"Error creating tour tracking: {ex.Message}";
+            }
+        }
+
+        private bool CreateTourReservation(TourRequestViewModel requestViewModel, Tour tour)
+        {
+            try
+            {
+                var reservation = new TourReservation
+                {
+                    TourRealizationId = tour.Id,
+                    TouristId = requestViewModel.TouristId,
+                    VisitorCount = requestViewModel.PeopleCount,
+                    VisitorsIds = new List<int> { requestViewModel.TouristId },
+                    CreatedAt = DateTime.Now,
+                    Status = "Confirmed"
+                };
+
+                _tourReservationService.Save(reservation);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                ErrorMessage += $" Error creating reservation: {ex.Message}";
+                return false;
             }
         }
 
