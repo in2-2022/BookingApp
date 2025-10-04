@@ -356,6 +356,9 @@ namespace BookingApp.ViewModels
             {
                 var keyPoints = tour.KeyPoints.Select(kpName => new KeyPoint(kpName)).ToList();
                 
+                // Add the tourist who made the request to the starting visitors list
+                var startVisitorsIds = new List<int> { requestViewModel.TouristId };
+                
                 var tracking = new TourTracking(
                     tourId: tour.Id,
                     maxVisitorCount: tour.MaxNumberOfTourists,
@@ -363,7 +366,7 @@ namespace BookingApp.ViewModels
                     keyPoints: keyPoints,
                     currentKeyPointName: keyPoints[0].KeyPointName,
                     startDateTime: startDateTime,
-                    startVisitorsIds: new List<int>() 
+                    startVisitorsIds: startVisitorsIds
                 );
 
                 _tourTrackingService.Save(tracking);
