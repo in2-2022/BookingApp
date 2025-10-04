@@ -16,6 +16,7 @@ namespace BookingApp.ViewModels
         private readonly TourRequestService _tourRequestService;
         private readonly TourService _tourService;
         private readonly TourTrackingService _tourTrackingService;
+        private readonly TourNotificationService _tourNotificationService;
 
         private string _selectedLocation;
         public string SelectedLocation
@@ -159,6 +160,7 @@ namespace BookingApp.ViewModels
             _tourRequestService = new TourRequestService();
             _tourService = new TourService();
             _tourTrackingService = new TourTrackingService();
+            _tourNotificationService = new TourNotificationService();
 
             AvailableLocations = new ObservableCollection<string>(_tourRequestService.GetAllLocations());
             
@@ -305,7 +307,14 @@ namespace BookingApp.ViewModels
                 if (createdTour != null)
                 {
                     CreateTourTracking(requestViewModel, createdTour, selectedDateTime);
-                    ErrorMessage = $"Tour request approved! Tour '{createdTour.Name}' created successfully at {selectedDateTime:dd.MM.yyyy HH:mm}.";
+                    
+                    // Send notification to the tourist
+                    _tourNotificationService.SendTourAcceptedNotification(
+                        requestViewModel.TouristId, 
+                        createdTour.Id, 
+                        selectedDateTime);
+                    
+                    ErrorMessage = $"Tour request approved! Tour '{createdTour.Name}' created successfully at {selectedDateTime:dd.MM.yyyy HH:mm}. Notification sent to tourist.";
                 }
                 else
                 {
