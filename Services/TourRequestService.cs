@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using BookingApp.Domain.Model;
 using BookingApp.Domain.RepositoryInterfaces;
+using BookingApp.Model;
 using BookingApp.Repository;
 using BookingApp.Services.Dtos;
 
@@ -11,10 +12,14 @@ namespace BookingApp.Services;
 public class TourRequestService
 {
     private readonly ITourRequestRepository _repository;
+    private readonly TourTrackingService _tourTrackingService;
+    private readonly TourService _tourService;
     
     public TourRequestService()
     {
         _repository = Injector.CreateInstance<ITourRequestRepository>();
+        _tourTrackingService = new TourTrackingService();
+        _tourService = new TourService();
     }
 
     public List<TourRequest> GetAll()
@@ -52,14 +57,128 @@ public class TourRequestService
         _repository.Delete(request);
     }
 
-    public void ApproveRequest(int requestId)
+    // Filter tour requests with multiple criteria
+    public List<TourRequest> GetFilteredRequests(
+        string location = null, 
+        int? numberOfTourists = null, 
+        string language = null, 
+        DateTime? startDate = null, 
+        DateTime? endDate = null)
+    {
+        var requests = _repository.GetByStatus(TourRequestStatus.OnHold);
+
+        if (!string.IsNullOrEmpty(location))
+        {
+            var parts = location.Split(',');
+            if (parts.Length == 2)
+            {
+                var city = parts[0].Trim();
+                var country = parts[1].Trim();
+                requests = requests.Where(r => 
+                    r.City.Equals(city, StringComparison.OrdinalIgnoreCase) && 
+                    r.Country.Equals(country, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+            }
+        }
+
+        if (numberOfTourists.HasValue)
+        {
+            requests = requests.Where(r => r.PeopleCount == numberOfTourists.Value).ToList();
+        }
+
+        if (!string.IsNullOrEmpty(language))
+        {
+            requests = requests.Where(r => 
+                r.Language.Equals(language, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+        }
+
+        if (startDate.HasValue && endDate.HasValue)
+        {
+            requests = requests.Where(r => 
+                (r.StartDate <= endDate.Value && r.EndDate >= startDate.Value))
+                .ToList();
+        }
+
+        return requests;
+    }
+
+    // Check if ALL guides are free at a specific date and time
+    public List<TourRequest> GetApprovableRequests(DateTime selectedDateTime, double durationInHours)
+    {
+        var pendingRequests = _repository.GetByStatus(TourRequestStatus.OnHold);
+        var approvableRequests = new List<TourRequest>();
+
+        foreach (var request in pendingRequests)
+        {
+            // Check if selected date is within the request's date range
+            if (selectedDateTime.Date >= request.StartDate.Date && selectedDateTime.Date <= request.EndDate.Date)
+            {
+                // Check if any guide is free at this time
+                if (IsGuideFree(selectedDateTime, durationInHours))
+                {
+                    approvableRequests.Add(request);
+                }
+            }
+        }
+
+        return approvableRequests;
+    }
+
+    // Check if any guide is free at the specified time by checking all scheduled tours
+    private bool IsGuideFree(DateTime startDateTime, double durationInHours)
+    {
+        // Get all trackings (both active and scheduled)
+        var allTrackings = _tourTrackingService.GetAll();
+        var endDateTime = startDateTime.AddHours(durationInHours);
+
+        foreach (var tracking in allTrackings)
+        {
+            // Get tour duration
+            var tour = _tourService.GetById(tracking.TourId);
+            if (tour == null) continue;
+
+            var trackingEnd = tracking.StartDateTime.AddHours(tour.DurationInHours);
+
+            // Check for time overlap: tours overlap if one starts before the other ends
+            bool hasOverlap = tracking.StartDateTime < endDateTime && trackingEnd > startDateTime;
+
+            if (hasOverlap)
+            {
+                return false; // Guide is busy with another tour
+            }
+        }
+
+        return true; // All guides are free
+    }
+
+    // Approve request with selected date/time and check guide availability
+    public bool ApproveTourRequest(int requestId, DateTime selectedDateTime, double durationInHours, 
+        Tour createdTour = null)
     {
         var request = _repository.GetById(requestId);
-        if (request != null)
+        if (request == null || request.Status != TourRequestStatus.OnHold)
         {
-            request.Status = TourRequestStatus.Approved;
-            _repository.Update(request);
+            return false;
         }
+
+        // Verify selected date is within request range
+        if (selectedDateTime.Date < request.StartDate.Date || selectedDateTime.Date > request.EndDate.Date)
+        {
+            return false;
+        }
+
+        // Check if guide is free
+        if (!IsGuideFree(selectedDateTime, durationInHours))
+        {
+            return false; // Guide is not available
+        }
+
+        // Approve the request
+        request.Status = TourRequestStatus.Approved;
+        _repository.Update(request);
+        
+        return true;
     }
 
     public void InvalidateRequest(int requestId)
@@ -72,7 +191,6 @@ public class TourRequestService
         }
     }
 
-    
     public List<string> GetAllLocations()
     {
         var requests = _repository.GetAll();

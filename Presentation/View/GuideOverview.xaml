@@ -231,8 +231,6 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             
-                  
-                            
                             <Button Grid.Column="1"
                                     Content="✕" 
                                     Style="{StaticResource HeaderButtonStyle}"
@@ -271,6 +269,13 @@
                                     Click="LiveTour_Click"
                                     AutomationProperties.Name="Navigate to Live Tour Management"
                                     AutomationProperties.HelpText="Monitor and control tours currently in progress"/>
+                            
+                            <Button x:Name="TourRequestAcceptanceButton"
+                                    Content="Accept Tour Requests" 
+                                    Style="{StaticResource NavigationButtonStyle}"
+                                    Click="TourRequestAcceptance_Click"
+                                    AutomationProperties.Name="Navigate to Tour Request Acceptance"
+                                    AutomationProperties.HelpText="Review and approve pending tour requests from tourists"/>
                             
                             <Button x:Name="TourReviewButton"
                                     Content="Tour Reviews" 
