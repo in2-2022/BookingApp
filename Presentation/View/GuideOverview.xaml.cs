@@ -107,6 +107,14 @@ namespace BookingApp.View
             CloseDrawer();
         }
 
+        private void TourRequestAcceptance_Click(object sender, RoutedEventArgs e)
+        {
+            MainContent.Navigate(new TourRequestAcceptance());
+            UpdateCurrentPageIndicator("Accept Tour Requests");
+            UpdateActiveButton(sender as Button);
+            CloseDrawer();
+        }
+
         private void TourReviewReport_Click(object sender, RoutedEventArgs e)
         {
             MainContent.Navigate(new TourReviews());
@@ -185,6 +193,7 @@ namespace BookingApp.View
             if (ProfilePageButton != null) ProfilePageButton.Background = System.Windows.Media.Brushes.Transparent;
             if (AddTourButton != null) AddTourButton.Background = System.Windows.Media.Brushes.Transparent;
             if (LiveTourButton != null) LiveTourButton.Background = System.Windows.Media.Brushes.Transparent;
+            if (TourRequestAcceptanceButton != null) TourRequestAcceptanceButton.Background = System.Windows.Media.Brushes.Transparent;
             if (TourReviewButton != null) TourReviewButton.Background = System.Windows.Media.Brushes.Transparent;
             if (TourStatisticsButton != null) TourStatisticsButton.Background = System.Windows.Media.Brushes.Transparent;
             if (TourCancellationButton != null) TourCancellationButton.Background = System.Windows.Media.Brushes.Transparent;
