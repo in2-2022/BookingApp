@@ -39,8 +39,8 @@ namespace BookingApp.ViewModels
             }
         }
 
-        private string _selectedLanguage;
-        public string SelectedLanguage
+        private Language? _selectedLanguage;
+        public Language? SelectedLanguage
         {
             get => _selectedLanguage;
             set
@@ -72,8 +72,47 @@ namespace BookingApp.ViewModels
             }
         }
 
+        private DateTime? _selectedDate;
+        public DateTime? SelectedDate
+        {
+            get => _selectedDate;
+            set
+            {
+                _selectedDate = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private int _selectedHour;
+        public int SelectedHour
+        {
+            get => _selectedHour;
+            set
+            {
+                if (value >= 0 && value <= 23)
+                {
+                    _selectedHour = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
+        private int _selectedMinute;
+        public int SelectedMinute
+        {
+            get => _selectedMinute;
+            set
+            {
+                if (value >= 0 && value <= 59)
+                {
+                    _selectedMinute = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
         public ObservableCollection<string> AvailableLocations { get; set; }
-        public ObservableCollection<string> AvailableLanguages { get; set; }
+        public ObservableCollection<Language> AvailableLanguages { get; set; }
         public ObservableCollection<TourRequestViewModel> FilteredRequests { get; set; }
         public ObservableCollection<TourRequestViewModel> ApprovableRequests { get; set; }
 
@@ -84,17 +123,6 @@ namespace BookingApp.ViewModels
             set
             {
                 _selectedRequest = value;
-                OnPropertyChanged();
-            }
-        }
-
-        private DateTime _selectedDateTime;
-        public DateTime SelectedDateTime
-        {
-            get => _selectedDateTime;
-            set
-            {
-                _selectedDateTime = value;
                 OnPropertyChanged();
             }
         }
@@ -133,12 +161,22 @@ namespace BookingApp.ViewModels
             _tourTrackingService = new TourTrackingService();
 
             AvailableLocations = new ObservableCollection<string>(_tourRequestService.GetAllLocations());
-            AvailableLanguages = new ObservableCollection<string>(_tourRequestService.GetAllLanguages());
+            
+            // Load all languages from enum except "Any"
+            AvailableLanguages = new ObservableCollection<Language>(
+                Enum.GetValues(typeof(Language))
+                    .Cast<Language>()
+                    .Where(l => l != Language.Any)
+                    .OrderBy(l => l.ToString())
+            );
+            
             FilteredRequests = new ObservableCollection<TourRequestViewModel>();
             ApprovableRequests = new ObservableCollection<TourRequestViewModel>();
 
             TourDuration = 2.0; 
-            SelectedDateTime = DateTime.Now;
+            SelectedDate = DateTime.Now.Date;
+            SelectedHour = 9;
+            SelectedMinute = 0;
 
             InitializeCommands();
             LoadAllRequests();
@@ -167,7 +205,7 @@ namespace BookingApp.ViewModels
             var filtered = _tourRequestService.GetFilteredRequests(
                 _selectedLocation,
                 _numberOfTourists,
-                _selectedLanguage,
+                _selectedLanguage?.ToString(),
                 _startDate,
                 _endDate);
 
@@ -180,15 +218,26 @@ namespace BookingApp.ViewModels
             ErrorMessage = $"Found {filtered.Count} tour requests matching filters.";
         }
 
+        private DateTime GetSelectedDateTime()
+        {
+            if (!SelectedDate.HasValue)
+                return DateTime.Now;
+
+            return SelectedDate.Value.Date
+                .AddHours(SelectedHour)
+                .AddMinutes(SelectedMinute);
+        }
+
         private void CheckApprovableRequests()
         {
-            if (SelectedDateTime == default)
+            if (!SelectedDate.HasValue)
             {
-                ErrorMessage = "Please select a date and time.";
+                ErrorMessage = "Please select a date.";
                 return;
             }
 
-            var approvable = _tourRequestService.GetApprovableRequests(SelectedDateTime, TourDuration);
+            var selectedDateTime = GetSelectedDateTime();
+            var approvable = _tourRequestService.GetApprovableRequests(selectedDateTime, TourDuration);
             
             ApprovableRequests.Clear();
             foreach (var request in approvable)
@@ -202,13 +251,13 @@ namespace BookingApp.ViewModels
             }
             else
             {
-                ErrorMessage = $"Found {approvable.Count} tour(s) you can accept at the selected time.";
+                ErrorMessage = $"Found {approvable.Count} tour(s) you can accept at {selectedDateTime:dd.MM.yyyy HH:mm}.";
             }
         }
 
         private bool CanApprove()
         {
-            return SelectedRequest != null && SelectedDateTime != default;
+            return SelectedRequest != null && SelectedDate.HasValue;
         }
 
         private void ApproveSelectedRequest()
@@ -236,25 +285,27 @@ namespace BookingApp.ViewModels
                 return false;
             }
 
-            if (SelectedDateTime == default)
+            if (!SelectedDate.HasValue)
             {
                 ErrorMessage = "Please select a date and time.";
                 return false;
             }
 
+            var selectedDateTime = GetSelectedDateTime();
+
             var success = _tourRequestService.ApproveTourRequest(
                 requestViewModel.Id, 
-                SelectedDateTime, 
+                selectedDateTime, 
                 TourDuration);
 
             if (success)
             {
-                var createdTour = CreateTourFromRequest(requestViewModel);
+                var createdTour = CreateTourFromRequest(requestViewModel, selectedDateTime);
                 
                 if (createdTour != null)
                 {
-                    CreateTourTracking(requestViewModel, createdTour);
-                    ErrorMessage = $"Tour request approved! Tour '{createdTour.Name}' created successfully.";
+                    CreateTourTracking(requestViewModel, createdTour, selectedDateTime);
+                    ErrorMessage = $"Tour request approved! Tour '{createdTour.Name}' created successfully at {selectedDateTime:dd.MM.yyyy HH:mm}.";
                 }
                 else
                 {
@@ -265,12 +316,12 @@ namespace BookingApp.ViewModels
             }
             else
             {
-                ErrorMessage = "Failed to approve tour. Check date range and guide availability.";
+                ErrorMessage = "Failed to approve tour. The selected time is outside the request date range or you have a scheduling conflict.";
                 return false;
             }
         }
 
-        private Tour CreateTourFromRequest(TourRequestViewModel requestViewModel)
+        private Tour CreateTourFromRequest(TourRequestViewModel requestViewModel, DateTime startDateTime)
         {
             try
             {
@@ -284,7 +335,7 @@ namespace BookingApp.ViewModels
                     Language = language,
                     MaxNumberOfTourists = requestViewModel.PeopleCount,
                     KeyPoints = new List<string> { "Meeting Point", "Main Attraction", "Final Stop" },
-                    StartDateTime = new List<DateTime> { SelectedDateTime },
+                    StartDateTime = new List<DateTime> { startDateTime },
                     DurationInHours = TourDuration,
                     Images = new List<string> { "default_tour.jpg" }
                 };
@@ -299,7 +350,7 @@ namespace BookingApp.ViewModels
             }
         }
 
-        private void CreateTourTracking(TourRequestViewModel requestViewModel, Tour tour)
+        private void CreateTourTracking(TourRequestViewModel requestViewModel, Tour tour, DateTime startDateTime)
         {
             try
             {
@@ -311,7 +362,7 @@ namespace BookingApp.ViewModels
                     isActive: false,
                     keyPoints: keyPoints,
                     currentKeyPointName: keyPoints[0].KeyPointName,
-                    startDateTime: SelectedDateTime,
+                    startDateTime: startDateTime,
                     startVisitorsIds: new List<int>() 
                 );
 

@@ -120,7 +120,6 @@
         </Style>
     </Page.Resources>
 
-    <!-- 🔽 Dodati ScrollViewer koji omogućava horizontalno i vertikalno skrolovanje -->
     <ScrollViewer VerticalScrollBarVisibility="Auto"
                   HorizontalScrollBarVisibility="Auto"
                   Padding="10">
@@ -325,14 +324,40 @@
 
                         <!-- Date/Time Selection -->
                         <StackPanel Grid.Row="1">
-                            <TextBlock Text="Select Tour Start Date and Time" 
+                            <TextBlock Text="Select Tour Start Date" 
                                       FontWeight="SemiBold" 
-                                      Margin="0,0,0,10"/>
+                                      Margin="0,0,0,5"/>
                             
                             <DatePicker x:Name="SelectedDateTimePicker"
-                                       SelectedDate="{Binding SelectedDateTime}"
+                                       SelectedDate="{Binding SelectedDate}"
                                        Style="{StaticResource FilterDatePickerStyle}"
                                        Margin="0,0,0,10"/>
+
+                            <TextBlock Text="Select Tour Start Time" 
+                                      FontWeight="SemiBold" 
+                                      Margin="0,10,0,5"/>
+                            
+                            <Grid Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="Hour (0-23)" FontSize="12" Margin="0,0,0,3"/>
+                                    <TextBox x:Name="HourTextBox"
+                                            Text="{Binding SelectedHour, UpdateSourceTrigger=PropertyChanged}"
+                                            Style="{StaticResource FilterTextBoxStyle}"/>
+                                </StackPanel>
+                                
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="Minute (0-59)" FontSize="12" Margin="0,0,0,3"/>
+                                    <TextBox x:Name="MinuteTextBox"
+                                            Text="{Binding SelectedMinute, UpdateSourceTrigger=PropertyChanged}"
+                                            Style="{StaticResource FilterTextBoxStyle}"/>
+                                </StackPanel>
+                            </Grid>
 
                             <TextBlock Text="Tour Duration (hours)" 
                                       FontWeight="SemiBold" 
