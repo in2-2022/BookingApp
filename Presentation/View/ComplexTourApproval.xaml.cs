@@ -4,12 +4,13 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Navigation;
 using BookingApp.Domain.Model;
 using BookingApp.Services;
 
 namespace BookingApp.View
 {
-    public partial class ComplexTourPartAcceptance : Window
+    public partial class ComplexTourApproval : Page
     {
         private readonly ComplexTourService _complexTourService;
         private readonly int _currentGuideId;
@@ -17,7 +18,7 @@ namespace BookingApp.View
         private TourRequest _selectedSegment;
         private TimeSlot _selectedTimeSlot;
 
-        public ComplexTourPartAcceptance(int guideId)
+        public ComplexTourApproval(int guideId)
         {
             InitializeComponent();
             _complexTourService = new ComplexTourService();
@@ -58,7 +59,7 @@ namespace BookingApp.View
         private void LoadSegments(int complexTourId)
         {
             SegmentsPanel.Children.Clear();
-            _currentSegments = _complexTourService.GetSegmentsWithAvailableSlots(complexTourId);
+            _currentSegments = _complexTourService.GetApprovableDates(complexTourId);
 
             if (_currentSegments.Count == 0)
             {
@@ -271,13 +272,13 @@ namespace BookingApp.View
 
             if (result == MessageBoxResult.Yes)
             {
-                try
-                {
-                    _complexTourService.AcceptSegment(
-                        _selectedSegment.Id, 
-                        _selectedTimeSlot.DateTime, 
-                        _currentGuideId);
+                bool success = _complexTourService.ApproveComplexTour(
+                    _selectedSegment.Id, 
+                    _selectedTimeSlot.DateTime, 
+                    _currentGuideId);
 
+                if (success)
+                {
                     MessageBox.Show(
                         "Segment accepted successfully!\n\n" +
                         "The tour has been added to your schedule.",
@@ -296,36 +297,23 @@ namespace BookingApp.View
                     _selectedTimeSlot = null;
                     AcceptButton.IsEnabled = false;
                 }
-                catch (Exception ex)
+                else
                 {
-                    // Show success anyway since tour is created
                     MessageBox.Show(
-                        "Segment accepted successfully!\n\n" +
-                        "The tour has been added to your schedule.",
-                        "Success",
+                        "Failed to accept segment. Please try again.",
+                        "Error",
                         MessageBoxButton.OK,
-                        MessageBoxImage.Information);
-                    
-                    // Log error for debugging
-                    System.Diagnostics.Debug.WriteLine($"Error after tour creation: {ex.Message}");
-                    
-                    // Still refresh the view
-                    if (ComplexTourComboBox.SelectedItem != null)
-                    {
-                        dynamic selected = ComplexTourComboBox.SelectedItem;
-                        LoadSegments(selected.ComplexTour.Id);
-                    }
-
-                    _selectedSegment = null;
-                    _selectedTimeSlot = null;
-                    AcceptButton.IsEnabled = false;
+                        MessageBoxImage.Error);
                 }
             }
         }
 
-        private void CloseButton_Click(object sender, RoutedEventArgs e)
+        private void BackButton_Click(object sender, RoutedEventArgs e)
         {
-            this.Close();
+            if (NavigationService != null)
+            {
+                NavigationService.GoBack();
+            }
         }
     }
 }

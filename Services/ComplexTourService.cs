@@ -45,7 +45,7 @@ namespace BookingApp.Services
             _tourTrackingRepo = Injector.CreateInstance<ITourTrackingRepository>();
         }
 
-        public List<SegmentWithSlots> GetSegmentsWithAvailableSlots(int complexTourId)
+        public List<SegmentWithSlots> GetApprovableDates(int complexTourId)
         {
             var complexTour = _complexTourRepo.GetById(complexTourId);
             if (complexTour == null)
@@ -89,7 +89,7 @@ namespace BookingApp.Services
                     if (IsSlotConflicting(slotDateTime, acceptedSlots))
                         continue;
 
-                    if (IsAnyGuideFreeAtSlot(slotDateTime))
+                    if (CheckIfGuideIsFree(slotDateTime))
                     {
                         availableSlots.Add(new TimeSlot(slotDateTime));
                     }
@@ -113,16 +113,20 @@ namespace BookingApp.Services
             return false;
         }
 
-        private bool IsAnyGuideFreeAtSlot(DateTime slot)
+        private bool CheckIfGuideIsFree(DateTime slot)
         {
             var activeTours = _tourTrackingRepo.GetByDate(slot.Date);
             
+            // Check if there's any tour starting at this exact time slot
             var conflictingTours = activeTours.Where(t => 
                 t.StartDateTime.Hour == slot.Hour && 
                 t.StartDateTime.Date == slot.Date
             ).ToList();
 
-            return true;
+            // If there are tours at this time, check if we have available guides
+            // For simplicity, return false if any tour exists at this time
+            // (assumes limited guide availability)
+            return conflictingTours.Count == 0;
         }
 
         private List<DateTime> GetAcceptedSegmentSlots(int complexTourId)
@@ -152,7 +156,7 @@ namespace BookingApp.Services
             return acceptedSlots;
         }
 
-        public bool AcceptSegment(int segmentId, DateTime selectedSlot, int guideId)
+        public bool ApproveComplexTour(int segmentId, DateTime selectedSlot, int guideId)
         {
             var segment = _tourRequestRepo.GetById(segmentId);
             if (segment == null || segment.Status == TourRequestStatus.Approved)
@@ -211,33 +215,22 @@ namespace BookingApp.Services
         private Tour CreateTourFromSegment(TourRequest segment, DateTime startTime, int guideId)
         {
             var tourService = new TourService();
-    
-            // Parse key points from description
-            var keyPointsList = segment.Description?.Split(';')
-                .Select(kp => kp.Trim())
-                .Where(kp => !string.IsNullOrEmpty(kp))
-                .ToList() ?? new List<string>();
-    
-            if (keyPointsList.Count == 0)
-            {
-                keyPointsList = new List<string> { "Start Point", "End Point" };
-            }
-    
+            
             var tour = new Tour
             {
                 Name = $"Complex Tour Segment - {segment.City}",
                 Location = new Location(segment.City, segment.Country),
-                Description = segment.Description ?? "Complex tour segment",
+                Description = segment.Description,
                 Language = ParseLanguage(segment.Language),
                 MaxNumberOfTourists = segment.PeopleCount,
-                KeyPoints = keyPointsList,  // Use the parsed key points here
+                KeyPoints = new List<string> { "Start Point", "End Point" },
                 StartDateTime = new List<DateTime> { startTime },
                 DurationInHours = 2.0,
                 Images = new List<string>()
             };
 
             tourService.AddTour(tour);
-    
+            
             var savedTour = tourService.GetByName(tour.Name);
             return savedTour ?? tour;
         }

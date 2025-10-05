@@ -117,12 +117,11 @@ namespace BookingApp.View
 
         private void ComplexTourAcceptance_Click(object sender, RoutedEventArgs e)
         {
-            // Open as a separate window instead of navigating in the frame
-            var complexTourWindow = new ComplexTourPartAcceptance(LoggedInUser.Id);
-            complexTourWindow.ShowDialog();
+            MainContent.Navigate(new ComplexTourApproval(LoggedInUser.Id));
+            UpdateCurrentPageIndicator("Accept Complex Tours");
+            UpdateActiveButton(sender as Button);
             CloseDrawer();
         }
-
         private void TourReviewReport_Click(object sender, RoutedEventArgs e)
         {
             MainContent.Navigate(new TourReviews());
