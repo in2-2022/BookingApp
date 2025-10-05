@@ -115,6 +115,14 @@ namespace BookingApp.View
             CloseDrawer();
         }
 
+        private void ComplexTourAcceptance_Click(object sender, RoutedEventArgs e)
+        {
+            // Open as a separate window instead of navigating in the frame
+            var complexTourWindow = new ComplexTourPartAcceptance(LoggedInUser.Id);
+            complexTourWindow.ShowDialog();
+            CloseDrawer();
+        }
+
         private void TourReviewReport_Click(object sender, RoutedEventArgs e)
         {
             MainContent.Navigate(new TourReviews());
@@ -194,6 +202,7 @@ namespace BookingApp.View
             if (AddTourButton != null) AddTourButton.Background = System.Windows.Media.Brushes.Transparent;
             if (LiveTourButton != null) LiveTourButton.Background = System.Windows.Media.Brushes.Transparent;
             if (TourRequestAcceptanceButton != null) TourRequestAcceptanceButton.Background = System.Windows.Media.Brushes.Transparent;
+            if (ComplexTourAcceptanceButton != null) ComplexTourAcceptanceButton.Background = System.Windows.Media.Brushes.Transparent;
             if (TourReviewButton != null) TourReviewButton.Background = System.Windows.Media.Brushes.Transparent;
             if (TourStatisticsButton != null) TourStatisticsButton.Background = System.Windows.Media.Brushes.Transparent;
             if (TourCancellationButton != null) TourCancellationButton.Background = System.Windows.Media.Brushes.Transparent;

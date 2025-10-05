@@ -23,9 +23,10 @@ public class Injector
         {typeof(IForumCommentRepository), new ForumCommentRepository()},
         {typeof(ITourRealizationRepository), new TourRealizationRepository() },
         {typeof(ITourRequestRepository), new TourRequestRepository() },
+        {typeof(IComplexTourRequestRepository), new ComplexTourRequestRepository() },
         {typeof(ITourReservationRepository), new TourReservationRepository() },
         {typeof(ITourReviewRepository), new TourReviewRepository() },
-        {typeof(ITourNotificationRepository), new TourNotificationRepository() }  // Add this line
+        {typeof(ITourNotificationRepository), new TourNotificationRepository() }
     };
 
     public static T CreateInstance<T>()

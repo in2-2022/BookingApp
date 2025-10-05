@@ -277,6 +277,13 @@
                                     AutomationProperties.Name="Navigate to Tour Request Acceptance"
                                     AutomationProperties.HelpText="Review and approve pending tour requests from tourists"/>
                             
+                            <Button x:Name="ComplexTourAcceptanceButton"
+                                    Content="Accept Complex Tours" 
+                                    Style="{StaticResource NavigationButtonStyle}"
+                                    Click="ComplexTourAcceptance_Click"
+                                    AutomationProperties.Name="Navigate to Complex Tour Acceptance"
+                                    AutomationProperties.HelpText="Accept segments of complex tour requests"/>
+                            
                             <Button x:Name="TourReviewButton"
                                     Content="Tour Reviews" 
                                     Style="{StaticResource NavigationButtonStyle}"
