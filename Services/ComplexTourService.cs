@@ -38,6 +38,9 @@ namespace BookingApp.Services
         
         private readonly int[] _timeSlotHours = { 10, 12, 14, 16, 18 };
 
+        // Track which complex tours have been accepted in this session
+        private static HashSet<int> _acceptedComplexTourIds = new HashSet<int>();
+
         public ComplexTourService()
         {
             _complexTourRepo = Injector.CreateInstance<IComplexTourRequestRepository>();
@@ -50,6 +53,12 @@ namespace BookingApp.Services
             var complexTour = _complexTourRepo.GetById(complexTourId);
             if (complexTour == null)
                 return new List<SegmentWithSlots>();
+
+            // Check if this complex tour has been accepted in this session
+            if (_acceptedComplexTourIds.Contains(complexTourId))
+            {
+                return new List<SegmentWithSlots>();
+            }
 
             var result = new List<SegmentWithSlots>();
             var alreadyAcceptedSlots = GetAcceptedSegmentSlots(complexTourId);
@@ -117,15 +126,11 @@ namespace BookingApp.Services
         {
             var activeTours = _tourTrackingRepo.GetByDate(slot.Date);
             
-            // Check if there's any tour starting at this exact time slot
             var conflictingTours = activeTours.Where(t => 
                 t.StartDateTime.Hour == slot.Hour && 
                 t.StartDateTime.Date == slot.Date
             ).ToList();
 
-            // If there are tours at this time, check if we have available guides
-            // For simplicity, return false if any tour exists at this time
-            // (assumes limited guide availability)
             return conflictingTours.Count == 0;
         }
 
@@ -166,6 +171,10 @@ namespace BookingApp.Services
             if (complexTour == null)
                 return false;
 
+            // Check if this complex tour has already been accepted in this session
+            if (_acceptedComplexTourIds.Contains(complexTour.Id))
+                return false;
+
             var acceptedSlots = GetAcceptedSegmentSlots(complexTour.Id);
             if (IsSlotConflicting(selectedSlot, acceptedSlots))
                 return false;
@@ -186,7 +195,6 @@ namespace BookingApp.Services
                 .Select(kp => new BookingApp.Model.KeyPoint(kp))
                 .ToList();
 
-            // Create tour tracking directly using Save() to bypass empty tourist list validation
             var tracking = new TourTracking(
                 tour.Id,
                 segment.PeopleCount,
@@ -203,6 +211,9 @@ namespace BookingApp.Services
             {
                 segment.Status = TourRequestStatus.Approved;
                 _tourRequestRepo.Update(segment);
+
+                // Mark this complex tour as accepted in this session
+                _acceptedComplexTourIds.Add(complexTour.Id);
 
                 UpdateComplexTourStatus(complexTour.Id);
 
@@ -274,7 +285,18 @@ namespace BookingApp.Services
 
         public List<ComplexTourRequest> GetPendingComplexTours()
         {
-            return _complexTourRepo.GetByStatus(TourRequestStatus.OnHold);
+            var allPending = _complexTourRepo.GetByStatus(TourRequestStatus.OnHold);
+            
+            // Filter out complex tours that have been accepted in this session
+            return allPending
+                .Where(ct => !_acceptedComplexTourIds.Contains(ct.Id))
+                .ToList();
+        }
+
+        // Method to clear session data when guide logs out or session ends
+        public static void ClearSessionData()
+        {
+            _acceptedComplexTourIds.Clear();
         }
     }
 }
