@@ -38,7 +38,6 @@ namespace BookingApp.Services
         
         private readonly int[] _timeSlotHours = { 10, 12, 14, 16, 18 };
 
-        // Track which complex tours have been accepted in this session
         private static HashSet<int> _acceptedComplexTourIds = new HashSet<int>();
 
         public ComplexTourService()
@@ -54,7 +53,6 @@ namespace BookingApp.Services
             if (complexTour == null)
                 return new List<SegmentWithSlots>();
 
-            // Check if this complex tour has been accepted in this session
             if (_acceptedComplexTourIds.Contains(complexTourId))
             {
                 return new List<SegmentWithSlots>();
@@ -171,7 +169,6 @@ namespace BookingApp.Services
             if (complexTour == null)
                 return false;
 
-            // Check if this complex tour has already been accepted in this session
             if (_acceptedComplexTourIds.Contains(complexTour.Id))
                 return false;
 
@@ -212,7 +209,6 @@ namespace BookingApp.Services
                 segment.Status = TourRequestStatus.Approved;
                 _tourRequestRepo.Update(segment);
 
-                // Mark this complex tour as accepted in this session
                 _acceptedComplexTourIds.Add(complexTour.Id);
 
                 UpdateComplexTourStatus(complexTour.Id);
@@ -287,13 +283,11 @@ namespace BookingApp.Services
         {
             var allPending = _complexTourRepo.GetByStatus(TourRequestStatus.OnHold);
             
-            // Filter out complex tours that have been accepted in this session
             return allPending
                 .Where(ct => !_acceptedComplexTourIds.Contains(ct.Id))
                 .ToList();
         }
 
-        // Method to clear session data when guide logs out or session ends
         public static void ClearSessionData()
         {
             _acceptedComplexTourIds.Clear();

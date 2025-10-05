@@ -103,7 +103,6 @@ namespace BookingApp.View
 
             var mainPanel = new StackPanel();
 
-            // Header
             var headerPanel = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 10) };
             
             var segmentTitle = new TextBlock
@@ -135,7 +134,6 @@ namespace BookingApp.View
 
             mainPanel.Children.Add(headerPanel);
 
-            // Segment Details
             var detailsGrid = new Grid { Margin = new Thickness(0, 0, 0, 15) };
             detailsGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             detailsGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
@@ -158,7 +156,6 @@ namespace BookingApp.View
             
             mainPanel.Children.Add(detailsGrid);
 
-            // Available Time Slots
             var slotsHeader = new TextBlock
             {
                 Text = "Available Time Slots:",
@@ -286,7 +283,6 @@ namespace BookingApp.View
                         MessageBoxButton.OK,
                         MessageBoxImage.Information);
 
-                    // Refresh the view
                     if (ComplexTourComboBox.SelectedItem != null)
                     {
                         dynamic selected = ComplexTourComboBox.SelectedItem;

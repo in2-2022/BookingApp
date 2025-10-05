@@ -79,7 +79,6 @@ namespace BookingApp.ViewModels
             _tourRequestService = new TourRequestService();
         }
 
-        // NEW METHOD: Apply most wanted location suggestion
         public void ApplyMostWantedLocationSuggestion()
         {
             var mostWantedLocation = _tourRequestService.GetMostWantedLocation();
@@ -89,13 +88,11 @@ namespace BookingApp.ViewModels
             }
         }
 
-        // NEW METHOD: Apply most wanted language suggestion
         public void ApplyMostWantedLanguageSuggestion()
         {
             var mostWantedLanguage = _tourRequestService.GetMostWantedLanguage();
             if (!string.IsNullOrEmpty(mostWantedLanguage))
             {
-                // Convert string to Language enum
                 if (Enum.TryParse<Language>(mostWantedLanguage, out Language parsedLanguage))
                 {
                     Language = parsedLanguage;
@@ -103,7 +100,6 @@ namespace BookingApp.ViewModels
             }
         }
 
-        // NEW METHOD: Get most wanted suggestions for display
         public (string location, string language) GetMostWantedSuggestions()
         {
             var location = _tourRequestService.GetMostWantedLocation();

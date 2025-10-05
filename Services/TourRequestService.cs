@@ -57,7 +57,6 @@ public class TourRequestService
         _repository.Delete(request);
     }
 
-    // Filter tour requests with multiple criteria
     public List<TourRequest> GetFilteredRequests(
         string location = null, 
         int? numberOfTourists = null, 
@@ -103,7 +102,6 @@ public class TourRequestService
         return requests;
     }
 
-    // Check if ALL guides are free at a specific date and time
     public List<TourRequest> GetApprovableRequests(DateTime selectedDateTime, double durationInHours)
     {
         var pendingRequests = _repository.GetByStatus(TourRequestStatus.OnHold);
@@ -111,10 +109,8 @@ public class TourRequestService
 
         foreach (var request in pendingRequests)
         {
-            // Check if selected date is within the request's date range
             if (selectedDateTime.Date >= request.StartDate.Date && selectedDateTime.Date <= request.EndDate.Date)
             {
-                // Check if any guide is free at this time
                 if (IsGuideFree(selectedDateTime, durationInHours))
                 {
                     approvableRequests.Add(request);
@@ -125,34 +121,29 @@ public class TourRequestService
         return approvableRequests;
     }
 
-    // Check if any guide is free at the specified time by checking all scheduled tours
     private bool IsGuideFree(DateTime startDateTime, double durationInHours)
     {
-        // Get all trackings (both active and scheduled)
         var allTrackings = _tourTrackingService.GetAll();
         var endDateTime = startDateTime.AddHours(durationInHours);
 
         foreach (var tracking in allTrackings)
         {
-            // Get tour duration
             var tour = _tourService.GetById(tracking.TourId);
             if (tour == null) continue;
 
             var trackingEnd = tracking.StartDateTime.AddHours(tour.DurationInHours);
 
-            // Check for time overlap: tours overlap if one starts before the other ends
             bool hasOverlap = tracking.StartDateTime < endDateTime && trackingEnd > startDateTime;
 
             if (hasOverlap)
             {
-                return false; // Guide is busy with another tour
+                return false;
             }
         }
 
-        return true; // All guides are free
+        return true; 
     }
 
-    // Approve request with selected date/time and check guide availability
     public bool ApproveTourRequest(int requestId, DateTime selectedDateTime, double durationInHours, 
         Tour createdTour = null)
     {
@@ -162,19 +153,16 @@ public class TourRequestService
             return false;
         }
 
-        // Verify selected date is within request range
         if (selectedDateTime.Date < request.StartDate.Date || selectedDateTime.Date > request.EndDate.Date)
         {
             return false;
         }
 
-        // Check if guide is free
         if (!IsGuideFree(selectedDateTime, durationInHours))
         {
-            return false; // Guide is not available
+            return false; 
         }
 
-        // Approve the request
         request.Status = TourRequestStatus.Approved;
         _repository.Update(request);
         

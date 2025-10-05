@@ -143,7 +143,7 @@ namespace BookingApp.Services
         public int GetKeyPointStatus(TourTracking tourTracking, KeyPoint keyPoint)
         {
             if (tourTracking == null || keyPoint == null || tourTracking.KeyPoints == null)
-                return 0; // Not visited
+                return 0; 
             
             List<KeyPoint> keyPoints = tourTracking.KeyPoints;
             string current = tourTracking.CurrentKeyPointName;
@@ -151,7 +151,6 @@ namespace BookingApp.Services
             int currentIndex = -1;
             int targetIndex = -1;
             
-            // Find indices
             for(int i = 0; i < keyPoints.Count; i++)
             {
                 if (keyPoints[i].KeyPointName.Equals(current))
@@ -160,7 +159,7 @@ namespace BookingApp.Services
                     targetIndex = i;
             }
             
-            if (targetIndex == -1) return 0; // KeyPoint not found
+            if (targetIndex == -1) return 0; 
             
             if (targetIndex < currentIndex)
                 return 2; // Completed
