@@ -26,8 +26,8 @@ public class Injector
         {typeof(ITourRealizationRepository), new TourRealizationRepository() },
         {typeof(ITourRequestRepository), new TourRequestRepository() },
         {typeof(ITourReservationRepository), new TourReservationRepository() },
-        {typeof(ITourReviewRepository), new TourReviewRepository() }
-
+        {typeof(ITourReviewRepository), new TourReviewRepository() },
+        {typeof(ITouristNotificationRepository), new TouristNotificationRepository() }
        
     };
 
