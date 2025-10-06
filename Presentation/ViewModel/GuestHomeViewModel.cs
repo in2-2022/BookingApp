@@ -24,68 +24,68 @@ public class GuestHomeViewModel:ViewModelBase
         _reservationService = reservationService;
         _accommodationService = accommodationService;
 
-        NumberOfGuests = "1";
-        NumberOfNights = "1";
+        Guests = "1";
+        Nights = "1";
         IncreaseGuestsCommand = new RelayCommand(_ =>
         {
-            if (!int.TryParse(NumberOfGuests, out int guests))
+            if (!int.TryParse(Guests, out int guests))
                 guests = 1; 
 
             if (guests < 25) // maksimalno
                 guests++;
-            NumberOfGuests = guests.ToString();
+            Guests = guests.ToString();
         });
 
         DecreaseGuestsCommand = new RelayCommand(_ =>
         {
-            if (!int.TryParse(NumberOfGuests, out int guests))
+            if (!int.TryParse(Guests, out int guests))
                 guests = 1;
             if (guests > 1) // minimalno
                 guests--;
-            NumberOfGuests = guests.ToString();
+            Guests = guests.ToString();
         });
 
         IncreaseDaysCommand = new RelayCommand(_ =>
         {
-            if (!int.TryParse(NumberOfNights, out int nights))
+            if (!int.TryParse(Nights, out int nights))
                 nights = 1; 
 
             if (nights < 60) // maksimalno
                 nights++;
-            NumberOfNights = nights.ToString();
+            Nights = nights.ToString();
         });
         DecreaseDaysCommand = new RelayCommand(_ =>
         {
-            if (!int.TryParse(NumberOfNights, out int nights))
+            if (!int.TryParse(Nights, out int nights))
                 nights = 1;
             if (nights > 1) // minimalno
                 nights--;
-            NumberOfNights = nights.ToString();
+            Nights = nights.ToString();
         });
 
         FindAccommodationsCommand = new RelayCommand(_ => FindAccommodations());
     }
 
-    private string _numberOfGuests;
-    public string NumberOfGuests
+    private string _guests;
+    public string Guests
     {
-        get => _numberOfGuests;
+        get => _guests;
         set
         {
-            if (SetProperty(ref _numberOfGuests, value))
+            if (SetProperty(ref _guests, value))
             {
                 ValidateGuests();
             }
         }
     }
 
-    private string _numberOfNights;
-    public string NumberOfNights
+    private string _nights;
+    public string Nights
     {
-        get => _numberOfNights;
+        get => _nights;
         set
         {
-            if (SetProperty(ref _numberOfNights, value))
+            if (SetProperty(ref _nights, value))
             {
                 ValidateNights();
                 ValidateDateRange();
@@ -127,26 +127,26 @@ public class GuestHomeViewModel:ViewModelBase
     
     private void ValidateGuests()
     {
-        ClearErrors(nameof(NumberOfGuests));
-        if (!int.TryParse(NumberOfGuests, out int guests))
+        ClearErrors(nameof(Guests));
+        if (!int.TryParse(Guests, out int guests))
         {
-            AddError(nameof(NumberOfGuests), "Must be a number.");
+            AddError(nameof(Guests), "Must be a number.");
             return;
         }
         if (guests < 1 || guests > 25)
-            AddError(nameof(NumberOfGuests), "Number of guests must be between 1 and 25.");
+            AddError(nameof(Guests), "Number of guests must be between 1 and 25.");
     }
 
     private void ValidateNights()
     {
-        ClearErrors(nameof(NumberOfNights));
-        if (!int.TryParse(NumberOfNights, out int nights))
+        ClearErrors(nameof(Nights));
+        if (!int.TryParse(Nights, out int nights))
         {
-            AddError(nameof(NumberOfNights), "Must be a number.");
+            AddError(nameof(Nights), "Must be a number.");
             return;
         }
         if (nights < 1 || nights > 60)
-            AddError(nameof(NumberOfGuests), "Number of guests must be between 1 and 60.");
+            AddError(nameof(Guests), "Number of guests must be between 1 and 60.");
     }
 
     private void ValidateDateRange()
@@ -172,7 +172,7 @@ public class GuestHomeViewModel:ViewModelBase
             if (ToDate < FromDate)
                 AddError(nameof(ToDate), "End date cannot be before start date.");
 
-            if (int.TryParse(NumberOfNights, out int nights))
+            if (int.TryParse(Nights, out int nights))
             {
                 if ((ToDate - FromDate).Value.TotalDays < nights)
                     AddError(nameof(ToDate), $"Period must be at least {nights} days.");
@@ -189,7 +189,7 @@ public class GuestHomeViewModel:ViewModelBase
             return;
         }
         var page = new WhereverWheneverPage(_guest, _reservationService, _accommodationService,
-            int.Parse(NumberOfGuests), int.Parse(NumberOfNights), FromDate, ToDate);
+            int.Parse(Guests), int.Parse(Nights), FromDate, ToDate);
         NavigateAction?.Invoke(page);
     }
     

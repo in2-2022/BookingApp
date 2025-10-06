@@ -203,16 +203,16 @@ namespace BookingApp.Presentation.ViewModel
         {
             if (parameter is int reservationId)
             {
-                var reservation = _reservationService.GetReservationById(reservationId);
+               /* var reservation = _reservationService.GetReservationById(reservationId);
                 var accommodationName = _accommodationService.GetAccommodationNameById(reservation.AccommodationId);
                 var result = MessageBox.Show(
                     $"Are you sure you want to cancel reservation for {accommodationName} \n{reservation.CheckInDate.ToShortDateString()} - {reservation.CheckOutDate.ToShortDateString()}?",
                     "Confirm cancellation",
                     MessageBoxButton.YesNo,
-                    MessageBoxImage.Question);
+                    MessageBoxImage.Question); */
 
-                if (result == MessageBoxResult.Yes)
-                {
+               /* if (result == MessageBoxResult.Yes)
+                { */
                     _reservationService.CancelReservation(reservationId);
                     System.Windows.MessageBox.Show("Reservation successfully canceled.", "Reservation Canceled",
                         MessageBoxButton.OK,
@@ -222,7 +222,7 @@ namespace BookingApp.Presentation.ViewModel
                             _reservationService.GetReservationsForGuest(_guest.Id));
                     FilterUpcoming();
 
-                }
+               // }
             }
         }
 
