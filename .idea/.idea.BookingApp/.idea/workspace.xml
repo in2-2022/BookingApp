@@ -8,13 +8,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="64ae32ca-9d77-47df-a991-a05566282fd5" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Presentation/View/RequestStatisticsPage.xaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Presentation/View/RequestStatisticsPage.xaml.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Services/Dtos/TourRequestStatisticsDto.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Resources/Data/tour-requests.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/tour-requests.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/BookingApp.csproj" beforeDir="false" afterPath="$PROJECT_DIR$/BookingApp.csproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/RequestStatisticsPage.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/RequestStatisticsPage.xaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/RequestStatisticsPage.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/RequestStatisticsPage.xaml.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Services/TourRequestService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Services/TourRequestService.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -73,30 +70,30 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    ".NET Project.BookingApp.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "SIMS-KT3",
-    "ignore.virus.scanning.warn.message": "true",
-    "kotlin-language-version-configured": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "configurable.group.editor",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;.NET Project.BookingApp.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;SIMS-KT3&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;configurable.group.editor&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   },
-  "keyToStringList": {
-    "com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File": [
-      "Xaml"
+  &quot;keyToStringList&quot;: {
+    &quot;com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File&quot;: [
+      &quot;Xaml&quot;
     ]
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration name="BookingApp" type="DotNetProject" factoryName=".NET Project">
       <option name="EXE_PATH" value="" />
@@ -162,6 +159,7 @@
       <workItem from="1756306151231" duration="6959000" />
       <workItem from="1757878827701" duration="2187000" />
       <workItem from="1758035456083" duration="635000" />
+      <workItem from="1759760129401" duration="2635000" />
     </task>
     <task id="LOCAL-00001" summary="napravljena klasa Tour">
       <option name="closed" value="true" />

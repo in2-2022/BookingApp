@@ -8,11 +8,19 @@
 
             <TextBlock Text="Tour Request Statistics" FontSize="20" FontWeight="Bold" Margin="0,0,0,20"/>
 
+            <!-- Godina -->
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,20">
+                <TextBlock Text="Select year:" FontSize="16" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <ComboBox x:Name="YearComboBox" Width="120" Margin="0,0,10,0"/>
+                <Button x:Name="ViewButton" Content="View" Width="80" Click="ViewButton_Click" Margin="0,0,10,0"/>
+                <Button x:Name="ViewAllButton" Content="View All" Width="90" Click="ViewAllButton_Click"/>
+            </StackPanel>
+
             <TextBlock x:Name="AcceptedText" FontSize="16" Margin="0,5"/>
             <TextBlock x:Name="RejectedText" FontSize="16" Margin="0,5"/>
             <TextBlock x:Name="AveragePeopleText" FontSize="16" Margin="0,5"/>
 
-            <TextBlock Text="Requests by Language:" FontSize="18" FontWeight="Bold" Margin="0,20,0,10"/>
+            <TextBlock Text="Requests by Language:" FontSize="18" FontWeight="Bold" Margin="0,20,0,10" Visibility="Collapsed"/>
             <ItemsControl x:Name="LanguageStats">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
@@ -21,7 +29,7 @@
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
 
-            <TextBlock Text="Requests by Location:" FontSize="18" FontWeight="Bold" Margin="0,20,0,10"/>
+            <TextBlock Text="Requests by Location:" FontSize="18" FontWeight="Bold" Margin="0,20,0,10" Visibility="Collapsed"/>
             <ItemsControl x:Name="LocationStats">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>

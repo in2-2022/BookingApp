@@ -72,9 +72,15 @@ public class TourRequestService
         }
     }
     
+    public List<TourRequest> GetAllForTourist(int touristId)
+    {
+        return _repository.GetByTouristId(touristId);
+    }
+
+    
     // ----------------- NOVO: STATISTIKA -----------------
 
-        public TourRequestStatisticsDto GetStatistics(int touristId, int? year = null)
+        /*public TourRequestStatisticsDto GetStatistics(int touristId, int? year = null)
         {
             var requests = _repository.GetByTouristId(touristId);
 
@@ -92,7 +98,30 @@ public class TourRequestService
                 RequestsByLocation = GetRequestsByLocation(requests),
                 AveragePeoplePerAccepted = GetAveragePeoplePerAccepted(requests)
             };
+        }*/
+        
+        public TourRequestStatisticsDto GetStatistics(int touristId, int? year = null)
+        {
+            var requests = _repository.GetByTouristId(touristId)
+                //.Where(r => !r.IsComplex) // uključi ako postoji ovo polje
+                .ToList();
+
+            if (year.HasValue)
+                requests = requests.Where(r => r.StartDate.Year == year.Value).ToList();
+
+            if (!requests.Any())
+                return new TourRequestStatisticsDto();
+
+            return new TourRequestStatisticsDto
+            {
+                AcceptedPercentage = GetAcceptedPercentage(requests),
+                RejectedPercentage = GetRejectedPercentage(requests),
+                RequestsByLanguage = GetRequestsByLanguage(requests),
+                RequestsByLocation = GetRequestsByLocation(requests),
+                AveragePeoplePerAccepted = GetAveragePeoplePerAccepted(requests)
+            };
         }
+
 
         private double GetAcceptedPercentage(List<TourRequest> requests)
         {
