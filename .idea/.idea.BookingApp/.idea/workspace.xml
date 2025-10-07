@@ -8,27 +8,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="64ae32ca-9d77-47df-a991-a05566282fd5" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Domain/Model/ComplexTourRequest.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Domain/Model/TouristNotification.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Domain/RepositoryInterfaces/ITouristNotificationRepository.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Presentation/View/ComplexRequestsPage.xaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Presentation/View/ComplexRequestsPage.xaml.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Presentation/View/ComplexTourPartsPage.xaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Presentation/View/ComplexTourPartsPage.xaml.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Presentation/View/CreateComplexRequestPage.xaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Presentation/View/CreateComplexRequestPage.xaml.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Presentation/View/TouristNotificationsPage.xaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Presentation/View/TouristNotificationsPage.xaml.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Repository/ComplexTourRequestRepository.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Repository/TouristNotificationRepository.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Resources/Data/complex-tour-requests.csv" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Resources/Data/touristNotifications.csv" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Services/TouristNotificationService.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Injector/Injector.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Injector/Injector.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Model/ComplexTourRequest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Model/ComplexTourRequest.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Domain/Model/TourRequest.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Domain/Model/TourRequest.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/ComplexTourPartsPage.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/ComplexTourPartsPage.xaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/ComplexTourPartsPage.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/ComplexTourPartsPage.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Presentation/View/CreateComplexRequestPage.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/CreateComplexRequestPage.xaml.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Presentation/View/CreateTourRequestPage.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/CreateTourRequestPage.xaml.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/TouristOverview.xaml.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Resources/Data/complex-tour-requests.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/complex-tour-requests.csv" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Resources/Data/tour-requests.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/tour-requests.csv" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -177,6 +164,7 @@
       <workItem from="1757878827701" duration="2187000" />
       <workItem from="1758035456083" duration="635000" />
       <workItem from="1759760129401" duration="2635000" />
+      <workItem from="1759827180138" duration="7536000" />
     </task>
     <task id="LOCAL-00001" summary="napravljena klasa Tour">
       <option name="closed" value="true" />

@@ -27,6 +27,15 @@ namespace BookingApp.Presentation.View
                 PartsList.ItemsSource = request.Parts;
             }
         }
+        
+        private void BackButton_Click(object sender, System.Windows.RoutedEventArgs e)
+        {
+            if (NavigationService != null && NavigationService.CanGoBack)
+            {
+                NavigationService.GoBack();
+            }
+        }
+
 
     }
 }

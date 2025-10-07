@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json;
 using BookingApp.Serializer;
+using System.Text.Json.Serialization;
+
 
 namespace BookingApp.Domain.Model
 {
@@ -34,7 +36,14 @@ namespace BookingApp.Domain.Model
                 PartsCount.ToString(),
                 Status ?? "OnHold",
                 CreatedAt,
-                JsonSerializer.Serialize(Parts)
+                
+                
+
+                
+                
+                JsonSerializer.Serialize(Parts, new JsonSerializerOptions { Converters = { new JsonStringEnumConverter() } })
+
+                //JsonSerializer.Serialize(Parts)
             };
         }
 
@@ -55,7 +64,22 @@ namespace BookingApp.Domain.Model
 
             try
             {
-                Parts = JsonSerializer.Deserialize<List<TourRequest>>(jsonParts) ?? new List<TourRequest>();
+            
+
+                
+                
+                
+                var options = new JsonSerializerOptions
+                {
+                    Converters = { new JsonStringEnumConverter() }
+                };
+
+                Parts = JsonSerializer.Deserialize<List<TourRequest>>(jsonParts, options) ?? new List<TourRequest>();
+
+                
+                
+                
+                //Parts = JsonSerializer.Deserialize<List<TourRequest>>(jsonParts) ?? new List<TourRequest>();
             }
             catch
             {

@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using BookingApp.Domain.Model;
@@ -12,6 +14,9 @@ public partial class CreateTourRequestPage : Page
         private readonly int _touristId;
         
         private TourRequest _request; // za slučaj složenih delova
+        
+       
+
 
         public CreateTourRequestPage(int touristId)
         {
@@ -19,6 +24,12 @@ public partial class CreateTourRequestPage : Page
             _service = new TourRequestService();
             _touristId = touristId;
             _request = new TourRequest { TouristId = touristId }; // nova instanca
+            
+            
+            
+         
+
+
         }
         
         // Novi konstruktor za složene ture
@@ -81,6 +92,9 @@ public partial class CreateTourRequestPage : Page
     _request.StartDate = startDate;
     _request.EndDate = endDate;
     _request.Status = TourRequestStatus.OnHold;
+    
+
+    
 
     try
     {
