@@ -9,9 +9,7 @@
   <component name="ChangeListManager">
     <list default="true" id="64ae32ca-9d77-47df-a991-a05566282fd5" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.BookingApp/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Presentation/View/RequestStatisticsPage.xaml" beforeDir="false" afterPath="$PROJECT_DIR$/Presentation/View/RequestStatisticsPage.xaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Resources/Data/complex-tour-requests.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/complex-tour-requests.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Resources/Data/tour-requests.csv" beforeDir="false" afterPath="$PROJECT_DIR$/Resources/Data/tour-requests.csv" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -159,7 +157,8 @@
       <workItem from="1757878827701" duration="2187000" />
       <workItem from="1758035456083" duration="635000" />
       <workItem from="1759760129401" duration="2635000" />
-      <workItem from="1759827180138" duration="11246000" />
+      <workItem from="1759827180138" duration="11848000" />
+      <workItem from="1759926816143" duration="1877000" />
     </task>
     <task id="LOCAL-00001" summary="napravljena klasa Tour">
       <option name="closed" value="true" />
