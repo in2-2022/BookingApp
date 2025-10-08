@@ -17,7 +17,7 @@ namespace BookingApp.Presentation.View
         // Lista za putanje slika
         private List<string> ImagePaths = new List<string>();
         private ObservableCollection<Accommodation> MyAccommodations;
-        public AddAccommodationPage(User user, ObservableCollection<Accommodation> myAccommodations)
+        public AddAccommodationPage(User user, ObservableCollection<Accommodation> myAccommodations, string cityCountry = null)
         {
             InitializeComponent();
             _accommodationService = new AccommodationService();
@@ -28,6 +28,17 @@ namespace BookingApp.Presentation.View
             MaxGuestsNumberTextBox.Text = "1";
             MinReservationDaysTextBox.Text = "1";
             CancellationDaysNumberTextBox.Text = "1";
+            
+            if (!string.IsNullOrEmpty(cityCountry))
+            {
+                // Pretpostavljamo format "City, Country"
+                var parts = cityCountry.Split(", ");
+                if (parts.Length == 2)
+                {
+                    CityTextBox.Text = parts[0];
+                    CountryTextBox.Text = parts[1];
+                }
+            }
         }
 
         private void BrowseImages_Click(object sender, RoutedEventArgs e)
@@ -65,9 +76,9 @@ namespace BookingApp.Presentation.View
 
         private void AddAccommodation(object sender, RoutedEventArgs e)
         {
-            if (!AreFieldsValid())
-                return;
+            if (!AreFieldsValid()) return;
 
+            // Parsiranje numeričkih polja
             if (!int.TryParse(MaxGuestsNumberTextBox.Text, out int maxGuests) ||
                 !int.TryParse(MinReservationDaysTextBox.Text, out int minDays) ||
                 !int.TryParse(CancellationDaysNumberTextBox.Text, out int cancelDays))
@@ -76,13 +87,20 @@ namespace BookingApp.Presentation.View
                 return;
             }
 
-            if (!(TypeComboBox.SelectedItem is ComboBoxItem selectedItem) ||
+            // Validacija tipa smeštaja
+            if (TypeComboBox.SelectedItem is not ComboBoxItem selectedItem ||
                 !Enum.TryParse(selectedItem.Content.ToString(), out Accommodation.AccommodationType type))
             {
                 MessageBox.Show("Please select a valid type.");
                 return;
             }
 
+            // Poziv helper metode koja kreira i dodaje smeštaj
+            CreateAndAddAccommodation(maxGuests, minDays, cancelDays, type);
+        }
+
+        private void CreateAndAddAccommodation(int maxGuests, int minDays, int cancelDays, Accommodation.AccommodationType type)
+        {
             var newAccommodation = new Accommodation
             {
                 Id = _accommodationService.GetNextId(),
@@ -94,13 +112,14 @@ namespace BookingApp.Presentation.View
                 MaxGuestsNumber = maxGuests,
                 MinReservationDays = minDays,
                 CancellationDaysNumber = cancelDays,
-                ImagePaths = new List<string>(ImagePaths) // sve slike
+                ImagePaths = new List<string>(ImagePaths)
             };
 
             _accommodationService.AddAccommodation(newAccommodation);
             MyAccommodations.Add(newAccommodation);
+
             MessageBox.Show("Accommodation successfully added!");
-            this.Close();
+            Close();
         }
 
         private bool AreFieldsValid()

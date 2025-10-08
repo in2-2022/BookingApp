@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using BookingApp.Domain.RepositoryInterfaces;
+using BookingApp.Services.Dtos;
 using static BookingApp.Model.Accommodation;
 
 namespace BookingApp.Repository
@@ -68,6 +69,21 @@ namespace BookingApp.Repository
                 .ToList();
         }
 
+        public List<Accommodation> GetAllByOwnerId(int ownerId)
+        {
+            return _accommodations.Where(a => a.OwnerId == ownerId).ToList();
+        }
+
+        public void Update(Accommodation accommodation)
+        {
+            _accommodations = _serializer.FromCSV(FilePath);
+            var index = _accommodations.FindIndex(a => a.Id == accommodation.Id);
+            if (index >= 0)
+            {
+                _accommodations[index] = accommodation;
+                _serializer.ToCSV(FilePath, _accommodations);
+            }
+        }
 
      }    
 

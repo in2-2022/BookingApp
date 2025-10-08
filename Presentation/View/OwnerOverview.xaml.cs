@@ -1,13 +1,12 @@
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
-using BookingApp.Model;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
+using BookingApp.Model;
 using BookingApp.Services;
+using BookingApp.Domain.Model;
 
 namespace BookingApp.Presentation.View
 {
@@ -15,140 +14,113 @@ namespace BookingApp.Presentation.View
     {
         private readonly User _user;
         private readonly AccommodationService _accommodationService;
+        private readonly OwnerNotificationService _ownerNotificationService;
+
+        private ObservableCollection<Accommodation> myAccommodations;
+        private ObservableCollection<OwnerNotification> ownerNotifications = new ObservableCollection<OwnerNotification>();
+        private readonly Dictionary<int, Action> _notificationActions = new();
+
         
-
-        ObservableCollection<Accommodation> myAccommodations;
-        private ObservableCollection<Notification> notifications = new ObservableCollection<Notification>();
-
-
         public OwnerOverview(User user)
         {
             InitializeComponent();
             _user = user;
             _accommodationService = new AccommodationService();
-            
-            myAccommodations = new ObservableCollection<Accommodation>(_accommodationService.GetAll().Where(a => a.OwnerId == _user.Id));
-            this.Focus();
-            NotificationList.ItemsSource = notifications;
+            _ownerNotificationService = new OwnerNotificationService();
 
-            // --- Hardkodovane notifikacije ---
-            notifications.Add(new Notification
-            {
-                Message = "Add a new accommodation at Beach Resort",
-                Action = () => 
-                {
-                    var addWindow = new AddAccommodationPage(_user,  myAccommodations);
-                    addWindow.ShowDialog();
-                }
-            });
-
-            notifications.Add(new Notification
-            {
-                Message = "Forum opened for your accommodation 'City Center Apartment'",
-                Action = () => MessageBox.Show("Opening forum... (simulate)")
-            });
-
-            // --- Notifikacije iz baze (ocene gostiju) ---
-            var reservationsPage = new MyReservationsPage(_user);
-            var guestNotifications = reservationsPage.GetUnratedGuestNotifications();
-
-            foreach (var n in guestNotifications)
-            {
-                n.Action = () =>
-                {
-                    MainContent.Navigate(new ReschedulingRequestsPage(_user));
-                };
-                notifications.Add(n);
-            }
-
-            UpdateNotificationDot();
-
-            // Učitaj početnu stranicu za vlasnika smeštaja
-            MainContent.Navigate(new MyAccommodationsPage(_user));
-            
-        }
-        
-        private void ThemeToggleButton_Checked(object sender, RoutedEventArgs e)
-        {
-            // Dark theme
-            Application.Current.Resources["BackgroundBrush"] = new SolidColorBrush(Color.FromRgb(33, 33, 33));
-            Application.Current.Resources["ForegroundBrush"] = new SolidColorBrush(Colors.White);
-        }
-
-        private void ThemeToggleButton_Unchecked(object sender, RoutedEventArgs e)
-        {
-            // Light theme
-            Application.Current.Resources["BackgroundBrush"] = new SolidColorBrush(Colors.White);
-            Application.Current.Resources["ForegroundBrush"] = new SolidColorBrush(Colors.Black);
-        }
-
-
-        private void Home_Click(object sender, RoutedEventArgs e)
-        {
-            MainContent.Navigate(new OwnerHomePage(_user));
-
-        }
-
-        /*private void Forums_Click(object sender, RoutedEventArgs e)
-        {
-            MainContent.Navigate(new ForumsPage());
-        }*/
-
-        /*
-        private void AddAccommodation_Click(object sender, RoutedEventArgs e)
-        {
-            MainContent.Navigate (new AddAccommodationPage(_user));
-        }*/
-
-        private void MyAccommodations_Click(object sender, RoutedEventArgs e)
-        {
-            MainContent.Navigate(new MyAccommodationsPage(_user));
-        }
-/*
-        private void AllAccommodations_Click(object sender, RoutedEventArgs e)
-        {
-            MainContent.Navigate(new AllAccommodationsPage());
-        }
-*/
-        private void MyReservations_Click(object sender, RoutedEventArgs e)
-        {
-            MainContent.Navigate(new MyReservationsPage(_user));
-        }
-
-        private void RatingsFromGuests_Click(object sender, RoutedEventArgs e)
-        {
-            MainContent.Navigate(new GuestFeedbackView(_user));
-        }
-
-        private void ReschedulingRequests_Click(object sender, RoutedEventArgs e)
-        {
-            MainContent.Navigate(new ReschedulingRequestsPage(_user));
-        }
-        
-        private void LogoutClick(object sender, RoutedEventArgs e)
-        {
-            var result = MessageBox.Show(
-                "Are you sure you want to log out?",
-                "Confirm log out",
-                MessageBoxButton.YesNo,
-                MessageBoxImage.Question
+            myAccommodations = new ObservableCollection<Accommodation>(
+                _accommodationService.GetAll().Where(a => a.OwnerId == _user.Id)
             );
 
-            if (result == MessageBoxResult.Yes)
-            {
-                Window parentWindow = Window.GetWindow(this);
-                var loginWindow = new SignInForm(); 
-                loginWindow.Show();
-                parentWindow.Close();
-            }
-            // Ako je izbrano No, ne radimo nista
+            NotificationList.ItemsSource = ownerNotifications;
+
+            LoadOwnerNotifications();
+            UpdateNotificationDot();
+
+            // Startna stranica
+            MainContent.Navigate(new MyAccommodationsPage(_user));
         }
-        
-        /*private void GuestRating_Click(object sender, RoutedEventArgs e)
+
+        #region Notifications
+        private void LoadOwnerNotifications()
         {
-            MainContent.Navigate (new GuestRatingForm(_user));
-        }*/
-        
+            ownerNotifications.Clear();
+
+            // Notifikacije za ocenjivanje gostiju
+            var reservationsPage = new MyReservationsPage(_user);
+            var owNotifications = reservationsPage.GetUnratedGuestNotifications();
+
+            foreach (var gn in owNotifications)
+            {
+                AddOwnerNotification(gn.Text, () => MainContent.Navigate(new MyReservationsPage(_user)));
+            }
+
+            // TODO: Dodaj ovde obaveštenja sa baze ako postoji _ownerNotificationService
+            // var dbNotifications = _ownerNotificationService.GetNotificationsForOwner(_user.Id);
+            // foreach (var n in dbNotifications)
+            //     ownerNotifications.Add(n);
+        }
+
+        private void AddOwnerNotification(string message, Action action)
+        {
+            var newNotif = new OwnerNotification
+            {
+                Id = _ownerNotificationService.GetNextId(),
+                OwnerId = _user.Id,
+                Text = message,
+                RecievedAt = DateTime.Now,
+                IsRead = false
+            };
+
+            ownerNotifications.Add(newNotif);
+
+            // Povezivanje akcije sa prikazom (ako želiš, može se čuvati akcija u Dictionary)
+            _notificationActions[newNotif.Id] = action;
+        }
+
+        private void UpdateNotificationDot() =>
+            NotificationDot.Visibility = ownerNotifications.Any(n => !n.IsRead) ? Visibility.Visible : Visibility.Collapsed;
+
+        private void NotificationButton_Click(object sender, RoutedEventArgs e)
+        {
+            NotificationPanel.Visibility = NotificationPanel.Visibility == Visibility.Visible
+                ? Visibility.Collapsed
+                : Visibility.Visible;
+        }
+
+        private void NotificationAction_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is not Button button || button.DataContext is not OwnerNotification notification)
+                return;
+
+            // Pokušaj da pronađeš akciju za tu notifikaciju
+            if (_notificationActions.TryGetValue(notification.Id, out var action))
+            {
+                action?.Invoke();
+                _notificationActions.Remove(notification.Id); // opciono, ako želiš da se izvrši samo jednom
+            }
+
+            ownerNotifications.Remove(notification);
+            UpdateNotificationDot();
+            NotificationPanel.Visibility = Visibility.Collapsed;
+        }
+
+        #endregion
+
+        #region Navigation Handlers
+        private void Forums_Click(object sender, RoutedEventArgs e) => NavigateTo(() => new OwnerForumsPage(_user));
+        private void MyAccommodations_Click(object sender, RoutedEventArgs e) => NavigateTo(() => new MyAccommodationsPage(_user));
+        private void MyReservations_Click(object sender, RoutedEventArgs e) => NavigateTo(() => new MyReservationsPage(_user));
+        private void RatingsFromGuests_Click(object sender, RoutedEventArgs e) => NavigateTo(() => new GuestFeedbackView(_user));
+        private void ReschedulingRequests_Click(object sender, RoutedEventArgs e) => NavigateTo(() => new ReschedulingRequestsPage(_user));
+
+        private void NavigateTo(Func<Page> pageFactory) => MainContent.Navigate(pageFactory());
+        #endregion
+
+        #region Theme
+        private void ThemeToggle_Checked(object sender, RoutedEventArgs e) => ApplyTheme("DarkTheme.xaml");
+        private void ThemeToggle_Unchecked(object sender, RoutedEventArgs e) => ApplyTheme("LightTheme.xaml");
+
         private void ApplyTheme(string themeFile)
         {
             try
@@ -158,9 +130,10 @@ namespace BookingApp.Presentation.View
                     Source = new Uri($"/BookingApp;component/Themes/{themeFile}", UriKind.Relative)
                 };
 
-                // Ukloni prethodnisa istim key-evima
                 var existing = Application.Current.Resources.MergedDictionaries
-                    .FirstOrDefault(d => d.Source != null && (d.Source.OriginalString.EndsWith("LightTheme.xaml") || d.Source.OriginalString.EndsWith("DarkTheme.xaml")));
+                    .FirstOrDefault(d => d.Source != null &&
+                                         (d.Source.OriginalString.EndsWith("LightTheme.xaml") ||
+                                          d.Source.OriginalString.EndsWith("DarkTheme.xaml")));
 
                 if (existing != null)
                     Application.Current.Resources.MergedDictionaries.Remove(existing);
@@ -172,79 +145,31 @@ namespace BookingApp.Presentation.View
                 MessageBox.Show($"Error loading theme: {ex.Message}");
             }
         }
+        #endregion
 
-        private void ThemeToggle_Checked(object sender, RoutedEventArgs e)
+        #region Help Panel
+        private void HelpButton_Click(object sender, RoutedEventArgs e) => ShowHelpPanel();
+        private void CloseHelpPanel_Click(object sender, RoutedEventArgs e) => CloseHelpPanel();
+
+        private void ShowHelpPanel() => HelpPanel.Visibility = Visibility.Visible;
+        private void CloseHelpPanel() => HelpPanel.Visibility = Visibility.Collapsed;
+        #endregion
+
+        #region Logout
+        private void LogoutClick(object sender, RoutedEventArgs e)
         {
-            ApplyTheme("DarkTheme.xaml");
+            if (!ConfirmLogout()) return;
+
+            var loginWindow = new SignInForm();
+            loginWindow.Show();
+            CloseWindow();
         }
 
-        private void ThemeToggle_Unchecked(object sender, RoutedEventArgs e)
-        {
-            ApplyTheme("LightTheme.xaml");
-        }
+        private bool ConfirmLogout() =>
+            MessageBox.Show("Are you sure you want to log out?", "Confirm log out",
+                            MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes;
 
-        private void HelpButton_Click(object sender, RoutedEventArgs e)
-        {
-            HelpPanel.Visibility = Visibility.Visible;
-        }
-
-        private void CloseHelpPanel_Click(object sender, RoutedEventArgs e)
-        {
-            HelpPanel.Visibility = Visibility.Collapsed;
-        }
-
-// F1 prečica
-        private void Window_KeyDown(object sender, KeyEventArgs e)
-        {
-            if (e.Key == Key.F1)
-            {
-                HelpPanel.Visibility = Visibility.Visible;
-                e.Handled = true;
-            }
-            else if (e.Key == Key.Escape && HelpPanel.Visibility == Visibility.Visible)
-            {
-                HelpPanel.Visibility = Visibility.Collapsed;
-                e.Handled = true;
-            }
-            // CTRL + N → otvara AddAccommodationPage
-            else if (e.Key == Key.N && Keyboard.Modifiers == ModifierKeys.Control)
-            {
-                var addWindow = new AddAccommodationPage(_user, myAccommodations);
-                addWindow.ShowDialog();
-                e.Handled = true;
-            }
-            
-            
-            
-        }
-
-        
-
-        private void UpdateNotificationDot()
-        {
-            NotificationDot.Visibility = notifications.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
-        }
-
-        private void NotificationButton_Click(object sender, RoutedEventArgs e)
-        {
-            NotificationPanel.Visibility = NotificationPanel.Visibility == Visibility.Visible ? Visibility.Collapsed : Visibility.Visible;
-        }
-
-        private void NotificationAction_Click(object sender, RoutedEventArgs e)
-        {
-            if (sender is not Button button || button.DataContext is not Notification notification) return;
-
-            notification.Action?.Invoke();   // Ovo otvara AddAccommodationPage
-            notifications.Remove(notification); // uklanja notifikaciju iz liste
-            UpdateNotificationDot();
-        }
-
-        
+        private void CloseWindow() => Window.GetWindow(this)?.Close();
+        #endregion
     }
-}
-
-public class Notification
-{
-    public string Message { get; set; }
-    public Action Action { get; set; } // dugme akcija
 }

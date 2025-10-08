@@ -52,8 +52,6 @@ public class ReservationService
                 continue; // ignorisi otkazane rezervacije
             var resStart = res.CheckInDate;
             var resEnd = res.CheckOutDate;
-
-            // Provera preklapanja
             // Ako postoji preklapanje, onda nije slobodno
             if (startDate < resEnd && endDate > resStart)
             {
@@ -148,10 +146,6 @@ public class ReservationService
         return availableDates;
     }
     
-    public bool CanReschedule(int accommodationId, DateTime newStart, int nights)
-    {
-        return IsDateRangeAvailable(accommodationId, newStart, nights);
-    }
 
     public void UpdateReservedDates(int reservationId, DateTime newStartDate, DateTime newEndDate)
     {
@@ -179,8 +173,6 @@ public class ReservationService
              _reservationRepo.Update(reservation); 
              
              var accommodation = _accommodationService.GetById(reservation.AccommodationId);
-             
-             
              if (accommodation != null)
              {
                 _ownerNotificationService.CreateNotification(accommodation.OwnerId,
@@ -188,9 +180,8 @@ public class ReservationService
                     $"for dates: {reservation.CheckInDate:yyyy-MM-dd} - {reservation.CheckOutDate:yyyy-MM-dd}"
                     ); 
              } 
-             
          }
-
-  
+    
+    
     
 }

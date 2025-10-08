@@ -35,5 +35,28 @@ public class OwnerNotificationRepository : IOwnerNotificationRepository
         
 
     }
+
+    public List<OwnerNotification> GetByOwnerId(int ownerId)
+    {
+        return _ownerNotifications.Where(r => r.OwnerId == ownerId).ToList();
+    }
+
+
+
+    public void Update(OwnerNotification notification)
+    {
+        _ownerNotifications = _serializer.FromCSV(FilePath);
+        var index = _ownerNotifications.FindIndex(a => a.Id == notification.Id);
+        if (index >= 0)
+        {
+            _ownerNotifications[index] = notification;
+            _serializer.ToCSV(FilePath, _ownerNotifications);
+        }
+    }
+    
+    public List<OwnerNotification> GetAll()
+    {
+        return _ownerNotifications;
+    }
     
 }

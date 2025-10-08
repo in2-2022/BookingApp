@@ -15,8 +15,9 @@
     <SolidColorBrush x:Key="CardHeaderBrush" Color="#f0f0f0"/>
     <SolidColorBrush x:Key="SeparatorBrush" Color="SlateGray"/>
     <SolidColorBrush x:Key="OwnerCommentBackgroundBrush" Color="#E0F2F1"/>
-    <SolidColorBrush x:Key="OwnerCommentBorderBrush" Color="#00897B"/>
     <SolidColorBrush x:Key="OwnerCommentForegroundBrush" Color="#212121"/>
+    <SolidColorBrush x:Key="OwnerCommentBorderBrush" Color="Red"/>
+    <SolidColorBrush x:Key="RegularCommentBorderBrush" Color="Gray"/>
 
     <!-- Ikonica zvona za dark temu -->
     <BitmapImage x:Key="BellIcon" UriSource="/Resources/Images/whitebell.png"/>
@@ -51,6 +52,38 @@
             </Trigger>
         </Style.Triggers>
     </Style>
+    
+    <!-- Dugme za opasne akcije (npr. Report) -->
+    <Style x:Key="DangerButtonOwner" TargetType="Button">
+        <Setter Property="Background" Value="DarkRed"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="Padding" Value="8,4"/>
+        <Setter Property="Margin" Value="5"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}"
+                            CornerRadius="6"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+
+        <!-- Trigger za disabled dugme -->
+        <Style.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Background" Value="LightGray"/>
+                <Setter Property="Foreground" Value="DarkGray"/>
+                <Setter Property="Cursor" Value="Arrow"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
 
 
 </ResourceDictionary>

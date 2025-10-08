@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using BookingApp.Domain.Model;
 using BookingApp.Domain.RepositoryInterfaces;
 
@@ -25,4 +27,30 @@ public class OwnerNotificationService
         };
         _ownerNotificationRepo.Save(newNotification);
     }
+
+    public List<OwnerNotification> GetByOwnerId(int ownerId)
+    {
+        return _ownerNotificationRepo.GetByOwnerId(ownerId);
+    }
+
+    public void Update(OwnerNotification notification)
+    { 
+        _ownerNotificationRepo.Update(notification);
+    }
+    
+    public void MarkAsRead(int id)
+    {
+        var notification = _ownerNotificationRepo.GetAll().FirstOrDefault(n => n.Id == id);
+        if (notification != null)
+        {
+            notification.IsRead = true;
+            _ownerNotificationRepo.Update(notification);
+        }
+    }
+
+    public int GetNextId()
+    {
+        return _ownerNotificationRepo.GetNextId();
+    }
+    
 }

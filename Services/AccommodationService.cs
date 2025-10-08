@@ -67,4 +67,17 @@ public class AccommodationService
     {
         return _accommodationRepo.GetOwnersByLocation(city,country);
     }
+    
+    public void CloseAccommodation(Accommodation accommodation)
+    {
+        if (accommodation == null) return;
+
+        accommodation.IsDeleted = true;  // postavlja „obrisano“
+        _accommodationRepo.Update(accommodation);  // čuva promenu u repozitorijumu
+    }
+
+    public List<Accommodation> GetByOwnerId(int ownerId)
+    {
+        return _accommodationRepo.GetAllByOwnerId(ownerId);
+    }
 }

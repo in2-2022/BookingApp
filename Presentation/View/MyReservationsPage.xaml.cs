@@ -5,6 +5,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using BookingApp.Domain.Model;
+using BookingApp.Repository;
 
 namespace BookingApp.Presentation.View
 {
@@ -14,6 +16,7 @@ namespace BookingApp.Presentation.View
         private readonly ReservationService _reservationService;
         private readonly UserService _userService;
         private readonly GuestRatingService _guestRatingService;
+        private readonly OwnerNotificationService _ownerNotificationService;
 
         public User LoggedInUser { get; set; }
 
@@ -25,6 +28,7 @@ namespace BookingApp.Presentation.View
             _reservationService = new ReservationService();
             _userService = new UserService();
             _guestRatingService = new GuestRatingService();
+            _ownerNotificationService = new OwnerNotificationService(); // dodaj servis
             LoadReservations();
         }
 
@@ -52,6 +56,10 @@ namespace BookingApp.Presentation.View
                 var guest = _userService.GetGuestNameById(r.GuestId);
                 var rating = _guestRatingService.GetAll()
                     .FirstOrDefault(gr => gr.ReservationId == r.Id);
+                
+                bool hasNoRating = rating == null;
+                bool alreadyCheckedOut = r.CheckOutDate <= DateTime.Now;
+                bool withinRatingPeriod = (DateTime.Now - r.CheckOutDate).TotalDays <= 5;
 
                 yield return new ReservationViewModel
                 {
@@ -66,19 +74,17 @@ namespace BookingApp.Presentation.View
                     RuleRespectRating = rating?.Rules,
                     Comment = rating?.Comment ?? "",
                     GuestRatingId = r.GuestRatingId != 0 ? r.GuestRatingId : (int?)null,
-                    CanRate = r.CheckOutDate <= DateTime.Now
-                              && rating == null
-                              && (DateTime.Now - r.CheckOutDate).TotalDays <= 5
+                    CanRate = alreadyCheckedOut && hasNoRating && withinRatingPeriod
                 };
             }
         }
-        
-        public List<Notification> GetUnratedGuestNotifications()
+
+        public List<OwnerNotification> GetUnratedGuestNotifications()
         {
             var myAccommodations = _accommodationService.GetAll()
                 .Where(a => a.OwnerId == LoggedInUser.Id);
 
-            var notifications = new List<Notification>();
+            var notifications = new List<OwnerNotification>();
 
             foreach (var acc in myAccommodations)
             {
@@ -87,21 +93,24 @@ namespace BookingApp.Presentation.View
 
                 foreach (var r in reservations)
                 {
-                    notifications.Add(new Notification
+                    var notification = new OwnerNotification
                     {
-                        Message = $"You have {r.GuestName} to rate for {r.AccommodationName}",
-                        Action = () =>
-                        {
-                            // Možeš otvoriti MyReservationsPage i fokusirati taj reservation
-                            MessageBox.Show($"Open rating for {r.GuestName} at {r.AccommodationName}");
-                        }
-                    });
+                        Id = _ownerNotificationService.GetNextId(),
+                        OwnerId = LoggedInUser.Id,
+                        Text = $"You have {r.GuestName} to rate for {r.AccommodationName}",
+                        RecievedAt = DateTime.Now,
+                        IsRead = false
+                    };
+
+                    notifications.Add(notification);
+
+                    // Sačuvaj notifikaciju u servisu/repo
+                    _ownerNotificationService.CreateNotification(notification.OwnerId, notification.Text);
                 }
             }
 
             return notifications;
         }
-
 
         private void ShowUnratedReminder(List<ReservationViewModel> reservations)
         {
