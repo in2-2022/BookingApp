@@ -1,0 +1,36 @@
+<Page x:Class="BookingApp.Presentation.View.CreateComplexRequestPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d"
+      Title="CreateComplexRequestPage" Height="450" Width="800">
+
+    <Grid Background="White" Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Uputstvo -->
+        <TextBlock Text="Enter the number of parts you want your complex tour to have:"
+                   FontSize="18"
+                   FontWeight="Bold"
+                   Margin="0,0,0,10"/>
+
+        <!-- Polje za unos broja delova -->
+        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,40,0,10">
+            <TextBox x:Name="PartsCountTextBox" Width="100" Height="30"/>
+            <Button Content="Enter" Width="80" Height="30" Margin="10,0,0,0" Click="EnterPartsCount_Click"/>
+        </StackPanel>
+
+        <!-- Container za svaki deo -->
+        <StackPanel x:Name="PartsContainer" Grid.Row="1" Margin="0,10,0,10"/>
+        
+        <!-- Dugme za završetak složene ture -->
+        <Button Grid.Row="2" Content="Finish Complex Request"
+                HorizontalAlignment="Right" Width="200" Height="40"
+                Click="FinishComplexRequest_Click"/>
+    </Grid>
+</Page>

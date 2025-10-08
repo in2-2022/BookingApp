@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using BookingApp.Domain.RepositoryInterfaces;
 using BookingApp.Repository;
+using System;
+using System.Collections.Generic;
 
 public class Injector
 {
@@ -23,10 +25,10 @@ public class Injector
         {typeof(IForumCommentRepository), new ForumCommentRepository()},
         {typeof(ITourRealizationRepository), new TourRealizationRepository() },
         {typeof(ITourRequestRepository), new TourRequestRepository() },
-        {typeof(IComplexTourRequestRepository), new ComplexTourRequestRepository() },
         {typeof(ITourReservationRepository), new TourReservationRepository() },
         {typeof(ITourReviewRepository), new TourReviewRepository() },
-        {typeof(ITourNotificationRepository), new TourNotificationRepository() }
+        {typeof(ITouristNotificationRepository), new TouristNotificationRepository() }
+       
     };
 
     public static T CreateInstance<T>()
