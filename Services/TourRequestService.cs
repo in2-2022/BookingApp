@@ -1,7 +1,9 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using BookingApp.Domain.Model;
 using BookingApp.Domain.RepositoryInterfaces;
+using BookingApp.Model;
 using BookingApp.Repository;
 using BookingApp.Services.Dtos;
 
@@ -9,12 +11,15 @@ namespace BookingApp.Services;
 
 public class TourRequestService
 {
-    //private readonly TourRequestRepository _repository;
     private readonly ITourRequestRepository _repository;
+    private readonly TourTrackingService _tourTrackingService;
+    private readonly TourService _tourService;
+    
     public TourRequestService()
     {
-        //_repository = new TourRequestRepository();
         _repository = Injector.CreateInstance<ITourRequestRepository>();
+        _tourTrackingService = new TourTrackingService();
+        _tourService = new TourService();
     }
 
     public List<TourRequest> GetAll()
@@ -52,14 +57,116 @@ public class TourRequestService
         _repository.Delete(request);
     }
 
-    public void ApproveRequest(int requestId)
+    public List<TourRequest> GetFilteredRequests(
+        string location = null, 
+        int? numberOfTourists = null, 
+        string language = null, 
+        DateTime? startDate = null, 
+        DateTime? endDate = null)
+    {
+        var requests = _repository.GetByStatus(TourRequestStatus.OnHold);
+
+        if (!string.IsNullOrEmpty(location))
+        {
+            var parts = location.Split(',');
+            if (parts.Length == 2)
+            {
+                var city = parts[0].Trim();
+                var country = parts[1].Trim();
+                requests = requests.Where(r => 
+                    r.City.Equals(city, StringComparison.OrdinalIgnoreCase) && 
+                    r.Country.Equals(country, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+            }
+        }
+
+        if (numberOfTourists.HasValue)
+        {
+            requests = requests.Where(r => r.PeopleCount == numberOfTourists.Value).ToList();
+        }
+
+        if (!string.IsNullOrEmpty(language))
+        {
+            requests = requests.Where(r => 
+                r.Language.Equals(language, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+        }
+
+        if (startDate.HasValue && endDate.HasValue)
+        {
+            requests = requests.Where(r => 
+                (r.StartDate <= endDate.Value && r.EndDate >= startDate.Value))
+                .ToList();
+        }
+
+        return requests;
+    }
+
+    public List<TourRequest> GetApprovableRequests(DateTime selectedDateTime, double durationInHours)
+    {
+        var pendingRequests = _repository.GetByStatus(TourRequestStatus.OnHold);
+        var approvableRequests = new List<TourRequest>();
+
+        foreach (var request in pendingRequests)
+        {
+            if (selectedDateTime.Date >= request.StartDate.Date && selectedDateTime.Date <= request.EndDate.Date)
+            {
+                if (IsGuideFree(selectedDateTime, durationInHours))
+                {
+                    approvableRequests.Add(request);
+                }
+            }
+        }
+
+        return approvableRequests;
+    }
+
+    private bool IsGuideFree(DateTime startDateTime, double durationInHours)
+    {
+        var allTrackings = _tourTrackingService.GetAll();
+        var endDateTime = startDateTime.AddHours(durationInHours);
+
+        foreach (var tracking in allTrackings)
+        {
+            var tour = _tourService.GetById(tracking.TourId);
+            if (tour == null) continue;
+
+            var trackingEnd = tracking.StartDateTime.AddHours(tour.DurationInHours);
+
+            bool hasOverlap = tracking.StartDateTime < endDateTime && trackingEnd > startDateTime;
+
+            if (hasOverlap)
+            {
+                return false;
+            }
+        }
+
+        return true; 
+    }
+
+    public bool ApproveTourRequest(int requestId, DateTime selectedDateTime, double durationInHours, 
+        Tour createdTour = null)
     {
         var request = _repository.GetById(requestId);
-        if (request != null)
+        if (request == null || request.Status != TourRequestStatus.OnHold)
         {
-            request.Status = TourRequestStatus.Approved;
-            _repository.Update(request);
+            return false;
         }
+
+        if (selectedDateTime.Date < request.StartDate.Date || selectedDateTime.Date > request.EndDate.Date)
+        {
+            return false;
+        }
+
+        if (!IsGuideFree(selectedDateTime, durationInHours))
+        {
+            return false; 
+        }
+
+        request.Status = TourRequestStatus.Approved;
+        _repository.Update(request);
+        
+        return true;
     }
 
     public void InvalidateRequest(int requestId)
@@ -71,88 +178,198 @@ public class TourRequestService
             _repository.Update(request);
         }
     }
-    
-    public List<TourRequest> GetAllForTourist(int touristId)
+
+    public List<string> GetAllLocations()
     {
-        return _repository.GetByTouristId(touristId);
+        var requests = GetAllTourRequests();
+        return requests
+            .Select(r => $"{r.City}, {r.Country}")
+            .Distinct()
+            .OrderBy(loc => loc)
+            .ToList();
     }
 
-    
-    // ----------------- NOVO: STATISTIKA -----------------
+    public List<string> GetAllLanguages()
+    {
+        var requests = GetAllTourRequests();
+        return requests
+            .Select(r => r.Language)
+            .Distinct()
+            .OrderBy(lang => lang)
+            .ToList();
+    }
 
-        /*public TourRequestStatisticsDto GetStatistics(int touristId, int? year = null)
-        {
-            var requests = _repository.GetByTouristId(touristId);
+    public List<int> GetAvailableYears()
+    {
+        var requests = GetAllTourRequests();
+        return requests
+            .SelectMany(r => new[] { r.StartDate.Year, r.EndDate.Year })
+            .Distinct()
+            .OrderByDescending(y => y)
+            .ToList();
+    }
 
-            if (year != null)
-                requests = requests.Where(r => r.StartDate.Year == year).ToList();
+    private List<TourRequest> GetAllTourRequests()
+    {
+        return _repository.GetAll();
+    }
 
-            if (!requests.Any())
-                return new TourRequestStatisticsDto();
+    private List<TourRequest> GetByLocation(string location)
+    {
+        var allRequests = GetAllTourRequests();
+        return allRequests
+            .Where(r => $"{r.City}, {r.Country}" == location)
+            .ToList();
+    }
 
-            return new TourRequestStatisticsDto
-            {
-                AcceptedPercentage = GetAcceptedPercentage(requests),
-                RejectedPercentage = GetRejectedPercentage(requests),
-                RequestsByLanguage = GetRequestsByLanguage(requests),
-                RequestsByLocation = GetRequestsByLocation(requests),
-                AveragePeoplePerAccepted = GetAveragePeoplePerAccepted(requests)
-            };
-        }*/
+    private List<TourRequest> GetByLanguage(string language)
+    {
+        var allRequests = GetAllTourRequests();
+        return allRequests
+            .Where(r => r.Language == language)
+            .ToList();
+    }
+
+    private List<TourRequest> GetByYear(int year)
+    {
+        var allRequests = GetAllTourRequests();
+        return allRequests
+            .Where(r => r.StartDate.Year == year || r.EndDate.Year == year)
+            .ToList();
+    }
+
+    private List<TourRequest> GetByMonth(int month, int year)
+    {
+        var allRequests = GetAllTourRequests();
+        return allRequests
+            .Where(r => (r.StartDate.Year == year && r.StartDate.Month == month) ||
+                       (r.EndDate.Year == year && r.EndDate.Month == month) ||
+                       (r.StartDate.Year == year && r.EndDate.Year == year && 
+                        r.StartDate.Month <= month && r.EndDate.Month >= month))
+            .ToList();
+    }
+
+    private List<TourRequest> GetFilteredRequests(string location = null, string language = null, int? year = null)
+    {
+        var allRequests = GetAllTourRequests();
         
-        public TourRequestStatisticsDto GetStatistics(int touristId, int? year = null)
+        if (!string.IsNullOrEmpty(location))
         {
-            var requests = _repository.GetByTouristId(touristId)
-                //.Where(r => !r.IsComplex) // uključi ako postoji ovo polje
+            allRequests = allRequests
+                .Where(r => $"{r.City}, {r.Country}" == location)
                 .ToList();
+        }
+        
+        if (!string.IsNullOrEmpty(language))
+        {
+            allRequests = allRequests
+                .Where(r => r.Language == language)
+                .ToList();
+        }
 
-            if (year.HasValue)
-                requests = requests.Where(r => r.StartDate.Year == year.Value).ToList();
+        if (year.HasValue)
+        {
+            allRequests = allRequests
+                .Where(r => r.StartDate.Year == year.Value || r.EndDate.Year == year.Value)
+                .ToList();
+        }
 
-            if (!requests.Any())
-                return new TourRequestStatisticsDto();
+        return allRequests;
+    }
 
-            return new TourRequestStatisticsDto
+    private TourRequestStatisticsDto GetFilteredRequestStatistics(List<TourRequest> filteredRequests, 
+        string location, string language, int? year)
+    {
+        var stats = new TourRequestStatisticsDto
+        {
+            Location = location ?? "All Locations",
+            Language = language ?? "All Languages",
+            Year = year ?? 0,
+            TotalRequests = filteredRequests.Count
+        };
+
+        if (year.HasValue)
+        {
+            for (int month = 1; month <= 12; month++)
             {
-                AcceptedPercentage = GetAcceptedPercentage(requests),
-                RejectedPercentage = GetRejectedPercentage(requests),
-                RequestsByLanguage = GetRequestsByLanguage(requests),
-                RequestsByLocation = GetRequestsByLocation(requests),
-                AveragePeoplePerAccepted = GetAveragePeoplePerAccepted(requests)
-            };
+                var count = filteredRequests
+                    .Count(r => (r.StartDate.Year == year.Value && r.StartDate.Month == month) ||
+                               (r.EndDate.Year == year.Value && r.EndDate.Month == month) ||
+                               (r.StartDate.Year == year.Value && r.EndDate.Year == year.Value && 
+                                r.StartDate.Month <= month && r.EndDate.Month >= month));
+                
+                if (count > 0)
+                {
+                    stats.MonthlyStats[month] = count;
+                }
+            }
         }
-
-
-        private double GetAcceptedPercentage(List<TourRequest> requests)
+        else
         {
-            if (requests.Count == 0) return 0;
-            return (double)requests.Count(r => r.Status == TourRequestStatus.Approved) / requests.Count * 100;
+            var years = filteredRequests
+                .SelectMany(r => new[] { r.StartDate.Year, r.EndDate.Year })
+                .Distinct()
+                .OrderBy(y => y);
+
+            foreach (var y in years)
+            {
+                var count = filteredRequests
+                    .Count(r => r.StartDate.Year == y || r.EndDate.Year == y);
+                
+                stats.YearlyStats[y] = count;
+            }
         }
 
-        private double GetRejectedPercentage(List<TourRequest> requests)
-        {
-            if (requests.Count == 0) return 0;
-            return (double)requests.Count(r => r.Status == TourRequestStatus.Invalid) / requests.Count * 100;
-        }
+        return stats;
+    }
 
-        private Dictionary<string, int> GetRequestsByLanguage(List<TourRequest> requests)
-        {
-            return requests.GroupBy(r => r.Language)
-                           .ToDictionary(g => g.Key, g => g.Count());
-        }
 
-        private Dictionary<string, int> GetRequestsByLocation(List<TourRequest> requests)
-        {
-            return requests.GroupBy(r => r.City + ", " + r.Country)
-                           .ToDictionary(g => g.Key, g => g.Count());
-        }
+    public TourRequestStatisticsDto GetTourRequestStatistics(string location = null, string language = null, int? year = null)
+    {
 
-        private double GetAveragePeoplePerAccepted(List<TourRequest> requests)
-        {
-            var accepted = requests.Where(r => r.Status == TourRequestStatus.Approved).ToList();
-            if (!accepted.Any()) return 0;
-            return accepted.Average(r => r.PeopleCount);
-        }
-    
-    
+        var filteredRequests = GetFilteredRequests(location, language, year);
+        
+
+        var statistics = GetFilteredRequestStatistics(filteredRequests, location, language, year);
+        
+        return statistics;
+    }
+
+    public string GetMostWantedLocation()
+    {
+        var oneYearAgo = DateTime.Now.AddYears(-1);
+        var recentRequests = GetAllTourRequests()
+            .Where(r => r.StartDate >= oneYearAgo || r.EndDate >= oneYearAgo)
+            .ToList();
+
+        if (!recentRequests.Any())
+            return null;
+
+        var locationCounts = recentRequests
+            .GroupBy(r => $"{r.City}, {r.Country}")
+            .Select(g => new { Location = g.Key, Count = g.Count() })
+            .OrderByDescending(x => x.Count)
+            .FirstOrDefault();
+
+        return locationCounts?.Location;
+    }
+
+    public string GetMostWantedLanguage()
+    {
+        var oneYearAgo = DateTime.Now.AddYears(-1);
+        var recentRequests = GetAllTourRequests()
+            .Where(r => r.StartDate >= oneYearAgo || r.EndDate >= oneYearAgo)
+            .ToList();
+
+        if (!recentRequests.Any())
+            return null;
+
+        var languageCounts = recentRequests
+            .GroupBy(r => r.Language)
+            .Select(g => new { Language = g.Key, Count = g.Count() })
+            .OrderByDescending(x => x.Count)
+            .FirstOrDefault();
+
+        return languageCounts?.Language;
+    }
 }

@@ -4,9 +4,16 @@ namespace BookingApp.Services.Dtos;
 
 public class TourRequestStatisticsDto
 {
-    public double AcceptedPercentage { get; set; }
-    public double RejectedPercentage { get; set; }
-    public Dictionary<string, int> RequestsByLanguage { get; set; } = new();
-    public Dictionary<string, int> RequestsByLocation { get; set; } = new();
-    public double AveragePeoplePerAccepted { get; set; }
+    public string Location { get; set; }  
+    public string Language { get; set; }  
+    public int Year { get; set; }         
+    public int TotalRequests { get; set; }
+    public Dictionary<int, int> YearlyStats { get; set; }    
+    public Dictionary<int, int> MonthlyStats { get; set; }   
+    
+    public TourRequestStatisticsDto()
+    {
+        YearlyStats = new Dictionary<int, int>();
+        MonthlyStats = new Dictionary<int, int>();
+    }
 }

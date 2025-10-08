@@ -1,5 +1,4 @@
 using System;
-using System.Text.Json.Serialization;
 using BookingApp.Serializer;
 
 namespace BookingApp.Domain.Model;
@@ -10,32 +9,20 @@ namespace BookingApp.Domain.Model;
         Approved,     // Prihvaćen
         Invalid       // Nevažeći
     }
- //[JsonSerializable(typeof(TourRequest))]
 
     public class TourRequest : ISerializable
     {
-        
         public int Id { get; set; }
         public int TouristId { get; set; }
         public string City { get; set; }
-       
-        //[JsonIgnore]
         public string Country { get; set; }
         public string Description { get; set; }
         public string Language { get; set; }
         public int PeopleCount { get; set; }
-        
-        //[JsonIgnore]
         public string PeopleInfo { get; set; }
-        
-        //[JsonIgnore]
         public DateTime StartDate { get; set; }
-        
-        //[JsonIgnore]
         public DateTime EndDate { get; set; }
         public TourRequestStatus Status { get; set; }
-        
-       
 
         public TourRequest() { }
 
@@ -53,8 +40,7 @@ namespace BookingApp.Domain.Model;
                 PeopleInfo ?? "",
                 StartDate.ToString("yyyy-MM-dd"),
                 EndDate.ToString("yyyy-MM-dd"),
-                Status.ToString(),
-              
+                Status.ToString()
             };
         }
 

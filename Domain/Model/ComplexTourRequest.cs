@@ -1,90 +1,48 @@
+using BookingApp.Model;
+using BookingApp.Serializer;
 using System;
 using System.Collections.Generic;
-using System.Text.Json;
-using BookingApp.Serializer;
-using System.Text.Json.Serialization;
-
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace BookingApp.Domain.Model
 {
-    public enum ComplexTourRequestStatus
-    {
-        OnHold = 0,   // Na čekanju
-        Approved,     // Prihvaćen
-        Invalid       // Nevažeći
-    }
-
     public class ComplexTourRequest : ISerializable
     {
         public int Id { get; set; }
+
+        public List<int> SingleRequests { get; set; }
+        
+        public TourRequestStatus Status { get; set; }
+
         public int TouristId { get; set; }
-        public int PartsCount { get; set; }
-        public string Status { get; set; } = "OnHold";
-        public string CreatedAt { get; set; } = DateTime.Now.ToString("yyyy-MM-dd HH:mm");
 
-        public List<TourRequest> Parts { get; set; } = new List<TourRequest>();
-
-        public ComplexTourRequest() { }
-
-        // ---------------- ISerializable metode ----------------
-        public string[] ToCSV()
+        public ComplexTourRequest()
         {
-            return new string[]
-            {
-                Id.ToString(),
-                TouristId.ToString(),
-                PartsCount.ToString(),
-                Status ?? "OnHold",
-                CreatedAt,
-                
-                
-
-                
-                
-                JsonSerializer.Serialize(Parts, new JsonSerializerOptions { Converters = { new JsonStringEnumConverter() } })
-
-                //JsonSerializer.Serialize(Parts)
-            };
+            SingleRequests = new List<int>();
+            Status = TourRequestStatus.OnHold;
         }
 
-        public void FromCSV(string[] csvValues)
+        public void FromCSV(string[] values)
         {
-            if (csvValues.Length < 6) return;
+            Id = Convert.ToInt32(values[0]);
+            SingleRequests = values[1].Split(',').Select(id => Convert.ToInt32(id)).ToList();
+            Status = (TourRequestStatus)Convert.ToInt32(values[2]);
+            TouristId = Convert.ToInt32(values[3]);
+        }
 
-            Id = int.TryParse(csvValues[0], out int idVal) ? idVal : -1;
-            TouristId = int.TryParse(csvValues[1], out int touristVal) ? touristVal : -1;
-            PartsCount = int.TryParse(csvValues[2], out int partsVal) ? partsVal : 0;
-            Status = csvValues[3];
-            CreatedAt = csvValues[4];
-
-            // Spajanje preostalih polja u jedan JSON string
-            string jsonParts = csvValues[5];
-            for (int i = 6; i < csvValues.Length; i++)
-                jsonParts += "|" + csvValues[i];
-
-            try
+        public string[] ToCSV()
+        {
+            string[] csvValues =
             {
-            
+                Id.ToString(),
+                string.Join(",", SingleRequests),
+                ((int)Status).ToString(),
+                TouristId.ToString(),
+            };
 
-                
-                
-                
-                var options = new JsonSerializerOptions
-                {
-                    Converters = { new JsonStringEnumConverter() }
-                };
-
-                Parts = JsonSerializer.Deserialize<List<TourRequest>>(jsonParts, options) ?? new List<TourRequest>();
-
-                
-                
-                
-                //Parts = JsonSerializer.Deserialize<List<TourRequest>>(jsonParts) ?? new List<TourRequest>();
-            }
-            catch
-            {
-                Parts = new List<TourRequest>();
-            }
+            return csvValues;
         }
     }
 }

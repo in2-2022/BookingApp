@@ -71,26 +71,6 @@ public partial class TouristOverview : Window
             MyRequestsPage myRequestsPage = new MyRequestsPage(_loggedInUser.Id);
             MainContent.Navigate(myRequestsPage);
         }
-        
-        private void RequestStatistics_Click(object sender, RoutedEventArgs e)
-        {
-            var statisticsPage = new RequestStatisticsPage(_loggedInUser.Id);
-            MainContent.Navigate(statisticsPage);
-        }
-        
-        private void Notifications_Click(object sender, RoutedEventArgs e)
-        {
-            var notificationsPage = new TouristNotificationsPage(_loggedInUser.Id);
-            MainContent.Navigate(notificationsPage);
-        }
-        
-        private void ComplexRequests_Click(object sender, RoutedEventArgs e)
-        {
-            var complexRequestsPage = new ComplexRequestsPage(_loggedInUser.Id);
-            MainContent.Navigate(complexRequestsPage);
-        }
-
-
 
         
 }
