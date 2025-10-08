@@ -3,8 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:BookingApp.Presentation.View"
         Title="Owner Overview" Height="800" Width="1000"
-        WindowStartupLocation="CenterScreen"
-        WindowState="Maximized" KeyDown="Window_KeyDown">  
+        WindowStartupLocation="CenterScreen">  
 
 
     <!-- Glavni Grid sa pozadinom -->
@@ -53,7 +52,7 @@
                         <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     
-                    <Image Source="/Resources/Images/moon.png" Width="28" Height="28" Grid.Column="0" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                    <Image Source="/Resources/Images/sun.png" Width="28" Height="28" Grid.Column="0" Margin="0,0,10,0" VerticalAlignment="Center"/>
                     
                     <ToggleButton x:Name="ThemeToggle" Width="50" Height="30" Grid.Column="1" Checked="ThemeToggle_Checked" Unchecked="ThemeToggle_Unchecked">
                         <ToggleButton.Template>
@@ -72,7 +71,7 @@
                         </ToggleButton.Template>
                     </ToggleButton>
 
-                    <Image Source="/Resources/Images/sun.png" Width="28" Height="28" Grid.Column="2" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                    <Image Source="/Resources/Images/moon.png" Width="28" Height="28" Grid.Column="2" Margin="10,0,0,0" VerticalAlignment="Center"/>
                 </Grid>
 
                 <!-- Bell dugme -->
@@ -151,8 +150,8 @@
 
                 <!-- Dugmad -->
                 <Button Content="My Accommodations" Style="{StaticResource SidebarButtonModernStyle}" Click="MyAccommodations_Click" Tag="/Resources/Images/img_home.png"/>
-                <!--Button Content="Forums" Style="{StaticResource SidebarButtonModernStyle}" Click="Forums_Click" Tag="/Resources/Images/img_forum.png"/-->
-                <Button Content="My Reservations" Style="{StaticResource SidebarButtonModernStyle}" Click="ReschedulingRequests_Click" Tag="/Resources/Images/img_customer.png"/>
+                <Button Content="Forums" Style="{StaticResource SidebarButtonModernStyle}" Click="Forums_Click" Tag="/Resources/Images/img_forum.png"/>
+                <Button Content="Rescheduling Requests" Style="{StaticResource SidebarButtonModernStyle}" Click="ReschedulingRequests_Click" Tag="/Resources/Images/img_customer.png"/>
                 <Button Content="Ratings From Guests" Style="{StaticResource SidebarButtonModernStyle}" Click="RatingsFromGuests_Click" Tag="/Resources/Images/img_forum.png/"/>
                 <Button Content="Reservations" Style="{StaticResource SidebarButtonModernStyle}" Click="MyReservations_Click" Tag="/Resources/Images/img_forum.png/"/>
             </StackPanel>
@@ -200,7 +199,7 @@
                             <DataTemplate>
                                 <Border BorderBrush="LightGray" BorderThickness="0,0,0,1" Padding="5">
                                     <StackPanel>
-                                        <TextBlock Text="{Binding Message}" TextWrapping="Wrap"/>
+                                        <TextBlock Text="{Binding Text}" TextWrapping="Wrap"/>
                                         <Button Content="Go" Width="50" Margin="0,5,0,0" Click="NotificationAction_Click"/>
                                     </StackPanel>
                                 </Border>

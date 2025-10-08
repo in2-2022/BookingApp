@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using ISerializable = BookingApp.Serializer.ISerializable;
 
 namespace BookingApp.Domain.Model;
@@ -21,11 +23,13 @@ public class ForumComment: ISerializable
     public bool IsHighlighted { get; set; }
     public bool IsReported { get; set; }
     public int ReportCount { get; set; }
+
+    public List<int> ReportedByUserIds { get; set; } = new List<int>();
     
     public ForumComment(){}
     
     
-    public ForumComment(int id, int forumId, string text, DateTime creationTime, string userType, int userId, bool isHighlighted, bool isReported, int reportCount)
+    public ForumComment(int id, int forumId, string text, DateTime creationTime, string userType, int userId, bool isHighlighted, bool isReported, int reportCount, List<int> reportedByUserIds)
     {
         Id = id;
         ForumId = forumId;
@@ -36,6 +40,7 @@ public class ForumComment: ISerializable
         IsHighlighted = isHighlighted;
         IsReported = isReported;
         ReportCount = reportCount;
+        ReportedByUserIds = reportedByUserIds;
     }
 
     public string[] ToCSV()
@@ -50,15 +55,16 @@ public class ForumComment: ISerializable
             UserId.ToString(),
             IsHighlighted.ToString(),
             IsReported.ToString(),
-            ReportCount.ToString()
+            ReportCount.ToString(),
+            string.Join(",", ReportedByUserIds)
         };
     }
 
     public void FromCSV(string[] values)
     {
-        if (values.Length != 9)
+        if (values.Length != 10)
         {
-            throw new ArgumentException("Invalid number of values for Reservation.");
+            throw new ArgumentException("Invalid number of values for ForumComment.");
         }
         
         Id = int.Parse(values[0]);
@@ -70,5 +76,8 @@ public class ForumComment: ISerializable
         IsHighlighted = bool.Parse(values[6]);
         IsReported = bool.Parse(values[7]);
         ReportCount = int.Parse(values[8]);
+        ReportedByUserIds = values.Length > 9 && !string.IsNullOrEmpty(values[9])
+            ? values[9].Split(',').Select(int.Parse).ToList()
+            : new List<int>();
     }
 }

@@ -29,7 +29,7 @@ namespace BookingApp.Presentation.View
         {
             var myAccommodations = _accommodationService
                 .GetAll()
-                .FindAll(a => a.OwnerId == LoggedInUser.Id);
+                .FindAll(a => a.OwnerId == LoggedInUser.Id && a.IsDeleted == false);
 
             MyAccommodations = new ObservableCollection<Accommodation>(myAccommodations);
             AccommodationsList.ItemsSource = MyAccommodations;
@@ -49,9 +49,10 @@ namespace BookingApp.Presentation.View
         {
             if (sender is FrameworkElement element && element.DataContext is Accommodation selectedAccommodation)
             {
-                var detailsWindow = new AccommodationDetailsWindow(selectedAccommodation);
+                var detailsWindow = new AccommodationDetailsWindow(selectedAccommodation, MyAccommodations);
                 detailsWindow.Owner = Window.GetWindow(this); // Postavi parent window
                 detailsWindow.ShowDialog(); // Modalni popup
+                LoadData();
             }
         }
         

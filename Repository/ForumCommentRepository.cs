@@ -32,9 +32,16 @@ public class ForumCommentRepository : IForumCommentRepository
     public void Update(ForumComment forumComment)
     {
         _forumComments = _serializer.FromCSV(FilePath);
-        var index = _forumComments.FindIndex(f => f.Id == forumComment.Id);
-        if (index >= 0)
+        var existing = _forumComments.FirstOrDefault(f => f.Id == forumComment.Id);
+        if (existing != null)
+        {
+            var index = _forumComments.IndexOf(existing);
             _forumComments[index] = forumComment;
+        }
+        else
+        {
+            _forumComments.Add(forumComment); // fallback
+        }
         _serializer.ToCSV(FilePath, _forumComments);
     }
 

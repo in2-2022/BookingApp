@@ -39,7 +39,28 @@ public class ReservationService
         return _reservationRepo.GetNextId();
     }
     
-   
+    // Proveri da li je zadati opseg slobodan (nema preklapanja sa postojećim rezervacijama)
+    private bool IsDateRangeAvailable(int accommodationId, DateTime startDate, int nights)
+    {
+        var endDate = startDate.AddDays(nights);
+
+        var reservations = _reservationRepo.GetReservationsForAccommodation(accommodationId);
+
+        foreach (var res in reservations)
+        {
+            if (res.IsCanceled)
+                continue; // ignorisi otkazane rezervacije
+            var resStart = res.CheckInDate;
+            var resEnd = res.CheckOutDate;
+            // Ako postoji preklapanje, onda nije slobodno
+            if (startDate < resEnd && endDate > resStart)
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+    
     
     public List<ReservationDto> GetReservationsForGuest(int guestId)
     {
@@ -131,37 +152,7 @@ public class ReservationService
 
         return availableDates;
     }
-    
-    // Proveri da li je zadati opseg slobodan (nema preklapanja sa postojećim rezervacijama)
-    private bool IsDateRangeAvailable(int accommodationId, DateTime startDate, int nights)
-    {
-        var endDate = startDate.AddDays(nights);
-
-        var reservations = _reservationRepo.GetReservationsForAccommodation(accommodationId);
-
-        foreach (var res in reservations)
-        {
-            if (res.IsCanceled)
-                continue; // ignorisi otkazane rezervacije
-            var resStart = res.CheckInDate;
-            var resEnd = res.CheckOutDate;
-
-            // Provera preklapanja
-            // Ako postoji preklapanje, onda nije slobodno
-            if (startDate < resEnd && endDate > resStart)
-            {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    
-    public bool CanReschedule(int accommodationId, DateTime newStart, int nights)
-    {
-        return IsDateRangeAvailable(accommodationId, newStart, nights);
-    }
-
+   
     public void UpdateReservedDates(int reservationId, DateTime newStartDate, DateTime newEndDate)
     {
         var reservation =  _reservationRepo.GetById(reservationId);
@@ -188,14 +179,15 @@ public class ReservationService
              _reservationRepo.Update(reservation); 
              
              var accommodation = _accommodationService.GetById(reservation.AccommodationId);
-
-            _ownerNotificationService.CreateNotification(accommodation.OwnerId,
-                $"A guest has canceled a reservation in one of your accommodations: Accommodation: {accommodation.Name}," +
-                $"for dates: {reservation.CheckInDate:yyyy-MM-dd} - {reservation.CheckOutDate:yyyy-MM-dd}"
-                ); 
-             
+             if (accommodation != null)
+             {
+                _ownerNotificationService.CreateNotification(accommodation.OwnerId,
+                    $"A guest has canceled a reservation in one of your accommodations: Accommodation: {accommodation.Name}," +
+                    $"for dates: {reservation.CheckInDate:yyyy-MM-dd} - {reservation.CheckOutDate:yyyy-MM-dd}"
+                    ); 
+             } 
          }
-
-  
+    
+    
     
 }

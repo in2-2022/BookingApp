@@ -26,6 +26,11 @@ public class ForumCommentService
     {
          _forumCommentRepo.Save(comment);
     }
+    
+    public int GetNextId()
+    {
+        return _forumCommentRepo.GetNextId();
+    }
 
     public List<ForumComment> GetByForumId(int forumId)
     {
@@ -90,4 +95,100 @@ public class ForumCommentService
         }); */
     }
     
+    public void UpdateForumUsefulness(Forum forum)
+    {
+        int guestHighlighted = forum.Comments.Count(c => c.UserType == "Guest" && c.IsHighlighted);
+        int ownerComments = forum.Comments.Count(c => c.UserType == "Owner"); 
+        //samo vlasnici koji imaju smestaj na lokaciji foruma mogu komentarisati, pa je dovoljno samo izbrojati owner komentare
+        if (guestHighlighted >= 20 && ownerComments >= 10)
+        {
+            forum.IsUseful = true;
+            _forumService.Update(forum);
+        }
+    }
+    
+    //-----Owner forum-----
+    
+    public ForumComment AddOwnerComment(int forumId, int ownerId, string text)
+    {
+        var forum = _forumService.GetForumById(forumId);
+        if (forum == null || forum.Status == Forum.ForumStatus.Closed)
+            return null;
+
+        if (!OwnerHasAccommodationOnLocation(ownerId, forum.Location))
+            return null; // vlasnik ne može da doda komentar ako nema smeštaj na lokaciji
+
+        //var user = _userService.GetUserById(ownerId);
+
+        var newComment = new ForumComment
+        {
+            Id = _forumCommentRepo.GetNextId(),
+            ForumId = forumId,
+            Text = text,
+            CreationTime = DateTime.Now,
+            UserType = "Owner", // vlasnik
+            UserId = ownerId,
+            IsHighlighted = true, // ističemo komentare vlasnika
+            IsReported = false,
+            ReportCount = 0
+        };
+
+        _forumCommentRepo.Save(newComment);
+        forum.Comments.Add(newComment);
+        _forumService.Update(forum);
+
+        // Provera da li forum postaje "veoma koristan"
+        UpdateForumUsefulness(forum);
+
+        return newComment;
+    }
+
+    // Metoda za proveru da li vlasnik ima smeštaj na lokaciji
+    public bool OwnerHasAccommodationOnLocation(int ownerId, string cityCountry)
+    {
+        if (string.IsNullOrWhiteSpace(cityCountry))
+            return false;
+
+        var parts = cityCountry.Split(',', StringSplitOptions.TrimEntries);
+        if (parts.Length < 2)
+            return false;
+
+        var city = parts[0];
+        var country = parts[1];
+
+        return _accommodationService.GetAll()
+            .Any(a =>
+                a.OwnerId == ownerId &&
+                a.City.Equals(city, StringComparison.InvariantCultureIgnoreCase) &&
+                a.Country.Equals(country, StringComparison.InvariantCultureIgnoreCase)
+            );
+    }
+
+    
+    public void ReportComment(int commentId, int userId)
+    {
+        var comment = _forumCommentRepo.GetAll().FirstOrDefault(c => c.Id == commentId);
+        if (comment == null) return;
+
+        // ✅ Proveri da li je korisnik već prijavio
+        if (!comment.ReportedByUserIds.Contains(userId))
+        {
+            comment.ReportedByUserIds.Add(userId);
+            comment.ReportCount++;
+            comment.IsReported = true;
+            _forumCommentRepo.Update(comment);
+        }
+    }
+
+
+
+    public ForumComment GetById(int id)
+    {
+        return _forumCommentRepo.GetById(id);
+    }
+
+    public void Update(ForumComment forumComment)
+    {
+        _forumCommentRepo.Update(forumComment);
+    }
 }
