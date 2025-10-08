@@ -18,33 +18,69 @@ namespace BookingApp.Presentation.ViewModel
         private readonly AccommodationService _accommodationService;
         private readonly int _guests;
         private readonly int _nights;
-        private readonly DateTime? _from;
-        private readonly DateTime? _to;
+        private readonly DateTime? _fromDate;
+        private readonly DateTime? _toDate;
 
         public ObservableCollection<AccommodationDto> Accommodations { get; }
 
         public Action<Page> NavigateAction { get; set; }
 
         public WhereverWheneverViewModel(User guest, ReservationService reservationService, AccommodationService accommodationService,
-                                         int guests, int nights, DateTime? from, DateTime? to)
+                                         int guests, int nights, DateTime? fromDate, DateTime? toDate)
         {
             _guest = guest;
             _reservationService = reservationService;
             _accommodationService = accommodationService;
             _guests = guests;
             _nights = nights;
-            _from = from;
-            _to = to;
+            _fromDate = fromDate;
+            _toDate = toDate;
+            
+            var allAccommodations = _accommodationService.GetAll().Select(a=>new AccommodationDto{
+                Id = a.Id,
+                Name = a.Name,
+                Country = a.Country,
+                City = a.City,
+                Type = a.Type.ToString(),
+                MaxGuestsNumber = a.MaxGuestsNumber,
+                MinDaysNumber = a.MinReservationDays,
+                ImagePaths = a.ImagePaths
+            });
 
-            Accommodations = new ObservableCollection<AccommodationDto>(
+            if (_fromDate.HasValue && _toDate.HasValue)
+            {
+                _fromDate = _fromDate.Value.Date;
+                _toDate = _toDate.Value.Date;
+            }
+            else   //ako nisu uneti datumi, pogledaj za neki period u buducnosti
+            {
+                _fromDate = DateTime.Now;
+                _toDate = DateTime.Now.AddMonths(6);
+            }
+            
+            var resultsList = new ObservableCollection<AccommodationDto>();
+
+            foreach (var accomm in allAccommodations)
+            {
+                var availableDates =_reservationService.FindAvailableStartDates(accomm.Id, _fromDate.Value, _toDate.Value, nights);
+                if (availableDates.Any() && accomm.MaxGuestsNumber>=guests && accomm.MinDaysNumber<=nights)
+                {
+                    resultsList.Add(accomm);
+                }
+            }
+            
+            Accommodations = new ObservableCollection<AccommodationDto>(resultsList);
+            
+
+           /* Accommodations = new ObservableCollection<AccommodationDto>(
                 _accommodationService.GetAll()
                     .Where(a => a.MaxGuestsNumber >= _guests && a.MinReservationDays <= _nights)
                     .Where(a =>
                     {
-                        if (_from.HasValue && _to.HasValue)
+                        if (_fromDate.HasValue && _toDate.HasValue)
                         {
                             // Proveri da li postoji barem jedan slobodan datum u opsegu
-                            var available = _reservationService.FindAvailableStartDates(a.Id, _from.Value, _to.Value, _nights);
+                            var available = _reservationService.FindAvailableStartDates(a.Id, _fromDate.Value, _toDate.Value, _nights);
                             return available.Any();
                         }
                         else
@@ -66,9 +102,7 @@ namespace BookingApp.Presentation.ViewModel
                         MaxGuestsNumber = a.MaxGuestsNumber,
                         ImagePaths = a.ImagePaths
                     })
-            );
-            //BackCommand = new RelayCommand(_ => OnRequestNavigation?.Invoke(null));
-
+            );  */
 
             ShowImagesCommand = new RelayCommand(ShowImages);
             BookCommand = new RelayCommand(a => Book((AccommodationDto)a));
@@ -87,15 +121,7 @@ namespace BookingApp.Presentation.ViewModel
                 {
                     DataContext = new AccommodationImagesPageViewModel(acc.Id)
                 };
-
-               /* if (page.DataContext is AccommodationImagesPageViewModel vm)
-                {
-                    vm.OnRequestNavigation += p =>
-                    {
-                        // Back navigacija: vrati na WW
-                        GuestOverview.MainFrameInstance.GoBack();
-                    };
-                } */
+                
 
                 GuestOverview.MainFrameInstance.Navigate(page);
             }
@@ -104,16 +130,8 @@ namespace BookingApp.Presentation.ViewModel
         private void Book(AccommodationDto dto)
         {
             var page = new BookingFormPage(_accommodationService.GetById(dto.Id), _guest, _reservationService,
-                                           _nights, _from ?? DateTime.Now, _to ?? DateTime.Now.AddMonths(4));
+                                           _nights, _fromDate ?? DateTime.Now, _toDate ?? DateTime.Now.AddMonths(4));
             NavigateAction?.Invoke(page);
-           /* if (page.DataContext is BookingFormViewModel vm)
-            {
-                vm.OnRequestNavigation += p =>
-                {
-                    // Back navigacija: vrati na WW
-                    GuestOverview.MainFrameInstance.GoBack();
-                };
-            } */
         }
     }
 }

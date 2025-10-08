@@ -54,7 +54,7 @@
             <TextBox Width="60" HorizontalContentAlignment="Center" Margin="5,0"
                      BorderBrush="Gray">
                 <TextBox.Text>
-                    <Binding Path="NumberOfGuests" UpdateSourceTrigger="PropertyChanged" ValidatesOnDataErrors="True">
+                    <Binding Path="Guests" UpdateSourceTrigger="PropertyChanged" ValidatesOnDataErrors="True">
                     </Binding>
                 </TextBox.Text>
             </TextBox>
@@ -67,7 +67,7 @@
             <TextBox  Width="60" HorizontalContentAlignment="Center" Margin="5,0"
                      BorderBrush="Gray">
                 <TextBox.Text>
-                    <Binding Path="NumberOfNights" UpdateSourceTrigger="PropertyChanged" ValidatesOnDataErrors="True">
+                    <Binding Path="Nights" UpdateSourceTrigger="PropertyChanged" ValidatesOnDataErrors="True">
                 </Binding>
             </TextBox.Text>
             </TextBox>

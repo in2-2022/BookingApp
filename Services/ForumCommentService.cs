@@ -10,6 +10,7 @@ namespace BookingApp.Services;
 public class ForumCommentService
 {
     private readonly IForumCommentRepository _forumCommentRepo;
+    private readonly IForumRepository _forumRepo;
     private readonly ForumService _forumService =  new ForumService();
     private readonly ReservationService  _reservationService = new ReservationService();
     private readonly AccommodationService _accommodationService = new AccommodationService();
@@ -18,6 +19,7 @@ public class ForumCommentService
     public ForumCommentService()
     {
         _forumCommentRepo = Injector.CreateInstance<IForumCommentRepository>();
+        _forumRepo = Injector.CreateInstance<IForumRepository>();
     }
 
     public void Save(ForumComment comment)
@@ -38,11 +40,8 @@ public class ForumCommentService
     //za vlasnika je potrebno dodatno proveriti da li ima smestaj na toj lokaciji ili nekako drugacije implementirati
     public ForumComment AddComment(int forumId, int userId, string text)
     {
-        var forum = _forumService.GetForumById(forumId);
-        if (forum == null || forum.Status == Forum.ForumStatus.Closed)
-            return null;
+        var forum = _forumRepo.GetById(forumId);
         var parts = forum.Location.Split(',', StringSplitOptions.TrimEntries);
-
         var forumCity = parts[0];
         var forumCountry = parts[1];
         var user = _userService.GetUserById(userId);
@@ -68,7 +67,7 @@ public class ForumCommentService
         forum.Comments.Add(newComment);
         _forumService.Update(forum);
         
-        UpdateForumUsefulness(forum);
+        _forumService.UpdateForumUsefulness(forum);
         
         
         return newComment;
@@ -78,12 +77,22 @@ public class ForumCommentService
     public bool HasGuestVisitedLocation(int guestId, string forumCity, string forumCountry)
     {
         var guestReservations = _reservationService.GetByGuestId(guestId);
+        foreach (var res in guestReservations )
+        {
+            var accommodation = _accommodationService.GetById(res.AccommodationId);
+            if (accommodation.City == forumCity && accommodation.Country == forumCountry &&
+                res.CheckOutDate <= DateTime.Now)
+            {
+                return true;
+            }
+        }
+        return false;
 
-        return guestReservations.Any(r =>
+      /*  return guestReservations.Any(r =>
         {
             var accommodation = _accommodationService.GetById(r.AccommodationId);
             return accommodation.City == forumCity && accommodation.Country == forumCountry && r.CheckOutDate<=DateTime.Now;
-        });
+        }); */
     }
     
     public void UpdateForumUsefulness(Forum forum)

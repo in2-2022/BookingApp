@@ -103,9 +103,7 @@ namespace BookingApp.Repository
             return FilterToursByLocation(_tours, location);
         }
 
-        // -------------------------
-        // Private helperi
-        // -------------------------
+
 
         private void ReloadTours()
         {

@@ -231,8 +231,6 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             
-                  
-                            
                             <Button Grid.Column="1"
                                     Content="✕" 
                                     Style="{StaticResource HeaderButtonStyle}"
@@ -272,6 +270,20 @@
                                     AutomationProperties.Name="Navigate to Live Tour Management"
                                     AutomationProperties.HelpText="Monitor and control tours currently in progress"/>
                             
+                            <Button x:Name="TourRequestAcceptanceButton"
+                                    Content="Accept Tour Requests" 
+                                    Style="{StaticResource NavigationButtonStyle}"
+                                    Click="TourRequestAcceptance_Click"
+                                    AutomationProperties.Name="Navigate to Tour Request Acceptance"
+                                    AutomationProperties.HelpText="Review and approve pending tour requests from tourists"/>
+                            
+                            <Button x:Name="ComplexTourAcceptanceButton"
+                                    Content="Accept Complex Tours" 
+                                    Style="{StaticResource NavigationButtonStyle}"
+                                    Click="ComplexTourAcceptance_Click"
+                                    AutomationProperties.Name="Navigate to Complex Tour Acceptance"
+                                    AutomationProperties.HelpText="Accept segments of complex tour requests"/>
+                            
                             <Button x:Name="TourReviewButton"
                                     Content="Tour Reviews" 
                                     Style="{StaticResource NavigationButtonStyle}"
@@ -293,12 +305,19 @@
                                     AutomationProperties.Name="Navigate to Tour Cancellations"
                                     AutomationProperties.HelpText="Manage tour cancellations and refunds"/>
                             
+                            <Button x:Name="TourRequestStatisticsButton"
+                                    Content="Tour Request Statistics" 
+                                    Style="{StaticResource NavigationButtonStyle}"
+                                    Click="TourRequestStatistics_Click"
+                                    AutomationProperties.Name="Navigate to Tour Request Statistics"
+                                    AutomationProperties.HelpText="View statistics about tour requests by location and language"/>
+                            
                             <!-- Separator -->
                             <Border Height="1" 
                                     Background="#34495E" 
                                     Margin="20,15"/>
                             
-                                                  </StackPanel>
+                        </StackPanel>
                     </ScrollViewer>
                     
                     <!-- Drawer Footer -->

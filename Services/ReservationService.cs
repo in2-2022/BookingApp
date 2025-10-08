@@ -70,38 +70,9 @@ public class ReservationService
         {
             var accommodation = _accommodationService.GetById(r.AccommodationId);
             var ownerRatingService = new OwnerRatingService();
-            
-            bool canBeRated = DateTime.Now <= r.CheckOutDate.AddDays(5) && DateTime.Now >= r.CheckOutDate
-                            && !ownerRatingService.HasGuestAlreadyRated(r.Id, r.GuestId);
-
-            bool canBeRescheduled = DateTime.Now < r.CheckInDate && !r.IsCanceled;
-
-            bool canBeCancelled = !r.IsCanceled; // ne moze otkazati već otkazanu
-            if (canBeCancelled)
-            {
-                // minimum 1 dan pre check-in  ili prema vlasnikovom podesavanju
-                int minDeadlineDays = Math.Max(1, accommodation.CancellationDaysNumber);
-                canBeCancelled = DateTime.Now <= r.CheckInDate.AddDays(-minDeadlineDays);
-            }
-            
-            DateTime? cancelUntil = null;
-            if (canBeCancelled)
-            {
-                int minDeadlineDays = Math.Max(1, accommodation.CancellationDaysNumber);
-                cancelUntil = r.CheckInDate.AddDays(-minDeadlineDays);
-            }
-
-            DateTime? rateUntil = null;
-            if (canBeRated)
-            {
-                rateUntil = r.CheckOutDate.AddDays(5);
-            }
-
-            DateTime? rescheduleUntil = null;
-            if (canBeRescheduled)
-            {
-                rescheduleUntil = r.CheckInDate;
-            }
+            bool canBeRated = CanBeRated(r, ownerRatingService);
+            bool canBeRescheduled = CanBeRescheduled(r);
+            bool canBeCancelled = CanBeCancelled(r, accommodation);
 
             return new ReservationDto
             {
@@ -114,16 +85,52 @@ public class ReservationService
                 CanBeCancelled = canBeCancelled,
                 IsCanceled = r.IsCanceled,
                 FirstImagePath = accommodation.ImagePaths.FirstOrDefault(),
-                CancelUntil = cancelUntil,
-                RateUntil = rateUntil,
-                RescheduleUntil = rescheduleUntil
+                CancelUntil = GetCancelUntil(r, accommodation, canBeCancelled),
+                RateUntil = GetRateUntil(r, canBeRated),
+                RescheduleUntil = GetRescheduleUntil(r, canBeRescheduled)
             };
         }).ToList();
     }
+    
+    private bool CanBeRated(Reservation r, OwnerRatingService ownerRatingService)
+    {
+        return DateTime.Now <= r.CheckOutDate.AddDays(5)
+               && DateTime.Now >= r.CheckOutDate
+               && !ownerRatingService.HasGuestAlreadyRated(r.Id, r.GuestId);
+    }
 
+    private bool CanBeRescheduled(Reservation r)
+    {
+        return DateTime.Now < r.CheckInDate && !r.IsCanceled;
+    }
+
+    private bool CanBeCancelled(Reservation r, Accommodation accommodation)
+    {
+        if (r.IsCanceled) return false;
+
+        int minDeadlineDays = Math.Max(1, accommodation.CancellationDaysNumber);
+        return DateTime.Now <= r.CheckInDate.AddDays(-minDeadlineDays);
+    }
+
+    private DateTime? GetCancelUntil(Reservation r, Accommodation accommodation, bool canBeCancelled)
+    {
+        if (!canBeCancelled) return null;
+        int minDeadlineDays = Math.Max(1, accommodation.CancellationDaysNumber);
+        return r.CheckInDate.AddDays(-minDeadlineDays);
+    }
+
+    private DateTime? GetRateUntil(Reservation r, bool canBeRated)
+    {
+        return canBeRated ? r.CheckOutDate.AddDays(5) : null;
+    }
+
+    private DateTime? GetRescheduleUntil(Reservation r, bool canBeRescheduled)
+    {
+        return canBeRescheduled ? r.CheckInDate : null;
+    }
     
-    
-    // Pronađi dostupne početne datume unutar opsega (from-to) za zadati broj noći
+ 
+    // pronadji dostupne pocetne datume unutar opsega (from-to) za zadati broj noci
     public List<DateTime> FindAvailableStartDates(int accommodationId, DateTime from, DateTime to, int nights)
     {
         List<DateTime> availableDates = new List<DateTime>();
@@ -131,7 +138,7 @@ public class ReservationService
         // Prolazimo kroz svaki dan od from do (to - nights + 1)
         DateTime current = from;
 
-        // zadnji dan kada može početi rezervacija je to - nights
+        // zadnji dan kada može poceti rezervacija je to - nights
         var lastPossibleStart = to.AddDays(-nights + 1);
 
         while (current <= lastPossibleStart)
@@ -145,8 +152,7 @@ public class ReservationService
 
         return availableDates;
     }
-    
-
+   
     public void UpdateReservedDates(int reservationId, DateTime newStartDate, DateTime newEndDate)
     {
         var reservation =  _reservationRepo.GetById(reservationId);

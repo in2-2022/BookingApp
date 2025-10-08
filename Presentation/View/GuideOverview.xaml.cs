@@ -34,13 +34,11 @@ namespace BookingApp.View
         {
             MainContent.Navigate(new GuideProfilePage(
                 LoggedInUser, 
-                // Callback for StartNewTour button - navigates to LiveTour
                 navigateToLiveTour: () => {
                     MainContent.Content = new LiveTour();
                     UpdateCurrentPageIndicator("Live Tour Management");
                     UpdateActiveButton(LiveTourButton);
                 },
-                // Callback for ManageTour buttons in tour cards - also navigates to LiveTour
                 navigateToManageTour: (tourViewModel) => {
                     MainContent.Content = new LiveTour();
                     UpdateCurrentPageIndicator("Live Tour Management");
@@ -81,7 +79,6 @@ namespace BookingApp.View
             var storyboard = (Storyboard)FindResource("CloseDrawer");
             storyboard.Begin();
 
-            // Return focus to menu button for accessibility
             MenuToggleButton.Focus();
         }
 
@@ -107,6 +104,21 @@ namespace BookingApp.View
             CloseDrawer();
         }
 
+        private void TourRequestAcceptance_Click(object sender, RoutedEventArgs e)
+        {
+            MainContent.Navigate(new TourRequestAcceptance());
+            UpdateCurrentPageIndicator("Accept Tour Requests");
+            UpdateActiveButton(sender as Button);
+            CloseDrawer();
+        }
+
+        private void ComplexTourAcceptance_Click(object sender, RoutedEventArgs e)
+        {
+            MainContent.Navigate(new ComplexTourApproval(LoggedInUser.Id));
+            UpdateCurrentPageIndicator("Accept Complex Tours");
+            UpdateActiveButton(sender as Button);
+            CloseDrawer();
+        }
         private void TourReviewReport_Click(object sender, RoutedEventArgs e)
         {
             MainContent.Navigate(new TourReviews());
@@ -131,6 +143,14 @@ namespace BookingApp.View
             CloseDrawer();
         }
 
+        private void TourRequestStatistics_Click(object sender, RoutedEventArgs e)
+        {
+            MainContent.Navigate(new TourRequestStatisticsPage());
+            UpdateCurrentPageIndicator("Tour Request Statistics");
+            UpdateActiveButton(sender as Button);
+            CloseDrawer();
+        }
+
         private void SignOut_Click(object sender, RoutedEventArgs e)
         {
             var result = MessageBox.Show(
@@ -141,8 +161,7 @@ namespace BookingApp.View
 
             if (result == MessageBoxResult.Yes)
             {
-                // Navigate back to your login window
-                var loginWindow = new SignInForm(); // Replace with your actual login window class
+                var loginWindow = new SignInForm(); 
                 loginWindow.Show();
                 this.Close();
             }
@@ -154,17 +173,14 @@ namespace BookingApp.View
             {
                 CurrentPageIndicator.Text = pageTitle;
 
-                // Update window title for accessibility
                 this.Title = $"Guide Overview - {pageTitle}";
             }
         }
 
         private void UpdateActiveButton(Button activeButton)
         {
-            // Reset all navigation button backgrounds
             ResetButtonStyles();
 
-            // Highlight the active button
             if (activeButton != null)
             {
                 activeButton.Background = new System.Windows.Media.SolidColorBrush(
@@ -177,14 +193,16 @@ namespace BookingApp.View
             if (ProfilePageButton != null) ProfilePageButton.Background = System.Windows.Media.Brushes.Transparent;
             if (AddTourButton != null) AddTourButton.Background = System.Windows.Media.Brushes.Transparent;
             if (LiveTourButton != null) LiveTourButton.Background = System.Windows.Media.Brushes.Transparent;
+            if (TourRequestAcceptanceButton != null) TourRequestAcceptanceButton.Background = System.Windows.Media.Brushes.Transparent;
+            if (ComplexTourAcceptanceButton != null) ComplexTourAcceptanceButton.Background = System.Windows.Media.Brushes.Transparent;
             if (TourReviewButton != null) TourReviewButton.Background = System.Windows.Media.Brushes.Transparent;
             if (TourStatisticsButton != null) TourStatisticsButton.Background = System.Windows.Media.Brushes.Transparent;
             if (TourCancellationButton != null) TourCancellationButton.Background = System.Windows.Media.Brushes.Transparent;
+            if (TourRequestStatisticsButton != null) TourRequestStatisticsButton.Background = System.Windows.Media.Brushes.Transparent;
         }
 
         protected override void OnKeyDown(System.Windows.Input.KeyEventArgs e)
         {
-            // Handle keyboard shortcuts
             if (e.Key == System.Windows.Input.Key.Escape && isDrawerOpen)
             {
                 CloseDrawer();

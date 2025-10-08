@@ -96,21 +96,15 @@ public class ForumDetailViewModel : ViewModelBase
     {
         var newComment = _commentService.AddComment(_forum.Id, _loggedInUser.Id, NewCommentText);
 
-        if (newComment != null)
-        {
-            MessageBox.Show("Comment added successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            NewCommentText = string.Empty;
-            OnPropertyChanged(nameof(NewCommentText));
-            
-            // ponovo povuci forum jer je mozda promenjen IsUseful
-            _forum = _forumService.GetForumById(_forum.Id);
-            IsUseful = _forum.IsUseful;
-            LoadComments(); // refresh
-        }
-        else
-        {
-            MessageBox.Show("Forum is closed. You cannot comment.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-        }
+        MessageBox.Show("Comment added successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        NewCommentText = string.Empty;
+        OnPropertyChanged(nameof(NewCommentText));
+        
+        // ponovo povuci forum jer je mozda promenjen IsUseful
+        _forum = _forumService.GetForumById(_forum.Id);
+        IsUseful = _forum.IsUseful;
+        LoadComments(); // refresh
+        
     }
     
     
